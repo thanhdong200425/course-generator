@@ -1,0 +1,88 @@
+/* src/styles/pages/login.css */
+#login-page {
+  @apply min-h-screen bg-[#F8F9FA] flex flex-col items-center justify-center p-4;
+}
+
+#login-header {
+  @apply mb-8 flex flex-col items-center text-center;
+}
+
+#login-logo-box {
+  @apply w-12 h-12 bg-[#0056D2] rounded-xl flex items-center justify-center text-white mb-4 shadow-lg shadow-blue-200;
+}
+
+#login-title {
+  @apply text-3xl font-bold text-[#001D45] mb-1;
+}
+
+#login-subtitle {
+  @apply text-gray-500;
+}
+
+#login-card {
+  @apply bg-white rounded-2xl shadow-xl shadow-gray-200/50 w-full max-w-[480px] p-8 border border-gray-100;
+}
+
+#login-welcome-title {
+  @apply text-2xl font-bold text-gray-900 mb-2;
+}
+
+#login-welcome-desc {
+  @apply text-gray-500 text-sm;
+}
+
+#login-form {
+  @apply space-y-6;
+}
+
+#login-password-label-row {
+  @apply flex justify-between items-center;
+}
+
+#login-remember-row {
+  @apply flex items-center gap-2;
+}
+
+#login-error-msg {
+  @apply text-center text-red-500 text-sm;
+}
+
+#login-divider-row {
+  @apply mt-8 space-y-6;
+}
+
+#login-divider {
+  @apply relative;
+}
+
+#login-divider-line {
+  @apply absolute inset-0 flex items-center;
+}
+
+#login-divider-line-inner {
+  @apply w-full border-t border-gray-100;
+}
+
+#login-divider-text-container {
+  @apply relative flex justify-center text-xs uppercase;
+}
+
+#login-divider-text {
+  @apply bg-white px-2 text-gray-400 font-medium tracking-widest;
+}
+
+#login-sso-button {
+  @apply w-full h-12 border border-gray-200 rounded-lg flex items-center justify-center gap-3 hover:bg-gray-50 transition-colors font-semibold text-gray-700;
+}
+
+#login-signup-link-row {
+  @apply text-center text-sm text-gray-500 pt-2;
+}
+
+#login-footer {
+  @apply mt-12 flex gap-8 text-xs text-gray-400 font-medium uppercase tracking-widest;
+}
+
+#login-tip-toast {
+  @apply fixed bottom-6 right-6 max-w-xs bg-red-50 border border-red-100 rounded-xl p-4 shadow-lg animate-fade-in flex gap-3;
+}

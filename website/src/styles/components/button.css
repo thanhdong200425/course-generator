@@ -1,0 +1,24 @@
+/* src/styles/components/button.css */
+.button-base {
+  @apply inline-flex items-center justify-center font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg;
+}
+
+.button-primary {
+  @apply bg-[#0056D2] text-white hover:bg-[#004bb8] focus:ring-[#0056D2];
+}
+
+.button-secondary {
+  @apply bg-gray-100 text-gray-900 hover:bg-gray-200 focus:ring-gray-300;
+}
+
+.button-outline {
+  @apply border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 focus:ring-blue-500;
+}
+
+.button-danger {
+  @apply bg-red-500 text-white hover:bg-red-600 focus:ring-red-500;
+}
+
+.button-size-sm { @apply h-9 px-3 text-sm; }
+.button-size-md { @apply h-12 px-6 text-base; }
+.button-size-lg { @apply h-14 px-8 text-lg; }

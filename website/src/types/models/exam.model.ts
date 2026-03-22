@@ -1,0 +1,24 @@
+export type ExamStatus = 'draft' | 'generating' | 'ready' | 'failed';
+
+export interface Question {
+  id: string;
+  stem: string;
+  choices: string[];
+  answer: string;
+  explanation: string;
+  difficulty_score: number;
+  bloom_level: number;
+}
+
+export interface Exam {
+  id: string;
+  title: string;
+  subject: string;
+  chapters: string[];
+  questionCount: number;
+  status: ExamStatus;
+  createdAt: string;
+  questions?: Question[];
+  progress?: number;
+  additionalRequirements?: string;
+}

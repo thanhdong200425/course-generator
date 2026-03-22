@@ -1,0 +1,91 @@
+#dashboard-academic-workspace-label {
+  @apply text-orange-900 text-[10px] font-bold uppercase tracking-[0.2em] mb-2;
+}
+
+#dashboard-main-welcome {
+  @apply text-3xl font-bold text-gray-900 leading-tight;
+}
+
+#dashboard-welcome-sub-desc {
+  @apply text-sm text-gray-500 font-medium;
+}
+
+#dashboard-stats-icon-box {
+  @apply w-12 h-12 bg-blue-50 text-[#0056D2] rounded-xl flex items-center justify-center shadow-inner;
+}
+
+#dashboard-stats-label {
+  @apply text-[10px] text-gray-400 font-extrabold uppercase tracking-widest mb-0.5;
+}
+
+#dashboard-stats-value {
+  @apply text-2xl font-black text-gray-900 tabular-nums;
+}
+
+#dashboard-ai-banner-row {
+  @apply mb-12;
+}
+
+#dashboard-ai-banner-content {
+  @apply relative z-10 max-w-2xl;
+}
+
+#dashboard-ai-engine-badge {
+  @apply bg-orange-50 text-orange-600 text-[10px] font-bold uppercase px-3 py-1 rounded-full mb-5 inline-block tracking-widest border border-orange-100/50;
+}
+
+#dashboard-ai-title {
+  @apply text-2xl font-bold text-gray-900 mb-3 tracking-tight leading-tight;
+}
+
+#dashboard-ai-desc {
+  @apply text-gray-500 mb-8 leading-relaxed text-sm font-medium;
+}
+
+#dashboard-ai-actions {
+  @apply flex gap-4;
+}
+
+#dashboard-ai-generate-btn {
+  @apply h-11 px-8 bg-[#0056D2] text-white font-bold rounded-xl hover:bg-blue-700 transition-all flex items-center gap-3 shadow-lg shadow-blue-200 active:scale-95 text-sm;
+}
+
+#dashboard-ai-template-btn {
+  @apply h-11 px-8 bg-white text-blue-900 font-bold border border-gray-100 rounded-xl hover:bg-gray-50 transition-all active:scale-95 text-sm;
+}
+
+#dashboard-ai-bg-icon {
+  @apply absolute top-1/2 right-4 -translate-y-1/2 opacity-[0.03] scale-125 rotate-12 pointer-events-none transition-transform duration-1000;
+}
+
+#dashboard-section-title {
+  @apply text-xl font-bold text-gray-900;
+}
+
+#dashboard-view-all-btn {
+  @apply text-sm font-bold text-[#0056D2] flex items-center gap-2 hover:underline;
+}
+
+#dashboard-exam-list {
+  @apply space-y-4;
+}
+
+.exam-card {
+  @apply bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-md transition-all flex items-center gap-8;
+}
+
+.exam-card-icon {
+  @apply w-12 h-12 bg-gray-50 rounded-xl flex items-center justify-center text-gray-400 transition-colors;
+}
+
+.exam-card-grid {
+  @apply flex-1 grid grid-cols-4 gap-4 items-center;
+}
+
+.exam-status-badge {
+  @apply flex items-center gap-2;
+}
+
+.exam-card-actions {
+  @apply flex gap-2 opacity-0 transition-opacity;
+}

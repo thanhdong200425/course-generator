@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+/* Base & Global Styles */
+@import './styles/base.css';
+@import './styles/components/button.css';
+@import './styles/components/input.css';
+
+/* Layouts */
+@import './styles/layouts/dashboard-layout.css';
+@import './styles/layouts/sidebar.css';
+
+/* Pages */
+@import './styles/pages/login.css';
+@import './styles/pages/signup.css';
+@import './styles/pages/dashboard.css';
+@import './styles/pages/create-exam.css';
+@import './styles/pages/loading.css';
+@import './styles/pages/results.css';
+@import './styles/pages/profile.css';
+
+@theme {
+  --color-primary: #0056D2;
+  --color-success: #28A745;
+  --color-error: #DC3545;
+  --color-bg-app: #F8F9FA;
+
+  --font-family-sans: "Be Vietnam Pro", "Inter", system-ui, sans-serif;
+
+  --animate-fade-in: fade-in 0.4s ease-out forwards;
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
