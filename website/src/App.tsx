@@ -1,4 +1,5 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { Toast } from '@heroui/react';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
 import CreateExam from './pages/CreateExam';
@@ -119,7 +120,9 @@ const Dashboard = () => {
 
 const App = () => {
   return (
-    <Router>
+    <>
+      <Toast.Provider placement="top end" />
+      <Router>
       <Routes>
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
@@ -131,6 +134,7 @@ const App = () => {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Router>
+    </>
   );
 };
 

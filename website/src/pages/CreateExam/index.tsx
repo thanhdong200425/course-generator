@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Button, Card, Chip, TextArea } from "@heroui/react";
+import { Button, Card, Chip, TextArea, toast } from "@heroui/react";
 import { DashboardLayout } from "../../layouts/DashboardLayout";
 import { StepIndicator } from "../../components/StepIndicator";
 import { getExamWizardSteps } from "../../configs/examWizardSteps";
@@ -166,7 +166,9 @@ const CreateExamPage = () => {
 
   const handleStartGenerating = async () => {
     if (formData.chapters.length === 0) {
-      alert("Vui lòng chọn ít nhất một chương.");
+      toast.warning("Vui lòng chọn ít nhất một chương.", {
+        description: "Hãy thêm ít nhất một chương hoặc chủ đề trước khi tạo đề.",
+      });
       return;
     }
 
