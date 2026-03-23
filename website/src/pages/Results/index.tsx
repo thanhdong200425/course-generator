@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { DashboardLayout } from '../../layouts/DashboardLayout';
+import { StepIndicator } from '../../components/StepIndicator';
+import { getExamWizardSteps } from '../../configs/examWizardSteps';
 import { Card } from '../../components/Card';
 import { examService } from '../../services/exam.service';
 import type { Exam } from '../../types';
@@ -16,11 +18,25 @@ const ResultsPage: React.FC = () => {
     }
   }, [examId]);
 
-  if (!exam) return <DashboardLayout><div>Đang tải...</div></DashboardLayout>;
+  if (!exam) {
+    return (
+      <DashboardLayout>
+        <div id="results-page-wrapper">
+          <div className="mb-6 w-full">
+            <StepIndicator steps={getExamWizardSteps(3)} />
+          </div>
+          <div className="text-gray-500">Đang tải...</div>
+        </div>
+      </DashboardLayout>
+    );
+  }
 
   return (
     <DashboardLayout>
       <div id="results-page-wrapper">
+        <div className="mb-6 w-full">
+          <StepIndicator steps={getExamWizardSteps(3)} />
+        </div>
         <div id="results-header">
           <div>
             <span className="text-xs font-bold text-blue-600 uppercase tracking-[0.2em] mb-2 block">Kết quả khởi tạo</span>

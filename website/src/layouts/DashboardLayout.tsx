@@ -7,7 +7,12 @@ interface LayoutProps {
 
 export const DashboardLayout: React.FC<LayoutProps> = ({ children }) => {
   return (
-    <div id="dashboard-layout">
+    <div
+      id="dashboard-layout"
+      style={{
+        backgroundImage: 'linear-gradient(157deg, #eef2ff 6%, #f1f5f9 50%, #e8edf5 94%)',
+      }}
+    >
       <Sidebar />
       <div id="dashboard-main-column">
         <header id="dashboard-header">
@@ -23,8 +28,9 @@ export const DashboardLayout: React.FC<LayoutProps> = ({ children }) => {
           </div>
           <div id="dashboard-header-right">
             <div className="flex items-center gap-2">
-              <button className="p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all">
+              <button className="relative p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all">
                 <BellIcon />
+                <span className="absolute right-2 top-2 h-2 w-2 rounded-full border border-white bg-blue-500" />
               </button>
               <button className="p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all">
                 <HelpIcon />
@@ -33,11 +39,11 @@ export const DashboardLayout: React.FC<LayoutProps> = ({ children }) => {
             <div className="h-6 w-px bg-gray-100 mx-2"></div>
             <div id="dashboard-profile-trigger" className="group">
               <div className="text-right">
-                <p className="text-xs font-bold text-gray-900 leading-none mb-1">Giảng viên Nguyễn</p>
-                <p className="text-[10px] text-gray-400 font-bold uppercase tracking-tighter">Quản lý chuyên môn</p>
+                <p className="text-xs font-bold text-gray-900 leading-none mb-1">Giang vien Nguyen</p>
+                <p className="text-[10px] text-gray-400 font-bold uppercase tracking-tighter">Quan ly chuyen mon</p>
               </div>
-              <div className="w-10 h-10 bg-blue-100 rounded-xl overflow-hidden border-2 border-white shadow-sm ring-1 ring-blue-50">
-                <img src="https://ui-avatars.com/api/?name=Teacher+Nguyen&background=0056D2&color=fff" alt="Profile" />
+              <div className="w-8 h-8 rounded-full bg-linear-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center text-xs font-bold shadow-sm">
+                TN
               </div>
             </div>
           </div>

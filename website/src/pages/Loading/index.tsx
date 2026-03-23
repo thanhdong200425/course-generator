@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { DashboardLayout } from '../../layouts/DashboardLayout';
+import { StepIndicator } from '../../components/StepIndicator';
+import { getExamWizardSteps } from '../../configs/examWizardSteps';
 import { Card } from '../../components/Card';
 import { examService } from '../../services/exam.service';
 import type { Exam } from '../../types';
@@ -58,6 +60,9 @@ const LoadingPage: React.FC = () => {
   return (
     <DashboardLayout>
       <div id="loading-page-wrapper">
+        <div className="mb-6 w-full">
+          <StepIndicator steps={getExamWizardSteps(2)} />
+        </div>
         <span className="bg-blue-50 text-[#0056D2] text-[10px] font-bold uppercase px-3 py-1 rounded-full mb-6 inline-block tracking-widest border border-blue-100">
           ● AI ĐANG HOẠT ĐỘNG
         </span>

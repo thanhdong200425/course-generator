@@ -1,14 +1,14 @@
 /* src/styles/layouts/dashboard-layout.css */
 #dashboard-layout {
-  @apply min-h-screen bg-[#F8F9FA] flex;
+  @apply min-h-screen flex;
 }
 
 #dashboard-main-column {
-  @apply flex-1 ml-64 flex flex-col min-w-0;
+  @apply flex-1 ml-56 flex flex-col min-w-0;
 }
 
 #dashboard-header {
-  @apply h-20 border-b border-gray-100 bg-white/80 backdrop-blur-md sticky top-0 z-40 px-8 flex justify-between items-center;
+  @apply h-[73px] border-b border-slate-200/70 bg-white/82 backdrop-blur-md sticky top-0 z-40 px-6 flex justify-between items-center shadow-[0px_1px_0px_0px_rgba(226,232,240,0.5),0px_2px_8px_0px_rgba(15,23,42,0.03)];
 }
 
 #dashboard-search-wrapper {
@@ -16,7 +16,7 @@
 }
 
 #dashboard-search-input {
-  @apply w-full bg-gray-50/50 border border-gray-100 rounded-xl py-2 pl-10 pr-4 focus:outline-none focus:ring-2 focus:ring-blue-500/20 shadow-sm transition-all text-sm;
+  @apply w-full bg-slate-100/80 border border-slate-300/60 rounded-[14px] py-2 pl-10 pr-4 focus:outline-none focus:ring-2 focus:ring-blue-500/20 shadow-sm transition-all text-sm;
 }
 
 #dashboard-header-right {

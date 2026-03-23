@@ -37,6 +37,7 @@ export const Sidebar: React.FC = () => {
           >
             {item.icon}
             <span>{item.label}</span>
+            <span className="sidebar-active-dot" />
           </NavLink>
         ))}
       </nav>

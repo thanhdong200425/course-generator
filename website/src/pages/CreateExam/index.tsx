@@ -1,62 +1,172 @@
-import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { DashboardLayout } from '../../layouts/DashboardLayout';
-import { Button } from '../../components/Button';
-import { Card } from '../../components/Card';
-import { examService } from '../../services/exam.service';
-import type { CreateExamDTO } from '../../types';
+import { useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { Button, Card, Chip, TextArea } from "@heroui/react";
+import { DashboardLayout } from "../../layouts/DashboardLayout";
+import { StepIndicator } from "../../components/StepIndicator";
+import { getExamWizardSteps } from "../../configs/examWizardSteps";
+import { ChapterTagsBox } from "../../components/ChapterTagsBox";
+import { DifficultyBar } from "../../components/DifficultyBar";
+import { DifficultyRow } from "../../components/DifficultyRow";
+import { examService } from "../../services/exam.service";
+import type { CreateExamDTO } from "../../types";
+
+type DifficultyKey = "easy" | "medium" | "hard";
+
+const clamp = (value: number, min: number, max: number) =>
+  Math.max(min, Math.min(max, value));
+
+/** HeroUI Card shell for right column — matches Figma glass card */
+const createExamSideCardClassName =
+  "min-w-0 w-full overflow-hidden rounded-2xl border border-slate-200/80 bg-white/85 shadow-[0px_1px_3px_0px_rgba(15,23,42,0.05),0px_8px_24px_0px_rgba(15,23,42,0.04)]";
 
 const CreateExamPage = () => {
   const navigate = useNavigate();
-  const [subjects, setSubjects] = useState<any[]>([]);
+  const [subjects, setSubjects] = useState<Array<{ id: string; name: string }>>(
+    [],
+  );
   const [availableChapters, setAvailableChapters] = useState<string[]>([]);
   const [isGenerating, setIsGenerating] = useState(false);
 
   const [formData, setFormData] = useState({
-    subjectId: '',
-    subject: '',
+    subjectId: "",
+    subject: "",
     chapters: [] as string[],
     questionCount: 20,
     difficultyDistribution: {
-      easy: 30,
-      medium: 50,
-      hard: 20
+      easy: 6,
+      medium: 10,
+      hard: 4,
     },
-    additionalRequirements: ''
+    additionalRequirements: "",
   });
 
   useEffect(() => {
-    // Simulated GET /subjects
-    const fetchSubjects = async () => {
-      const mockSubjects = [
-        { id: '1', name: 'Advanced Physics' },
-        { id: '2', name: 'Organic Chemistry' },
-        { id: '3', name: 'Calculus II' }
-      ];
-      setSubjects(mockSubjects);
-      if (mockSubjects.length > 0) {
-        setFormData(prev => ({ ...prev, subjectId: mockSubjects[0].id, subject: mockSubjects[0].name }));
-      }
-    };
-    fetchSubjects();
+    const mockSubjects = [
+      { id: "1", name: "Advanced Physics" },
+      { id: "2", name: "Organic Chemistry" },
+      { id: "3", name: "Calculus II" },
+    ];
+    setSubjects(mockSubjects);
+    if (mockSubjects.length > 0) {
+      setFormData((prev) => ({
+        ...prev,
+        subjectId: mockSubjects[0].id,
+        subject: mockSubjects[0].name,
+      }));
+    }
   }, []);
 
   useEffect(() => {
-    if (formData.subjectId) {
-      // Simulated GET /chapters?subject_id=...
-      const mockChapters: Record<string, string[]> = {
-        '1': ['Thermodynamics', 'Quantum Mechanics', 'Electromagnetism', 'Optics'],
-        '2': ['Alkanes', 'Stereochemistry', 'Reactions', 'Molecular Spectroscopy'],
-        '3': ['Integration', 'Sequences', 'Series', 'Vectors']
-      };
-      setAvailableChapters(mockChapters[formData.subjectId] || []);
-      setFormData(prev => ({ ...prev, chapters: [] })); // Reset chapters on subject change
-    }
+    if (!formData.subjectId) return;
+    const mockChapters: Record<string, string[]> = {
+      "1": [
+        "Thermodynamics",
+        "Quantum Mechanics",
+        "Electromagnetism",
+        "Optics",
+      ],
+      "2": [
+        "Alkanes",
+        "Stereochemistry",
+        "Reactions",
+        "Molecular Spectroscopy",
+      ],
+      "3": ["Integration", "Sequences", "Series", "Vectors"],
+    };
+    setAvailableChapters(mockChapters[formData.subjectId] || []);
+    setFormData((prev) => ({ ...prev, chapters: [] }));
   }, [formData.subjectId]);
+
+  const totalAssigned = useMemo(
+    () =>
+      formData.difficultyDistribution.easy +
+      formData.difficultyDistribution.medium +
+      formData.difficultyDistribution.hard,
+    [formData.difficultyDistribution],
+  );
+
+  const availableForIncrease = (key: DifficultyKey) => {
+    const current = formData.difficultyDistribution[key];
+    return formData.questionCount - (totalAssigned - current);
+  };
+
+  const updateQuestionCount = (rawValue: number) => {
+    const nextCount = clamp(rawValue, 5, 100);
+    setFormData((prev) => {
+      const prevTotal =
+        prev.difficultyDistribution.easy +
+        prev.difficultyDistribution.medium +
+        prev.difficultyDistribution.hard;
+      if (prevTotal === nextCount) return { ...prev, questionCount: nextCount };
+
+      const ratio = nextCount / Math.max(prevTotal, 1);
+      let easy = Math.max(
+        0,
+        Math.round(prev.difficultyDistribution.easy * ratio),
+      );
+      let medium = Math.max(
+        0,
+        Math.round(prev.difficultyDistribution.medium * ratio),
+      );
+      let hard = Math.max(
+        0,
+        Math.round(prev.difficultyDistribution.hard * ratio),
+      );
+      let currentTotal = easy + medium + hard;
+
+      while (currentTotal < nextCount) {
+        medium += 1;
+        currentTotal += 1;
+      }
+      while (currentTotal > nextCount && medium > 0) {
+        medium -= 1;
+        currentTotal -= 1;
+      }
+      while (currentTotal > nextCount && easy > 0) {
+        easy -= 1;
+        currentTotal -= 1;
+      }
+      while (currentTotal > nextCount && hard > 0) {
+        hard -= 1;
+        currentTotal -= 1;
+      }
+
+      return {
+        ...prev,
+        questionCount: nextCount,
+        difficultyDistribution: { easy, medium, hard },
+      };
+    });
+  };
+
+  const adjustDifficulty = (key: DifficultyKey, delta: number) => {
+    setFormData((prev) => {
+      const current = prev.difficultyDistribution[key];
+      if (delta > 0) {
+        const maxForKey =
+          prev.questionCount -
+          (prev.difficultyDistribution.easy +
+            prev.difficultyDistribution.medium +
+            prev.difficultyDistribution.hard -
+            current);
+        if (current >= maxForKey) return prev;
+      } else if (current <= 0) {
+        return prev;
+      }
+
+      return {
+        ...prev,
+        difficultyDistribution: {
+          ...prev.difficultyDistribution,
+          [key]: current + delta,
+        },
+      };
+    });
+  };
 
   const handleStartGenerating = async () => {
     if (formData.chapters.length === 0) {
-      alert('Vui lòng chọn ít nhất một chương');
+      alert("Vui lòng chọn ít nhất một chương.");
       return;
     }
 
@@ -64,10 +174,7 @@ const CreateExamPage = () => {
     try {
       const { subjectId, ...dto } = formData;
       const exam = await examService.createExam(dto as CreateExamDTO);
-      // Simulate network delay for POST /exams
-      setTimeout(() => {
-        navigate(`/loading?id=${exam.id}`);
-      }, 800);
+      setTimeout(() => navigate(`/loading?id=${exam.id}`), 800);
     } catch (err) {
       console.error(err);
       setIsGenerating(false);
@@ -77,133 +184,241 @@ const CreateExamPage = () => {
   return (
     <DashboardLayout>
       <div id="create-exam-wrapper">
-        {/* Progress Header */}
-        <div id="create-exam-steps-row">
-          <div id="create-exam-steps-line"></div>
-          <StepItem number={1} label="Cấu hình" active />
-          <StepItem number={2} label="Tạo đề" />
-          <StepItem number={3} label="Kiểm tra" />
-        </div>
+        <StepIndicator steps={getExamWizardSteps(1)} />
 
-        <div id="create-exam-main-grid">
-          {/* Main Form */}
-          <Card id="create-exam-form-card">
-            <h2 className="text-xl font-bold text-gray-900 mb-1">Thông số đề thi</h2>
-            <p className="text-xs text-gray-500 mb-6">Xác định phạm vi chuyên môn cho bài đánh giá do AI tạo ra.</p>
+        <div id="create-exam-main-grid" className="mt-4">
+          <Card
+            className="rounded-2xl border border-slate-200/80 bg-white/85 shadow-[0px_1px_3px_0px_rgba(15,23,42,0.05),0px_8px_24px_0px_rgba(15,23,42,0.04)]"
+            id="create-exam-form-card"
+          >
+            <Card.Content className="p-7">
+              <div className="mb-6 flex items-start justify-between border-b border-slate-100 pb-5">
+                <div>
+                  <h2 className="text-[28px] font-bold leading-8 text-slate-900">
+                    Thông số đề thi
+                  </h2>
+                  <p className="mt-1 text-[13px] text-slate-500">
+                    Xác định phạm vi chuyên môn cho bài đánh giá do AI tạo ra.
+                  </p>
+                </div>
+                <Chip
+                  className="bg-blue-50 text-blue-600 border border-blue-200"
+                  variant="soft"
+                >
+                  AI sẵn sàng
+                </Chip>
+              </div>
 
-            <div className="space-y-6">
-              <div className="space-y-1.5">
-                <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Môn học</label>
+              <div className="space-y-6">
+                <FieldLabel label="Môn học *" />
                 <select
                   value={formData.subjectId}
                   onChange={(e) => {
-                    const sub = subjects.find(s => s.id === e.target.value);
-                    setFormData(prev => ({ ...prev, subjectId: e.target.value, subject: sub?.name || '' }));
+                    const subject = subjects.find(
+                      (item) => item.id === e.target.value,
+                    );
+                    setFormData((prev) => ({
+                      ...prev,
+                      subjectId: e.target.value,
+                      subject: subject?.name || "",
+                    }));
                   }}
-                  className="w-full h-12 rounded-lg border border-gray-100 bg-gray-50 px-4 focus:ring-1 focus:ring-blue-500 outline-none text-sm font-medium"
+                  className="h-11 w-full rounded-xl border border-slate-300/70 bg-slate-50/90 px-4 text-sm text-slate-700 shadow-[inset_0px_1px_2px_0px_rgba(15,23,42,0.04)] outline-none focus:border-blue-400"
                 >
-                  {subjects.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
+                  {subjects.map((subject) => (
+                    <option key={subject.id} value={subject.id}>
+                      {subject.name}
+                    </option>
+                  ))}
                 </select>
-              </div>
 
-              <div className="space-y-1.5">
-                <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Chương / Chủ đề</label>
-                <div className="space-y-3">
+                <div className="space-y-2.5">
+                  <FieldLabel label="Chương / Chủ đề" />
                   <select
                     value=""
                     onChange={(e) => {
-                      if (e.target.value && !formData.chapters.includes(e.target.value)) {
-                        setFormData(prev => ({ ...prev, chapters: [...prev.chapters, e.target.value] }));
-                      }
+                      if (
+                        !e.target.value ||
+                        formData.chapters.includes(e.target.value)
+                      )
+                        return;
+                      setFormData((prev) => ({
+                        ...prev,
+                        chapters: [...prev.chapters, e.target.value],
+                      }));
                     }}
-                    className="w-full h-12 rounded-lg border border-gray-100 bg-gray-50 px-4 focus:ring-1 focus:ring-blue-500 outline-none text-sm font-medium"
+                    className="h-11 w-full rounded-xl border border-slate-300/70 bg-slate-50/90 px-4 text-sm text-slate-700 shadow-[inset_0px_1px_2px_0px_rgba(15,23,42,0.04)] outline-none focus:border-blue-400"
                   >
-                    <option value="" disabled>Chọn chương...</option>
-                    {availableChapters.filter(c => !formData.chapters.includes(c)).map(chapter => (
-                      <option key={chapter} value={chapter}>{chapter}</option>
-                    ))}
+                    <option value="" disabled>
+                      Chọn chương…
+                    </option>
+                    {availableChapters
+                      .filter((chapter) => !formData.chapters.includes(chapter))
+                      .map((chapter) => (
+                        <option key={chapter} value={chapter}>
+                          {chapter}
+                        </option>
+                      ))}
                   </select>
-                  <div id="create-exam-chapters-tags-box">
-                    {formData.chapters.length > 0 ? formData.chapters.map(chapter => (
-                      <span key={chapter} className="chapter-badge">
-                        {chapter}
-                        <span
-                          onClick={() => setFormData(prev => ({ ...prev, chapters: prev.chapters.filter(c => c !== chapter) }))}
-                          className="cursor-pointer opacity-70 hover:opacity-100"
-                        >×</span>
-                      </span>
-                    )) : (
-                      <span className="text-xs text-gray-400 italic py-1 px-1">Chưa chọn chương nào...</span>
-                    )}
-                  </div>
-                </div>
-              </div>
 
-              <div className="space-y-1.5">
-                <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Số lượng câu hỏi</label>
-                <div className="relative">
-                  <span className="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400"><ListIcon /></span>
-                  <input
-                    type="number"
-                    value={formData.questionCount}
-                    onChange={(e) => setFormData(prev => ({ ...prev, questionCount: parseInt(e.target.value) || 0 }))}
-                    className="w-full h-12 rounded-lg border border-gray-100 bg-gray-50 pl-10 pr-4 outline-none focus:ring-1 focus:ring-blue-500 text-sm font-medium"
+                  <ChapterTagsBox
+                    chapters={formData.chapters}
+                    onRemove={(chapter) =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        chapters: prev.chapters.filter(
+                          (item) => item !== chapter,
+                        ),
+                      }))
+                    }
                   />
                 </div>
-              </div>
 
-              <div className="space-y-1.5">
-                <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Yêu cầu bổ sung</label>
-                <textarea
-                  value={formData.additionalRequirements}
-                  onChange={(e) => setFormData(prev => ({ ...prev, additionalRequirements: e.target.value }))}
-                  placeholder="Ví dụ: Tập trung vào phần bài tập tính toán, sử dụng thuật ngữ chuyên môn..."
-                  className="w-full h-20 rounded-lg border border-gray-100 bg-gray-50 p-3 outline-none focus:ring-1 focus:ring-blue-500 text-sm font-medium resize-none shadow-inner"
-                />
-              </div>
-            </div>
-          </Card>
+                <div className="space-y-2.5">
+                  <FieldLabel label="Số lượng câu hỏi *" />
+                  <div className="h-14 w-full rounded-[14px] border border-slate-300/70 bg-slate-50/90 px-4 shadow-[inset_0px_1px_2px_0px_rgba(15,23,42,0.04)]">
+                    <input
+                      type="number"
+                      min={5}
+                      max={100}
+                      value={formData.questionCount}
+                      onChange={(e) =>
+                        updateQuestionCount(parseInt(e.target.value || "0", 10))
+                      }
+                      className="h-full w-full bg-transparent text-sm font-medium text-slate-800 outline-none"
+                    />
+                  </div>
+                  <p className="text-[11px] text-slate-400">Từ 5 đến 100 câu</p>
+                </div>
 
-          {/* Right Panel / Stats */}
-          <div id="create-exam-stats-panel">
-            <Card className="p-6">
-              <h4 className="flex items-center gap-2 font-bold mb-4 text-[#001D45]">
-                <BarChartIcon /> Cấu trúc độ khó
-              </h4>
-              <div className="space-y-6">
-                <DifficultySlider label="Dễ" value={formData.difficultyDistribution.easy} color="#28A745" />
-                <DifficultySlider label="Trung bình" value={formData.difficultyDistribution.medium} color="#F59E0B" />
-                <DifficultySlider label="Khó" value={formData.difficultyDistribution.hard} color="#DC3545" />
-              </div>
-
-              <div className="mt-8 p-4 bg-orange-50/50 rounded-xl flex gap-3 border border-orange-100/50">
-                <div className="w-1.5 bg-orange-200 rounded-full"></div>
-                <div>
-                  <h5 className="text-xs font-bold text-orange-900 uppercase mb-1">Gợi ý từ AI</h5>
-                  <p className="text-[11px] text-orange-800 italic leading-relaxed">Tỉ lệ 30/50/20 là tỉ lệ chuẩn cho các bài kiểm tra giữa kỳ.</p>
+                <div className="space-y-2.5">
+                  <FieldLabel label="Yêu cầu bổ sung" />
+                  <TextArea
+                    value={formData.additionalRequirements}
+                    onChange={(e) =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        additionalRequirements: e.target.value,
+                      }))
+                    }
+                    placeholder="Ví dụ: Tập trung vào phần bài tập tính toán, sử dụng thuật ngữ chuyên môn…"
+                    className="w-full"
+                    maxLength={300}
+                  />
+                  <p className="text-right text-[11px] text-slate-400">
+                    {formData.additionalRequirements.length}/300 ký tự
+                  </p>
                 </div>
               </div>
+            </Card.Content>
+          </Card>
+
+          <div id="create-exam-stats-panel">
+            <Card className={createExamSideCardClassName}>
+              <Card.Header className="flex flex-row items-start gap-3 border-0 p-5 pb-3">
+                <div
+                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[10px] bg-indigo-100 text-indigo-600"
+                  aria-hidden
+                >
+                  <BarChartIcon />
+                </div>
+                <div className="min-w-0 flex-1 space-y-0.5">
+                  <Card.Title className="text-[14px] font-semibold leading-tight text-slate-800">
+                    Cấu trúc độ khó
+                  </Card.Title>
+                  <Card.Description className="text-[11px] leading-snug text-slate-400">
+                    Tổng: {totalAssigned} / {formData.questionCount} câu
+                  </Card.Description>
+                </div>
+              </Card.Header>
+
+              <Card.Content className="flex flex-col gap-4 px-5 pb-5 pt-0">
+                <Chip
+                  className="w-fit border border-emerald-300/80 bg-emerald-50 text-emerald-700"
+                  variant="soft"
+                >
+                  Đúng số lượng
+                </Chip>
+
+                <DifficultyBar
+                  easy={formData.difficultyDistribution.easy}
+                  medium={formData.difficultyDistribution.medium}
+                  hard={formData.difficultyDistribution.hard}
+                  total={formData.questionCount}
+                />
+
+                <div className="flex flex-col gap-4">
+                  <DifficultyRow
+                    tone="easy"
+                    label="Dễ"
+                    bloomLabel="Nhận biết"
+                    value={formData.difficultyDistribution.easy}
+                    max={availableForIncrease("easy")}
+                    onDecrease={() => adjustDifficulty("easy", -1)}
+                    onIncrease={() => adjustDifficulty("easy", 1)}
+                  />
+                  <DifficultyRow
+                    tone="medium"
+                    label="Trung bình"
+                    bloomLabel="Thông hiểu"
+                    value={formData.difficultyDistribution.medium}
+                    max={availableForIncrease("medium")}
+                    onDecrease={() => adjustDifficulty("medium", -1)}
+                    onIncrease={() => adjustDifficulty("medium", 1)}
+                  />
+                  <DifficultyRow
+                    tone="hard"
+                    label="Khó"
+                    bloomLabel="Vận dụng cao"
+                    value={formData.difficultyDistribution.hard}
+                    max={availableForIncrease("hard")}
+                    onDecrease={() => adjustDifficulty("hard", -1)}
+                    onIncrease={() => adjustDifficulty("hard", 1)}
+                  />
+                </div>
+              </Card.Content>
             </Card>
 
-            <Card className="p-6 bg-blue-50/30 border-blue-100">
-              <h4 className="font-bold text-[#001D45] mb-2 text-sm">Bạn đã sẵn sàng?</h4>
-              <p className="text-[11px] text-gray-500 mb-6 leading-relaxed">Hệ thống AI sẽ tạo danh sách câu hỏi duy nhất dựa trên các thông số bạn cung cấp.</p>
+            <Card className={createExamSideCardClassName}>
+              <Card.Header className="border-0 p-5 pb-3">
+                <Card.Title className="text-xl font-bold leading-snug text-slate-800">
+                  Bạn đã sẵn sàng?
+                </Card.Title>
+              </Card.Header>
 
-              <Button
-                onClick={handleStartGenerating}
-                disabled={isGenerating}
-                className="w-full gap-2 shadow-lg shadow-blue-200"
-              >
-                {isGenerating ? (
-                  <span className="flex items-center gap-2">
-                    <svg className="animate-spin h-4 w-4 text-white" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
-                    Đang khởi tạo AI...
-                  </span>
-                ) : (
-                  <>⚡ Bắt đầu tạo đề</>
-                )}
-              </Button>
-              <p className="text-[10px] text-gray-400 font-bold uppercase text-center mt-4">Thời gian dự kiến: 45 giây</p>
+              <Card.Content className="flex flex-col gap-4 px-5 pb-2 pt-0">
+                <p className="text-[12.5px] leading-5 text-slate-500">
+                  Hệ thống AI sẽ tạo danh sách câu hỏi duy nhất dựa trên các
+                  thông số bạn cung cấp.
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <Chip
+                    className="border border-blue-200 bg-blue-50 text-blue-600"
+                    variant="soft"
+                  >
+                    {formData.questionCount} câu hỏi
+                  </Chip>
+                  <Chip
+                    className="border border-green-200 bg-green-50 text-green-700"
+                    variant="soft"
+                  >
+                    {formData.subject || "Môn học"}
+                  </Chip>
+                </div>
+                <Button
+                  className="h-12 w-full bg-linear-to-r from-blue-600 to-indigo-600 text-white shadow-[0px_4px_14px_0px_rgba(79,70,229,0.35)]"
+                  onPress={handleStartGenerating}
+                  isDisabled={isGenerating}
+                >
+                  {isGenerating ? "Đang khởi tạo AI…" : "Bắt đầu tạo đề"}
+                </Button>
+              </Card.Content>
+
+              <Card.Footer className="flex justify-center border-0 px-5 pb-5 pt-0">
+                <p className="text-center text-[11px] text-slate-400">
+                  Thời gian dự kiến: ~45 giây
+                </p>
+              </Card.Footer>
             </Card>
           </div>
         </div>
@@ -212,51 +427,23 @@ const CreateExamPage = () => {
   );
 };
 
-const StepItem = ({ number, label, active = false }: { number: number, label: string, active?: boolean }) => (
-  <div className="flex flex-col items-center gap-3">
-    <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm transition-all shadow-sm ${active ? 'bg-[#0056D2] text-white ring-4 ring-blue-50' : 'bg-white text-gray-400 border border-gray-100'}`}>
-      {active ? <SparkleIcon /> : number}
-    </div>
-    <span className={`text-[10px] font-bold uppercase tracking-widest ${active ? 'text-[#0056D2]' : 'text-gray-400'}`}>{label}</span>
-  </div>
-);
-
-const DifficultySlider = ({ label, value, color }: { label: string, value: number, color: string }) => (
-  <div className="space-y-2">
-    <div className="flex justify-between items-center text-xs font-bold tracking-wider">
-      <span className="text-gray-900">{label}</span>
-      <span style={{ color }}>{value}%</span>
-    </div>
-    <div className="h-2 w-full bg-gray-100 rounded-full relative">
-      <div className="h-full rounded-full" style={{ width: `${value}%`, backgroundColor: color }}></div>
-      <div className="absolute top-1/2 -translate-y-1/2 w-4 h-4 bg-white border-2 border-blue-600 rounded-full shadow-md" style={{ left: `calc(${value}% - 8px)` }}></div>
-    </div>
-  </div>
-);
-
-// Icons
-const SparkleIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M12 3l1.912 5.813a2 2 0 001.275 1.275L21 12l-5.813 1.912a2 2 0 00-1.275 1.275L12 21l-1.912-5.813a2 2 0 00-1.275-1.275L3 12l5.813-1.912a2 2 0 001.275-1.275L12 3z"></path>
-  </svg>
-);
-
-const ListIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-    <line x1="8" y1="6" x2="21" y2="6"></line>
-    <line x1="8" y1="12" x2="21" y2="12"></line>
-    <line x1="8" y1="18" x2="21" y2="18"></line>
-    <line x1="3" y1="6" x2="3.01" y2="6"></line>
-    <line x1="3" y1="12" x2="3.01" y2="12"></line>
-    <line x1="3" y1="18" x2="3.01" y2="18"></line>
-  </svg>
+const FieldLabel = ({ label }: { label: string }) => (
+  <p className="text-[11px] font-semibold uppercase tracking-[0.66px] text-slate-600">
+    {label}
+  </p>
 );
 
 const BarChartIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-    <line x1="18" y1="20" x2="18" y2="10"></line>
-    <line x1="12" y1="20" x2="12" y2="4"></line>
-    <line x1="6" y1="20" x2="6" y2="14"></line>
+  <svg
+    className="h-4 w-4"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+  >
+    <line x1="18" y1="20" x2="18" y2="10" />
+    <line x1="12" y1="20" x2="12" y2="4" />
+    <line x1="6" y1="20" x2="6" y2="14" />
   </svg>
 );
 
