@@ -165,8 +165,8 @@ const CreateExamPage = () => {
 
     generateQuestions.mutate(
       {
-        subject_code: formData.subjectId,
-        chapter_no: chapterNo,
+        subject_code: "toan_6",
+        chapter_no: 1,
         num_questions: formData.questionCount,
         difficulty_dist: { ...formData.difficultyDistribution },
       },
