@@ -1,22 +1,19 @@
-import React, { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import React from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { DashboardLayout } from '../../layouts/DashboardLayout';
 import { StepIndicator } from '../../components/StepIndicator';
 import { getExamWizardSteps } from '../../configs/examWizardSteps';
 import { Card } from '../../components/Card';
-import { examService } from '../../services/exam.service';
 import type { Exam } from '../../types';
 
-const ResultsPage: React.FC = () => {
-  const [searchParams] = useSearchParams();
-  const examId = searchParams.get('id');
-  const [exam, setExam] = useState<Exam | null>(null);
+export type ResultsLocationState = {
+  exam: Exam;
+};
 
-  useEffect(() => {
-    if (examId) {
-      examService.getExamStatus(examId).then(setExam);
-    }
-  }, [examId]);
+const ResultsPage: React.FC = () => {
+  const location = useLocation();
+  const state = location.state as ResultsLocationState | null;
+  const exam = state?.exam;
 
   if (!exam) {
     return (
@@ -25,7 +22,15 @@ const ResultsPage: React.FC = () => {
           <div className="mb-6 w-full">
             <StepIndicator steps={getExamWizardSteps(3)} />
           </div>
-          <div className="text-gray-500">Đang tải...</div>
+          <p className="text-gray-500 mb-4">
+            Không có dữ liệu đề thi. Hãy tạo đề từ trang cấu hình.
+          </p>
+          <Link
+            to="/create-exam"
+            className="text-blue-600 font-semibold hover:underline"
+          >
+            Đi tới tạo đề
+          </Link>
         </div>
       </DashboardLayout>
     );
@@ -93,7 +98,7 @@ const ResultsPage: React.FC = () => {
                 <h4 className="explanation-header">
                   <span className="text-sm">👁️</span> Giải thích
                 </h4>
-                <p className="text-sm text-gray-600 italic leading-relaxed">{q.explanation}</p>
+                <p className="text-sm text-gray-600 italic leading-relaxed">{q.explanation || '—'}</p>
               </div>
             </Card>
           ))}

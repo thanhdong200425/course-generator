@@ -7,8 +7,11 @@ import { getExamWizardSteps } from "../../configs/examWizardSteps";
 import { ChapterTagsBox } from "../../components/ChapterTagsBox";
 import { DifficultyBar } from "../../components/DifficultyBar";
 import { DifficultyRow } from "../../components/DifficultyRow";
-import { examService } from "../../services/exam.service";
-import type { CreateExamDTO } from "../../types";
+import { useGenerateQuestionsMutation } from "../../services/exam.service";
+import {
+  buildExamFromGenerated,
+  parseChapterNoFromLabel,
+} from "../../utils/generatedQuestionsMapper";
 
 type DifficultyKey = "easy" | "medium" | "hard";
 
@@ -25,7 +28,7 @@ const CreateExamPage = () => {
     [],
   );
   const [availableChapters, setAvailableChapters] = useState<string[]>([]);
-  const [isGenerating, setIsGenerating] = useState(false);
+  const generateQuestions = useGenerateQuestionsMutation();
 
   const [formData, setFormData] = useState({
     subjectId: "",
@@ -41,11 +44,7 @@ const CreateExamPage = () => {
   });
 
   useEffect(() => {
-    const mockSubjects = [
-      { id: "1", name: "Advanced Physics" },
-      { id: "2", name: "Organic Chemistry" },
-      { id: "3", name: "Calculus II" },
-    ];
+    const mockSubjects = [{ id: "1", name: "Toán 6" }];
     setSubjects(mockSubjects);
     if (mockSubjects.length > 0) {
       setFormData((prev) => ({
@@ -59,19 +58,7 @@ const CreateExamPage = () => {
   useEffect(() => {
     if (!formData.subjectId) return;
     const mockChapters: Record<string, string[]> = {
-      "1": [
-        "Thermodynamics",
-        "Quantum Mechanics",
-        "Electromagnetism",
-        "Optics",
-      ],
-      "2": [
-        "Alkanes",
-        "Stereochemistry",
-        "Reactions",
-        "Molecular Spectroscopy",
-      ],
-      "3": ["Integration", "Sequences", "Series", "Vectors"],
+      "1": ["Chương 1: Tập hợp các số tự nhiên"],
     };
     setAvailableChapters(mockChapters[formData.subjectId] || []);
     setFormData((prev) => ({ ...prev, chapters: [] }));
@@ -164,23 +151,43 @@ const CreateExamPage = () => {
     });
   };
 
-  const handleStartGenerating = async () => {
+  const handleStartGenerating = () => {
     if (formData.chapters.length === 0) {
       toast.warning("Vui lòng chọn ít nhất một chương.", {
-        description: "Hãy thêm ít nhất một chương hoặc chủ đề trước khi tạo đề.",
+        description:
+          "Hãy thêm ít nhất một chương hoặc chủ đề trước khi tạo đề.",
       });
       return;
     }
 
-    setIsGenerating(true);
-    try {
-      const { subjectId, ...dto } = formData;
-      const exam = await examService.createExam(dto as CreateExamDTO);
-      setTimeout(() => navigate(`/loading?id=${exam.id}`), 800);
-    } catch (err) {
-      console.error(err);
-      setIsGenerating(false);
-    }
+    const firstChapter = formData.chapters[0];
+    const chapterNo = parseChapterNoFromLabel(firstChapter);
+
+    generateQuestions.mutate(
+      {
+        subject_code: formData.subjectId,
+        chapter_no: chapterNo,
+        num_questions: formData.questionCount,
+        difficulty_dist: { ...formData.difficultyDistribution },
+      },
+      {
+        onSuccess: (generated) => {
+          const exam = buildExamFromGenerated(generated, {
+            subject: formData.subject,
+            chapters: formData.chapters,
+            chapterNo,
+          });
+          navigate("/results", { state: { exam } });
+        },
+        onError: (err) => {
+          console.error(err);
+          toast.danger("Không thể tạo câu hỏi.", {
+            description:
+              err instanceof Error ? err.message : "Vui lòng thử lại sau.",
+          });
+        },
+      },
+    );
   };
 
   return (
@@ -196,7 +203,7 @@ const CreateExamPage = () => {
             <Card.Content className="p-7">
               <div className="mb-6 flex items-start justify-between border-b border-slate-100 pb-5">
                 <div>
-                  <h2 className="text-[28px] font-bold leading-8 text-slate-900">
+                  <h2 className="text-[28px] font-bold leading-8 text-blue-600">
                     Thông số đề thi
                   </h2>
                   <p className="mt-1 text-[13px] text-slate-500">
@@ -410,9 +417,11 @@ const CreateExamPage = () => {
                 <Button
                   className="h-12 w-full bg-linear-to-r from-blue-600 to-indigo-600 text-white shadow-[0px_4px_14px_0px_rgba(79,70,229,0.35)]"
                   onPress={handleStartGenerating}
-                  isDisabled={isGenerating}
+                  isDisabled={generateQuestions.isPending}
                 >
-                  {isGenerating ? "Đang khởi tạo AI…" : "Bắt đầu tạo đề"}
+                  {generateQuestions.isPending
+                    ? "Đang khởi tạo AI…"
+                    : "Bắt đầu tạo đề"}
                 </Button>
               </Card.Content>
 

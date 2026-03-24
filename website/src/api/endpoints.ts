@@ -9,6 +9,10 @@ export const API_ENDPOINTS = {
     BY_ID: (id: string) => `/exams/${id}`,
     GENERATE: '/exams/generate',
   },
+  /** @see ExamGenerationController */
+  EXAM_GENERATION: {
+    GENERATE_QUESTIONS: '/generate-questions',
+  },
   SUBJECTS: {
     BASE: '/subjects',
   },

@@ -8,14 +8,13 @@ import Results from './pages/Results';
 import Profile from './pages/Profile';
 import { DashboardLayout } from './layouts/DashboardLayout';
 import { useEffect, useState } from 'react';
-import { examService } from './services/exam.service';
 import type { Exam } from './types';
 
 const Dashboard = () => {
   const [exams, setExams] = useState<Exam[]>([]);
 
   useEffect(() => {
-    examService.getExams().then(setExams);
+    setExams([]);
   }, []);
 
   return (

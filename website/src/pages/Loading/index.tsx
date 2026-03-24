@@ -4,7 +4,6 @@ import { DashboardLayout } from '../../layouts/DashboardLayout';
 import { StepIndicator } from '../../components/StepIndicator';
 import { getExamWizardSteps } from '../../configs/examWizardSteps';
 import { Card } from '../../components/Card';
-import { examService } from '../../services/exam.service';
 import type { Exam } from '../../types';
 
 const LoadingPage: React.FC = () => {
@@ -17,33 +16,40 @@ const LoadingPage: React.FC = () => {
   useEffect(() => {
     if (!examId) return;
 
-    const poll = async () => {
-      try {
-        const data = await examService.getExamStatus(examId);
-        setExam(data);
-
-        // Simulate log messages based on progress
-        // Simulate log messages based on progress
-        if (data.progress === 20) addLog('SUCCESS', 'Truy xuất cơ sở dữ liệu vector: tìm thấy 142 mục ngữ cảnh sư phạm.');
-        if (data.progress === 40) addLog('SUCCESS', 'Ánh xạ chủ đề: "Động lực học", "Hiệu ứng đường hầm lượng tử" đã được xác minh.');
-        if (data.progress === 60) addLog('INFO', 'Xây dựng các mô hình phương án nhiễu trắc nghiệm...');
-        if (data.progress === 80) addLog('INFO', 'Tổng hợp câu hỏi 4: Độ phức tạp cao, Thang đo Bloom Cấp độ 5.');
-        if (data.progress === 100) addLog('SUCCESS', 'Hoàn tất tạo đề thi. Sẵn sàng để xem lại.');
-
-        if (data.status === 'ready') {
-          setTimeout(() => navigate(`/results?id=${examId}`), 1500);
-        }
-      } catch (err) {
-        console.error(err);
-      }
-    };
-
     const addLog = (status: 'SUCCESS' | 'INFO', message: string) => {
       const time = new Date().toLocaleTimeString('en-GB', { hour12: false });
       setLogs(prev => [...prev, { time, status, message }]);
     };
 
-    const interval = setInterval(poll, 2000);
+    /** Demo-only: local progress simulation (no backend poll). */
+    let progress = 0;
+    const interval = setInterval(() => {
+      progress += 20;
+      if (progress === 20) addLog('SUCCESS', 'Truy xuất cơ sở dữ liệu vector: tìm thấy 142 mục ngữ cảnh sư phạm.');
+      if (progress === 40) addLog('SUCCESS', 'Ánh xạ chủ đề: "Động lực học", "Hiệu ứng đường hầm lượng tử" đã được xác minh.');
+      if (progress === 60) addLog('INFO', 'Xây dựng các mô hình phương án nhiễu trắc nghiệm...');
+      if (progress === 80) addLog('INFO', 'Tổng hợp câu hỏi 4: Độ phức tạp cao, Thang đo Bloom Cấp độ 5.');
+      if (progress >= 100) {
+        addLog('SUCCESS', 'Hoàn tất tạo đề thi. Sẵn sàng để xem lại.');
+        clearInterval(interval);
+        setExam((e) => (e ? { ...e, progress: 100, status: 'ready' as const } : e));
+        setTimeout(() => navigate('/'), 1500);
+      } else {
+        setExam((e) => (e ? { ...e, progress, status: 'generating' as const } : e));
+      }
+    }, 2000);
+
+    setExam({
+      id: examId,
+      title: 'Đề đang tạo',
+      subject: '',
+      chapters: [],
+      questionCount: 0,
+      status: 'generating',
+      createdAt: new Date().toISOString(),
+      progress: 0,
+    });
+
     return () => clearInterval(interval);
   }, [examId, navigate]);
 

@@ -1,25 +1,25 @@
-import axios, { AxiosError } from 'axios';
-import { storage } from '../utils/storage.utils';
-import { configs } from '../configs';
+import axios, { AxiosError } from "axios";
+import { storage } from "../utils/storage.utils";
+import { configs } from "../configs";
 
 const axiosInstance = axios.create({
   baseURL: configs.apiBaseUrl,
-  timeout: 10000,
+  timeout: 0,
   headers: {
-    'Content-Type': 'application/json',
+    "Content-Type": "application/json",
   },
 });
 
 // Request Interceptor: Inject JWT
 axiosInstance.interceptors.request.use(
   (config) => {
-    const token = storage.get<string>('auth_token');
+    const token = storage.get<string>("auth_token");
     if (token && config.headers) {
       config.headers.Authorization = `Bearer ${token}`;
     }
     return config;
   },
-  (error) => Promise.reject(error)
+  (error) => Promise.reject(error),
 );
 
 // Response Interceptor: Standardize and Global Errors
@@ -35,23 +35,24 @@ axiosInstance.interceptors.response.use(
       switch (response.status) {
         case 401:
           // Unauthorized: Clear local storage and redirect to login
-          storage.remove('auth_token');
-          if (window.location.pathname !== '/login') {
-            window.location.href = '/login';
+          storage.remove("auth_token");
+          if (window.location.pathname !== "/login") {
+            window.location.href = "/login";
           }
           break;
         case 500:
-          console.error('SERVER ERROR: The server encountered an issue.');
+          console.error("SERVER ERROR: The server encountered an issue.");
           break;
         default:
           console.error(`API ERROR: ${response.status}`, response.data);
       }
     } else {
-      console.error('NETWORK ERROR: Could not connect to the server.');
+      console.error("NETWORK ERROR: Could not connect to the server.");
     }
 
     return Promise.reject(error);
-  }
+  },
 );
 
+export { axiosInstance };
 export default axiosInstance;
