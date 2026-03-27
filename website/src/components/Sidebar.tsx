@@ -5,7 +5,7 @@ import { configs } from '../configs';
 
 export const Sidebar: React.FC = () => {
   const menuItems = [
-    { label: 'Bảng điều khiển', path: '/', icon: <DashboardIcon /> },
+    { label: 'Bảng điều khiển', path: '/dashboard', icon: <DashboardIcon /> },
     { label: 'Ngân hàng câu hỏi', path: '/questions', icon: <BankIcon /> },
     { label: 'Hồ sơ', path: '/profile', icon: <ProfileIcon /> },
     { label: 'Cài đặt', path: '/settings', icon: <SettingsIcon /> },

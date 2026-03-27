@@ -1,7 +1,7 @@
 export const API_ENDPOINTS = {
   AUTH: {
     LOGIN: '/auth/login',
-    SIGNUP: '/auth/signup',
+    SIGNUP: '/auth/register',
     ME: '/auth/me',
   },
   EXAMS: {
@@ -18,5 +18,8 @@ export const API_ENDPOINTS = {
   },
   CHAPTERS: {
     BY_SUBJECT: (subjectId: string) => `/chapters?subject_id=${subjectId}`,
+  },
+  USERS: {
+    BY_ID: (id: string) => `/users/${id}`,
   },
 };

@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useNavigate } from 'react-router-dom';
 import { Toast } from '@heroui/react';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
@@ -8,14 +8,23 @@ import Results from './pages/Results';
 import Profile from './pages/Profile';
 import { DashboardLayout } from './layouts/DashboardLayout';
 import { useEffect, useState } from 'react';
+import { storage } from './utils/storage.utils';
 import type { Exam } from './types';
 
 const Dashboard = () => {
+  const navigate = useNavigate();
   const [exams, setExams] = useState<Exam[]>([]);
 
   useEffect(() => {
+    const token = storage.get('auth_token');
+    console.log('Dashboard Auth Check - Token:', token);
+    if (!token) {
+      console.log('No token found, redirecting to /login');
+      navigate('/login');
+      return;
+    }
     setExams([]);
-  }, []);
+  }, [navigate]);
 
   return (
     <DashboardLayout>
@@ -125,7 +134,8 @@ const App = () => {
       <Routes>
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
-        <Route path="/" element={<Dashboard />} />
+        <Route path="/" element={<Navigate to="/dashboard" replace />} />
+        <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/create-exam" element={<CreateExam />} />
         <Route path="/loading" element={<LoadingPage />} />
         <Route path="/results" element={<Results />} />

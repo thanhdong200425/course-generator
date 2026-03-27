@@ -1,11 +1,24 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Sidebar } from '../components/Sidebar';
+import { authService } from '../services/auth.service';
+import type { User } from '../types';
 
 interface LayoutProps {
   children: React.ReactNode;
 }
 
 export const DashboardLayout: React.FC<LayoutProps> = ({ children }) => {
+  const [user, setUser] = useState<User | null>(null);
+
+  useEffect(() => {
+    authService.getProfile().then(data => {
+      if (data) setUser(data);
+    });
+  }, []);
+
+  const handleLogout = () => {
+    authService.logout();
+  };
   return (
     <div
       id="dashboard-layout"
@@ -37,13 +50,28 @@ export const DashboardLayout: React.FC<LayoutProps> = ({ children }) => {
               </button>
             </div>
             <div className="h-6 w-px bg-gray-100 mx-2"></div>
-            <div id="dashboard-profile-trigger" className="group">
+            <div id="dashboard-profile-trigger" className="group relative">
               <div className="text-right">
-                <p className="text-xs font-bold text-gray-900 leading-none mb-1">Giang vien Nguyen</p>
-                <p className="text-[10px] text-gray-400 font-bold uppercase tracking-tighter">Quan ly chuyen mon</p>
+                <p className="text-xs font-bold text-gray-900 leading-none mb-1">
+                  {user?.name || 'Đang tải...'}
+                </p>
+                <p className="text-[10px] text-gray-400 font-bold uppercase tracking-tighter">
+                  Giảng viên
+                </p>
               </div>
               <div className="w-8 h-8 rounded-full bg-linear-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center text-xs font-bold shadow-sm">
-                TN
+                {(user?.name || 'G')[0].toUpperCase()}
+              </div>
+
+              {/* Logout Popover */}
+              <div className="absolute right-0 top-full mt-2 w-48 bg-white rounded-xl shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50 p-2">
+                <button 
+                  onClick={handleLogout}
+                  className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 rounded-lg font-medium transition-colors flex items-center gap-2"
+                >
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                  Đăng xuất
+                </button>
               </div>
             </div>
           </div>

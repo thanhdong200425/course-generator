@@ -2,14 +2,13 @@ import type { User } from '../models/user.model';
 
 export interface LoginDTO {
   email: string;
-  accessKey: string;
+  password: string;
 }
 
 export interface SignupDTO {
-  fullName: string;
+  name: string;
   email: string;
   password?: string;
-  subjectArea?: string;
 }
 
 export interface AuthResponseDTO {

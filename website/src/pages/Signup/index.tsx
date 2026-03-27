@@ -8,7 +8,7 @@ import { configs } from '../../configs';
 const Signup: React.FC = () => {
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
-    fullName: '',
+    name: '',
     email: '',
     password: ''
   });
@@ -20,11 +20,50 @@ const Signup: React.FC = () => {
     setIsLoading(true);
     setError('');
     
+    if (!formData.name.trim()) {
+      setError('Họ và tên không được để trống');
+      setIsLoading(false);
+      return;
+    }
+    if (!formData.email.trim()) {
+      setError('Vui lòng nhập email');
+      setIsLoading(false);
+      return;
+    }
+    if (!formData.password.trim()) {
+      setError('Vui lòng nhập mật khẩu');
+      setIsLoading(false);
+      return;
+    }
+
     try {
       await authService.signup(formData);
-      navigate('/');
+      navigate('/dashboard');
     } catch (err: any) {
-      setError(err.message || 'Signup failed');
+      const response = err.response;
+      if (response) {
+        const { status, data } = response;
+        if (status === 409) {
+          setError('Email này đã được đăng ký tài khoản');
+        } else if (status === 400) {
+          const message = data.message;
+          if (Array.isArray(message)) {
+            if (message.some(m => m.includes('longer than or equal to 8 characters'))) {
+              setError('Mật khẩu phải có ít nhất 8 ký tự');
+            } else if (message.some(m => m.includes('must be an email'))) {
+              setError('Định dạng email không hợp lệ');
+            } else {
+              setError(message[0] || 'Dữ liệu đăng ký không hợp lệ');
+            }
+          } else {
+            setError(message || 'Dữ liệu đăng ký không hợp lệ');
+          }
+        } else {
+          setError('Đã xảy ra lỗi hệ thống. Vui lòng thử lại sau.');
+        }
+      } else {
+        setError('Không thể kết nối đến máy chủ. Vui lòng kiểm tra kết nối mạng.');
+      }
     } finally {
       setIsLoading(false);
     }
@@ -93,8 +132,8 @@ const Signup: React.FC = () => {
             <Input
               label="Họ và tên"
               placeholder="GS. Nguyễn Văn A"
-              value={formData.fullName}
-              onChange={(e) => setFormData({...formData, fullName: e.target.value})}
+              value={formData.name}
+              onChange={(e) => setFormData({...formData, name: e.target.value})}
               required
               icon={<UserIcon />}
             />
@@ -112,7 +151,7 @@ const Signup: React.FC = () => {
 
             <Input
               label="Mật khẩu"
-              placeholder="Tối thiểu 12 ký tự"
+              placeholder="Tối thiểu 8 ký tự"
               type="password"
               value={formData.password}
               onChange={(e) => setFormData({...formData, password: e.target.value})}
@@ -131,7 +170,7 @@ const Signup: React.FC = () => {
               Bắt đầu đăng ký →
             </Button>
 
-            {error && <p className="text-center text-red-500 text-sm mt-4">Đăng ký thất bại. Vui lòng kiểm tra lại.</p>}
+            {error && <p className="text-center text-red-500 text-sm mt-4">{error}</p>}
           </form>
 
           <div id="signup-divider-row">

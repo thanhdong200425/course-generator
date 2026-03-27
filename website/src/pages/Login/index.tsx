@@ -17,11 +17,39 @@ const Login: React.FC = () => {
     setIsLoading(true);
     setError('');
 
+    if (!email.trim()) {
+      setError('Vui lòng nhập email');
+      setIsLoading(false);
+      return;
+    }
+    if (!password.trim()) {
+      setError('Vui lòng nhập mật khẩu');
+      setIsLoading(false);
+      return;
+    }
+
     try {
-      await authService.login({ email, accessKey: password });
-      navigate('/');
+      await authService.login({ email, password });
+      navigate('/dashboard');
     } catch (err: any) {
-      setError(err.message || 'Login failed');
+      const response = err.response;
+      if (response) {
+        const { status, data } = response;
+        if (status === 401) {
+          setError('Email hoặc mật khẩu không chính xác');
+        } else if (status === 400) {
+          const message = data.message;
+          if (Array.isArray(message) && message.some(m => m.includes('longer than or equal to 8 characters'))) {
+            setError('Mật khẩu phải có ít nhất 8 ký tự');
+          } else {
+            setError(message || 'Yêu cầu không hợp lệ');
+          }
+        } else {
+          setError('Đã xảy ra lỗi hệ thống. Vui lòng thử lại sau.');
+        }
+      } else {
+        setError('Không thể kết nối đến máy chủ. Vui lòng kiểm tra kết nối mạng.');
+      }
     } finally {
       setIsLoading(false);
     }
@@ -81,7 +109,7 @@ const Login: React.FC = () => {
             Đăng nhập →
           </Button>
 
-          {error && <p className="text-center text-red-500 text-sm">Đăng nhập thất bại. Vui lòng kiểm tra lại.</p>}
+          {error && <p className="text-center text-red-500 text-sm">{error}</p>}
         </form>
 
         <div className="mt-8 space-y-6">

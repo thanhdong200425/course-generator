@@ -9,9 +9,8 @@ import type { User } from '../../types';
 const ProfilePage: React.FC = () => {
   const [user, setUser] = useState<User | null>(null);
   const [formData, setFormData] = useState({
-    fullName: '',
-    email: '',
-    subjectArea: ''
+    name: '',
+    email: ''
   });
   const [isEditing, setIsEditing] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -22,9 +21,8 @@ const ProfilePage: React.FC = () => {
       if (data) {
         setUser(data);
         setFormData({
-          fullName: data.fullName,
-          email: data.email,
-          subjectArea: data.subjectArea || ''
+          name: data.name,
+          email: data.email
         });
       }
     });
@@ -35,6 +33,17 @@ const ProfilePage: React.FC = () => {
     setIsLoading(true);
     setMessage('');
     
+    if (!formData.name.trim()) {
+      setMessage('Họ và tên không được để trống');
+      setIsLoading(false);
+      return;
+    }
+    if (!formData.email.trim()) {
+      setMessage('Vui lòng nhập email');
+      setIsLoading(false);
+      return;
+    }
+
     try {
       const updated = await authService.updateProfile(formData);
       setUser(updated);
@@ -42,7 +51,32 @@ const ProfilePage: React.FC = () => {
       setMessage('Cập nhật hồ sơ thành công!');
       setTimeout(() => setMessage(''), 3000);
     } catch (err: any) {
-      setMessage(err.message || 'Cập nhật thất bại');
+      const response = err.response;
+      if (response) {
+        const { status, data } = response;
+        if (status === 409) {
+          setMessage('Email này đã được sử dụng bởi một tài khoản khác');
+        } else if (status === 400) {
+          const message = data.message;
+          if (Array.isArray(message)) {
+            if (message.some(m => m.includes('must be an email'))) {
+              setMessage('Định dạng email không hợp lệ');
+            } else if (message.some(m => m.includes('should not be empty'))) {
+              setMessage('Họ và tên không được để trống');
+            } else {
+              setMessage(message[0] || 'Dữ liệu cập nhật không hợp lệ');
+            }
+          } else {
+            setMessage(message || 'Dữ liệu cập nhật không hợp lệ');
+          }
+        } else if (status === 401) {
+          setMessage('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.');
+        } else {
+          setMessage('Đã xảy ra lỗi hệ thống. Vui lòng thử lại sau.');
+        }
+      } else {
+        setMessage('Không thể kết nối đến máy chủ. Vui lòng kiểm tra kết nối mạng.');
+      }
     } finally {
       setIsLoading(false);
     }
@@ -62,10 +96,10 @@ const ProfilePage: React.FC = () => {
           {/* Avatar Column */}
           <Card id="profile-avatar-card">
             <div id="profile-avatar-box">
-              <img src={`https://ui-avatars.com/api/?name=${user.fullName}&size=128&background=0056D2&color=fff`} alt="Avatar" />
+              <img src={`https://ui-avatars.com/api/?name=${user.name}&size=128&background=0056D2&color=fff`} alt="Avatar" />
             </div>
-            <h3 className="text-xl font-bold text-gray-900 mb-1">{user.fullName}</h3>
-            <p className="text-sm text-gray-500 font-medium uppercase tracking-widest mb-6">{user.subjectArea || 'Giảng viên'}</p>
+            <h3 className="text-xl font-bold text-gray-900 mb-1">{user.name}</h3>
+            <p className="text-sm text-gray-500 font-medium uppercase tracking-widest mb-6">Giảng viên</p>
             
             <div id="profile-stats-row">
               <div className="profile-stat-item">
@@ -96,8 +130,8 @@ const ProfilePage: React.FC = () => {
             <form onSubmit={handleUpdate} className="space-y-6">
               <Input
                 label="Họ và tên"
-                value={formData.fullName}
-                onChange={(e) => setFormData({...formData, fullName: e.target.value})}
+                value={formData.name}
+                onChange={(e) => setFormData({...formData, name: e.target.value})}
                 readOnly={!isEditing}
                 className={!isEditing ? 'bg-gray-50 border-transparent cursor-default' : ''}
               />
@@ -111,20 +145,7 @@ const ProfilePage: React.FC = () => {
                 className={!isEditing ? 'bg-gray-50 border-transparent cursor-default' : ''}
               />
 
-              <div className="space-y-1.5">
-                <label className="block text-sm font-medium text-gray-700 uppercase tracking-wider">Môn học chính</label>
-                <select 
-                  className={`w-full h-12 rounded-lg border px-4 focus:ring-1 focus:ring-[#0056D2] outline-none appearance-none ${!isEditing ? 'bg-gray-50 border-transparent cursor-default' : 'bg-white border-gray-200'}`}
-                  value={formData.subjectArea}
-                  onChange={(e) => setFormData({...formData, subjectArea: e.target.value})}
-                  disabled={!isEditing}
-                >
-                  <option value="Physics">Vật lý</option>
-                  <option value="Mathematics">Toán học</option>
-                  <option value="Chemistry">Hóa học</option>
-                  <option value="Biology">Sinh học</option>
-                </select>
-              </div>
+
 
               {isEditing && (
                 <div className="flex gap-4 pt-4">
@@ -134,7 +155,7 @@ const ProfilePage: React.FC = () => {
               )}
 
               {message && (
-                <p className={`text-sm font-bold ${message.includes('success') ? 'text-green-600' : 'text-red-500'}`}>
+                <p className={`text-sm font-bold ${message.includes('thành công') ? 'text-green-600' : 'text-red-500'}`}>
                   {message}
                 </p>
               )}
