@@ -22,6 +22,9 @@ export type GeneratedQuestionDifficulty = "easy" | "medium" | "hard";
 export interface GeneratedQuestionResponse {
   question: string;
   options: [string, string, string, string];
+  /** Direct answer / key explanation (not the choice text). */
   answer: string;
+  /** Verbatim correct choice text(s) from `options`. */
+  correctOptions: string[];
   difficulty: GeneratedQuestionDifficulty;
 }

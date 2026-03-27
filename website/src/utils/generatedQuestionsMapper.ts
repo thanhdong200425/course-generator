@@ -42,8 +42,8 @@ export function mapGeneratedToQuestions(
     id: `q-${i + 1}`,
     stem: g.question,
     choices: [...g.options],
-    answer: g.answer,
-    explanation: "",
+    answer: g.correctOptions[0] ?? "",
+    explanation: g.answer,
     difficulty_score: difficultyToScore(g.difficulty),
     bloom_level: difficultyToBloom(g.difficulty),
   }));
