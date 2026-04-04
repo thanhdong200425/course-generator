@@ -1,10 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { DashboardLayout } from '../../layouts/DashboardLayout';
 import { StepIndicator } from '../../components/StepIndicator';
 import { getExamWizardSteps } from '../../configs/examWizardSteps';
 import { Card } from '../../components/Card';
-import type { Exam } from '../../types';
+import type { Exam, Question } from '../../types';
 
 export type ResultsLocationState = {
   exam: Exam;
@@ -13,7 +13,11 @@ export type ResultsLocationState = {
 const ResultsPage: React.FC = () => {
   const location = useLocation();
   const state = location.state as ResultsLocationState | null;
-  const exam = state?.exam;
+  const initialExam = state?.exam;
+
+  const [exam, setExam] = useState<Exam | undefined>(initialExam);
+  const [isEditing, setIsEditing] = useState(false);
+  const [editableQuestions, setEditableQuestions] = useState<Question[]>([]);
 
   if (!exam) {
     return (
@@ -36,6 +40,63 @@ const ResultsPage: React.FC = () => {
     );
   }
 
+  const handleEditClick = () => {
+    setEditableQuestions(JSON.parse(JSON.stringify(exam.questions || [])));
+    setIsEditing(true);
+  };
+
+  const handleCancelEdit = () => {
+    setIsEditing(false);
+  };
+
+  const handleSaveEdit = () => {
+    setExam({ ...exam, questions: editableQuestions });
+    setIsEditing(false);
+  };
+
+  const handleQuestionChange = (index: number, field: keyof Question, value: any) => {
+    const updated = [...editableQuestions];
+    updated[index] = { ...updated[index], [field]: value };
+    setEditableQuestions(updated);
+  };
+
+  const handleOptionChange = (qIndex: number, optIndex: number, value: string) => {
+    const updated = [...editableQuestions];
+    const choices = [...updated[qIndex].choices];
+    
+    // Match up the correct answer if it's being edited
+    const oldChoice = choices[optIndex];
+    if (updated[qIndex].answer === oldChoice) {
+      updated[qIndex].answer = value;
+    }
+    
+    choices[optIndex] = value;
+    updated[qIndex] = { ...updated[qIndex], choices };
+    setEditableQuestions(updated);
+  };
+
+  const handleCorrectAnswerChange = (qIndex: number, correctChoice: string) => {
+    const updated = [...editableQuestions];
+    updated[qIndex].answer = correctChoice;
+    setEditableQuestions(updated);
+  };
+
+  const moveQuestion = (index: number, direction: 'up' | 'down') => {
+    if (direction === 'up' && index === 0) return;
+    if (direction === 'down' && index === editableQuestions.length - 1) return;
+    
+    const newQuestions = [...editableQuestions];
+    const targetIndex = direction === 'up' ? index - 1 : index + 1;
+    
+    const temp = newQuestions[index];
+    newQuestions[index] = newQuestions[targetIndex];
+    newQuestions[targetIndex] = temp;
+    
+    setEditableQuestions(newQuestions);
+  };
+
+  const currentQuestions = isEditing ? editableQuestions : (exam.questions || []);
+
   return (
     <DashboardLayout>
       <div id="results-page-wrapper">
@@ -48,32 +109,91 @@ const ResultsPage: React.FC = () => {
             <h2 className="text-3xl font-extrabold text-gray-900 mb-2">{exam.title}</h2>
             <p className="text-gray-500 font-medium">Hoàn tất vào ngày {new Date(exam.createdAt).toLocaleDateString()} • {exam.questionCount} Câu hỏi</p>
           </div>
-          <div id="results-actions">
-            <button className="h-10 px-6 border border-gray-200 rounded-lg text-sm font-bold text-gray-700 hover:bg-gray-50 transition-all">Tải xuống PDF</button>
-            <button className="h-10 px-6 bg-[#0056D2] text-white rounded-lg text-sm font-bold shadow-lg shadow-blue-100 hover:bg-blue-700 transition-all">Xuất sang LMS</button>
+          <div id="results-actions" className="flex gap-3">
+            {!isEditing ? (
+              <>
+                <button 
+                  onClick={handleEditClick}
+                  className="h-10 px-6 border border-gray-200 bg-white rounded-lg text-sm font-bold text-gray-700 hover:bg-gray-50 transition-all font-inter"
+                >
+                  Chỉnh sửa
+                </button>
+                <button className="h-10 px-6 border border-gray-200 bg-white rounded-lg text-sm font-bold text-gray-700 hover:bg-gray-50 transition-all font-inter">
+                  Tải xuống PDF
+                </button>
+                <button className="h-10 px-6 bg-[#0056D2] text-white rounded-lg text-sm font-bold shadow-lg shadow-blue-100 hover:bg-blue-700 transition-all font-inter">
+                  Xuất sang LMS
+                </button>
+              </>
+            ) : (
+              <>
+                <button 
+                  onClick={handleCancelEdit}
+                  className="h-10 px-6 border border-gray-200 bg-white rounded-lg text-sm font-bold text-gray-700 hover:bg-gray-50 transition-all font-inter"
+                >
+                  Hủy
+                </button>
+                <button 
+                  onClick={handleSaveEdit}
+                  className="h-10 px-6 bg-green-600 text-white rounded-lg text-sm font-bold shadow-lg shadow-green-100 hover:bg-green-700 transition-all font-inter"
+                >
+                  Lưu chỉnh sửa
+                </button>
+              </>
+            )}
           </div>
         </div>
 
         <div id="questions-list">
-          {exam.questions?.map((q, i) => (
-            <Card key={q.id} className="question-card">
+          {currentQuestions.map((q, i) => (
+            <Card key={isEditing ? `edit-${q.id}-${i}` : q.id} className="question-card relative">
               <div className="question-header">
                 <span className="question-number">
                   {i + 1}
                 </span>
                 <div className="question-badges">
                   <span className={`question-badge ${q.difficulty_score > 0.6 ? 'question-difficulty-high' : 'question-difficulty-low'}`}>
-                    Độ khó: {q.difficulty_score * 10}
+                    Độ khó: {Math.round(q.difficulty_score * 10)}
                   </span>
                   <span className="question-badge question-bloom">
                     Bloom Mức {q.bloom_level}
                   </span>
                 </div>
+                {isEditing && (
+                  <div className="ml-auto flex gap-2">
+                    <button 
+                      onClick={() => moveQuestion(i, 'up')} 
+                      disabled={i === 0}
+                      className="p-1 rounded bg-gray-100 hover:bg-gray-200 disabled:opacity-50 text-gray-600 transition-colors"
+                      title="Di chuyển lên"
+                    >
+                      ↑
+                    </button>
+                    <button 
+                      onClick={() => moveQuestion(i, 'down')} 
+                      disabled={i === currentQuestions.length - 1}
+                      className="p-1 rounded bg-gray-100 hover:bg-gray-200 disabled:opacity-50 text-gray-600 transition-colors"
+                      title="Di chuyển xuống"
+                    >
+                      ↓
+                    </button>
+                  </div>
+                )}
               </div>
 
-              <h3 className="question-stem">
-                {q.stem}
-              </h3>
+              {isEditing ? (
+                <textarea
+                  className="w-full text-lg font-bold text-gray-800 bg-gray-50 border border-gray-200 rounded p-3 mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-colors resizenone"
+                  value={q.stem}
+                  onChange={(e) => handleQuestionChange(i, 'stem', e.target.value)}
+                  rows={2}
+                  placeholder="Nhập câu hỏi..."
+                />
+              ) : (
+                <h3 className="question-stem">
+                  {q.stem}
+                </h3>
+              )}
 
               <div className="options-grid">
                 {q.choices.map((choice, idx) => {
@@ -82,23 +202,55 @@ const ResultsPage: React.FC = () => {
                   return (
                     <div 
                       key={idx}
-                      className={`option-item ${isCorrect ? 'option-item-correct' : 'option-item-normal'}`}
+                      className={`option-item ${!isEditing && isCorrect ? 'option-item-correct' : 'option-item-normal'}`}
                     >
-                      <span className={`option-label ${isCorrect ? 'option-label-correct' : 'option-label-normal'}`}>
+                      <span className={`option-label ${!isEditing && isCorrect ? 'option-label-correct' : 'option-label-normal'}`}>
                         {label}
                       </span>
-                      {choice}
-                      {isCorrect && <span className="ml-auto">✓</span>}
+                      {isEditing ? (
+                        <div className="flex-1 flex items-center gap-3">
+                          <input
+                            type="text"
+                            value={choice}
+                            onChange={(e) => handleOptionChange(i, idx, e.target.value)}
+                            className="flex-1 border-b border-gray-300 bg-transparent px-2 py-1 focus:outline-none focus:border-blue-500 text-sm"
+                            placeholder={`Phương án ${label}`}
+                          />
+                          <input
+                            type="radio"
+                            name={`correct-answer-${i}`}
+                            checked={isCorrect}
+                            onChange={() => handleCorrectAnswerChange(i, choice)}
+                            className="w-4 h-4 text-blue-600 cursor-pointer"
+                            title="Chọn làm đáp án đúng"
+                          />
+                        </div>
+                      ) : (
+                        <>
+                          {choice}
+                          {isCorrect && <span className="ml-auto">✓</span>}
+                        </>
+                      )}
                     </div>
                   );
                 })}
               </div>
 
-              <div className="explanation-box">
+              <div className="explanation-box mt-4">
                 <h4 className="explanation-header">
                   <span className="text-sm">👁️</span> Giải thích
                 </h4>
-                <p className="text-sm text-gray-600 italic leading-relaxed">{q.explanation || '—'}</p>
+                {isEditing ? (
+                  <textarea
+                    className="w-full mt-2 text-sm text-gray-700 bg-gray-50 border border-gray-200 rounded p-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-colors"
+                    value={q.explanation || ''}
+                    onChange={(e) => handleQuestionChange(i, 'explanation', e.target.value)}
+                    rows={2}
+                    placeholder="Nhập phần giải thích..."
+                  />
+                ) : (
+                  <p className="text-sm text-gray-600 italic leading-relaxed">{q.explanation || '—'}</p>
+                )}
               </div>
             </Card>
           ))}
