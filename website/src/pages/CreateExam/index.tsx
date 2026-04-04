@@ -1,67 +1,89 @@
-import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { Button, Card, Chip, TextArea, toast } from "@heroui/react";
-import { DashboardLayout } from "../../layouts/DashboardLayout";
-import { StepIndicator } from "../../components/StepIndicator";
-import { getExamWizardSteps } from "../../configs/examWizardSteps";
-import { ChapterTagsBox } from "../../components/ChapterTagsBox";
-import { DifficultyBar } from "../../components/DifficultyBar";
-import { DifficultyRow } from "../../components/DifficultyRow";
-import { useGenerateQuestionsMutation } from "../../services/exam.service";
+import { useEffect, useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Button, Card, Chip, TextArea, toast } from '@heroui/react';
+import { DashboardLayout } from '../../layouts/DashboardLayout';
+import { StepIndicator } from '../../components/StepIndicator';
+import { getExamWizardSteps } from '../../configs/examWizardSteps';
+import { ChapterTagsBox } from '../../components/ChapterTagsBox';
+import { DifficultyBar } from '../../components/DifficultyBar';
+import { DifficultyRow } from '../../components/DifficultyRow';
+import {
+  useGenerateQuestionsMutation,
+  getSubjects,
+  getChaptersBySubject,
+} from '../../services/exam.service';
 import {
   buildExamFromGenerated,
   parseChapterNoFromLabel,
-} from "../../utils/generatedQuestionsMapper";
+} from '../../utils/generatedQuestionsMapper';
+import type { GeneratedQuestionResponse } from '../../types/dtos/generate-questions.dto';
 
-type DifficultyKey = "easy" | "medium" | "hard";
+type DifficultyKey = 'easy' | 'medium' | 'hard';
 
 const clamp = (value: number, min: number, max: number) =>
   Math.max(min, Math.min(max, value));
 
 /** HeroUI Card shell for right column — matches Figma glass card */
 const createExamSideCardClassName =
-  "min-w-0 w-full overflow-hidden rounded-2xl border border-slate-200/80 bg-white/85 shadow-[0px_1px_3px_0px_rgba(15,23,42,0.05),0px_8px_24px_0px_rgba(15,23,42,0.04)]";
+  'min-w-0 w-full overflow-hidden rounded-2xl border border-slate-200/80 bg-white/85 shadow-[0px_1px_3px_0px_rgba(15,23,42,0.05),0px_8px_24px_0px_rgba(15,23,42,0.04)]';
 
 const CreateExamPage = () => {
   const navigate = useNavigate();
-  const [subjects, setSubjects] = useState<Array<{ id: string; name: string }>>(
+  const [subjects, setSubjects] = useState<Array<{ id: string; name: string; grade: number }>>(
     [],
   );
-  const [availableChapters, setAvailableChapters] = useState<string[]>([]);
+  const [availableChapters, setAvailableChapters] = useState<Array<{ id: string; name: string }>>([]);
   const generateQuestions = useGenerateQuestionsMutation();
 
   const [formData, setFormData] = useState({
-    subjectId: "",
-    subject: "",
+    subjectId: '',
+    subject: '',
+    grade: '',
     chapters: [] as string[],
+    selectedChapterIds: [] as string[], // Added to store real IDs
     questionCount: 20,
     difficultyDistribution: {
       easy: 6,
       medium: 10,
       hard: 4,
     },
-    additionalRequirements: "",
+    additionalRequirements: '',
   });
 
   useEffect(() => {
-    const mockSubjects = [{ id: "1", name: "Toán 6" }];
-    setSubjects(mockSubjects);
-    if (mockSubjects.length > 0) {
-      setFormData((prev) => ({
-        ...prev,
-        subjectId: mockSubjects[0].id,
-        subject: mockSubjects[0].name,
-      }));
-    }
+    const fetchSubjects = async () => {
+      try {
+        const data = await getSubjects();
+        setSubjects(data);
+        if (data.length > 0) {
+          setFormData((prev) => ({
+            ...prev,
+            subjectId: data[0].id,
+            subject: data[0].name,
+            grade: data[0].grade.toString(),
+          }));
+        }
+      } catch (err) {
+        console.error('Failed to fetch subjects:', err);
+        toast.danger('Không thể tải danh sách môn học.');
+      }
+    };
+    fetchSubjects();
   }, []);
 
   useEffect(() => {
     if (!formData.subjectId) return;
-    const mockChapters: Record<string, string[]> = {
-      "1": ["Chương 1: Tập hợp các số tự nhiên"],
+    const fetchChapters = async () => {
+      try {
+        const data = await getChaptersBySubject(formData.subjectId);
+        setAvailableChapters(data);
+        setFormData((prev) => ({ ...prev, chapters: [], selectedChapterIds: [] }));
+      } catch (err) {
+        console.error('Failed to fetch chapters:', err);
+        toast.danger('Không thể tải danh sách chương.');
+      }
     };
-    setAvailableChapters(mockChapters[formData.subjectId] || []);
-    setFormData((prev) => ({ ...prev, chapters: [] }));
+    fetchChapters();
   }, [formData.subjectId]);
 
   const totalAssigned = useMemo(
@@ -150,40 +172,54 @@ const CreateExamPage = () => {
       };
     });
   };
-
   const handleStartGenerating = () => {
     if (formData.chapters.length === 0) {
-      toast.warning("Vui lòng chọn ít nhất một chương.", {
+      toast.warning('Vui lòng chọn ít nhất một chương.', {
         description:
-          "Hãy thêm ít nhất một chương hoặc chủ đề trước khi tạo đề.",
+          'Hãy thêm ít nhất một chương hoặc chủ đề trước khi tạo đề.',
       });
       return;
     }
 
-    const firstChapter = formData.chapters[0];
-    const chapterNo = parseChapterNoFromLabel(firstChapter);
+    const firstChapterName = formData.chapters[0];
+    const firstChapterId = formData.selectedChapterIds[0];
+    const chapterNo = parseChapterNoFromLabel(firstChapterName);
 
     generateQuestions.mutate(
       {
-        subject_code: "toan_6",
+        subject_code: 'toan_6',
         chapter_no: 1,
         num_questions: formData.questionCount,
         difficulty_dist: { ...formData.difficultyDistribution },
       },
       {
-        onSuccess: (generated) => {
+        onSuccess: (generated: GeneratedQuestionResponse[]) => {
+          // Safety: Resolve IDs from source lists if formData ones are missing
+          const finalSubjectId = formData.subjectId || subjects.find(s => s.name === formData.subject)?.id || '';
+          const finalChapterId = firstChapterId || availableChapters.find(c => formData.chapters.includes(c.name))?.id || '';
+
+          console.log('Final resolution for navigation:', {
+            subjectId: finalSubjectId,
+            chapterId: finalChapterId,
+          });
+          
           const exam = buildExamFromGenerated(generated, {
             subject: formData.subject,
+            subjectId: finalSubjectId,
             chapters: formData.chapters,
-            chapterNo,
+            chapterId: finalChapterId,
+            grade: formData.grade,
+            chapterNo: parseInt(chapterNo),
           });
-          navigate("/results", { state: { exam } });
+          
+          console.log('Constructed Exam object with verified IDs:', exam);
+          navigate('/results', { state: { exam } });
         },
         onError: (err) => {
           console.error(err);
-          toast.danger("Không thể tạo câu hỏi.", {
+          toast.danger('Không thể tạo câu hỏi.', {
             description:
-              err instanceof Error ? err.message : "Vui lòng thử lại sau.",
+              err instanceof Error ? err.message : 'Vui lòng thử lại sau.',
           });
         },
       },
@@ -230,6 +266,7 @@ const CreateExamPage = () => {
                       ...prev,
                       subjectId: e.target.value,
                       subject: subject?.name || "",
+                      grade: subject?.grade?.toString() || "",
                     }));
                   }}
                   className="h-11 w-full rounded-xl border border-slate-300/70 bg-slate-50/90 px-4 text-sm text-slate-700 shadow-[inset_0px_1px_2px_0px_rgba(15,23,42,0.04)] outline-none focus:border-blue-400"
@@ -246,14 +283,17 @@ const CreateExamPage = () => {
                   <select
                     value=""
                     onChange={(e) => {
+                      const chapterId = e.target.value;
+                      const chapter = availableChapters.find((c) => c.id === chapterId);
                       if (
-                        !e.target.value ||
-                        formData.chapters.includes(e.target.value)
+                        !chapter ||
+                        formData.selectedChapterIds.includes(chapterId)
                       )
                         return;
                       setFormData((prev) => ({
                         ...prev,
-                        chapters: [...prev.chapters, e.target.value],
+                        chapters: [...prev.chapters, chapter.name],
+                        selectedChapterIds: [...prev.selectedChapterIds, chapterId],
                       }));
                     }}
                     className="h-11 w-full rounded-xl border border-slate-300/70 bg-slate-50/90 px-4 text-sm text-slate-700 shadow-[inset_0px_1px_2px_0px_rgba(15,23,42,0.04)] outline-none focus:border-blue-400"
@@ -262,24 +302,24 @@ const CreateExamPage = () => {
                       Chọn chương…
                     </option>
                     {availableChapters
-                      .filter((chapter) => !formData.chapters.includes(chapter))
+                      .filter((chapter) => !formData.chapters.includes(chapter.name))
                       .map((chapter) => (
-                        <option key={chapter} value={chapter}>
-                          {chapter}
+                        <option key={chapter.id} value={chapter.id}>
+                          {chapter.name}
                         </option>
                       ))}
                   </select>
 
                   <ChapterTagsBox
                     chapters={formData.chapters}
-                    onRemove={(chapter) =>
+                    onRemove={(chapter) => {
+                      const index = formData.chapters.indexOf(chapter);
                       setFormData((prev) => ({
                         ...prev,
-                        chapters: prev.chapters.filter(
-                          (item) => item !== chapter,
-                        ),
-                      }))
-                    }
+                        chapters: prev.chapters.filter((item) => item !== chapter),
+                        selectedChapterIds: prev.selectedChapterIds.filter((_, i) => i !== index),
+                      }));
+                    }}
                   />
                 </div>
 

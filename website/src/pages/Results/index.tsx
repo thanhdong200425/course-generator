@@ -5,6 +5,8 @@ import { StepIndicator } from '../../components/StepIndicator';
 import { getExamWizardSteps } from '../../configs/examWizardSteps';
 import { Card } from '../../components/Card';
 import type { Exam, Question } from '../../types';
+import { useSaveExamMutation } from '../../services/exam.service';
+import { toast } from '@heroui/react';
 
 export type ResultsLocationState = {
   exam: Exam;
@@ -18,6 +20,28 @@ const ResultsPage: React.FC = () => {
   const [exam, setExam] = useState<Exam | undefined>(initialExam);
   const [isEditing, setIsEditing] = useState(false);
   const [editableQuestions, setEditableQuestions] = useState<Question[]>([]);
+
+  const saveExamMutation = useSaveExamMutation();
+
+  const [isDownloadOpen, setIsDownloadOpen] = React.useState(false);
+
+  const handleDownload = async (format: 'pdf' | 'docx') => {
+    if (!exam) return;
+    setIsDownloadOpen(false);
+    
+    try {
+      if (format === 'pdf') {
+        const { exportToPdf } = await import('../../utils/exportUtils');
+        await exportToPdf(exam);
+      } else {
+        const { exportToDocx } = await import('../../utils/exportUtils');
+        await exportToDocx(exam);
+      }
+    } catch (error) {
+      console.error(`Export to ${format} failed:`, error);
+      alert(`Có lỗi xảy ra khi xuất file ${format.toUpperCase()}.`);
+    }
+  };
 
   if (!exam) {
     return (
@@ -52,6 +76,51 @@ const ResultsPage: React.FC = () => {
   const handleSaveEdit = () => {
     setExam({ ...exam, questions: editableQuestions });
     setIsEditing(false);
+  };
+
+  const handleSaveToLibrary = async () => {
+    if (!exam) return;
+    
+    const subjectId = exam.subjectId;
+    const chapterId = exam.chapterId;
+
+    const questions = (exam.questions || []).map(q => ({
+      question: q.stem,
+      optionA: q.choices[0],
+      optionB: q.choices[1],
+      optionC: q.choices[2],
+      optionD: q.choices[3],
+      correctAnswer: q.answer,
+      explanation: q.explanation,
+      difficulty: q.difficulty_score <= 0.3 ? 'EASY' : (q.difficulty_score <= 0.7 ? 'MEDIUM' : 'HARD'),
+      difficultyScore: q.difficulty_score,
+      bloomLevel: q.bloom_level
+    }));
+
+    const saveBody = {
+      subjectId,
+      chapterId,
+      title: exam.title,
+      totalQuestions: exam.questionCount,
+      difficultyEasy: (exam.questions || []).filter(q => q.difficulty_score <= 0.3).length,
+      difficultyMedium: (exam.questions || []).filter(q => q.difficulty_score > 0.3 && q.difficulty_score <= 0.7).length,
+      difficultyHard: (exam.questions || []).filter(q => q.difficulty_score > 0.7).length,
+      questions
+    };
+
+    console.log('Final Save Payload:', saveBody);
+
+    try {
+      await saveExamMutation.mutateAsync(saveBody);
+      toast.success('Lưu đề thi thành công', {
+        description: 'Đề thi đã được lưu vào thư viện của bạn.',
+      });
+    } catch (err) {
+      console.error('Save failed:', err);
+      toast.danger('Lưu đề thi thất bại', {
+        description: 'Vui lòng thử lại sau.'
+      });
+    }
   };
 
   const handleQuestionChange = (index: number, field: keyof Question, value: any) => {
@@ -100,27 +169,63 @@ const ResultsPage: React.FC = () => {
   return (
     <DashboardLayout>
       <div id="results-page-wrapper">
-        <div className="mb-6 w-full">
+        <div id="step-indicator-container" className="mb-6 w-full">
           <StepIndicator steps={getExamWizardSteps(3)} />
         </div>
         <div id="results-header">
-          <div>
-            <span className="text-xs font-bold text-blue-600 uppercase tracking-[0.2em] mb-2 block">Kết quả khởi tạo</span>
+          <div id="results-title-section">
+            <span id="results-label" className="text-xs font-bold text-blue-600 uppercase tracking-[0.2em] mb-2 block">Kết quả khởi tạo</span>
             <h2 className="text-3xl font-extrabold text-gray-900 mb-2">{exam.title}</h2>
-            <p className="text-gray-500 font-medium">Hoàn tất vào ngày {new Date(exam.createdAt).toLocaleDateString()} • {exam.questionCount} Câu hỏi</p>
+            <p id="results-meta" className="text-gray-500 font-medium">Hoàn tất vào ngày {new Date(exam.createdAt).toLocaleDateString()} • {exam.questionCount} Câu hỏi</p>
           </div>
-          <div id="results-actions" className="flex gap-3">
+          <div id="results-actions" className="flex items-center gap-3 relative">
             {!isEditing ? (
               <>
+                <button 
+                  onClick={handleSaveToLibrary}
+                  disabled={saveExamMutation.isPending}
+                  className="h-10 px-6 bg-green-600 text-white rounded-lg text-sm font-bold shadow-lg shadow-green-100 hover:bg-green-700 transition-all font-inter disabled:opacity-50"
+                >
+                  {saveExamMutation.isPending ? 'Đang lưu...' : 'Lưu đề thi'}
+                </button>
                 <button 
                   onClick={handleEditClick}
                   className="h-10 px-6 border border-gray-200 bg-white rounded-lg text-sm font-bold text-gray-700 hover:bg-gray-50 transition-all font-inter"
                 >
                   Chỉnh sửa
                 </button>
-                <button className="h-10 px-6 border border-gray-200 bg-white rounded-lg text-sm font-bold text-gray-700 hover:bg-gray-50 transition-all font-inter">
-                  Tải xuống PDF
-                </button>
+                
+                <div className="relative">
+                  <button 
+                    onClick={() => setIsDownloadOpen(!isDownloadOpen)}
+                    className="h-10 px-6 border border-gray-200 rounded-lg text-sm font-bold text-gray-700 hover:bg-gray-50 transition-all flex items-center gap-2 font-inter"
+                  >
+                    Tải xuống
+                    <svg className={`w-4 h-4 transition-transform ${isDownloadOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+                      <path d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                  </button>
+                  
+                  {isDownloadOpen && (
+                    <div className="absolute top-full right-0 mt-2 w-48 bg-white border border-gray-100 rounded-xl shadow-xl z-50 py-2 animate-in fade-in slide-in-from-top-1">
+                      <button 
+                        onClick={() => handleDownload('pdf')}
+                        className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors flex items-center justify-between font-inter"
+                      >
+                        Định dạng PDF
+                        <span className="text-[10px] font-bold bg-red-50 text-red-500 px-1.5 py-0.5 rounded">PDF</span>
+                      </button>
+                      <button 
+                        onClick={() => handleDownload('docx')}
+                        className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors flex items-center justify-between font-inter"
+                      >
+                        Định dạng DOCX
+                        <span className="text-[10px] font-bold bg-blue-50 text-blue-500 px-1.5 py-0.5 rounded">DOCX</span>
+                      </button>
+                    </div>
+                  )}
+                </div>
+                
                 <button className="h-10 px-6 bg-[#0056D2] text-white rounded-lg text-sm font-bold shadow-lg shadow-blue-100 hover:bg-blue-700 transition-all font-inter">
                   Xuất sang LMS
                 </button>
