@@ -14,7 +14,10 @@ export interface Exam {
   id: string;
   title: string;
   subject: string;
+  subjectId: string;
+  grade?: string;
   chapters: string[];
+  chapterId: string;
   questionCount: number;
   status: ExamStatus;
   createdAt: string;
