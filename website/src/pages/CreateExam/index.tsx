@@ -185,20 +185,29 @@ const CreateExamPage = () => {
     const firstChapterId = formData.selectedChapterIds[0];
     const chapterNo = parseChapterNoFromLabel(firstChapterName);
 
+    console.group('🚀 Bắt đầu tạo đề thi');
+    console.log('Payload gửi đi:', {
+      subject_code: formData.subjectId,
+      chapter_no: parseInt(chapterNo, 10),
+      num_questions: formData.questionCount,
+      difficulty_dist: { ...formData.difficultyDistribution },
+    });
+
     generateQuestions.mutate(
       {
-        subject_code: 'toan_6',
-        chapter_no: 1,
+        subject_code: formData.subjectId,
+        chapter_no: parseInt(chapterNo, 10),
         num_questions: formData.questionCount,
         difficulty_dist: { ...formData.difficultyDistribution },
       },
       {
         onSuccess: (generated: GeneratedQuestionResponse[]) => {
+          console.log('✅ Phản hồi từ Backend thành công:', generated);
           // Safety: Resolve IDs from source lists if formData ones are missing
           const finalSubjectId = formData.subjectId || subjects.find(s => s.name === formData.subject)?.id || '';
           const finalChapterId = firstChapterId || availableChapters.find(c => formData.chapters.includes(c.name))?.id || '';
 
-          console.log('Final resolution for navigation:', {
+          console.log('Phân giải ID cuối cùng:', {
             subjectId: finalSubjectId,
             chapterId: finalChapterId,
           });
@@ -212,11 +221,13 @@ const CreateExamPage = () => {
             chapterNo: parseInt(chapterNo),
           });
           
-          console.log('Constructed Exam object with verified IDs:', exam);
+          console.log('Đối tượng Exam đã dựng:', exam);
+          console.groupEnd();
           navigate('/results', { state: { exam } });
         },
         onError: (err) => {
-          console.error(err);
+          console.error('❌ Lỗi tương tác Backend:', err);
+          console.groupEnd();
           toast.danger('Không thể tạo câu hỏi.', {
             description:
               err instanceof Error ? err.message : 'Vui lòng thử lại sau.',
