@@ -18,12 +18,12 @@ const Login: React.FC = () => {
     setError('');
 
     if (!email.trim()) {
-      setError('Vui lòng nhập email');
+      setError('Please enter your email');
       setIsLoading(false);
       return;
     }
     if (!password.trim()) {
-      setError('Vui lòng nhập mật khẩu');
+      setError('Please enter your password');
       setIsLoading(false);
       return;
     }
@@ -36,19 +36,19 @@ const Login: React.FC = () => {
       if (response) {
         const { status, data } = response;
         if (status === 401) {
-          setError('Email hoặc mật khẩu không chính xác');
+          setError('Invalid email or password');
         } else if (status === 400) {
           const message = data.message;
           if (Array.isArray(message) && message.some(m => m.includes('longer than or equal to 8 characters'))) {
-            setError('Mật khẩu phải có ít nhất 8 ký tự');
+            setError('Password must be at least 8 characters long');
           } else {
-            setError(message || 'Yêu cầu không hợp lệ');
+            setError(message || 'Invalid request');
           }
         } else {
-          setError('Đã xảy ra lỗi hệ thống. Vui lòng thử lại sau.');
+          setError('A server error occurred. Please try again later.');
         }
       } else {
-        setError('Không thể kết nối đến máy chủ. Vui lòng kiểm tra kết nối mạng.');
+        setError('Could not connect to the server. Please check your network connection.');
       }
     } finally {
       setIsLoading(false);
@@ -56,7 +56,7 @@ const Login: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F9FA] flex flex-col items-center justify-center p-4">
+    <div className="min-h-screen bg-[#F8F9FA] flex flex-col items-center justify-center p-4 font-sans">
       <div className="mb-8 flex flex-col items-center text-center">
         <div className="w-12 h-12 bg-[#0056D2] rounded-xl flex items-center justify-center text-white mb-4 shadow-lg shadow-blue-200">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -65,18 +65,18 @@ const Login: React.FC = () => {
           </svg>
         </div>
         <h1 className="text-3xl font-bold text-[#001D45] mb-1">{configs.appName}</h1>
-        <p className="text-gray-500">Cổng thông tin học thuật số</p>
+        <p className="text-gray-500">Digital Academic Portal</p>
       </div>
 
       <div className="bg-white rounded-2xl shadow-xl shadow-gray-200/50 w-full max-w-[480px] p-8 border border-gray-100">
         <div className="mb-8">
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">Chào mừng trở lại</h2>
-          <p className="text-gray-500 text-sm">Vui lòng nhập thông tin học thuật của bạn để tiếp tục.</p>
+          <h2 className="text-2xl font-bold text-gray-900 mb-2">Welcome Back</h2>
+          <p className="text-gray-500 text-sm">Please enter your academic credentials to continue.</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <Input
-            label="Email"
+            label="Email Address"
             placeholder="scholar@university.edu"
             type="email"
             value={email}
@@ -87,8 +87,8 @@ const Login: React.FC = () => {
 
           <div className="space-y-1">
             <div className="flex justify-between items-center">
-              <label className="text-sm font-medium text-gray-700 uppercase tracking-wider">Mật khẩu</label>
-              <Link to="/forgot-password" title="Quên mật mã?" className="text-sm text-[#0056D2] font-semibold hover:underline">Quên mật mã?</Link>
+              <label className="text-sm font-medium text-gray-700 uppercase tracking-wider">Password</label>
+              <Link to="/forgot-password" title="Forgot password?" className="text-sm text-[#0056D2] font-semibold hover:underline">Forgot password?</Link>
             </div>
             <Input
               placeholder="••••••••"
@@ -102,11 +102,11 @@ const Login: React.FC = () => {
 
           <div className="flex items-center gap-2">
             <input type="checkbox" id="remember" className="w-4 h-4 rounded border-gray-300 text-[#0056D2] focus:ring-[#0056D2]" />
-            <label htmlFor="remember" className="text-sm text-gray-600">Duy trì đăng nhập trên thiết bị này</label>
+            <label htmlFor="remember" className="text-sm text-gray-600">Keep me logged in on this device</label>
           </div>
 
-          <Button type="submit" className="w-full" isLoading={isLoading}>
-            Đăng nhập →
+          <Button type="submit" className="w-full h-12 rounded-xl text-base font-bold shadow-lg shadow-blue-100" isLoading={isLoading}>
+            Sign In →
           </Button>
 
           {error && <p className="text-center text-red-500 text-sm">{error}</p>}
@@ -115,26 +115,26 @@ const Login: React.FC = () => {
         <div className="mt-8 space-y-6">
           <div className="relative">
             <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-gray-100"></div></div>
-            <div className="relative flex justify-center text-xs uppercase"><span className="bg-white px-2 text-gray-400 font-medium tracking-widest">Hoặc đăng nhập bằng</span></div>
+            <div className="relative flex justify-center text-xs uppercase"><span className="bg-white px-2 text-gray-400 font-medium tracking-widest">Or sign in with</span></div>
           </div>
 
           <a 
             href={configs.googleAuthUrl} 
-            className="w-full h-12 border border-gray-200 rounded-lg flex items-center justify-center gap-3 hover:bg-gray-50 transition-colors font-semibold text-gray-700"
+            className="w-full h-12 border border-gray-200 rounded-xl flex items-center justify-center gap-3 hover:bg-gray-50 transition-colors font-semibold text-gray-700"
           >
             <img src="https://www.google.com/favicon.ico" className="w-5 h-5" alt="Google" />
-            Tiếp tục với Google
+            Continue with Google
           </a>
 
           <p className="text-center text-sm text-gray-500 pt-2">
-            Bạn mới sử dụng Graduation? <Link to="/signup" className="text-[#0056D2] font-bold border-b-2 border-blue-100 hover:border-[#0056D2] transition-colors pb-0.5 ml-1">Đăng ký tài khoản</Link>
+            New to Graduation? <Link to="/signup" className="text-[#0056D2] font-bold border-b-2 border-blue-100 hover:border-[#0056D2] transition-colors pb-0.5 ml-1">Create an account</Link>
           </p>
         </div>
       </div>
 
       <footer className="mt-12 flex gap-8 text-xs text-gray-400 font-medium uppercase tracking-widest">
-        <Link to="/privacy" className="hover:text-gray-600">Điều khoản bảo mật</Link>
-        <Link to="/support" className="hover:text-gray-600">Hỗ trợ giảng viên</Link>
+        <Link to="/privacy" className="hover:text-gray-600">Privacy Policy</Link>
+        <Link to="/support" className="hover:text-gray-600">Faculty Support</Link>
         <span>EST. 2024</span>
       </footer>
 
@@ -155,6 +155,5 @@ const LockIcon = () => (
     <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
   </svg>
 );
-
 
 export default Login;

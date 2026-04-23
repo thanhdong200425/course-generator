@@ -21,17 +21,17 @@ const Signup: React.FC = () => {
     setError('');
     
     if (!formData.name.trim()) {
-      setError('Họ và tên không được để trống');
+      setError('Full name is required');
       setIsLoading(false);
       return;
     }
     if (!formData.email.trim()) {
-      setError('Vui lòng nhập email');
+      setError('Please enter your email');
       setIsLoading(false);
       return;
     }
     if (!formData.password.trim()) {
-      setError('Vui lòng nhập mật khẩu');
+      setError('Please enter your password');
       setIsLoading(false);
       return;
     }
@@ -44,25 +44,25 @@ const Signup: React.FC = () => {
       if (response) {
         const { status, data } = response;
         if (status === 409) {
-          setError('Email này đã được đăng ký tài khoản');
+          setError('This email is already registered');
         } else if (status === 400) {
           const message = data.message;
           if (Array.isArray(message)) {
             if (message.some(m => m.includes('longer than or equal to 8 characters'))) {
-              setError('Mật khẩu phải có ít nhất 8 ký tự');
+              setError('Password must be at least 8 characters long');
             } else if (message.some(m => m.includes('must be an email'))) {
-              setError('Định dạng email không hợp lệ');
+              setError('Invalid email format');
             } else {
-              setError(message[0] || 'Dữ liệu đăng ký không hợp lệ');
+              setError(message[0] || 'Invalid registration data');
             }
           } else {
-            setError(message || 'Dữ liệu đăng ký không hợp lệ');
+            setError(message || 'Invalid registration data');
           }
         } else {
-          setError('Đã xảy ra lỗi hệ thống. Vui lòng thử lại sau.');
+          setError('A server error occurred. Please try again later.');
         }
       } else {
-        setError('Không thể kết nối đến máy chủ. Vui lòng kiểm tra kết nối mạng.');
+        setError('Could not connect to the server. Please check your network connection.');
       }
     } finally {
       setIsLoading(false);
@@ -70,7 +70,7 @@ const Signup: React.FC = () => {
   };
 
   return (
-    <div id="signup-page">
+    <div id="signup-page" className="font-sans">
       {/* Left side - Editorial / Brand */}
       <div id="signup-editorial">
         <div id="signup-logo-row">
@@ -85,10 +85,10 @@ const Signup: React.FC = () => {
 
         <div id="signup-editorial-content">
           <h2 id="signup-main-title">
-            Nâng tầm tiêu chuẩn <span className="text-[#0056D2]">Đánh giá Học thuật.</span>
+            Elevating the Standards of <span className="text-[#0056D2]">Academic Assessment.</span>
           </h2>
           <p id="signup-main-desc">
-            Tham gia cùng hàng ngàn giảng viên sử dụng {configs.appName} để tạo các bài thi chất lượng cao với độ chính xác của một học giả và tốc độ của công nghệ hiện đại.
+            Join thousands of instructors using {configs.appName} to create high-quality exams with scholarly precision and modern efficiency.
           </p>
 
           <div id="signup-features">
@@ -97,8 +97,8 @@ const Signup: React.FC = () => {
                 <SparklesIcon />
               </div>
               <div>
-                <h4 className="font-bold text-gray-900">Ngân hàng câu hỏi thông minh</h4>
-                <p className="text-sm text-gray-500">Các câu hỏi được lưu trữ đám mây an toàn, phân loại theo mục tiêu chương trình học.</p>
+                <h4 className="font-bold text-gray-900">Intelligent Question Bank</h4>
+                <p className="text-sm text-gray-500">Securely stored cloud assets, categorized by curriculum objectives.</p>
               </div>
             </div>
             
@@ -107,31 +107,31 @@ const Signup: React.FC = () => {
                 <CheckIcon />
               </div>
               <div>
-                <h4 className="font-bold text-gray-900">Chất lượng biên tập</h4>
-                <p className="text-sm text-gray-500">Định dạng tự động đáp ứng các tiêu chuẩn bản thảo chuyên nghiệp.</p>
+                <h4 className="font-bold text-gray-900">Editorial Excellence</h4>
+                <p className="text-sm text-gray-500">Automatic formatting that meets professional manuscript standards.</p>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="text-gray-400 text-sm font-medium">Xưởng thiết kế kỹ thuật số cho giảng viên © 2024</div>
+        <div className="text-gray-400 text-sm font-medium">Digital design studio for educators © 2024</div>
       </div>
 
       {/* Right side - Form */}
       <div id="signup-form-side">
         <div id="signup-form-container">
           <div id="signup-form-header">
-            <h2 className="text-xl font-bold text-gray-900 mb-1">Tạo tài khoản cổng thông tin</h2>
+            <h2 className="text-xl font-bold text-gray-900 mb-1">Create Portal Account</h2>
             <p className="text-gray-500 text-sm">
-              Truy cập không gian làm việc của học giả. Đã có tài khoản? 
-              <Link to="/login" className="text-[#0056D2] font-bold border-b border-blue-100 hover:border-[#0056D2] ml-1">Đăng nhập tại đây</Link>
+              Access your scholarly workspace. Already have an account? 
+              <Link to="/login" className="text-[#0056D2] font-bold border-b border-blue-100 hover:border-[#0056D2] ml-1">Sign in here</Link>
             </p>
           </div>
 
           <form id="signup-form" onSubmit={handleSubmit}>
             <Input
-              label="Họ và tên"
-              placeholder="GS. Nguyễn Văn A"
+              label="Full Name"
+              placeholder="Prof. John Doe"
               value={formData.name}
               onChange={(e) => setFormData({...formData, name: e.target.value})}
               required
@@ -139,8 +139,8 @@ const Signup: React.FC = () => {
             />
             
             <Input
-              label="Email trường / Tổ chức"
-              placeholder="ten@truong.edu.vn"
+              label="Institutional Email"
+              placeholder="john.doe@university.edu"
               type="email"
               value={formData.email}
               onChange={(e) => setFormData({...formData, email: e.target.value})}
@@ -148,10 +148,9 @@ const Signup: React.FC = () => {
               icon={<EmailIcon />}
             />
 
-
             <Input
-              label="Mật khẩu"
-              placeholder="Tối thiểu 8 ký tự"
+              label="Password"
+              placeholder="Minimum 8 characters"
               type="password"
               value={formData.password}
               onChange={(e) => setFormData({...formData, password: e.target.value})}
@@ -162,12 +161,12 @@ const Signup: React.FC = () => {
             <div id="signup-terms-row">
               <input type="checkbox" id="terms" required className="w-4 h-4 rounded border-gray-300 text-[#0056D2] focus:ring-[#0056D2]" />
               <label htmlFor="terms" className="text-sm text-gray-500">
-                Tôi đồng ý với <Link to="/ethics" className="text-[#0056D2] font-semibold">Thỏa thuận Đạo đức Học thuật</Link> và <Link to="/privacy" className="text-[#0056D2] font-semibold">Chính sách Bảo mật</Link>.
+                I agree to the <Link to="/ethics" className="text-[#0056D2] font-semibold">Academic Ethics Agreement</Link> and <Link to="/privacy" className="text-[#0056D2] font-semibold">Privacy Policy</Link>.
               </label>
             </div>
 
-            <Button type="submit" className="w-full" isLoading={isLoading}>
-              Bắt đầu đăng ký →
+            <Button type="submit" className="w-full h-12 rounded-xl text-base font-bold shadow-lg shadow-blue-100" isLoading={isLoading}>
+              Start Registration →
             </Button>
 
             {error && <p className="text-center text-red-500 text-sm mt-4">{error}</p>}
@@ -176,16 +175,16 @@ const Signup: React.FC = () => {
           <div id="signup-divider-row">
             <div className="relative mb-6">
               <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-gray-100"></div></div>
-              <div className="relative flex justify-center text-xs uppercase"><span className="bg-white px-2 text-gray-400 font-medium tracking-widest uppercase">Hoặc xác thực bằng</span></div>
+              <div className="relative flex justify-center text-xs uppercase"><span className="bg-white px-2 text-gray-400 font-medium tracking-widest uppercase">Or authenticate with</span></div>
             </div>
 
             <div id="signup-google-btn-wrapper">
               <a 
                 href={configs.googleAuthUrl} 
-                className="google-signup-btn"
+                className="google-signup-btn h-12 rounded-xl border border-gray-200 flex items-center justify-center gap-3 font-semibold text-gray-700 hover:bg-gray-50 transition-all"
               >
                 <img src="https://www.google.com/favicon.ico" className="w-4 h-4" alt="Google" />
-                Tiếp tục với Google
+                Continue with Google
               </a>
             </div>
           </div>
@@ -223,7 +222,6 @@ const EmailIcon = () => (
     <polyline points="22,6 12,13 2,6"></polyline>
   </svg>
 );
-
 
 const LockIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

@@ -1,0 +1,170 @@
+/* src/styles/pages/generating.css */
+
+.upload-hub-stepper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    margin-bottom: 20px;
+    position: relative;
+    width: 100%;
+}
+
+.upload-hub-stepper::before {
+    content: '';
+    position: absolute;
+    top: 15px;
+    left: 60px;
+    right: 60px;
+    height: 2px;
+    background: #e2e8f0;
+    z-index: 0;
+}
+
+.step-item {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.step-number {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.step-active .step-number {
+    background: #0070f3;
+    color: white;
+    box-shadow: 0 0 0 4px rgba(0, 112, 243, 0.1);
+}
+
+.step-inactive .step-number {
+    background: white;
+    color: #64748b;
+    border: 2px solid #e2e8f0;
+}
+
+.step-label {
+    font-size: 13px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.step-active .step-label {
+    color: #0070f3;
+}
+
+.step-inactive .step-label {
+    color: #64748b;
+}
+
+.generating-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: calc(100vh - 120px);
+    max-width: 1024px;
+    margin: 0 auto;
+    padding: 64px 24px;
+}
+
+.generating-card {
+    background: white !important;
+    border-radius: 32px !important;
+    height: 680px !important;
+    padding: 42px 193px !important;
+    width: 100%;
+    max-width: 906px !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 28px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02) !important;
+    border: 1px solid #f1f5f9 !important;
+}
+
+.progress-container {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.progress-svg {
+    transform: rotate(-90deg);
+}
+
+.progress-bg {
+    stroke: #f1f5f9;
+}
+
+.progress-bar {
+    stroke: #3b82f6;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.5s ease;
+}
+
+.progress-text-container {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 10;
+}
+
+.progress-percentage {
+    font-size: 32px;
+    font-weight: 800;
+    color: #1e293b;
+    line-height: 1;
+}
+
+.progress-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 4px;
+}
+
+.generating-status-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 0;
+}
+
+.generating-status-desc {
+    color: #64748b;
+    font-size: 14px;
+    max-width: 300px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.generating-timer-chip {
+    height: 36px !important;
+    padding: 0 16px !important;
+    font-weight: 700 !important;
+    font-size: 14px !important;
+    background: #eff6ff !important;
+    color: #3b82f6 !important;
+    border: none !important;
+}

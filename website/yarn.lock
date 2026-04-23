@@ -426,6 +426,13 @@
   dependencies:
     tslib "^2.8.0"
 
+"@gravity-ui/icons@^2.18.0":
+  version "2.18.0"
+  resolved "https://registry.yarnpkg.com/@gravity-ui/icons/-/icons-2.18.0.tgz#39b5e427bc6ec8802573ab66e9debfedd32dc101"
+  integrity sha512-JoRc/4Ch9GLaufZfpGd2ePRRisMXEjMI+r3y8kPKyYIAdQZz07jpIXEgsft1gvBxjSht2MS2uu5+vfhe1WP0ow==
+  dependencies:
+    tslib "^2.8.1"
+
 "@heroui/react@^3.0.1":
   version "3.0.1"
   resolved "https://registry.npmjs.org/@heroui/react/-/react-3.0.1.tgz"
