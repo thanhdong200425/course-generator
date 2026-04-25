@@ -1,29 +1,32 @@
 export const API_ENDPOINTS = {
   AUTH: {
-    LOGIN: '/auth/login',
-    SIGNUP: '/auth/register',
-    ME: '/auth/me',
+    LOGIN: "/auth/login",
+    SIGNUP: "/auth/register",
+    ME: "/auth/me",
   },
   EXAMS: {
-    BASE: '/exams',
+    BASE: "/exams",
     BY_ID: (id: string) => `/exams/${id}`,
-    GENERATE: '/exams/generate',
+    GENERATE: "/exams/generate",
   },
   QUESTIONS: {
-    BASE: '/questions',
+    BASE: "/questions",
     BY_ID: (id: string) => `/questions/${id}`,
   },
   /** @see ExamGenerationController */
   EXAM_GENERATION: {
-    GENERATE_QUESTIONS: '/generate-questions',
+    GENERATE_QUESTIONS: "/generate-questions",
   },
   SUBJECTS: {
-    BASE: '/subjects',
+    BASE: "/subjects",
   },
   CHAPTERS: {
     BY_SUBJECT: (subjectId: string) => `/chapters?subject_id=${subjectId}`,
   },
   USERS: {
     BY_ID: (id: string) => `/users/${id}`,
+  },
+  PDF_MANIPULATION: {
+    UPLOAD: (chapterId?: string) => "/pdf-upload",
   },
 };
