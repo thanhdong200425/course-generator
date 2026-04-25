@@ -27,6 +27,7 @@ export const API_ENDPOINTS = {
     BY_ID: (id: string) => `/users/${id}`,
   },
   PDF_MANIPULATION: {
-    UPLOAD: (chapterId?: string) => "/pdf-upload",
+    UPLOAD: () => "/pdf-upload",
+    STATUS: (id: string) => `/pdf-upload/${id}/status`,
   },
 };

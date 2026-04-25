@@ -1,4 +1,4 @@
-import React, { useState, useRef, useCallback } from "react";
+import React, { useState, useRef, useCallback, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Button,
@@ -15,15 +15,34 @@ import {
 import { motion, AnimatePresence } from "framer-motion";
 import { DashboardLayout } from "../../layouts/DashboardLayout";
 import { useSettings } from "../../contexts/SettingsContext";
+import axios from "axios";
+import axiosInstance from "../../api/axios.instance";
+import { API_ENDPOINTS } from "../../api/endpoints";
+
+interface PdfUploadResponse {
+  id: string;
+  status: string;
+  fileName: string;
+  createdAt: string;
+}
+
+interface UploadStatusResponse {
+  id: string;
+  status: "PENDING" | "INDEXED" | "FAILED";
+  currentStep: "PARSING" | "CHUNKING" | "EMBEDDING" | "STORING" | "DONE";
+  progress: number;
+}
 import "../../styles/pages/upload-hub.css";
 
 interface UploadedFile {
   id: string;
+  uploadId?: string;
   name: string;
   size: string;
   type: string;
-  status: "uploading" | "success" | "error";
+  status: "transferring" | "processing" | "done" | "error";
   progress: number;
+  currentStep?: string;
   uploadTime: string;
 }
 
@@ -42,28 +61,116 @@ const UploadHub: React.FC = () => {
   const [questionTypes, setQuestionTypes] = useState(["multiple"]);
   const [files, setFiles] = useState<UploadedFile[]>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const pollingIntervals = useRef<Map<string, ReturnType<typeof setInterval>>>(
+    new Map(),
+  );
 
-  const simulateUpload = (id: string) => {
-    let progress = 0;
-    const interval = setInterval(() => {
-      progress += Math.random() * 30;
-      if (progress >= 100) {
-        progress = 100;
-        clearInterval(interval);
-        setFiles((prev) =>
-          prev.map((f) =>
-            f.id === id ? { ...f, status: "success", progress: 100 } : f,
-          ),
-        );
+  useEffect(() => {
+    const intervals = pollingIntervals.current;
+    return () => {
+      intervals.forEach((interval) => clearInterval(interval));
+    };
+  }, []);
+
+  const startPolling = (cardId: string, uploadId: string) => {
+    const interval = setInterval(async () => {
+      try {
+        const data = (await axiosInstance.get(
+          API_ENDPOINTS.PDF_MANIPULATION.STATUS(uploadId),
+        )) as unknown as UploadStatusResponse;
+        const combinedProgress = 50 + Math.round(data.progress / 2);
+
+        if (data.status === "INDEXED") {
+          setFiles((prev) =>
+            prev.map((f) =>
+              f.id === cardId
+                ? { ...f, status: "done", progress: 100, currentStep: "DONE" }
+                : f,
+            ),
+          );
+          clearInterval(interval);
+          pollingIntervals.current.delete(cardId);
+        } else if (data.status === "FAILED") {
+          setFiles((prev) =>
+            prev.map((f) =>
+              f.id === cardId
+                ? { ...f, status: "error", progress: combinedProgress }
+                : f,
+            ),
+          );
+          clearInterval(interval);
+          pollingIntervals.current.delete(cardId);
+        } else {
+          setFiles((prev) =>
+            prev.map((f) =>
+              f.id === cardId
+                ? {
+                    ...f,
+                    progress: combinedProgress,
+                    currentStep: data.currentStep,
+                  }
+                : f,
+            ),
+          );
+        }
+      } catch {
+        // swallow transient network errors; keep polling
+      }
+    }, 2000);
+
+    pollingIntervals.current.set(cardId, interval);
+  };
+
+  const uploadFile = async (cardId: string, file: File) => {
+    const formData = new FormData();
+    formData.append("file", file);
+
+    try {
+      const response = (await axiosInstance.post(
+        API_ENDPOINTS.PDF_MANIPULATION.UPLOAD(),
+        formData,
+        {
+          headers: { "Content-Type": "multipart/form-data" },
+          onUploadProgress: (event) => {
+            if (event.total) {
+              const pct = Math.round((event.loaded / event.total) * 50);
+              setFiles((prev) =>
+                prev.map((f) =>
+                  f.id === cardId ? { ...f, progress: pct } : f,
+                ),
+              );
+            }
+          },
+        },
+      )) as unknown as PdfUploadResponse;
+
+      setFiles((prev) =>
+        prev.map((f) =>
+          f.id === cardId
+            ? { ...f, uploadId: response.id, status: "processing", progress: 50 }
+            : f,
+        ),
+      );
+
+      startPolling(cardId, response.id);
+    } catch (error: unknown) {
+      if (axios.isAxiosError(error) && error.response?.status === 409) {
+        setFiles((prev) => prev.filter((f) => f.id !== cardId));
+        toast.danger("This file has already been uploaded.");
       } else {
         setFiles((prev) =>
-          prev.map((f) => (f.id === id ? { ...f, progress } : f)),
+          prev.map((f) => (f.id === cardId ? { ...f, status: "error" } : f)),
         );
       }
-    }, 400);
+    }
   };
 
   const handleDeleteFile = (id: string) => {
+    const interval = pollingIntervals.current.get(id);
+    if (interval) {
+      clearInterval(interval);
+      pollingIntervals.current.delete(id);
+    }
     setFiles((prev) => prev.filter((f) => f.id !== id));
   };
 
@@ -88,7 +195,7 @@ const UploadHub: React.FC = () => {
         name: file.name,
         size: (file.size / (1024 * 1024)).toFixed(1) + " MB",
         type: file.name.split(".").pop() || "unknown",
-        status: "uploading",
+        status: "transferring",
         progress: 0,
         uploadTime: new Date().toLocaleTimeString([], {
           hour: "2-digit",
@@ -97,7 +204,7 @@ const UploadHub: React.FC = () => {
       };
 
       setFiles((prev) => [newFile, ...prev]);
-      simulateUpload(id);
+      uploadFile(id, file);
     });
   };
 
@@ -139,6 +246,33 @@ const UploadHub: React.FC = () => {
           <polyline points="14 2 14 8 20 8"></polyline>
         </svg>
       </div>
+    );
+  };
+
+  const renderFileMeta = (file: UploadedFile) => {
+    if (file.status === "transferring") {
+      return (
+        <span className="text-blue-500 font-bold">
+          Uploading {file.progress}%
+        </span>
+      );
+    }
+    if (file.status === "processing") {
+      return (
+        <span className="text-blue-500 font-bold">
+          Processing {file.progress}%
+        </span>
+      );
+    }
+    if (file.status === "error") {
+      return (
+        <span className="text-red-500 font-bold">Processing failed</span>
+      );
+    }
+    return (
+      <>
+        {file.size} • Uploaded {file.uploadTime}
+      </>
     );
   };
 
@@ -224,11 +358,14 @@ const UploadHub: React.FC = () => {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.95 }}
                   >
-                    <Card className="premium-file-card">
+                    <Card
+                      className={`premium-file-card ${file.status === "error" ? "border-red-400 bg-red-50" : ""}`}
+                    >
                       <div className="card-top-row">
                         <div className="flex items-center">
                           <AnimatePresence mode="wait">
-                            {file.status === "uploading" ? (
+                            {file.status === "transferring" ||
+                            file.status === "processing" ? (
                               <div
                                 key="loading"
                                 className="dotted-circle-icon animating"
@@ -246,7 +383,7 @@ const UploadHub: React.FC = () => {
                         </div>
                         <div className="flex items-center gap-[12px] p-[1.5px]">
                           <AnimatePresence>
-                            {file.status === "success" && (
+                            {file.status === "done" && (
                               <motion.div
                                 initial={{ opacity: 0, scale: 0.5 }}
                                 animate={{ opacity: 1, scale: 1 }}
@@ -321,17 +458,7 @@ const UploadHub: React.FC = () => {
                         <Tooltip content={file.name} delay={500}>
                           <h4 className="file-name">{file.name}</h4>
                         </Tooltip>
-                        <p className="file-meta">
-                          {file.status === "uploading" ? (
-                            <span className="text-blue-500 font-bold">
-                              Uploading {Math.round(file.progress)}%
-                            </span>
-                          ) : (
-                            <>
-                              {file.size} • Uploaded {file.uploadTime}
-                            </>
-                          )}
-                        </p>
+                        <p className="file-meta">{renderFileMeta(file)}</p>
                       </div>
                     </Card>
                   </motion.div>
