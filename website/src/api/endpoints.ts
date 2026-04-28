@@ -16,6 +16,7 @@ export const API_ENDPOINTS = {
   /** @see ExamGenerationController */
   EXAM_GENERATION: {
     GENERATE_QUESTIONS: "/generate-questions",
+    JOB_STATUS: (jobId: string) => `/generate-questions/jobs/${jobId}`,
   },
   SUBJECTS: {
     BASE: "/subjects",
@@ -27,6 +28,7 @@ export const API_ENDPOINTS = {
     BY_ID: (id: string) => `/users/${id}`,
   },
   PDF_MANIPULATION: {
+    LIST: "/pdf-upload",
     UPLOAD: () => "/pdf-upload",
     STATUS: (id: string) => `/pdf-upload/${id}/status`,
   },

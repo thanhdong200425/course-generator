@@ -58,8 +58,11 @@ const UploadHub: React.FC = () => {
   const [activeStep] = useState(0);
   const [difficulty, setDifficulty] = useState(50);
   const [confidence, setConfidence] = useState(40);
+  const [numQuestions, setNumQuestions] = useState(10);
   const [questionTypes, setQuestionTypes] = useState(["multiple"]);
   const [files, setFiles] = useState<UploadedFile[]>([]);
+  const [isLoadingFiles, setIsLoadingFiles] = useState(true);
+  const [isGenerating, setIsGenerating] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const pollingIntervals = useRef<Map<string, ReturnType<typeof setInterval>>>(
     new Map(),
@@ -70,6 +73,59 @@ const UploadHub: React.FC = () => {
     return () => {
       intervals.forEach((interval) => clearInterval(interval));
     };
+  }, []);
+
+  useEffect(() => {
+    axiosInstance
+      .get(API_ENDPOINTS.PDF_MANIPULATION.LIST)
+      .then((data) => {
+        const existing = (
+          data as unknown as Array<{
+            id: string;
+            fileName: string;
+            status: "PENDING" | "INDEXED" | "FAILED";
+            progress: number;
+            currentStep: string;
+            createdAt: string;
+          }>
+        ).map((u) => {
+          const cardId = Math.random().toString(36).substr(2, 9);
+          const frontendStatus =
+            u.status === "INDEXED"
+              ? "done"
+              : u.status === "FAILED"
+                ? "error"
+                : "processing";
+
+          const file: UploadedFile = {
+            id: cardId,
+            uploadId: u.id,
+            name: u.fileName,
+            size: "—",
+            type: u.fileName.split(".").pop() || "unknown",
+            status: frontendStatus,
+            progress: u.status === "INDEXED" ? 100 : u.progress,
+            currentStep: u.currentStep,
+            uploadTime: new Date(u.createdAt).toLocaleTimeString([], {
+              hour: "2-digit",
+              minute: "2-digit",
+            }),
+          };
+
+          return { file, uploadId: u.id, isPending: u.status === "PENDING" };
+        });
+
+        setFiles(existing.map((e) => e.file));
+
+        existing
+          .filter((e) => e.isPending)
+          .forEach((e) => startPolling(e.file.id, e.uploadId));
+      })
+      .catch(() => {
+        // silently fail — user can still upload new files
+      })
+      .finally(() => setIsLoadingFiles(false));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const startPolling = (cardId: string, uploadId: string) => {
@@ -249,6 +305,44 @@ const UploadHub: React.FC = () => {
     );
   };
 
+  const getDifficultyDist = () => {
+    if (difficulty === 0)   return { easy: 7, medium: 2, hard: 1 };
+    if (difficulty === 100) return { easy: 1, medium: 2, hard: 7 };
+    return { easy: 2, medium: 6, hard: 2 };
+  };
+
+  const handleGenerate = async () => {
+    const doneFiles = files.filter((f) => f.status === "done" && f.uploadId);
+    if (doneFiles.length === 0) {
+      toast.danger("Please wait for at least one file to finish processing.");
+      return;
+    }
+    const pendingFiles = files.filter(
+      (f) => f.status === "transferring" || f.status === "processing",
+    );
+    if (pendingFiles.length > 0) {
+      toast.danger("Some files are still processing. Please wait.");
+      return;
+    }
+
+    setIsGenerating(true);
+    try {
+      const response = (await axiosInstance.post(
+        API_ENDPOINTS.EXAM_GENERATION.GENERATE_QUESTIONS,
+        {
+          uploadIds: doneFiles.map((f) => f.uploadId!),
+          numQuestions,
+          difficultyDist: getDifficultyDist(),
+        },
+      )) as unknown as { jobId: string };
+
+      navigate(`/generating?jobId=${response.jobId}`);
+    } catch {
+      toast.danger("Failed to start generation. Please try again.");
+      setIsGenerating(false);
+    }
+  };
+
   const renderFileMeta = (file: UploadedFile) => {
     if (file.status === "transferring") {
       return (
@@ -349,6 +443,11 @@ const UploadHub: React.FC = () => {
           <div className="uploaded-files-section">
             <h3 className="text-xl font-bold text-slate-800">Uploaded files</h3>
             <div className="uploaded-files-grid">
+              {isLoadingFiles && (
+                <p className="text-sm text-slate-400 col-span-full py-2">
+                  Loading previous uploads…
+                </p>
+              )}
               <AnimatePresence mode="popLayout">
                 {files.map((file) => (
                   <motion.div
@@ -559,12 +658,34 @@ const UploadHub: React.FC = () => {
                 </Slider.Track>
               </Slider>
             </div>
+            <div className="settings-group">
+              <div className="flex justify-between items-center w-full mb-1">
+                <label className="settings-label">Number of Questions</label>
+                <Chip size="sm" color="primary" className="font-bold text-[10px]">
+                  {numQuestions}
+                </Chip>
+              </div>
+              <Slider
+                step={5}
+                maxValue={50}
+                minValue={5}
+                value={numQuestions}
+                onChange={(val) => setNumQuestions(val as number)}
+                className="max-w-md"
+              >
+                <Slider.Track className="h-2 bg-slate-200 rounded-full">
+                  <Slider.Fill className="!bg-blue-600" />
+                  <Slider.Thumb className="bg-white border-2 border-blue-600 w-5 h-5 shadow-lg" />
+                </Slider.Track>
+              </Slider>
+            </div>
             <div className="flex flex-col gap-2 w-full">
               <Button
                 className="generate-button"
-                onClick={() => navigate("/generating")}
+                isDisabled={isGenerating}
+                onClick={handleGenerate}
               >
-                <span>Generate</span>
+                <span>{isGenerating ? "Starting…" : "Generate"}</span>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   width="16"
