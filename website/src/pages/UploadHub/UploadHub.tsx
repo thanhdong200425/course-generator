@@ -125,7 +125,6 @@ const UploadHub: React.FC = () => {
         // silently fail — user can still upload new files
       })
       .finally(() => setIsLoadingFiles(false));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const startPolling = (cardId: string, uploadId: string) => {
@@ -203,7 +202,12 @@ const UploadHub: React.FC = () => {
       setFiles((prev) =>
         prev.map((f) =>
           f.id === cardId
-            ? { ...f, uploadId: response.id, status: "processing", progress: 50 }
+            ? {
+                ...f,
+                uploadId: response.id,
+                status: "processing",
+                progress: 50,
+              }
             : f,
         ),
       );
@@ -306,7 +310,7 @@ const UploadHub: React.FC = () => {
   };
 
   const getDifficultyDist = () => {
-    if (difficulty === 0)   return { easy: 7, medium: 2, hard: 1 };
+    if (difficulty === 0) return { easy: 7, medium: 2, hard: 1 };
     if (difficulty === 100) return { easy: 1, medium: 2, hard: 7 };
     return { easy: 2, medium: 6, hard: 2 };
   };
@@ -359,9 +363,7 @@ const UploadHub: React.FC = () => {
       );
     }
     if (file.status === "error") {
-      return (
-        <span className="text-red-500 font-bold">Processing failed</span>
-      );
+      return <span className="text-red-500 font-bold">Processing failed</span>;
     }
     return (
       <>
@@ -661,7 +663,11 @@ const UploadHub: React.FC = () => {
             <div className="settings-group">
               <div className="flex justify-between items-center w-full mb-1">
                 <label className="settings-label">Number of Questions</label>
-                <Chip size="sm" color="primary" className="font-bold text-[10px]">
+                <Chip
+                  size="sm"
+                  color="primary"
+                  className="font-bold text-[10px]"
+                >
                   {numQuestions}
                 </Chip>
               </div>
