@@ -56,9 +56,10 @@ const UploadHub: React.FC = () => {
   const { isSettingsOpen } = useSettings();
   const navigate = useNavigate();
   const [activeStep] = useState(0);
-  const [difficulty, setDifficulty] = useState(50);
-  const [confidence, setConfidence] = useState(40);
   const [numQuestions, setNumQuestions] = useState(10);
+  const [easyCount, setEasyCount] = useState(0);
+  const [mediumCount, setMediumCount] = useState(0);
+  const [hardCount, setHardCount] = useState(0);
   const [questionTypes, setQuestionTypes] = useState(["multiple"]);
   const [files, setFiles] = useState<UploadedFile[]>([]);
   const [isLoadingFiles, setIsLoadingFiles] = useState(true);
@@ -309,11 +310,11 @@ const UploadHub: React.FC = () => {
     );
   };
 
-  const getDifficultyDist = () => {
-    if (difficulty === 0) return { easy: 7, medium: 2, hard: 1 };
-    if (difficulty === 100) return { easy: 1, medium: 2, hard: 7 };
-    return { easy: 2, medium: 6, hard: 2 };
-  };
+  useEffect(() => {
+    setEasyCount(0);
+    setMediumCount(0);
+    setHardCount(0);
+  }, [numQuestions]);
 
   const handleGenerate = async () => {
     const doneFiles = files.filter((f) => f.status === "done" && f.uploadId);
@@ -328,6 +329,10 @@ const UploadHub: React.FC = () => {
       toast.danger("Some files are still processing. Please wait.");
       return;
     }
+    if (easyCount + mediumCount + hardCount === 0) {
+      toast.danger("Please allocate questions across difficulty levels.");
+      return;
+    }
 
     setIsGenerating(true);
     try {
@@ -336,7 +341,7 @@ const UploadHub: React.FC = () => {
         {
           uploadIds: doneFiles.map((f) => f.uploadId!),
           numQuestions,
-          difficultyDist: getDifficultyDist(),
+          difficultyDist: { easy: easyCount, medium: mediumCount, hard: hardCount },
         },
       )) as unknown as { jobId: string };
 
@@ -581,37 +586,6 @@ const UploadHub: React.FC = () => {
               </Button>
             </div>
             <div className="settings-group">
-              <Slider
-                step={50}
-                maxValue={100}
-                minValue={0}
-                value={difficulty}
-                onChange={(val) => setDifficulty(val as number)}
-                className="max-w-md"
-              >
-                <Label className="settings-label">Difficulty Level</Label>
-                <Slider.Track className="h-2 bg-slate-200 rounded-full">
-                  {({ state }) => (
-                    <>
-                      <Slider.Fill className="!bg-blue-600" />
-                      {state.values.map((_, i) => (
-                        <Slider.Thumb
-                          key={i}
-                          index={i}
-                          className="bg-white border-2 border-blue-600 w-5 h-5 shadow-lg"
-                        />
-                      ))}
-                    </>
-                  )}
-                </Slider.Track>
-              </Slider>
-              <div className="difficulty-labels max-w-md">
-                <span>Easy</span>
-                <span>Medium</span>
-                <span>Hard</span>
-              </div>
-            </div>
-            <div className="settings-group">
               <label className="settings-label">Question Types</label>
               <CheckboxGroup value={questionTypes} onChange={setQuestionTypes}>
                 <Checkbox value="multiple" id="q-multiple">
@@ -637,37 +611,9 @@ const UploadHub: React.FC = () => {
               </CheckboxGroup>
             </div>
             <div className="settings-group">
-              <Slider
-                maxValue={100}
-                minValue={0}
-                value={confidence}
-                onChange={(val) => setConfidence(val as number)}
-                className="max-w-md"
-              >
-                <div className="flex justify-between items-center w-full mb-1">
-                  <Label className="settings-label">Confidence</Label>
-                  <Chip
-                    size="sm"
-                    color="primary"
-                    className="font-bold text-[10px]"
-                  >
-                    {confidence}%
-                  </Chip>
-                </div>
-                <Slider.Track className="h-2 bg-slate-200 rounded-full">
-                  <Slider.Fill className="!bg-blue-600" />
-                  <Slider.Thumb className="bg-white border-2 border-blue-600 w-5 h-5 shadow-lg" />
-                </Slider.Track>
-              </Slider>
-            </div>
-            <div className="settings-group">
               <div className="flex justify-between items-center w-full mb-1">
                 <label className="settings-label">Number of Questions</label>
-                <Chip
-                  size="sm"
-                  color="primary"
-                  className="font-bold text-[10px]"
-                >
+                <Chip size="sm" className="font-bold text-[10px]">
                   {numQuestions}
                 </Chip>
               </div>
@@ -680,10 +626,58 @@ const UploadHub: React.FC = () => {
                 className="max-w-md"
               >
                 <Slider.Track className="h-2 bg-slate-200 rounded-full">
-                  <Slider.Fill className="!bg-blue-600" />
+                  <Slider.Fill className="bg-blue-600!" />
                   <Slider.Thumb className="bg-white border-2 border-blue-600 w-5 h-5 shadow-lg" />
                 </Slider.Track>
               </Slider>
+            </div>
+            <div className="settings-group">
+              <div className="flex justify-between items-center w-full">
+                <label className="settings-label">Difficulty Distribution</label>
+                <span className={`diff-remaining-badge ${easyCount + mediumCount + hardCount === numQuestions ? "allocated" : ""}`}>
+                  {numQuestions - easyCount - mediumCount - hardCount} remaining
+                </span>
+              </div>
+              {(
+                [
+                  { label: "Easy", value: easyCount, set: setEasyCount, others: mediumCount + hardCount, cls: "diff-easy" },
+                  { label: "Medium", value: mediumCount, set: setMediumCount, others: easyCount + hardCount, cls: "diff-medium" },
+                  { label: "Hard", value: hardCount, set: setHardCount, others: easyCount + mediumCount, cls: "diff-hard" },
+                ] as const
+              ).map(({ label, value, set, others, cls }) => {
+                const max = numQuestions - others;
+                return (
+                  <div key={label} className="diff-row">
+                    <span className={`diff-label ${cls}`}>{label}</span>
+                    <div className="diff-stepper">
+                      <button
+                        className="diff-btn"
+                        disabled={value === 0}
+                        onClick={() => set(value - 1)}
+                      >−</button>
+                      <input
+                        type="number"
+                        className="diff-input"
+                        value={value}
+                        min={0}
+                        max={max}
+                        onChange={(e) => {
+                          const parsed = parseInt(e.target.value) || 0;
+                          set(Math.min(Math.max(0, parsed), max));
+                        }}
+                      />
+                      <button
+                        className="diff-btn"
+                        disabled={value >= max}
+                        onClick={() => set(value + 1)}
+                      >+</button>
+                    </div>
+                  </div>
+                );
+              })}
+              {easyCount + mediumCount + hardCount === numQuestions && (
+                <p className="diff-allocated-msg">All {numQuestions} questions allocated</p>
+              )}
             </div>
             <div className="flex flex-col gap-2 w-full">
               <Button

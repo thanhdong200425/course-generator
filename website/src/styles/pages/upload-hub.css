@@ -261,6 +261,7 @@
 }
 
 .settings-sidebar {
+  --accent: #2563eb; /* override HeroUI default violet — makes sliders, checkboxes, and focus rings blue */
   background: #f8fafc;
   border-radius: 24px;
   padding: 24px;
@@ -411,6 +412,96 @@
 
 .estimated-time-value {
   color: #1a52d9;
+}
+
+.diff-remaining-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.diff-remaining-badge.allocated {
+  color: #10b981;
+}
+
+.diff-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.diff-label {
+  font-size: 13px;
+  font-weight: 600;
+  width: 52px;
+}
+
+.diff-easy   { color: #10b981; }
+.diff-medium { color: #f59e0b; }
+.diff-hard   { color: #ef4444; }
+
+.diff-stepper {
+  display: flex;
+  align-items: center;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: white;
+}
+
+.diff-btn {
+  width: 30px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 500;
+  color: #64748b;
+  background: #f8fafc;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.diff-btn:hover:not(:disabled) {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.diff-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.diff-input {
+  width: 44px;
+  height: 32px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #18181b;
+  border: none;
+  border-left: 1px solid #e2e8f0;
+  border-right: 1px solid #e2e8f0;
+  outline: none;
+  -moz-appearance: textfield;
+}
+
+.diff-input::-webkit-outer-spin-button,
+.diff-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.diff-allocated-msg {
+  font-size: 11px;
+  font-weight: 600;
+  color: #10b981;
+  text-align: right;
+  margin: 0;
 }
 
 @media (max-width: 1024px) {
