@@ -734,7 +734,7 @@ const UploadHub: React.FC = () => {
             <div className="flex flex-col gap-2 w-full">
               <Button
                 className="generate-button"
-                isDisabled={isGenerating}
+                isDisabled={isGenerating || easyCount + mediumCount + hardCount !== numQuestions}
                 onClick={handleGenerate}
               >
                 <span>{isGenerating ? "Starting…" : "Generate"}</span>
