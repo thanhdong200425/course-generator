@@ -31,5 +31,6 @@ export const API_ENDPOINTS = {
     LIST: "/pdf-upload",
     UPLOAD: () => "/pdf-upload",
     STATUS: (id: string) => `/pdf-upload/${id}/status`,
+    DELETE: (id: string) => `/pdf-upload/${id}`,
   },
 };

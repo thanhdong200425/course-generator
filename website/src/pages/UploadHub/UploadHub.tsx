@@ -226,13 +226,26 @@ const UploadHub: React.FC = () => {
     }
   };
 
-  const handleDeleteFile = (id: string) => {
+  const handleDeleteFile = async (id: string) => {
+    const file = files.find((f) => f.id === id);
+
     const interval = pollingIntervals.current.get(id);
     if (interval) {
       clearInterval(interval);
       pollingIntervals.current.delete(id);
     }
     setFiles((prev) => prev.filter((f) => f.id !== id));
+
+    if (file?.uploadId) {
+      try {
+        await axiosInstance.delete(
+          API_ENDPOINTS.PDF_MANIPULATION.DELETE(file.uploadId),
+        );
+        toast.success("File deleted successfully.");
+      } catch {
+        toast.danger("Failed to delete file from server.");
+      }
+    }
   };
 
   const handleFiles = (newFiles: FileList | null) => {
@@ -341,7 +354,11 @@ const UploadHub: React.FC = () => {
         {
           uploadIds: doneFiles.map((f) => f.uploadId!),
           numQuestions,
-          difficultyDist: { easy: easyCount, medium: mediumCount, hard: hardCount },
+          difficultyDist: {
+            easy: easyCount,
+            medium: mediumCount,
+            hard: hardCount,
+          },
         },
       )) as unknown as { jobId: string };
 
@@ -509,7 +526,14 @@ const UploadHub: React.FC = () => {
                             )}
                           </AnimatePresence>
                           <Dropdown>
-                            <Dropdown.Trigger className="min-w-0 w-8 h-8 text-slate-400 opacity-60 hover:opacity-100 flex items-center justify-center rounded-lg hover:bg-slate-100 transition-all cursor-pointer">
+                            <Dropdown.Trigger
+                              className={`min-w-0 w-8 h-8 text-slate-400 flex items-center justify-center rounded-lg transition-all ${
+                                file.status === "transferring" ||
+                                file.status === "processing"
+                                  ? "opacity-25 cursor-not-allowed pointer-events-none"
+                                  : "opacity-60 hover:opacity-100 hover:bg-slate-100 cursor-pointer"
+                              }`}
+                            >
                               <svg
                                 xmlns="http://www.w3.org/2000/svg"
                                 width="20"
@@ -633,16 +657,38 @@ const UploadHub: React.FC = () => {
             </div>
             <div className="settings-group">
               <div className="flex justify-between items-center w-full">
-                <label className="settings-label">Difficulty Distribution</label>
-                <span className={`diff-remaining-badge ${easyCount + mediumCount + hardCount === numQuestions ? "allocated" : ""}`}>
+                <label className="settings-label">
+                  Difficulty Distribution
+                </label>
+                <span
+                  className={`diff-remaining-badge ${easyCount + mediumCount + hardCount === numQuestions ? "allocated" : ""}`}
+                >
                   {numQuestions - easyCount - mediumCount - hardCount} remaining
                 </span>
               </div>
               {(
                 [
-                  { label: "Easy", value: easyCount, set: setEasyCount, others: mediumCount + hardCount, cls: "diff-easy" },
-                  { label: "Medium", value: mediumCount, set: setMediumCount, others: easyCount + hardCount, cls: "diff-medium" },
-                  { label: "Hard", value: hardCount, set: setHardCount, others: easyCount + mediumCount, cls: "diff-hard" },
+                  {
+                    label: "Easy",
+                    value: easyCount,
+                    set: setEasyCount,
+                    others: mediumCount + hardCount,
+                    cls: "diff-easy",
+                  },
+                  {
+                    label: "Medium",
+                    value: mediumCount,
+                    set: setMediumCount,
+                    others: easyCount + hardCount,
+                    cls: "diff-medium",
+                  },
+                  {
+                    label: "Hard",
+                    value: hardCount,
+                    set: setHardCount,
+                    others: easyCount + mediumCount,
+                    cls: "diff-hard",
+                  },
                 ] as const
               ).map(({ label, value, set, others, cls }) => {
                 const max = numQuestions - others;
@@ -654,7 +700,9 @@ const UploadHub: React.FC = () => {
                         className="diff-btn"
                         disabled={value === 0}
                         onClick={() => set(value - 1)}
-                      >−</button>
+                      >
+                        −
+                      </button>
                       <input
                         type="number"
                         className="diff-input"
@@ -670,13 +718,17 @@ const UploadHub: React.FC = () => {
                         className="diff-btn"
                         disabled={value >= max}
                         onClick={() => set(value + 1)}
-                      >+</button>
+                      >
+                        +
+                      </button>
                     </div>
                   </div>
                 );
               })}
               {easyCount + mediumCount + hardCount === numQuestions && (
-                <p className="diff-allocated-msg">All {numQuestions} questions allocated</p>
+                <p className="diff-allocated-msg">
+                  All {numQuestions} questions allocated
+                </p>
               )}
             </div>
             <div className="flex flex-col gap-2 w-full">
