@@ -8,9 +8,12 @@ import {
   getChaptersBySubject,
   type SaveCompleteExamPayload,
 } from "../../services/exam.service";
-import type { QuestionFormField, ReviewLocationState } from "./Review";
-import InputField from "../../styles/components/common/InputField";
-import SelectField from "../../styles/components/common/SelectField";
+import type {
+  QuestionFormField,
+  ReviewLocationState,
+} from "../../pages/Review/Review";
+import InputField from "../common/InputField";
+import SelectField from "../common/SelectField";
 import { cn } from "@/utils/cn";
 
 const OPTION_LABELS = ["A", "B", "C", "D"] as const;
