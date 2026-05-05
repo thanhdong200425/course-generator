@@ -1,18 +1,19 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { useForm } from 'react-hook-form';
-import { toast, Modal, Button, Input, Select } from '@heroui/react';
+import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { useForm, useWatch } from "react-hook-form";
+import { toast, Modal, Button, Input } from "@heroui/react";
 import {
   useSaveExamMutation,
   getSubjects,
   getChaptersBySubject,
   type SaveCompleteExamPayload,
-} from '../../services/exam.service';
-import type { QuestionFormField, ReviewLocationState } from './Review';
-import InputField from '../../styles/components/common/InputField';
-import { cn } from '@/utils/cn';
+} from "../../services/exam.service";
+import type { QuestionFormField, ReviewLocationState } from "./Review";
+import InputField from "../../styles/components/common/InputField";
+import SelectField from "../../styles/components/common/SelectField";
+import { cn } from "@/utils/cn";
 
-const OPTION_LABELS = ['A', 'B', 'C', 'D'] as const;
+const OPTION_LABELS = ["A", "B", "C", "D"] as const;
 
 interface Subject {
   id: string;
@@ -25,7 +26,7 @@ interface Chapter {
 }
 
 interface Props {
-isOpen: boolean;
+  isOpen: boolean;
   onClose: () => void;
   questions: QuestionFormField[];
   locationState: ReviewLocationState;
@@ -37,7 +38,12 @@ interface ModalFormValues {
   chapterId: string;
 }
 
-const SaveExamModal: React.FC<Props> = ({ isOpen, onClose, questions, locationState }) => {
+const SaveExamModal: React.FC<Props> = ({
+  isOpen,
+  onClose,
+  questions,
+  locationState,
+}) => {
   const navigate = useNavigate();
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [chapters, setChapters] = useState<Chapter[]>([]);
@@ -45,55 +51,58 @@ const SaveExamModal: React.FC<Props> = ({ isOpen, onClose, questions, locationSt
   const [loadingChapters, setLoadingChapters] = useState(false);
   const [apiError, setApiError] = useState<string | null>(null);
 
-  const needSubjectChapter = !locationState.subjectId || !locationState.chapterId;
+  const needSubjectChapter =
+    !locationState.subjectId || !locationState.chapterId;
 
   const {
     register,
     handleSubmit,
-    watch,
+    control,
     formState: { errors },
     reset,
   } = useForm<ModalFormValues>({
     defaultValues: {
-      title: '',
-      subjectId: locationState.subjectId ?? '',
-      chapterId: locationState.chapterId ?? '',
+      title: "",
+      subjectId: locationState.subjectId ?? "",
+      chapterId: locationState.chapterId ?? "",
     },
   });
 
-  const selectedSubjectId = watch('subjectId');
+  const selectedSubjectId = useWatch({ control, name: "subjectId" });
 
   useEffect(() => {
     if (!isOpen) {
       reset();
-      setApiError(null);
+      queueMicrotask(() => setApiError(null));
       return;
     }
     if (!needSubjectChapter) return;
-    setLoadingSubjects(true);
+    queueMicrotask(() => setLoadingSubjects(true));
     getSubjects()
       .then(setSubjects)
-      .catch(() => setApiError('Failed to load subjects.'))
+      .catch(() => setApiError("Failed to load subjects."))
       .finally(() => setLoadingSubjects(false));
-  }, [isOpen]);
+  }, [isOpen, needSubjectChapter, reset]);
 
   useEffect(() => {
     if (!selectedSubjectId || !needSubjectChapter) return;
-    setLoadingChapters(true);
-    setChapters([]);
+    queueMicrotask(() => {
+      setLoadingChapters(true);
+      setChapters([]);
+    });
     getChaptersBySubject(selectedSubjectId)
       .then(setChapters)
-      .catch(() => setApiError('Failed to load chapters.'))
+      .catch(() => setApiError("Failed to load chapters."))
       .finally(() => setLoadingChapters(false));
-  }, [selectedSubjectId]);
+  }, [selectedSubjectId, needSubjectChapter]);
 
   const saveExam = useSaveExamMutation({
     onSuccess: () => {
-      toast.success('Exam saved successfully!');
-      navigate('/dashboard');
+      toast.success("Exam saved successfully!");
+      navigate("/dashboard");
     },
     onError: (err) => {
-      setApiError(err.message ?? 'Failed to save exam. Please try again.');
+      setApiError(err.message ?? "Failed to save exam. Please try again.");
     },
   });
 
@@ -104,22 +113,25 @@ const SaveExamModal: React.FC<Props> = ({ isOpen, onClose, questions, locationSt
       chapterId: values.chapterId,
       title: values.title,
       totalQuestions: questions.length,
-      difficultyEasy: questions.filter((q) => q.difficulty === 'Easy').length,
-      difficultyMedium: questions.filter((q) => q.difficulty === 'Medium').length,
-      difficultyHard: questions.filter((q) => q.difficulty === 'Hard').length,
+      difficultyEasy: questions.filter((q) => q.difficulty === "Easy").length,
+      difficultyMedium: questions.filter((q) => q.difficulty === "Medium")
+        .length,
+      difficultyHard: questions.filter((q) => q.difficulty === "Hard").length,
       questions: questions.map((q) => ({
         question: q.text,
-        optionA: q.options[0]?.text ?? '',
-        optionB: q.options[1]?.text ?? '',
-        optionC: q.options[2]?.text ?? '',
-        optionD: q.options[3]?.text ?? '',
-        correctAnswer: OPTION_LABELS[q.correctIndex] ?? 'A',
+        optionA: q.options[0]?.text ?? "",
+        optionB: q.options[1]?.text ?? "",
+        optionC: q.options[2]?.text ?? "",
+        optionD: q.options[3]?.text ?? "",
+        correctAnswer: OPTION_LABELS[q.correctIndex] ?? "A",
         difficulty: q.difficulty.toUpperCase(),
         explanation: q.explanation,
       })),
     };
     saveExam.mutate(payload);
   };
+
+  console.log({ subjects });
 
   return (
     <Modal
@@ -130,9 +142,11 @@ const SaveExamModal: React.FC<Props> = ({ isOpen, onClose, questions, locationSt
     >
       <Modal.Backdrop variant="blur" isDismissable={!saveExam.isPending}>
         <Modal.Container size="lg">
-          <Modal.Dialog aria-labelledby="save-exam-heading" className='gap-2'>
+          <Modal.Dialog aria-labelledby="save-exam-heading" className="gap-2">
             <Modal.Header>
-              <Modal.Heading id="save-exam-heading" className='text-xl'>Save Exam</Modal.Heading>
+              <Modal.Heading id="save-exam-heading" className="text-xl">
+                Save Exam
+              </Modal.Heading>
               <Modal.CloseTrigger />
             </Modal.Header>
 
@@ -141,13 +155,16 @@ const SaveExamModal: React.FC<Props> = ({ isOpen, onClose, questions, locationSt
                 <InputField
                   label="Exam title"
                   required
-                  containerClassName="modal-field"
-                  labelClassName="modal-label"
+                  containerClassName="flex flex-col gap-1.5"
+                  labelClassName="font-['Inter',system-ui,sans-serif] text-[13px] font-medium text-slate-700"
                   errorMessage={errors.title?.message}
                   inputComponent={
                     <Input
-                      {...register('title', { required: 'Title is required' })}
-                      className={cn('modal-input', errors.title && 'error')}
+                      {...register("title", { required: "Title is required" })}
+                      className={cn(
+                        "w-full box-border font-['Inter',system-ui,sans-serif] text-[14px] px-3.5 py-2.5 rounded-[10px] border border-slate-200 bg-white text-slate-800 outline-none transition-colors focus-visible:border-[#0162DD] data-[focus-visible=true]:border-[#0162DD] shadow-none",
+                        errors.title && "border-red-500",
+                      )}
                       placeholder="e.g. Chapter 3 Mid-term Quiz"
                       autoFocus
                     />
@@ -157,57 +174,63 @@ const SaveExamModal: React.FC<Props> = ({ isOpen, onClose, questions, locationSt
                 {/* Subject & Chapter — only when not provided via navigation state */}
                 {needSubjectChapter && (
                   <>
-                    <InputField
+                    <SelectField<ModalFormValues>
                       label="Subject"
                       required
-                      containerClassName="modal-field"
-                      labelClassName="modal-label"
+                      containerClassName="flex flex-col gap-1.5"
+                      labelClassName="font-['Inter',system-ui,sans-serif] text-[13px] font-medium text-slate-700"
                       errorMessage={errors.subjectId?.message}
-                      inputComponent={
-                        <Select
-                          {...register('subjectId', { required: 'Subject is required' })}
-                          className={cn('modal-input', errors.subjectId && 'error')}
-                          isDisabled={loadingSubjects}
-                        >
-                          <option value="">
-                            {loadingSubjects ? 'Loading…' : 'Select subject'}
-                          </option>
-                          {subjects.map((s) => (
-                            <option key={s.id} value={s.id}>{s.name}</option>
-                          ))}
-                        </Select>
+                      control={control}
+                      name="subjectId"
+                      rules={{ required: "Subject is required" }}
+                      className={cn(
+                        "w-full box-border font-['Inter',system-ui,sans-serif] text-[14px] px-3.5 py-2.5 rounded-[10px] border border-slate-200 bg-white text-slate-800 outline-none transition-colors shadow-none",
+                        errors.subjectId && "border-red-500",
+                      )}
+                      isDisabled={loadingSubjects}
+                      placeholder={
+                        loadingSubjects ? "Loading…" : "Select subject"
                       }
+                      items={subjects.map((s) => ({
+                        key: s.id,
+                        label: s.name,
+                      }))}
                     />
 
-                    <InputField
+                    <SelectField<ModalFormValues>
                       label="Chapter"
                       required
-                      containerClassName="modal-field"
-                      labelClassName="modal-label"
+                      containerClassName="flex flex-col gap-1.5"
+                      labelClassName="font-['Inter',system-ui,sans-serif] text-[13px] font-medium text-slate-700"
                       errorMessage={errors.chapterId?.message}
-                      inputComponent={
-                        <select
-                          {...register('chapterId', { required: 'Chapter is required' })}
-                          className={cn('modal-input', errors.chapterId && 'error')}
-                          disabled={!selectedSubjectId || loadingChapters}
-                        >
-                          <option value="">
-                            {!selectedSubjectId
-                              ? 'Select subject first'
-                              : loadingChapters
-                                ? 'Loading…'
-                                : 'Select chapter'}
-                          </option>
-                          {chapters.map((c) => (
-                            <option key={c.id} value={c.id}>{c.name}</option>
-                          ))}
-                        </select>
+                      control={control}
+                      name="chapterId"
+                      rules={{ required: "Chapter is required" }}
+                      className={cn(
+                        "w-full box-border font-['Inter',system-ui,sans-serif] text-[14px] px-3.5 py-2.5 rounded-[10px] border border-slate-200 bg-white text-slate-800 outline-none transition-colors shadow-none",
+                        errors.chapterId && "border-red-500",
+                      )}
+                      isDisabled={!selectedSubjectId || loadingChapters}
+                      placeholder={
+                        !selectedSubjectId
+                          ? "Select subject first"
+                          : loadingChapters
+                            ? "Loading…"
+                            : "Select chapter"
                       }
+                      items={chapters.map((c) => ({
+                        key: c.id,
+                        label: c.name,
+                      }))}
                     />
                   </>
                 )}
 
-                {apiError && <p className="modal-error">{apiError}</p>}
+                {apiError && (
+                  <p className="m-0 font-['Inter',system-ui,sans-serif] text-[13px] text-red-500 bg-red-50 px-3.5 py-2.5 rounded-lg border border-red-300">
+                    {apiError}
+                  </p>
+                )}
               </Modal.Body>
 
               <Modal.Footer>
@@ -224,7 +247,7 @@ const SaveExamModal: React.FC<Props> = ({ isOpen, onClose, questions, locationSt
                   variant="primary"
                   isDisabled={saveExam.isPending}
                 >
-                  {saveExam.isPending ? 'Saving…' : 'Save Exam'}
+                  {saveExam.isPending ? "Saving…" : "Save Exam"}
                 </Button>
               </Modal.Footer>
             </form>

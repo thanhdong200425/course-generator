@@ -31,7 +31,11 @@ export default function InputField({
           type="text"
         />
       )}
-      {errorMessage && <p className="modal-field-error">{errorMessage}</p>}
+      {errorMessage && (
+        <p className="text-[12px] text-red-500 font-['Inter',system-ui,sans-serif] m-0">
+          {errorMessage}
+        </p>
+      )}
     </div>
   );
 }
