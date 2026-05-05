@@ -46,30 +46,38 @@ export function useGenerateQuestionsMutation(
   });
 }
 
+export interface SaveCompleteExamPayload {
+  subjectId: string;
+  chapterId: string;
+  title: string;
+  totalQuestions: number;
+  difficultyEasy: number;
+  difficultyMedium: number;
+  difficultyHard: number;
+  questions: {
+    question: string;
+    optionA: string;
+    optionB: string;
+    optionC: string;
+    optionD: string;
+    correctAnswer: string;
+    difficulty: string;
+    explanation?: string;
+  }[];
+}
+
 export async function postSaveExam(
-  body: any,
-): Promise<any> {
-  const data = await axiosInstance.post(
-    API_ENDPOINTS.EXAMS.GENERATE,
-    body,
-  );
-  return data;
+  body: SaveCompleteExamPayload,
+): Promise<unknown> {
+  return axiosInstance.post(API_ENDPOINTS.EXAMS.GENERATE, body);
 }
 
 export function useSaveExamMutation(
   options?: Omit<
-    UseMutationOptions<
-      any,
-      Error,
-      any
-    >,
+    UseMutationOptions<unknown, Error, SaveCompleteExamPayload>,
     'mutationFn'
   >,
-): UseMutationResult<
-  any,
-  Error,
-  any
-> {
+): UseMutationResult<unknown, Error, SaveCompleteExamPayload> {
   return useMutation({
     mutationFn: postSaveExam,
     ...options,

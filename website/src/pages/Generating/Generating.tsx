@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams, useLocation } from 'react-router-dom';
 import { Check } from '@gravity-ui/icons';
 import { Card } from "@heroui/react";
 import { DashboardLayout } from '../../layouts/DashboardLayout';
@@ -25,6 +25,7 @@ const steps = [
 
 const Generating: React.FC = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const [searchParams] = useSearchParams();
   const jobId = searchParams.get('jobId');
 
@@ -51,7 +52,7 @@ const Generating: React.FC = () => {
           clearInterval(intervalRef.current!);
           setProgress(100);
           setStatusLabel('Done');
-          setTimeout(() => navigate('/review', { state: { questions: data.result } }), 500);
+          setTimeout(() => navigate('/review', { state: { questions: data.result, ...(location.state as object ?? {}) } }), 500);
         } else if (data.status === 'FAILED') {
           clearInterval(intervalRef.current!);
           setError(data.error ?? 'Generation failed.');

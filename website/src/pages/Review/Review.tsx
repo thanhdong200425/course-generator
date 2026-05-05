@@ -1,77 +1,392 @@
-import React, { useState, useEffect, useMemo } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
-import { Button, Card, Chip, Dropdown } from "@heroui/react";
-import { Check, ChevronDown, Ellipsis } from "@gravity-ui/icons";
-import { motion } from "framer-motion";
-import { DashboardLayout } from "../../layouts/DashboardLayout";
-import type { GeneratedQuestionResponse } from "../../types/dtos/generate-questions.dto";
-import "../../styles/pages/review.css";
+import React, { useState, useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import {
+  useForm,
+  useFieldArray,
+  type Control,
+  type UseFormRegister,
+  type UseFormSetValue,
+  type UseFormWatch,
+} from 'react-hook-form';
+import {
+  DndContext,
+  closestCenter,
+  PointerSensor,
+  useSensor,
+  useSensors,
+  type DragEndEvent,
+} from '@dnd-kit/core';
+import {
+  SortableContext,
+  verticalListSortingStrategy,
+  useSortable,
+} from '@dnd-kit/sortable';
+import { CSS } from '@dnd-kit/utilities';
+import { Button, Card, Chip, Dropdown } from '@heroui/react';
+import { Check, ChevronDown } from '@gravity-ui/icons';
+import { motion } from 'framer-motion';
+import { DashboardLayout } from '../../layouts/DashboardLayout';
+import type { GeneratedQuestionResponse } from '../../types/dtos/generate-questions.dto';
+import SaveExamModal from './SaveExamModal';
+import '../../styles/pages/review.css';
 
-interface Option {
-  id: string;
+// ── Shared types ──────────────────────────────────────────────────────────────
+
+export interface OptionField {
   text: string;
-  isCorrect: boolean;
 }
 
-interface Question {
-  id: string;
-  index: string;
+export interface QuestionFormField {
   text: string;
-  difficulty: "Easy" | "Medium" | "Hard";
-  options: Option[];
+  difficulty: 'Easy' | 'Medium' | 'Hard';
   explanation: string;
+  correctIndex: number;
+  options: OptionField[];
 }
 
-const OPTION_IDS = ["A", "B", "C", "D"] as const;
-
-function transformQuestions(raw: GeneratedQuestionResponse[]): Question[] {
-  return raw.map((q, i) => ({
-    id: `q${i + 1}`,
-    index: String(i + 1).padStart(2, "0"),
-    text: q.question,
-    difficulty: (q.difficulty.charAt(0).toUpperCase() +
-      q.difficulty.slice(1)) as "Easy" | "Medium" | "Hard",
-    options: q.options.map((text, j) => ({
-      id: OPTION_IDS[j],
-      text,
-      isCorrect: q.correctOptions.includes(text),
-    })),
-    explanation: q.answer,
-  }));
+export interface ReviewLocationState {
+  questions?: GeneratedQuestionResponse[];
+  difficultyEasy?: number;
+  difficultyMedium?: number;
+  difficultyHard?: number;
+  subjectId?: string;
+  chapterId?: string;
 }
+
+interface ReviewFormValues {
+  questions: QuestionFormField[];
+}
+
+// ── Constants ─────────────────────────────────────────────────────────────────
+
+const OPTION_LABELS = ['A', 'B', 'C', 'D'] as const;
 
 const steps = [
-  { id: "01", label: "Config" },
-  { id: "02", label: "Generating" },
-  { id: "03", label: "Review" },
+  { id: '01', label: 'Config' },
+  { id: '02', label: 'Generating' },
+  { id: '03', label: 'Review' },
 ];
+
+// ── Helpers ───────────────────────────────────────────────────────────────────
+
+function transformQuestions(raw: GeneratedQuestionResponse[]): QuestionFormField[] {
+  return raw.map((q) => {
+    const correctIndex = q.options.findIndex((t) => q.correctOptions.includes(t));
+    return {
+      text: q.question,
+      difficulty: (q.difficulty.charAt(0).toUpperCase() +
+        q.difficulty.slice(1)) as QuestionFormField['difficulty'],
+      explanation: q.answer,
+      correctIndex: correctIndex >= 0 ? correctIndex : 0,
+      options: q.options.map((text) => ({ text })),
+    };
+  });
+}
+
+// ── GripIcon ──────────────────────────────────────────────────────────────────
+
+const GripIcon: React.FC<{ size?: number }> = ({ size = 14 }) => (
+  <svg width={size} height={size} viewBox="0 0 14 14" fill="none">
+    <circle cx="4.5" cy="3.5" r="1" fill="currentColor" />
+    <circle cx="9.5" cy="3.5" r="1" fill="currentColor" />
+    <circle cx="4.5" cy="7" r="1" fill="currentColor" />
+    <circle cx="9.5" cy="7" r="1" fill="currentColor" />
+    <circle cx="4.5" cy="10.5" r="1" fill="currentColor" />
+    <circle cx="9.5" cy="10.5" r="1" fill="currentColor" />
+  </svg>
+);
+
+// ── SortableOptionRow ─────────────────────────────────────────────────────────
+
+interface SortableOptionRowProps {
+  id: string;
+  optionIndex: number;
+  questionIndex: number;
+  isCorrect: boolean;
+  register: UseFormRegister<ReviewFormValues>;
+  onMarkCorrect: () => void;
+}
+
+const SortableOptionRow: React.FC<SortableOptionRowProps> = ({
+  id,
+  optionIndex,
+  questionIndex,
+  isCorrect,
+  register,
+  onMarkCorrect,
+}) => {
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } =
+    useSortable({ id });
+
+  return (
+    <div
+      ref={setNodeRef}
+      style={{
+        transform: CSS.Transform.toString(transform),
+        transition,
+        opacity: isDragging ? 0.5 : 1,
+      }}
+      className={`option-item ${isCorrect ? 'correct' : 'incorrect'}`}
+    >
+      <div className="flex items-center gap-3 flex-1 min-w-0">
+        <button
+          type="button"
+          className="drag-handle flex-shrink-0"
+          {...attributes}
+          {...listeners}
+        >
+          <GripIcon size={12} />
+        </button>
+        <div className={`option-badge ${isCorrect ? 'correct' : 'incorrect'}`}>
+          {OPTION_LABELS[optionIndex]}
+        </div>
+        <input
+          {...register(`questions.${questionIndex}.options.${optionIndex}.text`)}
+          className={`option-input ${isCorrect ? 'correct' : ''}`}
+          placeholder={`Option ${OPTION_LABELS[optionIndex]}`}
+        />
+      </div>
+      <button
+        type="button"
+        onClick={onMarkCorrect}
+        className={`correct-toggle ${isCorrect ? 'active' : ''}`}
+        title={isCorrect ? 'Correct answer' : 'Mark as correct'}
+      >
+        {isCorrect ? (
+          <span className="correct-label">Correct</span>
+        ) : (
+          <span className="mark-correct-label">Mark correct</span>
+        )}
+      </button>
+    </div>
+  );
+};
+
+// ── SortableQuestionCard ──────────────────────────────────────────────────────
+
+interface SortableQuestionCardProps {
+  id: string;
+  index: number;
+  control: Control<ReviewFormValues>;
+  register: UseFormRegister<ReviewFormValues>;
+  setValue: UseFormSetValue<ReviewFormValues>;
+  watch: UseFormWatch<ReviewFormValues>;
+}
+
+const SortableQuestionCard: React.FC<SortableQuestionCardProps> = ({
+  id,
+  index,
+  control,
+  register,
+  setValue,
+  watch,
+}) => {
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } =
+    useSortable({ id });
+
+  const { fields: optionFields, move: moveOption } = useFieldArray({
+    control,
+    name: `questions.${index}.options` as const,
+  });
+
+  const correctIndex = watch(`questions.${index}.correctIndex`);
+  const difficulty = watch(`questions.${index}.difficulty`);
+
+  const optionSensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
+  );
+
+  const handleOptionDragEnd = (event: DragEndEvent) => {
+    const { active, over } = event;
+    if (!over || active.id === over.id) return;
+
+    const fromIndex = optionFields.findIndex((f) => f.id === active.id);
+    const toIndex = optionFields.findIndex((f) => f.id === over.id);
+    if (fromIndex === -1 || toIndex === -1) return;
+
+    // Keep correctIndex tracking the same option after reorder
+    let newCorrectIndex = correctIndex;
+    if (correctIndex === fromIndex) {
+      newCorrectIndex = toIndex;
+    } else if (fromIndex < toIndex) {
+      if (correctIndex > fromIndex && correctIndex <= toIndex) newCorrectIndex = correctIndex - 1;
+    } else {
+      if (correctIndex >= toIndex && correctIndex < fromIndex) newCorrectIndex = correctIndex + 1;
+    }
+
+    moveOption(fromIndex, toIndex);
+    if (newCorrectIndex !== correctIndex) {
+      setValue(`questions.${index}.correctIndex`, newCorrectIndex);
+    }
+  };
+
+  const paddedIndex = String(index + 1).padStart(2, '0');
+
+  return (
+    <motion.div
+      ref={setNodeRef}
+      style={{
+        transform: CSS.Transform.toString(transform),
+        transition,
+        opacity: isDragging ? 0.4 : 1,
+        zIndex: isDragging ? 10 : undefined,
+        position: 'relative',
+        borderColor: isDragging ? '#0162DD' : undefined,
+      }}
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+    >
+      <Card className="question-card">
+        {/* Card header */}
+        <div className="question-card-header">
+          <div className="flex gap-3 flex-1">
+            <button
+              type="button"
+              className="drag-handle question-drag-handle flex-shrink-0 self-start mt-1"
+              {...attributes}
+              {...listeners}
+            >
+              <GripIcon size={16} />
+            </button>
+            <div className="question-index-badge flex-shrink-0">{paddedIndex}</div>
+            <div className="question-content-area">
+              <textarea
+                {...register(`questions.${index}.text`)}
+                className="question-textarea"
+                placeholder="Enter question text…"
+                rows={2}
+                onInput={(e) => {
+                  const el = e.currentTarget;
+                  el.style.height = 'auto';
+                  el.style.height = `${el.scrollHeight}px`;
+                }}
+              />
+              <div className="question-tags">
+                <select
+                  {...register(`questions.${index}.difficulty`)}
+                  className={`difficulty-select ${(difficulty ?? 'Easy').toLowerCase()}`}
+                >
+                  <option value="Easy">Easy</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Hard">Hard</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Options with DnD */}
+        <div className="question-options-container option-indent">
+          <DndContext
+            sensors={optionSensors}
+            collisionDetection={closestCenter}
+            onDragEnd={handleOptionDragEnd}
+          >
+            <SortableContext
+              items={optionFields.map((f) => f.id)}
+              strategy={verticalListSortingStrategy}
+            >
+              {optionFields.map((optField, optIdx) => (
+                <SortableOptionRow
+                  key={optField.id}
+                  id={optField.id}
+                  optionIndex={optIdx}
+                  questionIndex={index}
+                  isCorrect={correctIndex === optIdx}
+                  register={register}
+                  onMarkCorrect={() => setValue(`questions.${index}.correctIndex`, optIdx)}
+                />
+              ))}
+            </SortableContext>
+          </DndContext>
+        </div>
+
+        {/* Explanation */}
+        <div className="question-explanation-container option-indent">
+          <div className="explanation-box">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="15"
+              height="15"
+              viewBox="0 0 15 15"
+              fill="none"
+              className="flex-shrink-0 mt-0.5"
+            >
+              <path
+                d="M9.375 8.75C9.5 8.125 9.8125 7.6875 10.3125 7.1875C10.9375 6.625 11.25 5.8125 11.25 5C11.25 4.00544 10.8549 3.05161 10.1517 2.34835C9.44839 1.64509 8.49456 1.25 7.5 1.25C6.50544 1.25 5.55161 1.64509 4.84835 2.34835C4.14509 3.05161 3.75 4.00544 3.75 5C3.75 5.625 3.875 6.375 4.6875 7.1875C5.125 7.625 5.5 8.125 5.625 8.75"
+                stroke="#0162DD"
+                strokeWidth="1.25"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M5.625 11.25H9.375"
+                stroke="#0162DD"
+                strokeWidth="1.25"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M6.25 13.75H8.75"
+                stroke="#0162DD"
+                strokeWidth="1.25"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <textarea
+              {...register(`questions.${index}.explanation`)}
+              className="explanation-textarea"
+              placeholder="Add explanation…"
+              rows={2}
+              onInput={(e) => {
+                const el = e.currentTarget;
+                el.style.height = 'auto';
+                el.style.height = `${el.scrollHeight}px`;
+              }}
+            />
+          </div>
+        </div>
+      </Card>
+    </motion.div>
+  );
+};
+
+// ── Review (main page) ────────────────────────────────────────────────────────
 
 const Review: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const [expandedQuestions, setExpandedQuestions] = useState<string[]>([]);
+  const [modalOpen, setModalOpen] = useState(false);
 
-  const rawQuestions =
-    (location.state as { questions: GeneratedQuestionResponse[] } | null)
-      ?.questions ?? null;
+  const locationState = (location.state ?? {}) as ReviewLocationState;
+  const rawQuestions = locationState.questions ?? null;
 
   useEffect(() => {
-    if (!rawQuestions) navigate("/dashboard", { replace: true });
+    if (!rawQuestions) navigate('/dashboard', { replace: true });
   }, []);
 
-  const questions = useMemo(
-    () => (rawQuestions ? transformQuestions(rawQuestions) : []),
-    [rawQuestions],
+  const { control, register, watch, setValue } = useForm<ReviewFormValues>({
+    defaultValues: { questions: rawQuestions ? transformQuestions(rawQuestions) : [] },
+  });
+
+  const { fields, move } = useFieldArray({ control, name: 'questions', keyName: 'rhfId' });
+
+  const watchedQuestions = watch('questions');
+  const easyCnt = watchedQuestions.filter((q) => q.difficulty === 'Easy').length;
+  const mediumCnt = watchedQuestions.filter((q) => q.difficulty === 'Medium').length;
+  const hardCnt = watchedQuestions.filter((q) => q.difficulty === 'Hard').length;
+
+  const questionSensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 8 } }),
   );
 
-  const easyCnt = questions.filter((q) => q.difficulty === "Easy").length;
-  const mediumCnt = questions.filter((q) => q.difficulty === "Medium").length;
-  const hardCnt = questions.filter((q) => q.difficulty === "Hard").length;
-
-  const toggleExplanation = (id: string) => {
-    setExpandedQuestions((prev) =>
-      prev.includes(id) ? prev.filter((qId) => qId !== id) : [...prev, id],
-    );
+  const handleQuestionDragEnd = (event: DragEndEvent) => {
+    const { active, over } = event;
+    if (!over || active.id === over.id) return;
+    const fromIndex = fields.findIndex((f) => f.rhfId === active.id);
+    const toIndex = fields.findIndex((f) => f.rhfId === over.id);
+    if (fromIndex !== -1 && toIndex !== -1) move(fromIndex, toIndex);
   };
 
   return (
@@ -85,7 +400,7 @@ const Review: React.FC = () => {
             return (
               <div
                 key={step.id}
-                className={`step-item ${isActive || isCompleted ? "step-active" : "step-inactive"}`}
+                className={`step-item ${isActive || isCompleted ? 'step-active' : 'step-inactive'}`}
               >
                 <div className="step-number">
                   {isCompleted ? <Check width={16} height={16} /> : step.id}
@@ -96,11 +411,11 @@ const Review: React.FC = () => {
           })}
         </div>
 
-        {/* Header Section */}
+        {/* Header */}
         <div className="review-header">
           <div className="review-title-group">
             <h1 className="review-title">Review your exam</h1>
-            <Chip className="review-count-chip">{questions.length}</Chip>
+            <Chip className="review-count-chip">{fields.length}</Chip>
           </div>
           <div className="review-actions">
             <Dropdown>
@@ -115,7 +430,6 @@ const Review: React.FC = () => {
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="lucide lucide-download"
                 >
                   <path d="M12 15V3" />
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -138,7 +452,7 @@ const Review: React.FC = () => {
                 </Dropdown.Menu>
               </Dropdown.Popover>
             </Dropdown>
-            <Button className="review-save-btn">
+            <Button className="review-save-btn" onClick={() => setModalOpen(true)}>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="18"
@@ -158,6 +472,7 @@ const Review: React.FC = () => {
           </div>
         </div>
 
+        {/* Stats — live-updated via watch */}
         <div className="review-stats">
           <Chip variant="secondary" className="review-stats-chip">
             <div className="flex items-center gap-1.5">
@@ -179,207 +494,41 @@ const Review: React.FC = () => {
           </Chip>
         </div>
 
+        {/* Question list */}
         <div className="review-question-list">
-          <div className="space-y-6">
-            {questions.map((q) => (
-              <motion.div
-                key={q.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
+          <div className="w-full space-y-6">
+            <DndContext
+              sensors={questionSensors}
+              collisionDetection={closestCenter}
+              onDragEnd={handleQuestionDragEnd}
+            >
+              <SortableContext
+                items={fields.map((f) => f.rhfId)}
+                strategy={verticalListSortingStrategy}
               >
-                <Card className="question-card">
-                  <div className="question-card-header">
-                    <div className="flex gap-[12px] flex-1">
-                      <div className="question-index-badge">{q.index}</div>
-                      <div className="question-content-area">
-                        <h3 className="question-text">{q.text}</h3>
-                        <div className="question-tags">
-                          <Chip
-                            size="sm"
-                            variant="secondary"
-                            className={`difficulty-tag ${q.difficulty === "Easy" ? "easy" : q.difficulty === "Medium" ? "medium" : "hard"}`}
-                          >
-                            {q.difficulty}
-                          </Chip>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="question-actions">
-                      <Button
-                        size="sm"
-                        variant="secondary"
-                        className="hide-answer-btn"
-                      >
-                        <div className="flex items-center gap-2">
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="12"
-                            height="12"
-                            viewBox="0 0 12 12"
-                            fill="none"
-                          >
-                            <path
-                              d="M7.7385 6.44482L8.496 10.7078C8.50448 10.758 8.49744 10.8096 8.47581 10.8557C8.45418 10.9018 8.419 10.9402 8.37496 10.9657C8.33093 10.9913 8.28015 11.0028 8.2294 10.9987C8.17866 10.9946 8.13037 10.9751 8.091 10.9428L6.301 9.59932C6.21459 9.53477 6.10961 9.49989 6.00175 9.49989C5.89388 9.49989 5.78891 9.53477 5.7025 9.59932L3.9095 10.9423C3.87016 10.9745 3.82193 10.994 3.77125 10.9981C3.72056 11.0022 3.66983 10.9907 3.62583 10.9653C3.58182 10.9398 3.54664 10.9015 3.52496 10.8555C3.50328 10.8095 3.49614 10.758 3.5045 10.7078L4.2615 6.44482"
-                              stroke="#0162DD"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                            <path
-                              d="M6 7C7.65685 7 9 5.65685 9 4C9 2.34315 7.65685 1 6 1C4.34315 1 3 2.34315 3 4C3 5.65685 4.34315 7 6 7Z"
-                              stroke="#0162DD"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                          </svg>
-                          Hide answer
-                        </div>
-                      </Button>
-                      <Button
-                        isIconOnly
-                        size="sm"
-                        variant="secondary"
-                        className="text-slate-400"
-                      >
-                        <Ellipsis width={18} />
-                      </Button>
-                    </div>
-                  </div>
-
-                  {/* Options */}
-                  <div className="question-options-container ml-14">
-                    {q.options.map((option) => (
-                      <div
-                        key={option.id}
-                        className={`option-item ${option.isCorrect ? "correct" : "incorrect"}`}
-                      >
-                        <div className="flex items-center gap-4">
-                          <div
-                            className={`option-badge ${option.isCorrect ? "correct" : "incorrect"}`}
-                          >
-                            {option.id}
-                          </div>
-                          <span
-                            className={`option-text ${option.isCorrect ? "correct" : "incorrect"}`}
-                          >
-                            {option.text}
-                          </span>
-                        </div>
-                        {option.isCorrect && (
-                          <div className="correct-label">Correct</div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Explanation Toggle */}
-                  <div className="question-explanation-container ml-14">
-                    <Button
-                      size="sm"
-                      variant="secondary"
-                      onClick={() => toggleExplanation(q.id)}
-                      className="explanation-toggle-btn h-auto py-1 px-2 -ml-2 text-slate-500 hover:text-slate-800"
-                    >
-                      <div className="flex items-center gap-2">
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="14"
-                          height="14"
-                          viewBox="0 0 14 14"
-                          fill="none"
-                        >
-                          <g clipPath="url(#clip0_23_4723)">
-                            <path
-                              d="M8.75 8.1665C8.86667 7.58317 9.15833 7.17484 9.625 6.70817C10.2083 6.18317 10.5 5.42484 10.5 4.6665C10.5 3.73825 10.1313 2.84801 9.47487 2.19163C8.8185 1.53525 7.92826 1.1665 7 1.1665C6.07174 1.1665 5.1815 1.53525 4.52513 2.19163C3.86875 2.84801 3.5 3.73825 3.5 4.6665C3.5 5.24984 3.61667 5.94984 4.375 6.70817C4.78333 7.1165 5.13333 7.58317 5.25 8.1665"
-                              stroke="currentColor"
-                              strokeWidth="1.16667"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                            <path
-                              d="M5.25 10.5H8.75"
-                              stroke="currentColor"
-                              strokeWidth="1.16667"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                            <path
-                              d="M5.83334 12.8335H8.16668"
-                              stroke="currentColor"
-                              strokeWidth="1.16667"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                          </g>
-                          <defs>
-                            <clipPath id="clip0_23_4723">
-                              <rect width="14" height="14" fill="white" />
-                            </clipPath>
-                          </defs>
-                        </svg>
-                        <span className="explanation-toggle-label">
-                          {expandedQuestions.includes(q.id)
-                            ? "Hide explanation"
-                            : "Show explanation"}
-                        </span>
-                        <motion.div
-                          animate={{
-                            rotate: expandedQuestions.includes(q.id) ? 180 : 0,
-                          }}
-                          className="flex items-center"
-                        >
-                          <ChevronDown width={14} />
-                        </motion.div>
-                      </div>
-                    </Button>
-
-                    {expandedQuestions.includes(q.id) && (
-                      <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        className="overflow-hidden"
-                      >
-                        <div className="explanation-box">
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="15"
-                            height="15"
-                            viewBox="0 0 15 15"
-                            fill="none"
-                            className="flex-shrink-0 mt-0.5"
-                          >
-                            <path
-                              d="M9.375 8.75C9.5 8.125 9.8125 7.6875 10.3125 7.1875C10.9375 6.625 11.25 5.8125 11.25 5C11.25 4.00544 10.8549 3.05161 10.1517 2.34835C9.44839 1.64509 8.49456 1.25 7.5 1.25C6.50544 1.25 5.55161 1.64509 4.84835 2.34835C4.14509 3.05161 3.75 4.00544 3.75 5C3.75 5.625 3.875 6.375 4.6875 7.1875C5.125 7.625 5.5 8.125 5.625 8.75"
-                              stroke="#0162DD"
-                              strokeWidth="1.25"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                            <path
-                              d="M5.625 11.25H9.375"
-                              stroke="#0162DD"
-                              strokeWidth="1.25"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                            <path
-                              d="M6.25 13.75H8.75"
-                              stroke="#0162DD"
-                              strokeWidth="1.25"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                          </svg>
-                          <p className="explanation-text">{q.explanation}</p>
-                        </div>
-                      </motion.div>
-                    )}
-                  </div>
-                </Card>
-              </motion.div>
-            ))}
+                {fields.map((field, index) => (
+                  <SortableQuestionCard
+                    key={field.rhfId}
+                    id={field.rhfId}
+                    index={index}
+                    control={control}
+                    register={register}
+                    setValue={setValue}
+                    watch={watch}
+                  />
+                ))}
+              </SortableContext>
+            </DndContext>
           </div>
         </div>
       </div>
+
+      <SaveExamModal
+        isOpen={modalOpen}
+        onClose={() => setModalOpen(false)}
+        questions={watchedQuestions}
+        locationState={locationState}
+      />
     </DashboardLayout>
   );
 };

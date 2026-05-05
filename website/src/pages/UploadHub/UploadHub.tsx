@@ -362,7 +362,9 @@ const UploadHub: React.FC = () => {
         },
       )) as unknown as { jobId: string };
 
-      navigate(`/generating?jobId=${response.jobId}`);
+      navigate(`/generating?jobId=${response.jobId}`, {
+        state: { difficultyEasy: easyCount, difficultyMedium: mediumCount, difficultyHard: hardCount },
+      });
     } catch {
       toast.danger("Failed to start generation. Please try again.");
       setIsGenerating(false);
