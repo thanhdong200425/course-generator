@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 import {
   useFieldArray,
   Controller,
@@ -6,7 +6,7 @@ import {
   type UseFormRegister,
   type UseFormSetValue,
   type UseFormWatch,
-} from 'react-hook-form';
+} from "react-hook-form";
 import {
   DndContext,
   closestCenter,
@@ -14,13 +14,20 @@ import {
   useSensor,
   useSensors,
   type DragEndEvent,
-} from '@dnd-kit/core';
-import { SortableContext, verticalListSortingStrategy, useSortable } from '@dnd-kit/sortable';
-import { CSS } from '@dnd-kit/utilities';
-import { Card, ListBox, Select } from '@heroui/react';
-import { motion } from 'framer-motion';
-import { cn } from '@/utils/cn';
-import SortableOptionRow, { GripIcon, type ReviewFormValues } from './SortableOptionRow';
+} from "@dnd-kit/core";
+import {
+  SortableContext,
+  verticalListSortingStrategy,
+  useSortable,
+} from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
+import { Card, ListBox, Select } from "@heroui/react";
+import { motion } from "framer-motion";
+import { cn } from "@/utils/cn";
+import SortableOptionRow, {
+  GripIcon,
+  type ReviewFormValues,
+} from "./SortableOptionRow";
 
 interface SortableQuestionCardProps {
   id: string;
@@ -39,8 +46,14 @@ const SortableQuestionCard: React.FC<SortableQuestionCardProps> = ({
   setValue,
   watch,
 }) => {
-  const { attributes, listeners, setNodeRef, transform, transition, isDragging } =
-    useSortable({ id });
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    transform,
+    transition,
+    isDragging,
+  } = useSortable({ id });
 
   const { fields: optionFields, move: moveOption } = useFieldArray({
     control,
@@ -67,9 +80,11 @@ const SortableQuestionCard: React.FC<SortableQuestionCardProps> = ({
     if (correctIndex === fromIndex) {
       newCorrectIndex = toIndex;
     } else if (fromIndex < toIndex) {
-      if (correctIndex > fromIndex && correctIndex <= toIndex) newCorrectIndex = correctIndex - 1;
+      if (correctIndex > fromIndex && correctIndex <= toIndex)
+        newCorrectIndex = correctIndex - 1;
     } else {
-      if (correctIndex >= toIndex && correctIndex < fromIndex) newCorrectIndex = correctIndex + 1;
+      if (correctIndex >= toIndex && correctIndex < fromIndex)
+        newCorrectIndex = correctIndex + 1;
     }
 
     moveOption(fromIndex, toIndex);
@@ -78,7 +93,7 @@ const SortableQuestionCard: React.FC<SortableQuestionCardProps> = ({
     }
   };
 
-  const paddedIndex = String(index + 1).padStart(2, '0');
+  const paddedIndex = String(index + 1).padStart(2, "0");
 
   return (
     <motion.div
@@ -88,8 +103,8 @@ const SortableQuestionCard: React.FC<SortableQuestionCardProps> = ({
         transition,
         opacity: isDragging ? 0.4 : 1,
         zIndex: isDragging ? 10 : undefined,
-        position: 'relative',
-        borderColor: isDragging ? '#0162DD' : undefined,
+        position: "relative",
+        borderColor: isDragging ? "#0162DD" : undefined,
       }}
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
@@ -117,7 +132,7 @@ const SortableQuestionCard: React.FC<SortableQuestionCardProps> = ({
                 rows={2}
                 onInput={(e) => {
                   const el = e.currentTarget;
-                  el.style.height = 'auto';
+                  el.style.height = "auto";
                   el.style.height = `${el.scrollHeight}px`;
                 }}
               />
@@ -128,26 +143,33 @@ const SortableQuestionCard: React.FC<SortableQuestionCardProps> = ({
                   render={({ field }) => (
                     <Select
                       aria-label="Difficulty"
-                      value={field.value ?? 'Easy'}
-                      onChange={(key) => field.onChange(key ? String(key) : 'Easy')}
+                      value={field.value ?? "Easy"}
+                      onChange={(key) =>
+                        field.onChange(key ? String(key) : "Easy")
+                      }
                     >
                       <Select.Trigger
                         className={cn(
-                          'inline-flex items-center justify-center gap-1.5 h-[23px] min-h-[23px] px-2.5 py-[3px] rounded-full border-0 shadow-none font-[Inter,system-ui,sans-serif] text-[11px] font-medium leading-[16.5px] tracking-[0.064px] cursor-pointer',
-                          (difficulty ?? 'Easy').toLowerCase() === 'easy' &&
-                            'bg-emerald-50 text-emerald-700',
-                          (difficulty ?? 'Easy').toLowerCase() === 'medium' &&
-                            'bg-orange-50 text-orange-700',
-                          (difficulty ?? 'Easy').toLowerCase() === 'hard' &&
-                            'bg-red-100 text-red-700',
+                          "inline-flex items-center justify-center gap-1.5 h-[23px] min-h-[23px] px-2.5 py-[3px] rounded-full border-0 shadow-none font-[Inter,system-ui,sans-serif] text-[11px] font-medium leading-[16.5px] tracking-[0.064px] cursor-pointer",
+                          (difficulty ?? "Easy").toLowerCase() === "easy" &&
+                            "bg-emerald-50 text-emerald-700",
+                          (difficulty ?? "Easy").toLowerCase() === "medium" &&
+                            "bg-orange-50 text-orange-700",
+                          (difficulty ?? "Easy").toLowerCase() === "hard" &&
+                            "bg-red-100 text-red-700",
                         )}
                       >
                         <Select.Value />
                       </Select.Trigger>
                       <Select.Popover>
                         <ListBox>
-                          {(['Easy', 'Medium', 'Hard'] as const).map((lvl) => (
-                            <ListBox.Item key={lvl} id={lvl} textValue={lvl}>
+                          {(["Easy", "Medium", "Hard"] as const).map((lvl) => (
+                            <ListBox.Item
+                              key={lvl}
+                              id={lvl}
+                              textValue={lvl}
+                              className="px-8"
+                            >
                               {lvl}
                               <ListBox.ItemIndicator />
                             </ListBox.Item>
@@ -181,7 +203,9 @@ const SortableQuestionCard: React.FC<SortableQuestionCardProps> = ({
                   questionIndex={index}
                   isCorrect={correctIndex === optIdx}
                   register={register}
-                  onMarkCorrect={() => setValue(`questions.${index}.correctIndex`, optIdx)}
+                  onMarkCorrect={() =>
+                    setValue(`questions.${index}.correctIndex`, optIdx)
+                  }
                 />
               ))}
             </SortableContext>
@@ -228,7 +252,7 @@ const SortableQuestionCard: React.FC<SortableQuestionCardProps> = ({
               rows={2}
               onInput={(e) => {
                 const el = e.currentTarget;
-                el.style.height = 'auto';
+                el.style.height = "auto";
                 el.style.height = `${el.scrollHeight}px`;
               }}
             />

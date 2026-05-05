@@ -26,6 +26,10 @@ import type {
 } from "@/components/SortableOptionRow";
 import { transformQuestions } from "@/helpers/question";
 import { EXAM_STEPS } from "@/constants/steps";
+import DifficultyChip from "@/components/common/DifficultyChip";
+
+const dropdownItemCls =
+  "px-3 py-2 rounded-lg cursor-pointer flex items-center gap-2 font-[Inter,system-ui,sans-serif] text-[13px] font-medium leading-[19.5px] tracking-[-0.076px] text-[#2B3437] hover:text-[#0162DD] hover:bg-slate-50";
 
 export type { OptionField, QuestionFormField };
 
@@ -140,13 +144,13 @@ const Review: React.FC = () => {
               </Dropdown.Trigger>
               <Dropdown.Popover className="min-w-40 p-1 bg-white border border-slate-200 rounded-xl shadow-xl z-100">
                 <Dropdown.Menu className="flex flex-col gap-0.5">
-                  <Dropdown.Item className="px-3 py-2 rounded-lg cursor-pointer flex items-center gap-2 font-[Inter,system-ui,sans-serif] text-[13px] font-medium leading-[19.5px] tracking-[-0.076px] text-[#2B3437] hover:text-[#0162DD] hover:bg-slate-50">
+                  <Dropdown.Item className={dropdownItemCls}>
                     PDF Document (.pdf)
                   </Dropdown.Item>
-                  <Dropdown.Item className="px-3 py-2 rounded-lg cursor-pointer flex items-center gap-2 font-[Inter,system-ui,sans-serif] text-[13px] font-medium leading-[19.5px] tracking-[-0.076px] text-[#2B3437] hover:text-[#0162DD] hover:bg-slate-50">
+                  <Dropdown.Item className={dropdownItemCls}>
                     Word Document (.docx)
                   </Dropdown.Item>
-                  <Dropdown.Item className="px-3 py-2 rounded-lg cursor-pointer flex items-center gap-2 font-[Inter,system-ui,sans-serif] text-[13px] font-medium leading-[19.5px] tracking-[-0.076px] text-[#2B3437] hover:text-[#0162DD] hover:bg-slate-50">
+                  <Dropdown.Item className={dropdownItemCls}>
                     Markdown (.md)
                   </Dropdown.Item>
                 </Dropdown.Menu>
@@ -177,33 +181,13 @@ const Review: React.FC = () => {
 
         {/* Stats — live-updated via watch */}
         <div className="flex items-center gap-4 mb-8">
-          <Chip
-            variant="secondary"
-            className="px-3 h-7! font-[Inter,system-ui,sans-serif] bg-white border border-slate-200 text-[#586064] text-[12px] font-normal leading-4.5"
-          >
-            <div className="flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
-              {easyCnt} Easy
-            </div>
-          </Chip>
-          <Chip
-            variant="secondary"
-            className="px-3 h-7! font-[Inter,system-ui,sans-serif] bg-white border border-slate-200 text-[#586064] text-[12px] font-normal leading-4.5"
-          >
-            <div className="flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500" />
-              {mediumCnt} Medium
-            </div>
-          </Chip>
-          <Chip
-            variant="secondary"
-            className="px-3 h-7! font-[Inter,system-ui,sans-serif] bg-white border border-slate-200 text-[#586064] text-[12px] font-normal leading-4.5"
-          >
-            <div className="flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
-              {hardCnt} Hard
-            </div>
-          </Chip>
+          <DifficultyChip count={easyCnt} label="Easy" color="bg-green-500" />
+          <DifficultyChip
+            count={mediumCnt}
+            label="Medium"
+            color="bg-orange-500"
+          />
+          <DifficultyChip count={hardCnt} label="Hard" color="bg-red-500" />
         </div>
 
         {/* Question list */}
