@@ -112,8 +112,6 @@ const SaveExamModal: React.FC<Props> = ({
   const onSubmit = (values: ModalFormValues) => {
     setApiError(null);
     const payload: SaveCompleteExamPayload = {
-      subjectId: values.subjectId,
-      chapterId: values.chapterId,
       title: values.title,
       totalQuestions: questions.length,
       difficultyEasy: questions.filter((q) => q.difficulty === "Easy").length,
@@ -158,7 +156,7 @@ const SaveExamModal: React.FC<Props> = ({
                 <InputField
                   label="Exam title"
                   required
-                  containerClassName="gap-1.5 px-1"
+                  containerClassName="gap-1.5 px-1 py-2"
                   labelClassName="font-['Inter',system-ui,sans-serif] text-[13px] font-medium text-slate-700"
                   errorMessage={errors.title?.message}
                   inputComponent={
@@ -174,11 +172,10 @@ const SaveExamModal: React.FC<Props> = ({
                 />
 
                 {/* Subject & Chapter — only when not provided via navigation state */}
-                {needSubjectChapter && (
+                {/* {needSubjectChapter && (
                   <>
                     <SelectField<ModalFormValues>
                       label="Subject"
-                      required
                       containerClassName="gap-1.5 px-1"
                       labelClassName="font-['Inter',system-ui,sans-serif] text-[13px] font-medium text-slate-700"
                       errorMessage={errors.subjectId?.message}
@@ -201,7 +198,6 @@ const SaveExamModal: React.FC<Props> = ({
 
                     <SelectField<ModalFormValues>
                       label="Chapter"
-                      required
                       containerClassName="gap-1.5 px-1"
                       labelClassName="font-['Inter',system-ui,sans-serif] text-[13px] font-medium text-slate-700"
                       errorMessage={errors.chapterId?.message}
@@ -226,7 +222,7 @@ const SaveExamModal: React.FC<Props> = ({
                       }))}
                     />
                   </>
-                )}
+                )} */}
 
                 {apiError && (
                   <p className="m-0 font-['Inter',system-ui,sans-serif] text-[13px] text-red-500 bg-red-50 px-3.5 py-2.5 rounded-lg border border-red-300">

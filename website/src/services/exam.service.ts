@@ -2,13 +2,13 @@ import {
   useMutation,
   type UseMutationOptions,
   type UseMutationResult,
-} from '@tanstack/react-query';
-import { axiosInstance } from '../api/axios.instance';
-import { API_ENDPOINTS } from '../api/endpoints';
+} from "@tanstack/react-query";
+import { axiosInstance } from "../api/axios.instance";
+import { API_ENDPOINTS } from "../api/endpoints";
 import type {
   GeneratedQuestionResponse,
   GenerateQuestionsRequestBody,
-} from '../types/dtos/generate-questions.dto';
+} from "../types/dtos/generate-questions.dto";
 
 /**
  * POST `/generate-questions` — shared axios instance (auth + response unwrap).
@@ -33,7 +33,7 @@ export function useGenerateQuestionsMutation(
       Error,
       GenerateQuestionsVariables
     >,
-    'mutationFn'
+    "mutationFn"
   >,
 ): UseMutationResult<
   GeneratedQuestionResponse[],
@@ -47,8 +47,8 @@ export function useGenerateQuestionsMutation(
 }
 
 export interface SaveCompleteExamPayload {
-  subjectId: string;
-  chapterId: string;
+  subjectId?: string;
+  chapterId?: string;
   title: string;
   totalQuestions: number;
   difficultyEasy: number;
@@ -75,7 +75,7 @@ export async function postSaveExam(
 export function useSaveExamMutation(
   options?: Omit<
     UseMutationOptions<unknown, Error, SaveCompleteExamPayload>,
-    'mutationFn'
+    "mutationFn"
   >,
 ): UseMutationResult<unknown, Error, SaveCompleteExamPayload> {
   return useMutation({
