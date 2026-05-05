@@ -48,7 +48,7 @@ const Review: React.FC = () => {
 
   useEffect(() => {
     if (!rawQuestions) navigate("/dashboard", { replace: true });
-  }, []);
+  }, [navigate, rawQuestions]);
 
   const { control, register, watch, setValue } = useForm<ReviewFormValues>({
     defaultValues: {
@@ -87,7 +87,7 @@ const Review: React.FC = () => {
 
   return (
     <DashboardLayout backgroundColor="#F8F9FA">
-      <div className="flex flex-col w-full max-w-[1024px] mx-auto px-4 py-8">
+      <div className="flex flex-col w-full max-w-5xl mx-auto px-4 py-8">
         {/* Stepper */}
         <div className="upload-hub-stepper mb-12">
           {EXAM_STEPS.map((step, index) => {
@@ -113,7 +113,7 @@ const Review: React.FC = () => {
             <h1 className="text-[#2B3437] font-['Work Sans',system-ui,sans-serif] text-[24px] font-bold leading-8 m-0">
               Review your exam
             </h1>
-            <Chip className="bg-[#EEF3FF] text-[#0162DD] font-[Inter,system-ui,sans-serif] text-[12px] font-medium leading-[18px] h-[26px] px-2 rounded-[5px] border-0 inline-flex items-center justify-center">
+            <Chip className="bg-[#EEF3FF] text-[#0162DD] font-[Inter,system-ui,sans-serif] text-[12px] font-medium leading-4.5 h-6.5 px-2 rounded-[5px] border-0 inline-flex items-center justify-center">
               {fields.length}
             </Chip>
           </div>
@@ -179,7 +179,7 @@ const Review: React.FC = () => {
         <div className="flex items-center gap-4 mb-8">
           <Chip
             variant="secondary"
-            className="px-3 h-7! font-[Inter,system-ui,sans-serif] bg-white border border-slate-200 text-[#586064] text-[12px] font-normal leading-[18px]"
+            className="px-3 h-7! font-[Inter,system-ui,sans-serif] bg-white border border-slate-200 text-[#586064] text-[12px] font-normal leading-4.5"
           >
             <div className="flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
@@ -188,7 +188,7 @@ const Review: React.FC = () => {
           </Chip>
           <Chip
             variant="secondary"
-            className="px-3 h-7! font-[Inter,system-ui,sans-serif] bg-white border border-slate-200 text-[#586064] text-[12px] font-normal leading-[18px]"
+            className="px-3 h-7! font-[Inter,system-ui,sans-serif] bg-white border border-slate-200 text-[#586064] text-[12px] font-normal leading-4.5"
           >
             <div className="flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-orange-500" />
@@ -197,7 +197,7 @@ const Review: React.FC = () => {
           </Chip>
           <Chip
             variant="secondary"
-            className="px-3 h-7! font-[Inter,system-ui,sans-serif] bg-white border border-slate-200 text-[#586064] text-[12px] font-normal leading-[18px]"
+            className="px-3 h-7! font-[Inter,system-ui,sans-serif] bg-white border border-slate-200 text-[#586064] text-[12px] font-normal leading-4.5"
           >
             <div className="flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
@@ -207,7 +207,7 @@ const Review: React.FC = () => {
         </div>
 
         {/* Question list */}
-        <div className="flex flex-col items-center w-full max-w-[966px] mx-auto">
+        <div className="flex flex-col items-center w-full max-w-241.5 mx-auto">
           <div className="w-full space-y-6">
             <DndContext
               sensors={questionSensors}
