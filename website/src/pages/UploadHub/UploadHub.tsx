@@ -18,6 +18,7 @@ import { useSettings } from "../../contexts/SettingsContext";
 import axios from "axios";
 import axiosInstance from "../../api/axios.instance";
 import { API_ENDPOINTS } from "../../api/endpoints";
+import { EXAM_STEPS } from "../../constants/steps";
 
 interface PdfUploadResponse {
   id: string;
@@ -46,11 +47,6 @@ interface UploadedFile {
   uploadTime: string;
 }
 
-const steps = [
-  { id: "01", label: "Config" },
-  { id: "02", label: "Generating" },
-  { id: "03", label: "Review" },
-];
 
 const UploadHub: React.FC = () => {
   const { isSettingsOpen } = useSettings();
@@ -403,7 +399,7 @@ const UploadHub: React.FC = () => {
       >
         <div className="upload-hub-main">
           <div className="upload-hub-stepper">
-            {steps.map((step, index) => (
+            {EXAM_STEPS.map((step, index) => (
               <div
                 key={step.id}
                 className={`step-item ${index === activeStep ? "step-active" : "step-inactive"}`}

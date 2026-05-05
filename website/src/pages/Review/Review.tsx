@@ -24,6 +24,8 @@ import type {
   QuestionFormField,
   OptionField,
 } from "@/components/SortableOptionRow";
+import { transformQuestions } from "@/helpers/question";
+import { EXAM_STEPS } from "@/constants/steps";
 
 export type { OptionField, QuestionFormField };
 
@@ -35,36 +37,6 @@ export interface ReviewLocationState {
   subjectId?: string;
   chapterId?: string;
 }
-
-// ── Constants ─────────────────────────────────────────────────────────────────
-
-const steps = [
-  { id: "01", label: "Config" },
-  { id: "02", label: "Generating" },
-  { id: "03", label: "Review" },
-];
-
-// ── Helpers ───────────────────────────────────────────────────────────────────
-
-function transformQuestions(
-  raw: GeneratedQuestionResponse[],
-): QuestionFormField[] {
-  return raw.map((q) => {
-    const correctIndex = q.options.findIndex((t) =>
-      q.correctOptions.includes(t),
-    );
-    return {
-      text: q.question,
-      difficulty: (q.difficulty.charAt(0).toUpperCase() +
-        q.difficulty.slice(1)) as QuestionFormField["difficulty"],
-      explanation: q.answer,
-      correctIndex: correctIndex >= 0 ? correctIndex : 0,
-      options: q.options.map((text) => ({ text })),
-    };
-  });
-}
-
-// ── Review (main page) ────────────────────────────────────────────────────────
 
 const Review: React.FC = () => {
   const location = useLocation();
@@ -118,7 +90,7 @@ const Review: React.FC = () => {
       <div className="flex flex-col w-full max-w-[1024px] mx-auto px-4 py-8">
         {/* Stepper */}
         <div className="upload-hub-stepper mb-12">
-          {steps.map((step, index) => {
+          {EXAM_STEPS.map((step, index) => {
             const isCompleted = index < 2;
             const isActive = index === 2;
             return (
