@@ -22,7 +22,6 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { Card, ListBox, Select } from "@heroui/react";
-import { motion } from "framer-motion";
 import { cn } from "@/utils/cn";
 import SortableOptionRow, {
   GripIcon,
@@ -96,7 +95,7 @@ const SortableQuestionCard: React.FC<SortableQuestionCardProps> = ({
   const paddedIndex = String(index + 1).padStart(2, "0");
 
   return (
-    <motion.div
+    <div
       ref={setNodeRef}
       style={{
         transform: CSS.Transform.toString(transform),
@@ -106,10 +105,16 @@ const SortableQuestionCard: React.FC<SortableQuestionCardProps> = ({
         position: "relative",
         borderColor: isDragging ? "#0162DD" : undefined,
       }}
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
+      // initial={{ opacity: 0, y: 20 }}
+      // animate={{ opacity: 1, y: 0 }}
     >
-      <Card className="w-full rounded-3xl border border-slate-100 shadow-[0_2px_4px_0_rgba(0,0,0,0.04),0_1px_2px_0_rgba(0,0,0,0.06)] bg-white overflow-visible p-0 mb-6">
+      <Card
+        style={{
+          opacity: isDragging ? 0.4 : 1,
+          borderColor: isDragging ? "#0162DD" : undefined,
+        }}
+        className="w-full rounded-3xl border border-slate-100 shadow-[0_2px_4px_0_rgba(0,0,0,0.04),0_1px_2px_0_rgba(0,0,0,0.06)] bg-white overflow-visible p-0 mb-6"
+      >
         {/* Card header */}
         <div className="flex p-6 pb-3 items-start justify-between gap-3">
           <div className="flex gap-3 flex-1">
@@ -259,7 +264,7 @@ const SortableQuestionCard: React.FC<SortableQuestionCardProps> = ({
           </div>
         </div>
       </Card>
-    </motion.div>
+    </div>
   );
 };
 
