@@ -155,18 +155,17 @@ const SaveExamModal: React.FC<Props> = ({
                 <InputField
                   label="Exam title"
                   required
-                  containerClassName="flex flex-col gap-1.5"
+                  containerClassName="gap-1.5 px-1"
                   labelClassName="font-['Inter',system-ui,sans-serif] text-[13px] font-medium text-slate-700"
                   errorMessage={errors.title?.message}
                   inputComponent={
                     <Input
                       {...register("title", { required: "Title is required" })}
                       className={cn(
-                        "w-full box-border font-['Inter',system-ui,sans-serif] text-[14px] px-3.5 py-2.5 rounded-[10px] border border-slate-200 bg-white text-slate-800 outline-none transition-colors focus-visible:border-[#0162DD] data-[focus-visible=true]:border-[#0162DD] shadow-none",
+                        "w-full box-border font-['Inter',system-ui,sans-serif] text-[14px] px-3.5 py-2.5 rounded-[10px] border border-slate-200 bg-white text-slate-800 outline-none transition-colors shadow-none",
                         errors.title && "border-red-500",
                       )}
                       placeholder="e.g. Chapter 3 Mid-term Quiz"
-                      autoFocus
                     />
                   }
                 />
@@ -177,14 +176,14 @@ const SaveExamModal: React.FC<Props> = ({
                     <SelectField<ModalFormValues>
                       label="Subject"
                       required
-                      containerClassName="flex flex-col gap-1.5"
+                      containerClassName="gap-1.5 px-1"
                       labelClassName="font-['Inter',system-ui,sans-serif] text-[13px] font-medium text-slate-700"
                       errorMessage={errors.subjectId?.message}
                       control={control}
                       name="subjectId"
                       rules={{ required: "Subject is required" }}
                       className={cn(
-                        "w-full box-border font-['Inter',system-ui,sans-serif] text-[14px] px-3.5 py-2.5 rounded-[10px] border border-slate-200 bg-white text-slate-800 outline-none transition-colors shadow-none",
+                        "w-full box-border font-['Inter',system-ui,sans-serif] text-[14px] px-3.5 py-2.5 rounded-[10px] border border-slate-200 bg-white text-slate-800 outline-none transition-colors shadow-none  :focus-visible:border-red-500",
                         errors.subjectId && "border-red-500",
                       )}
                       isDisabled={loadingSubjects}
@@ -200,7 +199,7 @@ const SaveExamModal: React.FC<Props> = ({
                     <SelectField<ModalFormValues>
                       label="Chapter"
                       required
-                      containerClassName="flex flex-col gap-1.5"
+                      containerClassName="gap-1.5 px-1"
                       labelClassName="font-['Inter',system-ui,sans-serif] text-[13px] font-medium text-slate-700"
                       errorMessage={errors.chapterId?.message}
                       control={control}
