@@ -1,40 +1,59 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Button } from "@heroui/react";
+import { Button, InputGroup } from "@heroui/react";
+import { Controller, useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
 import InputField from "../../components/common/InputField";
 import { authService } from "../../services/auth.service";
 import { configs } from "../../configs";
-import { Input, InputGroup } from "@heroui/react";
-import { Mail, Lock, Eye } from "lucide-react";
+import { Mail, Lock, Eye, EyeOff } from "lucide-react";
+
+const loginSchema = z.object({
+  email: z.string().refine((value) => value.trim().length > 0, {
+    message: "Please enter your email",
+  }),
+  password: z.string().refine((value) => value.trim().length > 0, {
+    message: "Please enter your password",
+  }),
+});
+
+type LoginFormValues = z.infer<typeof loginSchema>;
+
+type LoginErrorResponse = {
+  response?: {
+    status: number;
+    data: {
+      message?: string | string[];
+    };
+  };
+};
 
 const Login: React.FC = () => {
   const navigate = useNavigate();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const {
+    control,
+    handleSubmit,
+    formState: { errors, isSubmitting, isValid },
+  } = useForm<LoginFormValues>({
+    mode: "onChange",
+    resolver: zodResolver(loginSchema),
+    defaultValues: {
+      email: "",
+      password: "",
+    },
+  });
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsLoading(true);
+  const onSubmit = async (data: LoginFormValues) => {
     setError("");
 
-    if (!email.trim()) {
-      setError("Please enter your email");
-      setIsLoading(false);
-      return;
-    }
-    if (!password.trim()) {
-      setError("Please enter your password");
-      setIsLoading(false);
-      return;
-    }
-
     try {
-      await authService.login({ email, password });
+      await authService.login(data);
       navigate("/dashboard");
-    } catch (err: any) {
-      const response = err.response;
+    } catch (err: unknown) {
+      const response = (err as LoginErrorResponse).response;
       if (response) {
         const { status, data } = response;
         if (status === 401) {
@@ -49,7 +68,11 @@ const Login: React.FC = () => {
           ) {
             setError("Password must be at least 8 characters long");
           } else {
-            setError(message || "Invalid request");
+            setError(
+              Array.isArray(message)
+                ? message[0] || "Invalid request"
+                : message || "Invalid request",
+            );
           }
         } else {
           setError("A server error occurred. Please try again later.");
@@ -59,8 +82,6 @@ const Login: React.FC = () => {
           "Could not connect to the server. Please check your network connection.",
         );
       }
-    } finally {
-      setIsLoading(false);
     }
   };
 
@@ -98,49 +119,77 @@ const Login: React.FC = () => {
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
-          <InputField
-            label="Email Address"
-            required
-            inputComponent={
-              <InputGroup>
-                <InputGroup.Prefix>
-                  <Mail size={18} />
-                </InputGroup.Prefix>
-                <Input
-                  placeholder="Enter your email"
-                  type="email"
-                  value={email}
-                  onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                    setEmail(e.target.value)
-                  }
-                />
-              </InputGroup>
-            }
+        <form
+          onSubmit={handleSubmit(onSubmit, () => setError(""))}
+          className="space-y-6"
+        >
+          <Controller
+            control={control}
+            name="email"
+            render={({ field }) => (
+              <InputField
+                label="Email Address"
+                required
+                errorMessage={errors.email?.message}
+                inputComponent={
+                  <InputGroup>
+                    <InputGroup.Prefix>
+                      <Mail size={18} />
+                    </InputGroup.Prefix>
+                    <InputGroup.Input
+                      {...field}
+                      className={"w-full"}
+                      placeholder="Enter your email"
+                      type="email"
+                    />
+                  </InputGroup>
+                }
+              />
+            )}
           />
 
           <div className="space-y-1">
-            <InputField
-              label="Password"
-              required
-              inputComponent={
-                <InputGroup>
-                  <InputGroup.Prefix>
-                    <Lock size={18} />
-                  </InputGroup.Prefix>
-                  <Input
-                    placeholder="••••••••"
-                    type="password"
-                    value={password}
-                    onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                      setPassword(e.target.value)
-                    }
-                  />
-                  <InputGroup.Suffix>
-                    <Eye size={18} />
-                  </InputGroup.Suffix>
-                </InputGroup>
-              }
+            <Controller
+              control={control}
+              name="password"
+              render={({ field }) => (
+                <InputField
+                  label="Password"
+                  required
+                  errorMessage={errors.password?.message}
+                  inputComponent={
+                    <InputGroup className={"w-full"}>
+                      <InputGroup.Prefix>
+                        <Lock size={18} />
+                      </InputGroup.Prefix>
+                      <InputGroup.Input
+                        {...field}
+                        className={"w-full"}
+                        placeholder="••••••••"
+                        type={showPassword ? "text" : "password"}
+                      />
+                      <InputGroup.Suffix>
+                        <Button
+                          type="button"
+                          isIconOnly
+                          aria-label={
+                            showPassword ? "Hide password" : "Show password"
+                          }
+                          variant="ghost"
+                          size="sm"
+                          onPress={() => setShowPassword(!showPassword)}
+                        >
+                          {showPassword ? (
+                            <Eye size={18} />
+                          ) : (
+                            <EyeOff size={18} />
+                          )}
+                        </Button>
+                      </InputGroup.Suffix>
+                    </InputGroup>
+                  }
+                />
+              )}
             />
             <div className="flex justify-end">
               <Link
@@ -167,7 +216,9 @@ const Login: React.FC = () => {
           <Button
             type="submit"
             className="w-full h-12 rounded-xl text-base font-bold shadow-lg shadow-blue-100"
-            isPending={isLoading}
+            isPending={isSubmitting}
+            isDisabled={!isValid}
+            onPress={() => handleSubmit(onSubmit)()}
           >
             Sign In →
           </Button>
