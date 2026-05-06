@@ -14,7 +14,7 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { Button, Chip, Dropdown } from "@heroui/react";
-import { Check, ChevronDown } from "@gravity-ui/icons";
+import { Check, ChevronDown } from "lucide-react";
 import { DashboardLayout } from "../../layouts/DashboardLayout";
 import type { GeneratedQuestionResponse } from "../../types/dtos/generate-questions.dto";
 import SaveExamModal from "../../components/modals/SaveExamModal";

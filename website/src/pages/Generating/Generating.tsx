@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useSearchParams, useLocation } from 'react-router-dom';
-import { Check } from '@gravity-ui/icons';
+import { Check } from 'lucide-react';
 import { Card } from "@heroui/react";
 import { DashboardLayout } from '../../layouts/DashboardLayout';
 import axiosInstance from '../../api/axios.instance';
