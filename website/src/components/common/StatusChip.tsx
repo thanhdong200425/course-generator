@@ -1,15 +1,17 @@
+import React from 'react';
 import { Chip } from '@heroui/react';
-import type { ExamStatus } from '../../data/dashboard.mock';
+import type { ExamStatus } from '../../types/models/exam.model';
 
 interface StatusChipProps {
   status: ExamStatus;
   size?: 'sm' | 'md' | 'lg';
 }
 
-const STATUS_CONFIG = {
-  published: { color: 'success' as const, label: 'Published' },
-  draft:     { className: 'bg-gray-100 text-gray-600', label: 'Draft' },
+const STATUS_CONFIG: Record<ExamStatus, { label: string; className: string } | { label: string; color: 'success' | 'warning' | 'danger' | 'default' }> = {
+  ready:      { color: 'success' as const, label: 'Ready' },
+  draft:      { className: 'bg-gray-100 text-gray-600', label: 'Draft' },
   generating: { className: 'bg-blue-50 text-blue-600 border border-blue-200', label: 'Generating' },
+  failed:     { color: 'danger' as const, label: 'Failed' },
 };
 
 export const StatusChip: React.FC<StatusChipProps> = ({ status, size = 'sm' }) => {

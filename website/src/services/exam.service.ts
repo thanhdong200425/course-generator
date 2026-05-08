@@ -1,7 +1,10 @@
 import {
   useMutation,
+  useQuery,
   type UseMutationOptions,
   type UseMutationResult,
+  type UseQueryOptions,
+  type UseQueryResult,
 } from "@tanstack/react-query";
 import { axiosInstance } from "../api/axios.instance";
 import { API_ENDPOINTS } from "../api/endpoints";
@@ -9,6 +12,7 @@ import type {
   GeneratedQuestionResponse,
   GenerateQuestionsRequestBody,
 } from "../types/dtos/generate-questions.dto";
+import type { ExamListItem } from "../types/models/exam.model";
 
 /**
  * POST `/generate-questions` — shared axios instance (auth + response unwrap).
@@ -80,6 +84,27 @@ export function useSaveExamMutation(
 ): UseMutationResult<unknown, Error, SaveCompleteExamPayload> {
   return useMutation({
     mutationFn: postSaveExam,
+    ...options,
+  });
+}
+
+/**
+ * GET `/exams` — returns all exams with subject relation included.
+ */
+export async function getExams(): Promise<ExamListItem[]> {
+  const data = await axiosInstance.get(API_ENDPOINTS.EXAMS.BASE);
+  return data as unknown as ExamListItem[];
+}
+
+export function useExamsQuery(
+  options?: Omit<
+    UseQueryOptions<ExamListItem[], Error>,
+    "queryKey" | "queryFn"
+  >,
+): UseQueryResult<ExamListItem[], Error> {
+  return useQuery({
+    queryKey: ["exams"],
+    queryFn: getExams,
     ...options,
   });
 }

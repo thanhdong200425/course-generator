@@ -25,3 +25,17 @@ export interface Exam {
   progress?: number;
   additionalRequirements?: string;
 }
+
+export interface ExamListItem {
+  id: string;
+  title: string;
+  subjectId: string | null;
+  subjectName: string | null;
+  chapterId: string | null;
+  totalQuestions: number;
+  difficultyEasy: number;
+  difficultyMedium: number;
+  difficultyHard: number;
+  createdAt: string;
+  updatedAt: string;
+}
