@@ -10,6 +10,7 @@
 @import './styles/layouts/sidebar.css';
 
 /* Pages */
+@import './styles/pages/auth.css';
 @import './styles/pages/signup.css';
 @import './styles/pages/dashboard.css';
 @import './styles/pages/create-exam.css';

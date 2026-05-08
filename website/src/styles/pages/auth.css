@@ -1,0 +1,97 @@
+/* ── Left panel ambient glow blobs ── */
+.auth-left-panel {
+  position: relative;
+  overflow: hidden;
+}
+.auth-left-panel::before {
+  content: '';
+  position: absolute;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(4,133,247,0.18) 0%, transparent 70%);
+  top: -140px; left: -120px;
+  pointer-events: none;
+}
+.auth-left-panel::after {
+  content: '';
+  position: absolute;
+  width: 360px; height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,188,125,0.10) 0%, transparent 70%);
+  bottom: 60px; right: -80px;
+  pointer-events: none;
+}
+
+/* ── Floating illustration animations ── */
+@keyframes authFloatA {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(-10px) rotate(1.5deg); }
+}
+@keyframes authFloatB {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(9px) rotate(-2deg); }
+}
+@keyframes authFloatC {
+  0%, 100% { transform: translateY(0px); }
+  55%       { transform: translateY(-7px); }
+}
+.auth-float-a { animation: authFloatA 8s ease-in-out infinite; }
+.auth-float-b { animation: authFloatB 10s ease-in-out infinite; }
+.auth-float-c { animation: authFloatC 7s ease-in-out infinite; }
+
+/* ── Gradient heading text ── */
+.auth-gradient-text {
+  background: linear-gradient(90deg, #4DAAFF 0%, #7BC8FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Tab sliding indicator ── */
+.auth-tab-indicator {
+  position: absolute;
+  top: 3px; left: 3px;
+  width: calc(50% - 4px);
+  height: 34px;
+  background: #fff;
+  border-radius: 9px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1), 0 0 0 0.5px rgba(0,0,0,0.06);
+  transition: transform 0.24s cubic-bezier(0.34, 1.2, 0.64, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+.auth-tab-indicator.active-signup {
+  transform: translateX(calc(100% + 2px));
+}
+
+/* ── Input focus / error rings ── */
+.auth-input-group-wrap {
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: box-shadow 0.18s;
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.05);
+}
+.auth-input-group-wrap:focus-within {
+  box-shadow: 0 0 0 1px #0485F7, 0 0 0 4px rgba(4,133,247,0.14), 0 1px 2px rgba(0,0,0,0.05);
+}
+.auth-input-group-wrap.is-error {
+  box-shadow: 0 0 0 1px #EF4444, 0 0 0 4px rgba(239,68,68,0.12), 0 1px 2px rgba(0,0,0,0.05);
+}
+
+/* ── Password strength bars ── */
+.pw-bar {
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
+  background: #E4E5E9;
+  transition: background 0.3s;
+}
+
+/* ── Mobile: hide left panel, show full card ── */
+@media (max-width: 860px) {
+  .auth-shell { grid-template-columns: 1fr !important; }
+  .auth-left-panel { display: none !important; }
+  .auth-right-panel { background: #fff !important; }
+  .auth-card { box-shadow: none !important; }
+}
