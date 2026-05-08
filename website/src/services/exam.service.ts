@@ -8,6 +8,7 @@ import {
 } from "@tanstack/react-query";
 import { axiosInstance } from "../api/axios.instance";
 import { API_ENDPOINTS } from "../api/endpoints";
+import type { Exam } from "../types/models/exam.model";
 import type {
   GeneratedQuestionResponse,
   GenerateQuestionsRequestBody,
@@ -121,4 +122,25 @@ export async function getSubjects(): Promise<any[]> {
  */
 export async function getChaptersBySubject(subjectId: string): Promise<any[]> {
   return axiosInstance.get(API_ENDPOINTS.CHAPTERS.BY_SUBJECT(subjectId));
+}
+
+/**
+ * GET `/exams/:id` — returns a single exam with its questions.
+ */
+export async function getExamById(id: string): Promise<Exam> {
+  return axiosInstance.get<Exam>(
+    API_ENDPOINTS.EXAMS.BY_ID(id),
+  ) as unknown as Promise<Exam>;
+}
+
+export function useExamByIdQuery(
+  id: string,
+  options?: Omit<UseQueryOptions<Exam, Error>, "queryKey" | "queryFn">,
+): UseQueryResult<Exam, Error> {
+  return useQuery({
+    queryKey: ["exam", id],
+    queryFn: () => getExamById(id),
+    enabled: !!id,
+    ...options,
+  });
 }
