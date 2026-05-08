@@ -18,6 +18,8 @@
 @import './styles/pages/results.css';
 @import './styles/pages/profile.css';
 @import './styles/pages/upload-hub.css';
+@import './styles/pages/generated-exams.css';
+@import './styles/pages/exam-detail.css';
 
 @theme {
   --color-primary: #0056D2;
