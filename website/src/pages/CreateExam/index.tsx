@@ -468,7 +468,7 @@ const CreateExamPage = () => {
                 <Button
                   className="h-12 w-full bg-linear-to-r from-blue-600 to-indigo-600 text-white shadow-[0px_4px_14px_0px_rgba(79,70,229,0.35)]"
                   onPress={handleStartGenerating}
-                  isDisabled={generateQuestions.isPending}
+                  isDisabled={generateQuestions.isPending || totalAssigned !== formData.questionCount}
                 >
                   {generateQuestions.isPending
                     ? "Đang khởi tạo AI…"

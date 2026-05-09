@@ -8,6 +8,8 @@ import Results from './pages/Results';
 import Profile from './pages/Profile';
 import Dashboard from './pages/Dashboard/Dashboard';
 import UploadHub from './pages/UploadHub/UploadHub';
+import GeneratedExams from './pages/GeneratedExams/GeneratedExams';
+import ExamDetail from './pages/ExamDetail/ExamDetail';
 
 import Generating from './pages/Generating/Generating';
 import Review from './pages/Review/Review';
@@ -25,6 +27,8 @@ const App = () => {
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/upload-hub" element={<UploadHub />} />
+          <Route path="/generated-exams" element={<GeneratedExams />} />
+          <Route path="/exams/:id" element={<ExamDetail />} />
           <Route path="/generating" element={<Generating />} />
           <Route path="/review" element={<Review />} />
           <Route path="/create-exam" element={<CreateExam />} />

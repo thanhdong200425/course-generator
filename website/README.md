@@ -8,7 +8,7 @@
 
 - **Frontend Core:** React 19 (Hooks & Functional Components)
 - **Language:** TypeScript (Strict typing for DTOs & Props)
-- **Build Tool:** Vite 6 + NPM
+- **Build Tool:** Vite 6 + Yarn
 - **Styling:** Tailwind CSS v4 (Using the new engine)
 - **Routing:** React Router v7
 - **HTTP Client:** Axios (Interceptors configured for JWT & Global errors)
@@ -53,7 +53,7 @@ Graduation-Project-Web/
 
 ### 1. Yêu cầu hệ thống
 - **Node.js**: Phiên bản 18.x trở lên
-- **NPM**: Phiên bản 9.x trở lên
+- **Yarn**: Phiên bản 1.22.x trở lên
 
 ### 2. Cài đặt các bước
 1.  **Clone dự án**:
@@ -63,7 +63,7 @@ Graduation-Project-Web/
     ```
 2.  **Cài đặt thư viện**:
     ```bash
-    npm install
+    yarn
     ```
 3.  **Cấu hình môi trường**:
     Tạo file `.env` tại thư mục gốc (nếu chưa có) và cấu hình các biến sau:
@@ -85,10 +85,10 @@ Graduation-Project-Web/
 
 | Lệnh | Ý nghĩa |
 | :--- | :--- |
-| `npm run dev` | Chạy ứng dụng ở chế độ phát triển (HMR) |
-| `npm run build` | Biên dịch và đóng gói cho Production |
-| `npm run preview` | Chạy thử bản build Production cục bộ |
-| `npm run lint` | Kiểm tra lỗi cú pháp và định dạng code |
+| `yarn dev` | Chạy ứng dụng ở chế độ phát triển (HMR) |
+| `yarn build` | Biên dịch và đóng gói cho Production |
+| `yarn preview` | Chạy thử bản build Production cục bộ |
+| `yarn lint` | Kiểm tra lỗi cú pháp và định dạng code |
 
 ---
 
