@@ -1,32 +1,77 @@
-/* src/styles/layouts/dashboard-layout.css */
 #dashboard-layout {
-  @apply min-h-screen flex;
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
 }
 
 #dashboard-main-column {
-  @apply flex-1 ml-56 flex flex-col min-w-0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: transparent;
+  min-width: 0;
+  height: 100vh;
+  overflow: hidden;
 }
 
 #dashboard-header {
-  @apply h-[73px] border-b border-slate-200/70 bg-white/82 backdrop-blur-md sticky top-0 z-40 px-6 flex justify-between items-center shadow-[0px_1px_0px_0px_rgba(226,232,240,0.5),0px_2px_8px_0px_rgba(15,23,42,0.03)];
-}
-
-#dashboard-search-wrapper {
-  @apply relative w-full max-w-md;
-}
-
-#dashboard-search-input {
-  @apply w-full bg-slate-100/80 border border-slate-300/60 rounded-[14px] py-2 pl-10 pr-4 focus:outline-none focus:ring-2 focus:ring-blue-500/20 shadow-sm transition-all text-sm;
-}
-
-#dashboard-header-right {
-  @apply flex items-center gap-6;
-}
-
-#dashboard-profile-trigger {
-  @apply flex items-center gap-3 cursor-pointer;
+  height: 77px;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 40;
 }
 
 #dashboard-main-content {
-  @apply flex-1 p-6 overflow-x-hidden;
+  flex: 1;
+  padding: 40px;
+  overflow-y: auto;
+}
+
+/* Premium Search Field Styles */
+.premium-search-field-group {
+  display: flex !important;
+  height: 36px !important;
+  padding: 8px 12px !important;
+  align-items: center !important;
+  gap: 6px !important;
+  align-self: stretch !important;
+  border-radius: var(--field-radius, 12px) !important;
+  border: var(--field-border-width, 1px) solid var(--field-border, rgba(222, 222, 224, 0.10)) !important;
+  background: var(--field-background, #FFF) !important;
+  box-shadow: 
+    0 var(--depth, 0) var(--depth, 0) 0 rgba(255, 255, 255, 0.10) inset, 
+    0 2px 4px 0 var(--field-shadow, rgba(0, 0, 0, 0.04)), 
+    0 1px 2px 0 var(--field-shadow-2, rgba(0, 0, 0, 0.06)), 
+    0 0 1px 0 var(--field-shadow-2, rgba(0, 0, 0, 0.06)) !important;
+  backdrop-filter: blur(calc(var(--blur, 8px) / 2)) !important;
+  transition: all 0.2s ease;
+}
+
+.premium-search-field-group:focus-within {
+  border-color: #3b82f6 !important;
+  box-shadow: 
+    0 0 0 1px #3b82f6,
+    0 2px 4px 0 var(--field-shadow, rgba(0, 0, 0, 0.04)) !important;
+}
+
+.premium-search-input {
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  padding: 0 !important;
+  font-size: 14px !important;
+  color: #1f2937 !important;
+  width: 100% !important;
+}
+
+.premium-search-input::placeholder {
+  color: #9ca3af !important;
 }

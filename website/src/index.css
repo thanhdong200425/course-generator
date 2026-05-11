@@ -2,22 +2,24 @@
 @import "@heroui/react/styles";
 
 /* Base & Global Styles */
-@import './styles/base.css';
-@import './styles/components/button.css';
-@import './styles/components/input.css';
+/* @import './styles/components/button.css'; */
+/* @import './styles/components/input.css'; */
 
 /* Layouts */
 @import './styles/layouts/dashboard-layout.css';
 @import './styles/layouts/sidebar.css';
 
 /* Pages */
-@import './styles/pages/login.css';
+@import './styles/pages/auth.css';
 @import './styles/pages/signup.css';
 @import './styles/pages/dashboard.css';
 @import './styles/pages/create-exam.css';
 @import './styles/pages/loading.css';
 @import './styles/pages/results.css';
 @import './styles/pages/profile.css';
+@import './styles/pages/upload-hub.css';
+@import './styles/pages/generated-exams.css';
+@import './styles/pages/exam-detail.css';
 
 @theme {
   --color-primary: #0056D2;
