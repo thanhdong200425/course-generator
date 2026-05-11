@@ -253,12 +253,26 @@ const UploadHub: React.FC = () => {
       // "text/plain",
     ];
 
+    const unsupportedFiles: string[] = [];
+    const validFiles: File[] = [];
+
     Array.from(newFiles).forEach((file) => {
       if (!allowedTypes.includes(file.type) && !file.name.endsWith(".md")) {
-        toast.danger(`${file.name} is not a supported file type.`);
-        return;
+        unsupportedFiles.push(file.name);
+      } else {
+        validFiles.push(file);
       }
+    });
 
+    if (unsupportedFiles.length > 0) {
+      if (unsupportedFiles.length === 1) {
+        toast.danger(`${unsupportedFiles[0]} is not a supported file type.`);
+      } else {
+        toast.danger(`${unsupportedFiles.length} files are not supported file types.`);
+      }
+    }
+
+    validFiles.forEach((file) => {
       const id = Math.random().toString(36).substr(2, 9);
       const newFile: UploadedFile = {
         id,
