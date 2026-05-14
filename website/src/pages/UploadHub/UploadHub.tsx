@@ -25,6 +25,9 @@ interface PdfUploadResponse {
   status: string;
   fileName: string;
   createdAt: string;
+  extractedText: string;
+  numPages: number;
+  previews?: Array<{ page: number; thumbnail: string }>;
 }
 
 interface UploadStatusResponse {
@@ -32,6 +35,15 @@ interface UploadStatusResponse {
   status: "PENDING" | "INDEXED" | "FAILED";
   currentStep: "PARSING" | "CHUNKING" | "EMBEDDING" | "STORING" | "DONE";
   progress: number;
+}
+
+interface SelectPagesModal {
+  isOpen: boolean;
+  cardId: string;
+  uploadId: string;
+  numPages: number;
+  previews: Array<{ page: number; thumbnail: string }>;
+  selectedPages: number[];
 }
 import "../../styles/pages/upload-hub.css";
 
@@ -60,6 +72,15 @@ const UploadHub: React.FC = () => {
   const [files, setFiles] = useState<UploadedFile[]>([]);
   const [isLoadingFiles, setIsLoadingFiles] = useState(true);
   const [isGenerating, setIsGenerating] = useState(false);
+  const [selectModal, setSelectModal] = useState<SelectPagesModal>({
+    isOpen: false,
+    cardId: "",
+    uploadId: "",
+    numPages: 0,
+    previews: [],
+    selectedPages: [],
+  });
+  const [zoomImage, setZoomImage] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const pollingIntervals = useRef<Map<string, ReturnType<typeof setInterval>>>(
     new Map(),
@@ -101,7 +122,7 @@ const UploadHub: React.FC = () => {
             size: "—",
             type: u.fileName.split(".").pop() || "unknown",
             status: frontendStatus,
-            progress: u.status === "INDEXED" ? 100 : u.progress,
+            progress: u.status === "INDEXED" ? 100 : (u.currentStep === "PARSING" ? 25 : u.progress),
             currentStep: u.currentStep,
             uploadTime: new Date(u.createdAt).toLocaleTimeString([], {
               hour: "2-digit",
@@ -109,7 +130,7 @@ const UploadHub: React.FC = () => {
             }),
           };
 
-          return { file, uploadId: u.id, isPending: u.status === "PENDING" };
+          return { file, uploadId: u.id, isPending: u.status === "PENDING" && u.currentStep !== "PARSING" };
         });
 
         setFiles(existing.map((e) => e.file));
@@ -185,7 +206,7 @@ const UploadHub: React.FC = () => {
           headers: { "Content-Type": "multipart/form-data" },
           onUploadProgress: (event) => {
             if (event.total) {
-              const pct = Math.round((event.loaded / event.total) * 50);
+              const pct = Math.round((event.loaded / event.total) * 100);
               setFiles((prev) =>
                 prev.map((f) =>
                   f.id === cardId ? { ...f, progress: pct } : f,
@@ -196,6 +217,7 @@ const UploadHub: React.FC = () => {
         },
       )) as unknown as PdfUploadResponse;
 
+      // Cập nhật trạng thái card — chờ user xác nhận
       setFiles((prev) =>
         prev.map((f) =>
           f.id === cardId
@@ -203,13 +225,22 @@ const UploadHub: React.FC = () => {
                 ...f,
                 uploadId: response.id,
                 status: "processing",
-                progress: 50,
+                progress: 25,
+                currentStep: "PARSING",
               }
             : f,
         ),
       );
 
-      startPolling(cardId, response.id);
+      // Mở modal để user chọn trang trước khi xử lý
+      setSelectModal({
+        isOpen: true,
+        cardId,
+        uploadId: response.id,
+        numPages: response.numPages,
+        previews: response.previews || [],
+        selectedPages: Array.from({ length: response.numPages }, (_, i) => i + 1),
+      });
     } catch (error: unknown) {
       if (axios.isAxiosError(error) && error.response?.status === 409) {
         setFiles((prev) => prev.filter((f) => f.id !== cardId));
@@ -221,6 +252,82 @@ const UploadHub: React.FC = () => {
       }
     }
   };
+
+  /**
+   * User bấm "Xác nhận & Xử lý" trong modal chọn trang.
+   * Gửi danh sách trang đã chọn lên backend → bắt đầu trích xuất + Chunking + Embedding.
+   */
+  const confirmSelectPages = async () => {
+    const { cardId, uploadId, selectedPages } = selectModal;
+    setSelectModal((prev) => ({ ...prev, isOpen: false }));
+
+    // Chuyển card sang trạng thái processing đầy đủ
+    setFiles((prev) =>
+      prev.map((f) =>
+        f.id === cardId ? { ...f, status: "processing", progress: 30 } : f,
+      ),
+    );
+
+    try {
+      await axiosInstance.post(API_ENDPOINTS.PDF_MANIPULATION.PROCESS_TEXT(uploadId), {
+        selectedPages,
+      });
+      startPolling(cardId, uploadId);
+    } catch {
+      toast.danger("Failed to start processing. Please try again.");
+      setFiles((prev) =>
+        prev.map((f) => (f.id === cardId ? { ...f, status: "error" } : f)),
+      );
+    }
+  };
+
+  const handleCardClick = async (file: UploadedFile) => {
+    if (file.currentStep === "PARSING" && file.status !== "done" && file.uploadId) {
+      try {
+        toast.info("Retrieving PDF previews...");
+        const response = (await axiosInstance.get(
+          API_ENDPOINTS.PDF_MANIPULATION.TEXT(file.uploadId),
+        )) as unknown as { numPages: number; previews?: Array<{ page: number; thumbnail: string }> };
+
+        const numP = response.numPages || 1;
+        setSelectModal({
+          isOpen: true,
+          cardId: file.id,
+          uploadId: file.uploadId,
+          numPages: numP,
+          previews: response.previews || [],
+          selectedPages: Array.from({ length: numP }, (_, i) => i + 1),
+        });
+      } catch {
+        toast.danger("Failed to retrieve previews. Please try again.");
+      }
+    }
+  };
+
+  const toggleSelectPage = (page: number) => {
+    setSelectModal((prev) => {
+      const exists = prev.selectedPages.includes(page);
+      const updated = exists
+        ? prev.selectedPages.filter((p) => p !== page)
+        : [...prev.selectedPages, page].sort((a, b) => a - b);
+      return { ...prev, selectedPages: updated };
+    });
+  };
+
+  const handleSelectAll = () => {
+    setSelectModal((prev) => ({
+      ...prev,
+      selectedPages: Array.from({ length: prev.numPages }, (_, i) => i + 1),
+    }));
+  };
+
+  const handleDeselectAll = () => {
+    setSelectModal((prev) => ({
+      ...prev,
+      selectedPages: [],
+    }));
+  };
+
 
   const handleDeleteFile = async (id: string) => {
     const file = files.find((f) => f.id === id);
@@ -383,9 +490,27 @@ const UploadHub: React.FC = () => {
 
   const renderFileMeta = (file: UploadedFile) => {
     if (file.status === "transferring") {
+      if (file.progress >= 100) {
+        return (
+          <span className="text-blue-500 font-bold">
+            Generating previews...
+          </span>
+        );
+      }
       return (
         <span className="text-blue-500 font-bold">
           Uploading {file.progress}%
+        </span>
+      );
+    }
+    if (file.currentStep === "PARSING" && file.status !== "done") {
+      return (
+        <span className="text-amber-600 font-bold flex items-center gap-1">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+            <path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+          </svg>
+          Review & Confirm
         </span>
       );
     }
@@ -407,6 +532,7 @@ const UploadHub: React.FC = () => {
   };
 
   return (
+    <>
     <DashboardLayout backgroundColor="#F8F9FA">
       <div
         className={`upload-hub-container ${!isSettingsOpen ? "settings-hidden" : ""}`}
@@ -494,7 +620,10 @@ const UploadHub: React.FC = () => {
                     exit={{ opacity: 0, scale: 0.95 }}
                   >
                     <Card
-                      className={`premium-file-card ${file.status === "error" ? "border-red-400 bg-red-50" : ""}`}
+                      className={`premium-file-card ${file.status === "error" ? "border-red-400 bg-red-50" : ""} ${
+                        file.currentStep === "PARSING" && file.status !== "done" ? "cursor-pointer hover:border-amber-400! bg-amber-50/10" : ""
+                      }`}
+                      onClick={() => handleCardClick(file)}
                     >
                       <div className="card-top-row">
                         <div className="flex items-center">
@@ -773,6 +902,192 @@ const UploadHub: React.FC = () => {
         )}
       </div>
     </DashboardLayout>
+
+    {/* ─── Modal chọn trang xử lý PDF ─────────────────────────────────── */}
+    <AnimatePresence>
+      {selectModal.isOpen && (
+        <motion.div
+          className="pdf-edit-overlay"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+        >
+          <motion.div
+            className="pdf-edit-modal !max-w-4xl"
+            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: 20 }}
+            transition={{ type: "spring", stiffness: 300, damping: 25 }}
+          >
+            {/* Header */}
+            <div className="pdf-edit-header flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+              <div>
+                <h2 className="pdf-edit-title">Chọn trang xử lý PDF</h2>
+                <p className="pdf-edit-subtitle">
+                  {selectModal.numPages} trang • Đã chọn {selectModal.selectedPages.length} trang
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  className="px-3 py-1.5 text-xs font-semibold bg-blue-50 text-blue-600 rounded-lg border border-blue-200 hover:bg-blue-100 transition-all flex items-center gap-1 shadow-sm cursor-pointer"
+                  onClick={handleSelectAll}
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  Chọn tất cả
+                </button>
+                <button
+                  className="px-3 py-1.5 text-xs font-semibold bg-slate-100 text-slate-600 rounded-lg border border-slate-200 hover:bg-slate-200 transition-all flex items-center gap-1 shadow-sm cursor-pointer"
+                  onClick={handleDeselectAll}
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
+                  Bỏ chọn tất cả
+                </button>
+                <button
+                  className="pdf-edit-close ml-2"
+                  onClick={() => setSelectModal((p) => ({ ...p, isOpen: false }))}
+                  title="Đóng"
+                >
+                  ✕
+                </button>
+              </div>
+            </div>
+
+            {/* Grid thumbnails */}
+            <div className="pdf-edit-body !p-4 max-h-[60vh] overflow-y-auto pr-2">
+              <p className="pdf-edit-hint mb-4">
+                💡 Bấm vào từng trang để chọn hoặc bỏ chọn. Hệ thống sẽ chỉ trích xuất nội dung từ các trang được chọn.
+              </p>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                {selectModal.previews.map((item) => {
+                  const isSelected = selectModal.selectedPages.includes(item.page);
+                  return (
+                    <div
+                      key={item.page}
+                      className={`border-2 rounded-xl cursor-pointer p-2 flex flex-col items-center transition-all ${
+                        isSelected ? "border-blue-600 bg-blue-50/50 shadow-md" : "border-slate-200 opacity-60"
+                      }`}
+                      onClick={() => toggleSelectPage(item.page)}
+                    >
+                      <div className="w-full aspect-[3/4] bg-white rounded shadow-sm overflow-hidden flex items-center justify-center border border-slate-100 relative group">
+                        {item.thumbnail ? (
+                          <>
+                            <img src={item.thumbnail} alt={`Trang ${item.page}`} className="w-full h-full object-cover" />
+                            <button
+                              className="absolute top-2 right-2 bg-slate-900/80 text-white p-2 rounded-lg hover:bg-slate-900 flex items-center justify-center z-[100] cursor-pointer shadow-md"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setZoomImage(item.thumbnail);
+                              }}
+                              title="Phóng to ảnh"
+                            >
+                              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                                <circle cx="11" cy="11" r="8" />
+                                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                                <line x1="11" y1="8" x2="11" y2="14" />
+                                <line x1="8" y1="11" x2="14" y2="11" />
+                              </svg>
+                            </button>
+                          </>
+                        ) : (
+                          <span className="text-xs text-slate-400">Không có ảnh preview</span>
+                        )}
+                      </div>
+                      <div className="flex justify-between items-center w-full mt-2 px-1">
+                        <span className={`text-sm font-bold ${isSelected ? "text-blue-600" : "text-slate-500"}`}>
+                          Trang {item.page}
+                        </span>
+                        <div className={`w-5 h-5 rounded flex items-center justify-center border ${
+                          isSelected ? "bg-blue-600 border-blue-600 text-white" : "border-slate-300"
+                        }`}>
+                          {isSelected && (
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+                              <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Actions */}
+            <div className="pdf-edit-actions flex items-center justify-end gap-3">
+              <button
+                className="px-4 py-2.5 text-sm font-semibold text-red-600 bg-red-50 hover:bg-red-100 rounded-2xl transition-all cursor-pointer flex items-center gap-1.5 mr-auto border border-red-200 hover:border-red-300 shadow-sm"
+                onClick={() => {
+                  if (selectModal.cardId) {
+                    handleDeleteFile(selectModal.cardId);
+                  }
+                  setSelectModal((p) => ({ ...p, isOpen: false }));
+                }}
+                title="Xóa hoàn toàn file đã tải lên"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                  <path d="M3 6h18" />
+                  <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                </svg>
+                Xóa file tải lên
+              </button>
+              <button
+                className="pdf-edit-btn-cancel"
+                onClick={() => setSelectModal((p) => ({ ...p, isOpen: false }))}
+              >
+                Hủy
+              </button>
+              <button
+                className="pdf-edit-btn-confirm"
+                onClick={confirmSelectPages}
+                disabled={selectModal.selectedPages.length === 0}
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                Xác nhận & Xử lý ({selectModal.selectedPages.length})
+              </button>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+
+    {/* ─── Modal phóng to ảnh ─────────────────────────────────────────── */}
+    <AnimatePresence>
+      {zoomImage && (
+        <motion.div
+          className="fixed inset-0 z-[999999] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={() => setZoomImage(null)}
+        >
+          <motion.div
+            className="relative max-w-5xl max-h-[90vh] bg-white rounded-2xl overflow-hidden shadow-2xl p-2 flex flex-col items-center"
+            initial={{ scale: 0.9 }}
+            animate={{ scale: 1 }}
+            exit={{ scale: 0.9 }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              className="absolute top-4 right-4 bg-slate-900 text-white w-9 h-9 rounded-full flex items-center justify-center shadow-lg hover:bg-slate-700 transition-all z-10 cursor-pointer text-lg font-bold"
+              onClick={() => setZoomImage(null)}
+              title="Đóng"
+            >
+              ✕
+            </button>
+            <img src={zoomImage} alt="Phóng to" className="w-auto max-h-[85vh] object-contain rounded-xl" />
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+    </>
   );
 };
 
