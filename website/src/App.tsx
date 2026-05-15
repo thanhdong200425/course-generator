@@ -1,5 +1,4 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import { Toast } from '@heroui/react';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
 import CreateExam from './pages/CreateExam';
@@ -19,7 +18,6 @@ import { SettingsProvider } from './contexts/SettingsContext';
 const App = () => {
   return (
     <SettingsProvider>
-      <Toast.Provider placement="top end" />
       <Router>
         <Routes>
           <Route path="/login" element={<Login />} />
