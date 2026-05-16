@@ -530,7 +530,6 @@
   box-shadow: 0 32px 80px -12px rgba(0, 0, 0, 0.35);
   width: 100%;
   max-width: 1200px;
-  height: 92vh;
   max-height: 92vh;
   display: flex;
   flex-direction: column;
@@ -583,7 +582,6 @@
 }
 
 .pdf-edit-body {
-  flex: 1;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
