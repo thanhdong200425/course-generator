@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Button } from "@heroui/react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { InviteCodeInput } from "./InviteCodeInput";
 
 const ArrowRightIcon = () => (
@@ -19,6 +19,14 @@ const LinkIcon = () => (
 export const JoinExamCard: React.FC = () => {
   const [code, setCode] = useState("");
   const navigate = useNavigate();
+  const { code: urlCode } = useParams();
+
+  useEffect(() => {
+    if (urlCode) {
+      setCode(urlCode);
+    }
+  }, [urlCode]);
+
   const isFilled = code.replace("-", "").length === 8;
 
   const handleJoin = () => {

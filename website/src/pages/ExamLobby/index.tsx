@@ -2,13 +2,63 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { JoinExamNavbar } from "../JoinExam/JoinExamNavbar";
 import { ExamInfoPanel } from "./ExamInfoPanel";
 import { BeginPanel } from "./BeginPanel";
-import { getMockExam } from "./examLobby.types";
+import { useExamSessionByCodeQuery } from "../../services/exam-session.service";
 
 const ExamLobby = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const code: string = (location.state as { code?: string })?.code ?? "MATH-4821";
-  const exam = getMockExam(code);
+  const code: string = (location.state as { code?: string })?.code ?? "EXAM-1568";
+  
+  const { data: session, isLoading, isError } = useExamSessionByCodeQuery(code);
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
+          <p className="mt-4 text-gray-600 font-medium">Loading session details...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (isError || !session) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 px-4">
+        <div className="text-center max-w-md">
+          <div className="bg-red-50 text-red-600 size-16 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg className="size-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </div>
+          <h2 className="text-xl font-bold text-gray-900 mb-2">Session Not Found</h2>
+          <p className="text-gray-500 text-sm mb-6">We couldn't find an active exam session with the code <span className="font-semibold text-gray-700">{code}</span>. Please check the code and try again.</p>
+          <button
+            onClick={() => navigate("/join")}
+            className="inline-flex items-center justify-center px-5 py-2.5 bg-blue-600 text-white text-sm font-semibold rounded-xl hover:bg-blue-700 transition-colors"
+          >
+            ← Back to Join
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  const examData = {
+    code: session.inviteCode,
+    status: session.status as any,
+    title: session.examTitle,
+    subject: session.subjectName || "General",
+    grade: session.grade ? `Grade ${session.grade}` : "Grade 10",
+    questionCount: session.questionCount,
+    timeLimitMinutes: session.timeLimitMins || 0,
+    id: session.id,
+  };
+
+  // Map ACTIVE to OPEN for the UI status badge
+  if (examData.status === "ACTIVE") {
+    examData.status = "OPEN";
+  }
 
   return (
     <div
@@ -40,11 +90,11 @@ const ExamLobby = () => {
           <div className="grid grid-cols-[1fr_1fr]">
             {/* Left: exam info */}
             <div style={{ borderRight: "1px solid #ECEDEF" }}>
-              <ExamInfoPanel exam={exam} />
+              <ExamInfoPanel exam={examData} />
             </div>
 
             {/* Right: begin form */}
-            <BeginPanel exam={exam} />
+            <BeginPanel exam={examData} />
           </div>
         </div>
 

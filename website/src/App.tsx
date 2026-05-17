@@ -38,6 +38,7 @@ const App = () => {
           <Route path="/results" element={<Results />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/join" element={<JoinExam />} />
+          <Route path="/join/:code" element={<JoinExam />} />
           <Route path="/exam-lobby" element={<ExamLobby />} />
           <Route path="/take-exam" element={<TakeExam />} />
           <Route path="/exam-result" element={<ExamResult />} />

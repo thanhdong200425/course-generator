@@ -6,6 +6,7 @@ interface TakeExamHeaderProps {
   title: string;
   timeLimitSeconds: number;
   onSubmit: () => void;
+  isSubmitting?: boolean;
 }
 
 const ClockIcon = () => (
@@ -31,6 +32,7 @@ export const TakeExamHeader: React.FC<TakeExamHeaderProps> = ({
   title,
   timeLimitSeconds,
   onSubmit,
+  isSubmitting = false,
 }) => {
   const [remaining, setRemaining] = useState(timeLimitSeconds);
   const isLow = remaining <= 300; // last 5 minutes
@@ -76,13 +78,14 @@ export const TakeExamHeader: React.FC<TakeExamHeaderProps> = ({
       <div className="flex items-center gap-4 flex-shrink-0">
         <Button
           onPress={onSubmit}
+          isLoading={isSubmitting}
           className="h-[34px] px-5 text-[13.5px] font-semibold text-white rounded-full"
           style={{
             background: "linear-gradient(135deg, #0056D2 0%, #0044A8 100%)",
             boxShadow: "0 2px 8px rgba(0,86,210,0.3)",
             letterSpacing: "-0.1px",
           }}
-          endContent={<ArrowRightIcon />}
+          endContent={!isSubmitting && <ArrowRightIcon />}
         >
           Submit Exam
         </Button>

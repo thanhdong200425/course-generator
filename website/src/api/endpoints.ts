@@ -27,6 +27,15 @@ export const API_ENDPOINTS = {
   USERS: {
     BY_ID: (id: string) => `/users/${id}`,
   },
+  EXAM_SESSIONS: {
+    BASE: "/exam-sessions",
+    GENERATE_CODE: "/exam-sessions/generate-code",
+    BY_ID: (id: string) => `/exam-sessions/${id}`,
+    JOIN: (code: string) => `/exam-sessions/join/${code}`,
+    BY_CODE: (code: string) => `/exam-sessions/code/${code}`,
+    START: (id: string) => `/exam-sessions/${id}/start`,
+    SUBMIT: (id: string) => `/exam-sessions/${id}/submit`,
+  },
   PDF_MANIPULATION: {
     LIST: "/pdf-upload",
     UPLOAD: () => "/pdf-upload",

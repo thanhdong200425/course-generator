@@ -3,15 +3,65 @@ import { TakeExamHeader } from "./TakeExamHeader";
 import { QuestionNavigator } from "./QuestionNavigator";
 import { QuestionPanel } from "./QuestionPanel";
 import { useTakeExamSession } from "./useTakeExamSession";
-import { getMockTakeExamSession } from "./takeExam.mock";
+import { toast } from "@heroui/react";
+import { useSubmitExamSessionMutation } from "../../services/exam-session.service";
 
 const TakeExam = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const state = location.state as { code?: string; studentName?: string } | null;
-  const code = state?.code ?? "MATH-4821";
+  const state = location.state as { 
+    code?: string; 
+    studentName?: string;
+    sessionId?: string;
+    submissionId?: string;
+    questions?: Array<{
+      questionId: string;
+      text: string;
+      options: string[];
+      order: number;
+    }>;
+    timeLimitMins?: number;
+  } | null;
 
-  const session = getMockTakeExamSession(code);
+  const code = state?.code ?? "EXAM-1568";
+
+  if (!state?.questions || !state?.submissionId) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center bg-[#EEF2F8] px-4">
+        <div className="bg-white p-8 rounded-2xl shadow-sm max-w-md w-full text-center">
+          <div className="bg-red-50 text-red-600 size-16 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg className="size-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+          </div>
+          <h2 className="text-xl font-bold text-gray-900 mb-2">Invalid Access</h2>
+          <p className="text-gray-500 text-sm mb-6">You need to enter the exam room from the lobby to start the test.</p>
+          <button
+            onClick={() => navigate("/join")}
+            className="w-full inline-flex items-center justify-center px-5 py-2.5 bg-blue-600 text-white text-sm font-semibold rounded-xl hover:bg-blue-700 transition-colors"
+          >
+            ← Back to join page
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // Map the questions to the format expected by the UI
+  const session = {
+    code: state.code || "EXAM",
+    title: "Exam in progress", 
+    timeLimitSeconds: (state.timeLimitMins || 45) * 60,
+    questions: state.questions.map((q) => ({
+      id: q.questionId,
+      stem: q.text,
+      optionA: q.options[0] || "A",
+      optionB: q.options[1] || "B",
+      optionC: q.options[2] || "C",
+      optionD: q.options[3] || "D",
+    })),
+  };
+
   const {
     currentIndex,
     answers,
@@ -29,12 +79,48 @@ const TakeExam = () => {
 
   const currentQuestion = session.questions[currentIndex];
 
+  const { mutate: submitExam, isPending: isSubmitting } = useSubmitExamSessionMutation({
+    onSuccess: (data) => {
+      toast.success("Exam submitted successfully!");
+      // Chuyển sang trang kết quả mang theo dữ liệu thật
+      navigate("/exam-result", { 
+        state: { 
+          code,
+          result: data 
+        } 
+      });
+    },
+    onError: (error: any) => {
+      const message = error.response?.data?.message || "Submission failed";
+      toast.danger(message);
+    }
+  });
+
   const handleSubmit = () => {
     const confirmed = window.confirm(
       `Submit exam?\n\nAnswered: ${answeredCount} / ${session.questions.length}`
     );
     if (confirmed) {
-      navigate("/exam-result", { state: { code } });
+      if (!state.sessionId) {
+        toast.danger("Session ID is missing!");
+        return;
+      }
+
+      // Format answers
+      const answersArray = Object.entries(answers).map(([questionId, selectedOption]) => {
+        return {
+          questionId,
+          selectedOption, // Đã là "A", "B", "C", "D" rồi
+        };
+      });
+
+      submitExam({
+        sessionId: state.sessionId,
+        body: {
+          answers: answersArray,
+          isAutoSubmit: false,
+        }
+      });
     }
   };
 
@@ -44,6 +130,7 @@ const TakeExam = () => {
         title={session.title}
         timeLimitSeconds={session.timeLimitSeconds}
         onSubmit={handleSubmit}
+        isSubmitting={isSubmitting}
       />
 
       <div className="flex flex-1 overflow-hidden">

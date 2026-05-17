@@ -1,7 +1,10 @@
-import React, { useState } from "react";
-import { Button } from "@heroui/react";
+import React, { useState, useEffect } from "react";
+import { Button, toast } from "@heroui/react";
 import { useNavigate } from "react-router-dom";
 import type { ExamLobbyData } from "./examLobby.types";
+import { storage } from "../../utils/storage.utils";
+import { useStartExamSessionMutation } from "../../services/exam-session.service";
+
 
 interface BeginPanelProps {
   exam: ExamLobbyData;
@@ -48,11 +51,46 @@ const RuleRow: React.FC<RuleRowProps> = ({ icon, text }) => (
 export const BeginPanel: React.FC<BeginPanelProps> = ({ exam }) => {
   const navigate = useNavigate();
   const [name, setName] = useState("");
+
+  const { mutate: startExam, isPending } = useStartExamSessionMutation({
+    onSuccess: (data) => {
+      toast.success("Exam started!");
+      navigate("/take-exam", {
+        state: {
+          code: exam.code,
+          studentName: name.trim(),
+          sessionId: exam.id,
+          submissionId: data.submissionId,
+          questions: data.questions,
+          timeLimitMins: data.timeLimitMins,
+        }
+      });
+    },
+    onError: (error: any) => {
+      const message = error.response?.data?.message || "Failed to start exam";
+      toast.danger(message);
+    }
+  });
+
+  useEffect(() => {
+    // Automatically get the name of the logged-in account
+    const user = storage.get<{ id: string; name: string }>("graduation_current_user");
+    if (user?.name) {
+      setName(user.name);
+    }
+  }, []);
+
   const canBegin = name.trim().length > 0;
 
   const handleBegin = () => {
     if (!canBegin) return;
-    navigate("/take-exam", { state: { code: exam.code, studentName: name.trim() } });
+
+    if (!exam.id) {
+      toast.danger("Session ID is missing!");
+      return;
+    }
+
+    startExam(exam.id);
   };
 
   return (
@@ -122,7 +160,7 @@ export const BeginPanel: React.FC<BeginPanelProps> = ({ exam }) => {
       {/* CTA */}
       <Button
         onPress={handleBegin}
-        isDisabled={!canBegin}
+        isDisabled={!canBegin || isPending}
         className="w-full h-[48px] text-[14.5px] font-semibold text-white rounded-xl transition-all duration-200"
         style={{
           background: canBegin
@@ -135,7 +173,7 @@ export const BeginPanel: React.FC<BeginPanelProps> = ({ exam }) => {
         }}
         endContent={<ArrowRightIcon />}
       >
-        Begin Exam
+        {isPending ? "Starting..." : "Begin Exam"}
       </Button>
 
       {/* Footer note */}

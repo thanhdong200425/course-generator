@@ -95,7 +95,7 @@ export const QuestionResultCard: React.FC<QuestionResultCardProps> = ({
             variant="incorrect"
           />
         )}
-        {(question.status === "incorrect" || question.status === "unanswered") && (
+        {(question.status === "incorrect" || question.status === "unanswered") && question.correctAnswer && (
           <AnswerResultRow
             letter={question.correctAnswer}
             text={getOptionText(question, question.correctAnswer)}
@@ -112,7 +112,7 @@ export const QuestionResultCard: React.FC<QuestionResultCardProps> = ({
       </div>
 
       {/* AI explanation */}
-      {showExplanation && (
+      {showExplanation && question.explanation && (
         <div
           className="rounded-xl px-4 py-3.5"
           style={{

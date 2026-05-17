@@ -94,10 +94,16 @@ export const ExamInfoPanel: React.FC<ExamInfoPanelProps> = ({ exam }) => {
             Time Limit
           </span>
           <div className="flex items-baseline gap-1">
-            <span className="text-[26px] font-bold text-[#1A1D23]" style={{ letterSpacing: "-0.5px" }}>
-              {exam.timeLimitMinutes}
-            </span>
-            <span className="text-[13px] text-[#9295A0] font-medium">min</span>
+            {exam.timeLimitMinutes ? (
+              <>
+                <span className="text-[26px] font-bold text-[#1A1D23]" style={{ letterSpacing: "-0.5px" }}>
+                  {exam.timeLimitMinutes}
+                </span>
+                <span className="text-[13px] text-[#9295A0] font-medium">min</span>
+              </>
+            ) : (
+              <span className="text-[18px] font-bold text-[#1A1D23] mt-1">No limit</span>
+            )}
           </div>
         </div>
       </div>
