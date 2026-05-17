@@ -57,6 +57,12 @@ Tailwind CSS v4 via `@tailwindcss/vite`. Custom CSS variables defined in `src/in
 
 HeroUI React v3 for UI components. Framer Motion for animations. `clsx` + `tailwind-merge` for className composition.
 
+### Component priority
+
+1. **HeroUI first** — Use `@heroui/react` primitives (`Button`, `Input`, `Card`, `Modal`, `Chip`, `Select`, etc.) before building custom markup.
+2. **Existing shared components** — Check `src/components/` and `src/components/common/` before creating new UI (`InputField`, `SelectField`, `DifficultyChip`, `StatusChip`, etc.).
+3. **New shared components** — If HeroUI + existing pieces are not enough, add a small reusable component under `src/components/common/` (or a feature folder) and use it from pages instead of duplicating markup.
+
 ### Environment Variables
 
 ```
