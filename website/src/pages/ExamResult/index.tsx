@@ -17,13 +17,15 @@ const ExamResult = () => {
         <TestMakerLogo />
       </header>
 
-      <main className="flex flex-col items-center px-4 py-8 gap-6">
-        <ResultSummaryCard result={result} />
-        <QuestionBreakdown
-          questions={result.questions}
-          showExplanations={showExplanations}
-          onToggleExplanations={setShowExplanations}
-        />
+      <main className="flex flex-col items-center px-4 py-8">
+        <div className="w-full max-w-[720px] flex flex-col gap-6">
+          <ResultSummaryCard result={result} />
+          <QuestionBreakdown
+            questions={result.questions}
+            showExplanations={showExplanations}
+            onToggleExplanations={setShowExplanations}
+          />
+        </div>
       </main>
     </div>
   );

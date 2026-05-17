@@ -14,7 +14,7 @@ export const QuestionBreakdown: React.FC<QuestionBreakdownProps> = ({
   onToggleExplanations,
 }) => {
   return (
-    <section className="w-full max-w-[720px]">
+    <section className="w-full">
       <div className="flex items-center justify-between mb-4">
         <h2
           className="font-bold text-[#1A1D23]"
