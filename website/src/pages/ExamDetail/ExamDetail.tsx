@@ -8,6 +8,7 @@ import { useExamByIdQuery } from "../../services/exam.service";
 import { thumbColorFromName } from "../../helpers/thumb";
 import { formatRelativeDate } from "../../helpers/date";
 import { BackIcon, EditIcon, ShareIcon } from "./icons";
+import { ShareExamModal } from "./ShareExamModal";
 
 type DifficultyFilter = "all" | "easy" | "medium" | "hard";
 
@@ -15,10 +16,9 @@ const ExamDetail = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const [diffFilter, setDiffFilter] = useState<DifficultyFilter>("all");
+  const [shareOpen, setShareOpen] = useState(false);
 
   const { data: exam, isLoading, isError, error } = useExamByIdQuery(id!);
-
-  console.log({ exam });
 
   if (isLoading) {
     return (
@@ -130,12 +130,13 @@ const ExamDetail = () => {
                 <EditIcon />
                 Edit exam
               </button>
-              <button className="inline-flex items-center gap-2 h-9 px-4 bg-white text-gray-800 text-sm font-medium rounded-xl border border-gray-200 hover:bg-gray-50 transition-colors active:scale-[0.98]">
+              <button
+                type="button"
+                onClick={() => setShareOpen(true)}
+                className="inline-flex items-center gap-2 h-9 px-4 bg-white text-gray-800 text-sm font-medium rounded-xl border border-gray-200 hover:bg-gray-50 transition-colors active:scale-[0.98]"
+              >
                 <ShareIcon />
                 Share
-              </button>
-              <button className="inline-flex items-center gap-2 h-9 px-4 bg-white text-gray-800 text-sm font-medium rounded-xl border border-gray-200 hover:bg-gray-50 transition-colors active:scale-[0.98]">
-                Assign to class
               </button>
             </div>
           </div>
@@ -230,6 +231,16 @@ const ExamDetail = () => {
           )}
         </div>
       </div>
+
+      {shareOpen && (
+        <ShareExamModal
+          isOpen={shareOpen}
+          onClose={() => setShareOpen(false)}
+          examId={exam.id}
+          examTitle={exam.title}
+          subjectId={exam.subjectId}
+        />
+      )}
     </DashboardLayout>
   );
 };
