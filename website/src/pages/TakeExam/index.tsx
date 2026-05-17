@@ -34,7 +34,7 @@ const TakeExam = () => {
       `Submit exam?\n\nAnswered: ${answeredCount} / ${session.questions.length}`
     );
     if (confirmed) {
-      navigate("/join");
+      navigate("/exam-result", { state: { code } });
     }
   };
 
