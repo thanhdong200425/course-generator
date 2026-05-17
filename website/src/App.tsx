@@ -14,6 +14,7 @@ import Generating from './pages/Generating/Generating';
 import Review from './pages/Review/Review';
 import JoinExam from './pages/JoinExam';
 import ExamLobby from './pages/ExamLobby';
+import TakeExam from './pages/TakeExam';
 
 import { SettingsProvider } from './contexts/SettingsContext';
 
@@ -37,6 +38,7 @@ const App = () => {
           <Route path="/profile" element={<Profile />} />
           <Route path="/join" element={<JoinExam />} />
           <Route path="/exam-lobby" element={<ExamLobby />} />
+          <Route path="/take-exam" element={<TakeExam />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Router>

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Button } from "@heroui/react";
+import { useNavigate } from "react-router-dom";
 import type { ExamLobbyData } from "./examLobby.types";
 
 interface BeginPanelProps {
@@ -45,13 +46,13 @@ const RuleRow: React.FC<RuleRowProps> = ({ icon, text }) => (
 );
 
 export const BeginPanel: React.FC<BeginPanelProps> = ({ exam }) => {
+  const navigate = useNavigate();
   const [name, setName] = useState("");
   const canBegin = name.trim().length > 0;
 
   const handleBegin = () => {
     if (!canBegin) return;
-    // mocked — would navigate to active exam
-    alert(`Starting exam "${exam.title}" as: ${name.trim()}`);
+    navigate("/take-exam", { state: { code: exam.code, studentName: name.trim() } });
   };
 
   return (
