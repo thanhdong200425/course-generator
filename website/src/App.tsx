@@ -12,6 +12,7 @@ import ExamDetail from './pages/ExamDetail/ExamDetail';
 
 import Generating from './pages/Generating/Generating';
 import Review from './pages/Review/Review';
+import JoinExam from './pages/JoinExam';
 
 import { SettingsProvider } from './contexts/SettingsContext';
 
@@ -33,6 +34,7 @@ const App = () => {
           <Route path="/loading" element={<LoadingPage />} />
           <Route path="/results" element={<Results />} />
           <Route path="/profile" element={<Profile />} />
+          <Route path="/join" element={<JoinExam />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Router>
