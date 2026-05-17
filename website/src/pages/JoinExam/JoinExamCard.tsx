@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Button } from "@heroui/react";
+import { useNavigate } from "react-router-dom";
 import { InviteCodeInput } from "./InviteCodeInput";
 
 const ArrowRightIcon = () => (
@@ -17,12 +18,12 @@ const LinkIcon = () => (
 
 export const JoinExamCard: React.FC = () => {
   const [code, setCode] = useState("");
+  const navigate = useNavigate();
   const isFilled = code.replace("-", "").length === 8;
 
   const handleJoin = () => {
     if (!isFilled) return;
-    // mocked — navigate or show result
-    alert(`Joining exam with code: ${code}`);
+    navigate("/exam-lobby", { state: { code } });
   };
 
   return (
