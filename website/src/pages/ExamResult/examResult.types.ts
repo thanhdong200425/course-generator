@@ -8,12 +8,12 @@ export interface QuestionResult {
   stem: string;
   status: QuestionResultStatus;
   selectedAnswer?: AnswerKey;
-  correctAnswer: AnswerKey;
+  correctAnswer?: AnswerKey;
   optionA: string;
   optionB: string;
   optionC: string;
   optionD: string;
-  explanation: string;
+  explanation?: string;
 }
 
 export interface ExamResultData {

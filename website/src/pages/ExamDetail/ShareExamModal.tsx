@@ -1,11 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { Copy } from "lucide-react";
-import { Button, Modal, Switch, toast } from "@heroui/react";
+import { Button, Modal, toast } from "@heroui/react";
 import { getSubjects } from "../../services/exam.service";
-import {
-  buildInviteCode,
-  buildJoinUrl,
-} from "../../utils/shareExam.utils";
+import { useCreateExamSessionMutation, useGenerateCodeQuery } from "../../services/exam-session.service";
 
 interface ShareExamModalProps {
   isOpen: boolean;
@@ -33,8 +30,12 @@ export const ShareExamModal = ({
   examTitle,
   subjectId,
 }: ShareExamModalProps) => {
-  const [acceptSubmissions, setAcceptSubmissions] = useState(true);
   const [subjectName, setSubjectName] = useState<string | null>(null);
+  const [timeLimit, setTimeLimit] = useState<string>(""); // minutes as string for input
+  const [generatedInviteCode, setGeneratedInviteCode] = useState<string>("");
+
+  const { mutate: createSession, data: sessionData, isPending } = useCreateExamSessionMutation();
+  const { data: codeData } = useGenerateCodeQuery(isOpen && !sessionData && !generatedInviteCode);
 
   useEffect(() => {
     if (!subjectId) return;
@@ -55,11 +56,23 @@ export const ShareExamModal = ({
     };
   }, [subjectId]);
 
-  const inviteCode = useMemo(
-    () => buildInviteCode(examId, subjectName),
-    [examId, subjectName],
-  );
-  const joinUrl = useMemo(() => buildJoinUrl(inviteCode), [inviteCode]);
+  useEffect(() => {
+    if (codeData?.inviteCode) {
+      setGeneratedInviteCode(codeData.inviteCode);
+    }
+  }, [codeData]);
+
+  const handlePublish = () => {
+    createSession({
+      examId,
+      inviteCode: generatedInviteCode,
+      timeLimitMins: timeLimit ? parseInt(timeLimit, 10) : undefined,
+      showAnswers: true, // Always show answers
+    });
+  };
+
+  const inviteCode = sessionData?.inviteCode || generatedInviteCode;
+  const joinUrl = sessionData?.publicLink || `http://localhost:5173/join/${generatedInviteCode}`;
 
   return (
     <Modal
@@ -69,16 +82,14 @@ export const ShareExamModal = ({
       }}
     >
       <Modal.Backdrop variant="opaque" className="bg-black/40">
-        {/* Override sm:w-fit so the container fills full width for bottom-sheet behaviour */}
         <Modal.Container
-          placement="bottom"
-          className="p-0 sm:p-0 w-full sm:w-full"
+          placement="center"
+          className="p-4 w-full"
         >
           <Modal.Dialog
             aria-labelledby="share-exam-heading"
-            className="w-full max-w-lg mx-auto rounded-t-2xl rounded-b-none border-0 shadow-[0_-8px_40px_rgba(0,0,0,0.12)] gap-0 pb-8"
+            className="w-full max-w-lg mx-auto rounded-2xl border-0 shadow-lg gap-0 pb-6"
           >
-            {/* Drag handle */}
             <div className="flex justify-center pt-3 pb-1 shrink-0">
               <span className="w-10 h-1 rounded-full bg-gray-200" aria-hidden />
             </div>
@@ -93,7 +104,9 @@ export const ShareExamModal = ({
                     {examTitle}
                   </Modal.Heading>
                   <p className="text-sm text-gray-500 font-normal mt-0.5">
-                    Share the invite code or link with your students
+                    {sessionData 
+                      ? "Share the invite code or link with your students" 
+                      : "Configure sharing options for this exam"}
                   </p>
                 </div>
                 <Modal.CloseTrigger className="shrink-0 mt-0.5 rounded-lg p-1.5 text-gray-400 hover:bg-gray-100 hover:text-gray-600" />
@@ -101,36 +114,41 @@ export const ShareExamModal = ({
             </Modal.Header>
 
             <Modal.Body className="px-6 flex flex-col gap-4 pt-2">
+              {/* FR-02: Time limit */}
+              <div>
+                <label className="block text-xs font-medium text-gray-500 mb-2">
+                  Time limit (minutes)
+                </label>
+                <input
+                  type="number"
+                  placeholder="e.g. 45 (leave empty for untimed)"
+                  value={timeLimit}
+                  onChange={(e) => setTimeLimit(e.target.value)}
+                  disabled={!!sessionData}
+                  className="w-full rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-50 disabled:text-gray-500"
+                />
+              </div>
+
               {/* Invite code row */}
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-medium text-gray-500">
                     Invite code
                   </span>
-                  <span
-                    className={`inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${
-                      acceptSubmissions
-                        ? "bg-emerald-50 text-emerald-600"
-                        : "bg-gray-100 text-gray-500"
-                    }`}
-                  >
-                    <span
-                      className={`size-1.5 rounded-full ${
-                        acceptSubmissions ? "bg-emerald-500" : "bg-gray-400"
-                      }`}
-                    />
-                    {acceptSubmissions ? "Open" : "Closed"}
+                  <span className={`inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${sessionData ? 'bg-emerald-50 text-emerald-600' : 'bg-gray-50 text-gray-600'}`}>
+                    <span className={`size-1.5 rounded-full ${sessionData ? 'bg-emerald-500' : 'bg-gray-400'}`} />
+                    {sessionData ? 'Active' : 'Draft'}
                   </span>
                 </div>
                 <div className="flex items-center gap-2 rounded-xl bg-blue-50/80 border border-blue-100 px-4 py-3.5">
                   <span className="flex-1 text-xl font-bold tracking-wide text-blue-600">
-                    {inviteCode}
+                    {inviteCode || "Generating..."}
                   </span>
                   <Button
                     variant="secondary"
                     size="sm"
                     className="shrink-0 h-9 px-3 rounded-lg border border-gray-200 bg-white text-gray-800 text-sm font-medium gap-1.5"
-                    onPress={() => copyText("Invite code", inviteCode)}
+                    onPress={() => copyText("Invite code", inviteCode!)}
                   >
                     <CopyIcon />
                     Copy
@@ -145,49 +163,38 @@ export const ShareExamModal = ({
                 </span>
                 <div className="flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2.5">
                   <span className="flex-1 text-sm text-gray-600 truncate min-w-0">
-                    {joinUrl}
+                    {generatedInviteCode ? joinUrl : "Generating link..."}
                   </span>
                   <Button
                     variant="secondary"
                     size="sm"
                     className="shrink-0 h-9 px-3 rounded-lg border border-gray-200 bg-white text-gray-800 text-sm font-medium gap-1.5"
-                    onPress={() => copyText("Link", joinUrl)}
+                    onPress={() => copyText("Link", joinUrl!)}
                   >
                     <CopyIcon />
                     Copy
                   </Button>
                 </div>
               </div>
-
-              {/* Accept submissions */}
-              <div className="flex items-center justify-between gap-4 rounded-xl border border-gray-200 bg-white px-4 py-3.5">
-                <div>
-                  <p className="text-sm font-semibold text-gray-900">
-                    Accept submissions
-                  </p>
-                  <p className="text-xs text-gray-500 mt-0.5 leading-relaxed">
-                    Toggle off to stop students from joining or submitting
-                  </p>
-                </div>
-                <Switch
-                  isSelected={acceptSubmissions}
-                  onChange={setAcceptSubmissions}
-                  aria-label="Accept submissions"
-                >
-                  <Switch.Control>
-                    <Switch.Thumb />
-                  </Switch.Control>
-                </Switch>
-              </div>
             </Modal.Body>
 
             <Modal.Footer className="px-6 pt-4 border-t-0">
-              <Button
-                slot="close"
-                className="w-full h-11 rounded-xl bg-blue-600 text-white text-sm font-semibold shadow-[0_2px_8px_rgba(37,99,235,0.25)] hover:bg-blue-700 active:scale-[0.98] transition-all"
-              >
-                Done
-              </Button>
+              {!sessionData ? (
+                <Button
+                  onPress={handlePublish}
+                  isDisabled={isPending}
+                  className="w-full h-11 rounded-xl bg-blue-600 text-white text-sm font-semibold shadow-[0_2px_8px_rgba(37,99,235,0.25)] hover:bg-blue-700 active:scale-[0.98] transition-all"
+                >
+                  {isPending ? "Publishing..." : "Accept submissions"}
+                </Button>
+              ) : (
+                <Button
+                  className="w-full h-11 rounded-xl bg-gray-100 text-gray-800 text-sm font-semibold hover:bg-gray-200 active:scale-[0.98] transition-all"
+                  onPress={onClose}
+                >
+                  Done
+                </Button>
+              )}
             </Modal.Footer>
           </Modal.Dialog>
         </Modal.Container>
