@@ -15,6 +15,7 @@ export const Sidebar: React.FC = () => {
           path: "/generated-exams",
           icon: <BankIcon />,
         },
+        { label: "Results", path: "/analytics", icon: <BarChartIcon /> },
         { label: "Profile", path: "/profile", icon: <ProfileIcon /> },
       ],
     },
@@ -193,6 +194,22 @@ const UploadHubIcon = () => (
   >
     <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
     <path d="M8 12h8m-4-4v8" />
+  </svg>
+);
+
+const BarChartIcon = () => (
+  <svg
+    className="w-5 h-5"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <line x1="18" y1="20" x2="18" y2="10" />
+    <line x1="12" y1="20" x2="12" y2="4" />
+    <line x1="6" y1="20" x2="6" y2="14" />
   </svg>
 );
 

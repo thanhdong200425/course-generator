@@ -16,6 +16,7 @@ import JoinExam from './pages/JoinExam';
 import ExamLobby from './pages/ExamLobby';
 import TakeExam from './pages/TakeExam';
 import ExamResult from './pages/ExamResult';
+import TeacherAnalytics from './pages/TeacherAnalytics';
 
 import { SettingsProvider } from './contexts/SettingsContext';
 
@@ -42,6 +43,7 @@ const App = () => {
           <Route path="/exam-lobby" element={<ExamLobby />} />
           <Route path="/take-exam" element={<TakeExam />} />
           <Route path="/exam-result" element={<ExamResult />} />
+          <Route path="/analytics" element={<TeacherAnalytics />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Router>
