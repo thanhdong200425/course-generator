@@ -1,9 +1,10 @@
 import React from "react";
 import { Card, ProgressBar } from "@heroui/react";
-import { scoreColor } from "../mockData";
+import type { QuestionAccuracy } from "../../../types/dtos/exam-analytics.dto";
+import { scoreColor } from "../utils/score.utils";
 
 interface Props {
-  qAcc: number[];
+  questionAccuracy: QuestionAccuracy[];
 }
 
 type ProgressColor = "success" | "accent" | "warning" | "danger";
@@ -15,11 +16,11 @@ function progressColor(pct: number): ProgressColor {
   return "danger";
 }
 
-export const HardestQuestions: React.FC<Props> = ({ qAcc }) => {
-  if (!qAcc.length) return null;
+export const HardestQuestions: React.FC<Props> = ({ questionAccuracy }) => {
+  if (!questionAccuracy.length) return null;
 
-  const worst = [...qAcc.map((a, i) => ({ i, a }))]
-    .sort((x, y) => x.a - y.a)
+  const worst = [...questionAccuracy]
+    .sort((a, b) => a.correctRate - b.correctRate)
     .slice(0, 8);
 
   return (
@@ -27,23 +28,27 @@ export const HardestQuestions: React.FC<Props> = ({ qAcc }) => {
       <Card.Content className="p-5">
         <div className="mb-1">
           <div className="font-semibold text-gray-800 text-sm">Hardest Questions</div>
-          <div className="text-xs text-gray-400 mt-0.5">Lowest % correct across students</div>
+          <div className="text-xs text-gray-400 mt-0.5">
+            Lowest % correct across submitted attempts
+          </div>
         </div>
         <div className="flex flex-col gap-3 mt-4">
-          {worst.map(({ i, a }) => {
-            const pct = Math.round(a * 100);
-            const col = scoreColor(pct);
+          {worst.map(({ orderIndex, correctRate }) => {
+            const pct = Math.round(correctRate * 100);
+            const col = scoreColor((correctRate * 10));
             return (
               <ProgressBar
-                key={i}
-                aria-label={`Question ${i + 1}, ${pct}% correct`}
+                key={orderIndex}
+                aria-label={`Question ${orderIndex + 1}, ${pct}% correct`}
                 value={pct}
                 color={progressColor(pct)}
                 size="sm"
                 className="gap-1"
               >
                 <div className="flex justify-between">
-                  <span className="text-xs font-medium text-gray-700">Q{i + 1}</span>
+                  <span className="text-xs font-medium text-gray-700">
+                    Q{orderIndex + 1}
+                  </span>
                   <span className="text-xs font-semibold" style={{ color: col }}>
                     {pct}%
                   </span>

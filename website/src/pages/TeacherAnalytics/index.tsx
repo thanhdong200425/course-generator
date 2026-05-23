@@ -1,18 +1,20 @@
 import React, { useState } from "react";
 import { DashboardLayout } from "../../layouts/DashboardLayout";
-import type { MockExam } from "./mockData";
 import { ResultsOverview } from "./ResultsOverview";
 import { ExamResultDetail } from "./ExamResultDetail";
 
 const TeacherAnalytics: React.FC = () => {
-  const [selectedExam, setSelectedExam] = useState<MockExam | null>(null);
+  const [selectedSessionId, setSelectedSessionId] = useState<string | null>(null);
 
   return (
     <DashboardLayout>
-      {selectedExam ? (
-        <ExamResultDetail exam={selectedExam} onBack={() => setSelectedExam(null)} />
+      {selectedSessionId ? (
+        <ExamResultDetail
+          sessionId={selectedSessionId}
+          onBack={() => setSelectedSessionId(null)}
+        />
       ) : (
-        <ResultsOverview onSelectExam={setSelectedExam} />
+        <ResultsOverview onSelectSession={setSelectedSessionId} />
       )}
     </DashboardLayout>
   );

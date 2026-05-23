@@ -35,6 +35,8 @@ export const API_ENDPOINTS = {
     BY_CODE: (code: string) => `/exam-sessions/code/${code}`,
     START: (id: string) => `/exam-sessions/${id}/start`,
     SUBMIT: (id: string) => `/exam-sessions/${id}/submit`,
+    ANALYTICS_OVERVIEW: "/exam-sessions/analytics/overview",
+    ANALYTICS_BY_SESSION: (id: string) => `/exam-sessions/${id}/analytics`,
   },
   PDF_MANIPULATION: {
     LIST: "/pdf-upload",
