@@ -1,12 +1,6 @@
 import React from 'react';
 import type { Attempt } from '../mock';
-
-function scoreColor(s: number): string {
-  if (s >= 8.5) return '#00BC7D';
-  if (s >= 7.0) return '#0485F7';
-  if (s >= 5.5) return '#F59E0B';
-  return '#EF4444';
-}
+import { scoreColor } from '../mock';
 
 interface AttemptCardProps {
   attempt: Attempt;

@@ -2197,7 +2197,7 @@ const Auth: React.FC<AuthProps> = ({
                     <Button
                       as="a"
                       href={configs.googleAuthUrl}
-                      variant="flat"
+                      variant="primary"
                       className="w-full h-[40px] text-[14px] font-medium text-[#111218] bg-white"
                       style={{
                         borderRadius: 24,
@@ -2977,7 +2977,7 @@ const Auth: React.FC<AuthProps> = ({
                     <Button
                       as="a"
                       href={configs.googleAuthUrl}
-                      variant="flat"
+                      variant="primary"
                       className="w-full h-[40px] text-[14px] font-medium text-[#111218] bg-white"
                       style={{
                         borderRadius: 24,
