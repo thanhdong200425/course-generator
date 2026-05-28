@@ -95,3 +95,53 @@
   .auth-right-panel { background: #fff !important; }
   .auth-card { box-shadow: none !important; }
 }
+
+/* ── Admin left panel: amber glow instead of green ── */
+.admin-left-panel {
+  position: relative;
+  overflow: hidden;
+}
+.admin-left-panel::before {
+  content: '';
+  position: absolute;
+  width: 520px; height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(4,133,247,0.16) 0%, transparent 68%);
+  top: -140px; left: -130px;
+  pointer-events: none;
+}
+.admin-left-panel::after {
+  content: '';
+  position: absolute;
+  width: 340px; height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245,158,11,0.09) 0%, transparent 68%);
+  bottom: 40px; right: -70px;
+  pointer-events: none;
+}
+
+/* ── Admin floating card animations (with static rotations baked in) ── */
+@keyframes adminFloatA {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50%       { transform: translateY(-12px) rotate(-1deg); }
+}
+@keyframes adminFloatB {
+  0%, 100% { transform: translateY(0) rotate(1.5deg); }
+  50%       { transform: translateY(10px) rotate(1.5deg); }
+}
+@keyframes adminFloatC {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+.admin-float-a { animation: adminFloatA 9s ease-in-out infinite; }
+.admin-float-b { animation: adminFloatB 11s ease-in-out infinite; }
+.admin-float-c { animation: adminFloatC 8s ease-in-out infinite; }
+
+/* ── Admin amber gradient text ── */
+.admin-amber-gradient {
+  background: linear-gradient(90deg, #F59E0B 0%, #FCD34D 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-style: normal;
+}
