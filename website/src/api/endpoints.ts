@@ -36,7 +36,16 @@ export const API_ENDPOINTS = {
     START: (id: string) => `/exam-sessions/${id}/start`,
     SUBMIT: (id: string) => `/exam-sessions/${id}/submit`,
     ANALYTICS_OVERVIEW: "/exam-sessions/analytics/overview",
+    ANALYTICS_DASHBOARD: "/exam-sessions/analytics/dashboard",
     ANALYTICS_BY_SESSION: (id: string) => `/exam-sessions/${id}/analytics`,
+  },
+  STUDENT_ANALYTICS: {
+    METRICS: "/student/analytics/metrics",
+    SCORE_HISTORY: "/student/analytics/score-history",
+    TEST_COMPARISON: "/student/analytics/test-comparison",
+    MY_TESTS: "/student/analytics/my-tests",
+    MY_TEST_RESULTS: (sessionId: string) =>
+      `/student/analytics/my-tests/${sessionId}/results`,
   },
   PDF_MANIPULATION: {
     LIST: "/pdf-upload",

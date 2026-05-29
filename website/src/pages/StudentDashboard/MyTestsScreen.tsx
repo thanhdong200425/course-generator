@@ -1,12 +1,43 @@
-import React, { useState } from 'react';
-import { MY_TESTS_DATA, SUBJECT_COLORS, dateVal, scoreColor } from './mock';
-import type { MyTest } from './mock';
+import React, { useMemo, useState } from 'react';
+import { Skeleton } from '@heroui/react';
+import { useStudentMyTestsQuery } from '../../services/student-analytics.service';
+import type {
+  StudentMyTestDifficulty,
+  StudentMyTestItem,
+  StudentMyTestStatus,
+} from '../../types/dtos/student-analytics.dto';
 
-type SortKey = 'title' | 'subject' | 'dueDate' | 'attempts' | 'bestScore';
+const SUBJECT_COLORS: Record<string, { bg: string; color: string; dot: string }> = {
+  Biology: { bg: 'rgba(0,188,125,0.10)', color: '#00BC7D', dot: '#00BC7D' },
+  Math: { bg: 'rgba(4,133,247,0.10)', color: '#0485F7', dot: '#0485F7' },
+  History: { bg: 'rgba(139,92,246,0.10)', color: '#8B5CF6', dot: '#8B5CF6' },
+  Chemistry: { bg: 'rgba(245,158,11,0.10)', color: '#F59E0B', dot: '#F59E0B' },
+};
+
+function scoreColor(s: number): string {
+  if (s >= 8.5) return '#00BC7D';
+  if (s >= 7.0) return '#0485F7';
+  if (s >= 5.5) return '#F59E0B';
+  return '#EF4444';
+}
+
+type SortKey = 'title' | 'subject' | 'durationSecs' | 'attempts' | 'bestScore';
 type SortDir = 'asc' | 'desc';
 
 interface Props {
   onViewResults: (id: string) => void;
+}
+
+function formatDuration(secs: number | null): string {
+  if (secs == null) return '—';
+  const m = Math.floor(secs / 60);
+  const s = secs % 60;
+  return `${m}:${s.toString().padStart(2, '0')}`;
+}
+
+function formatTimeLimit(mins: number | null): string {
+  if (mins == null) return 'Untimed';
+  return `${mins} min`;
 }
 
 /* ── Subject tag ── */
@@ -20,7 +51,7 @@ function SubjectTag({ subject }: { subject: string }) {
 }
 
 /* ── Status badge ── */
-function StatusBadge({ status }: { status: MyTest['status'] }) {
+function StatusBadge({ status }: { status: StudentMyTestStatus }) {
   const done = status === 'completed';
   return (
     <span className={`sd-status-badge ${done ? 'sd-badge-completed' : 'sd-badge-in-progress'}`}>
@@ -31,7 +62,7 @@ function StatusBadge({ status }: { status: MyTest['status'] }) {
 }
 
 /* ── Difficulty badge ── */
-function DiffBadge({ difficulty }: { difficulty: MyTest['difficulty'] }) {
+function DiffBadge({ difficulty }: { difficulty: StudentMyTestDifficulty }) {
   const cls = { Easy: 'sd-diff-easy', Medium: 'sd-diff-medium', Hard: 'sd-diff-hard' }[difficulty];
   return <span className={`sd-diff-badge ${cls}`}>{difficulty}</span>;
 }
@@ -62,7 +93,7 @@ function SortTh({
 
 /* ── Table view ── */
 function TableView({ tests, sortBy, sortDir, onSort, onViewResults }: {
-  tests: MyTest[];
+  tests: StudentMyTestItem[];
   sortBy: SortKey;
   sortDir: SortDir;
   onSort: (col: SortKey) => void;
@@ -75,7 +106,7 @@ function TableView({ tests, sortBy, sortDir, onSort, onViewResults }: {
           <SortTh label="Test"       col="title"     sortBy={sortBy} sortDir={sortDir} onSort={onSort} />
           <SortTh label="Subject"    col="subject"   sortBy={sortBy} sortDir={sortDir} onSort={onSort} />
           <th>Status</th>
-          <SortTh label="Due"        col="dueDate"   sortBy={sortBy} sortDir={sortDir} onSort={onSort} />
+          <SortTh label="Due"        col="durationSecs" sortBy={sortBy} sortDir={sortDir} onSort={onSort} />
           <th>Difficulty</th>
           <SortTh label="Attempts"   col="attempts"  sortBy={sortBy} sortDir={sortDir} onSort={onSort} />
           <SortTh label="Best Score" col="bestScore" sortBy={sortBy} sortDir={sortDir} onSort={onSort} />
@@ -84,14 +115,18 @@ function TableView({ tests, sortBy, sortDir, onSort, onViewResults }: {
       </thead>
       <tbody>
         {tests.map(t => (
-          <tr key={t.id}>
+          <tr key={t.sessionId}>
             <td style={{ minWidth: 190 }}>
               <div className="sd-td-title-main">{t.title}</div>
-              <div className="sd-td-title-sub">{t.questions} q · {t.timeLimit} min · {t.assignedBy}</div>
+              <div className="sd-td-title-sub">
+                {t.questions} q · {formatTimeLimit(t.timeLimit)} · {t.assignedBy}
+              </div>
             </td>
             <td><SubjectTag subject={t.subject} /></td>
             <td><StatusBadge status={t.status} /></td>
-            <td style={{ fontSize: 12.5, color: '#5C5E64', whiteSpace: 'nowrap' }}>{t.dueDate}</td>
+            <td style={{ fontSize: 12.5, color: '#5C5E64', whiteSpace: 'nowrap' }}>
+              {formatDuration(t.durationSecs)}
+            </td>
             <td><DiffBadge difficulty={t.difficulty} /></td>
             <td style={{ fontSize: 13, color: '#5C5E64', fontWeight: 500, textAlign: 'center' }}>{t.attempts}</td>
             <td>
@@ -100,7 +135,7 @@ function TableView({ tests, sortBy, sortDir, onSort, onViewResults }: {
                 : <span style={{ fontSize: 12, color: '#8A8D96' }}>—</span>}
             </td>
             <td>
-              <button className="sd-action-btn" onClick={() => onViewResults(t.id)}>
+              <button className="sd-action-btn" onClick={() => onViewResults(t.sessionId)}>
                 View Results
               </button>
             </td>
@@ -112,13 +147,13 @@ function TableView({ tests, sortBy, sortDir, onSort, onViewResults }: {
 }
 
 /* ── Card list view ── */
-function CardListView({ tests, onViewResults }: { tests: MyTest[]; onViewResults: (id: string) => void }) {
+function CardListView({ tests, onViewResults }: { tests: StudentMyTestItem[]; onViewResults: (id: string) => void }) {
   return (
     <div className="sd-test-card-list">
       {tests.map(t => {
         const sc = SUBJECT_COLORS[t.subject] ?? { dot: '#8A8D96', bg: '#F0F1F4', color: '#8A8D96' };
         return (
-          <div className="sd-test-card-row" key={t.id}>
+          <div className="sd-test-card-row" key={t.sessionId}>
             <div className="sd-tcr-subj-dot" style={{ background: sc.dot }} />
             <div className="sd-tcr-body">
               <div className="sd-tcr-top">
@@ -133,7 +168,7 @@ function CardListView({ tests, onViewResults }: { tests: MyTest[]; onViewResults
                     <circle cx="5.5" cy="5.5" r="4" stroke="currentColor" strokeWidth="1.2"/>
                     <path d="M5.5 3.5v2.5l1.5 1" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/>
                   </svg>
-                  {t.timeLimit} min
+                  {formatTimeLimit(t.timeLimit)}
                 </span>
                 <span className="sd-tcr-meta-item">
                   <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
@@ -143,7 +178,7 @@ function CardListView({ tests, onViewResults }: { tests: MyTest[]; onViewResults
                   {t.questions} questions
                 </span>
                 <span className="sd-tcr-meta-item">{t.attempts} attempt{t.attempts !== 1 ? 's' : ''}</span>
-                <span className="sd-tcr-meta-item">Due {t.dueDate}</span>
+                <span className="sd-tcr-meta-item">{formatDuration(t.durationSecs)}</span>
                 <span className="sd-tcr-meta-item">by {t.assignedBy}</span>
               </div>
             </div>
@@ -159,7 +194,7 @@ function CardListView({ tests, onViewResults }: { tests: MyTest[]; onViewResults
                 <div style={{ fontSize: 12, color: '#8A8D96', fontStyle: 'italic' }}>Not scored</div>
               )}
             </div>
-            <button className="sd-action-btn" onClick={() => onViewResults(t.id)}>
+            <button className="sd-action-btn" onClick={() => onViewResults(t.sessionId)}>
               View Results
             </button>
           </div>
@@ -169,43 +204,76 @@ function CardListView({ tests, onViewResults }: { tests: MyTest[]; onViewResults
   );
 }
 
+function TableSkeleton() {
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 10, padding: '8px 0' }}>
+      {Array.from({ length: 6 }).map((_, i) => (
+        <Skeleton key={i} className="h-12 w-full rounded-lg" />
+      ))}
+    </div>
+  );
+}
+
 /* ── Main screen ── */
 export const MyTestsScreen: React.FC<Props> = ({ onViewResults }) => {
+  const { data, isLoading, isError } = useStudentMyTestsQuery();
+  const tests = data?.tests ?? [];
+
   const [view, setView] = useState<'table' | 'cards'>('table');
   const [statusFilter, setStatusFilter] = useState('all');
   const [subjectFilter, setSubjectFilter] = useState('all');
-  const [sortBy, setSortBy] = useState<SortKey>('dueDate');
+  const [sortBy, setSortBy] = useState<SortKey>('durationSecs');
   const [sortDir, setSortDir] = useState<SortDir>('asc');
 
-  const subjects = [...new Set(MY_TESTS_DATA.map(t => t.subject))];
+  const subjects = useMemo(
+    () => [...new Set(tests.map(t => t.subject))],
+    [tests],
+  );
 
-  const filtered = MY_TESTS_DATA
-    .filter(t => statusFilter === 'all' || t.status === statusFilter)
-    .filter(t => subjectFilter === 'all' || t.subject === subjectFilter)
-    .slice()
-    .sort((a, b) => {
-      let av: number | string, bv: number | string;
-      if (sortBy === 'bestScore') { av = a.bestScore ?? -1; bv = b.bestScore ?? -1; }
-      else if (sortBy === 'dueDate') { av = dateVal(a.dueDate); bv = dateVal(b.dueDate); }
-      else if (sortBy === 'title' || sortBy === 'subject') { av = a[sortBy].toLowerCase(); bv = b[sortBy].toLowerCase(); }
-      else { av = a[sortBy] as number; bv = b[sortBy] as number; }
-      if (av === bv) return 0;
-      return sortDir === 'asc' ? (av > bv ? 1 : -1) : (av < bv ? 1 : -1);
-    });
+  const filtered = useMemo(() => {
+    return tests
+      .filter(t => statusFilter === 'all' || t.status === statusFilter)
+      .filter(t => subjectFilter === 'all' || t.subject === subjectFilter)
+      .slice()
+      .sort((a, b) => {
+        let av: number | string;
+        let bv: number | string;
+        if (sortBy === 'bestScore') {
+          av = a.bestScore ?? -1;
+          bv = b.bestScore ?? -1;
+        } else if (sortBy === 'durationSecs') {
+          av = a.durationSecs ?? -1;
+          bv = b.durationSecs ?? -1;
+        } else if (sortBy === 'title' || sortBy === 'subject') {
+          av = a[sortBy].toLowerCase();
+          bv = b[sortBy].toLowerCase();
+        } else {
+          av = a[sortBy];
+          bv = b[sortBy];
+        }
+        if (av === bv) return 0;
+        return sortDir === 'asc' ? (av > bv ? 1 : -1) : (av < bv ? 1 : -1);
+      });
+  }, [tests, statusFilter, subjectFilter, sortBy, sortDir]);
 
   const toggleSort = (key: SortKey) => {
     if (sortBy === key) setSortDir(d => d === 'asc' ? 'desc' : 'asc');
     else { setSortBy(key); setSortDir('asc'); }
   };
 
-  const inProgress = MY_TESTS_DATA.filter(t => t.status === 'in-progress').length;
+  const totalCount = data?.totalCount ?? 0;
+  const inProgress = data?.inProgressCount ?? 0;
 
   return (
     <>
       <div className="sd-page-header">
         <div>
           <div className="sd-page-title">My Tests</div>
-          <div className="sd-page-subtitle">{MY_TESTS_DATA.length} tests total · {inProgress} in progress</div>
+          <div className="sd-page-subtitle">
+            {isLoading
+              ? 'Loading tests…'
+              : `${totalCount} test${totalCount !== 1 ? 's' : ''} total · ${inProgress} in progress`}
+          </div>
         </div>
       </div>
 
@@ -215,6 +283,7 @@ export const MyTestsScreen: React.FC<Props> = ({ onViewResults }) => {
             className="sd-filter-select"
             value={statusFilter}
             onChange={e => setStatusFilter(e.target.value)}
+            disabled={isLoading}
           >
             <option value="all">All statuses</option>
             <option value="completed">Completed</option>
@@ -225,6 +294,7 @@ export const MyTestsScreen: React.FC<Props> = ({ onViewResults }) => {
             className="sd-filter-select"
             value={subjectFilter}
             onChange={e => setSubjectFilter(e.target.value)}
+            disabled={isLoading}
           >
             <option value="all">All subjects</option>
             {subjects.map(s => <option key={s} value={s}>{s}</option>)}
@@ -259,9 +329,17 @@ export const MyTestsScreen: React.FC<Props> = ({ onViewResults }) => {
           </div>
         </div>
 
-        {filtered.length === 0 ? (
+        {isLoading ? (
+          <TableSkeleton />
+        ) : isError ? (
+          <div style={{ textAlign: 'center', padding: '40px 0', color: '#EF4444', fontSize: 13 }}>
+            Could not load your tests. Please try again later.
+          </div>
+        ) : filtered.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '40px 0', color: '#8A8D96', fontSize: 13 }}>
-            No tests match your filters.
+            {tests.length === 0
+              ? 'No tests yet. Join an exam to see it here.'
+              : 'No tests match your filters.'}
           </div>
         ) : view === 'table' ? (
           <TableView

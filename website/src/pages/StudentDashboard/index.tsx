@@ -10,15 +10,15 @@ type Screen = NavId | 'results';
 const StudentDashboard: React.FC = () => {
   const [activeNav, setActiveNav] = useState<NavId>('analytics');
   const [screen, setScreen] = useState<Screen>('analytics');
-  const [resultTestId, setResultTestId] = useState<string | null>(null);
+  const [resultSessionId, setResultSessionId] = useState<string | null>(null);
 
   const handleNav = (id: NavId) => {
     setActiveNav(id);
     setScreen(id);
   };
 
-  const handleViewResults = (id: string) => {
-    setResultTestId(id);
+  const handleViewResults = (sessionId: string) => {
+    setResultSessionId(sessionId);
     setScreen('results');
   };
 
@@ -31,8 +31,8 @@ const StudentDashboard: React.FC = () => {
     <StudentDashboardLayout activeNav={activeNav} onNav={handleNav}>
       {screen === 'analytics' && <AnalyticsScreen />}
       {screen === 'tests' && <MyTestsScreen onViewResults={handleViewResults} />}
-      {screen === 'results' && resultTestId && (
-        <TestResultsScreen testId={resultTestId} onBack={handleBackFromResults} />
+      {screen === 'results' && resultSessionId && (
+        <TestResultsScreen sessionId={resultSessionId} onBack={handleBackFromResults} />
       )}
     </StudentDashboardLayout>
   );

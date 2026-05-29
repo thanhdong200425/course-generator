@@ -1,13 +1,37 @@
-import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Button, InputGroup } from "@heroui/react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { AnimatePresence, motion, type Variants } from "framer-motion";
 import { Eye, EyeOff, Lock, Mail, KeyRound } from "lucide-react";
+import { AnimatePresence, motion, type Variants } from "framer-motion";
+import { Eye, EyeOff, Lock, Mail, KeyRound } from "lucide-react";
 import { authService } from "../../services/auth.service";
 import { configs } from "../../configs";
+import type { UserRole } from "../../types/models/user.model";
+import {
+  getHomePathForRole,
+  getRoleMismatchMessage,
+} from "../../utils/auth.utils";
+
+type AuthPortalRole = "teacher" | "student";
+
+function parsePortalRole(value: string | null): AuthPortalRole | null {
+  if (value === "teacher" || value === "student") {
+    return value;
+  }
+  return null;
+}
+
+function portalToUserRole(portal: AuthPortalRole): UserRole {
+  return portal === "student" ? "STUDENT" : "TEACHER";
+}
+
+function authPath(tab: "login" | "signup", role: AuthPortalRole): string {
+  return `${tab === "login" ? "/login" : "/signup"}?role=${role}`;
+}
 
 // ── Schemas ──
 const loginSchema = z.object({
@@ -26,12 +50,12 @@ const studentSignupSchema = z.object({
   firstName: z.string().min(1, "Required"),
   lastName: z.string().min(1, "Required"),
   email: z.string().email("Enter a valid email address"),
-  classCode: z.string().min(1, "Enter the class code your teacher provided"),
   password: z.string().min(8, "At least 8 characters required"),
 });
 
 type LoginValues = z.infer<typeof loginSchema>;
 type SignupValues = z.infer<typeof signupSchema>;
+type StudentSignupValues = z.infer<typeof studentSignupSchema>;
 type StudentSignupValues = z.infer<typeof studentSignupSchema>;
 
 type ApiErrorResponse = {
@@ -41,10 +65,13 @@ type ApiErrorResponse = {
 interface AuthProps {
   defaultTab?: "login" | "signup";
   defaultRole?: "teacher" | "student";
+  defaultRole?: "teacher" | "student";
 }
 
 function parseApiError(err: unknown): string {
   const response = (err as ApiErrorResponse).response;
+  if (!response)
+    return "Could not connect to the server. Please check your connection.";
   if (!response)
     return "Could not connect to the server. Please check your connection.";
   const { status, data } = response;
@@ -64,6 +91,11 @@ function parseApiError(err: unknown): string {
   return "A server error occurred. Please try again later.";
 }
 
+function calcStrength(pw: string): {
+  score: number;
+  label: string;
+  color: string;
+} {
 function calcStrength(pw: string): {
   score: number;
   label: string;
@@ -98,6 +130,22 @@ const GoogleIcon = () => (
       d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58Z"
       fill="#EA4335"
     />
+    <path
+      d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844a4.14 4.14 0 0 1-1.796 2.716v2.259h2.908C16.658 14.253 17.64 11.945 17.64 9.2Z"
+      fill="#4285F4"
+    />
+    <path
+      d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18Z"
+      fill="#34A853"
+    />
+    <path
+      d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332Z"
+      fill="#FBBC05"
+    />
+    <path
+      d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58Z"
+      fill="#EA4335"
+    />
   </svg>
 );
 
@@ -109,20 +157,35 @@ const AuthIllustration = () => (
     className="w-full"
     style={{ maxWidth: 420 }}
   >
+  <svg
+    viewBox="0 0 440 400"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className="w-full"
+    style={{ maxWidth: 420 }}
+  >
     <defs>
       <linearGradient id="gc1" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stopColor="#1E3A5F" />
+        <stop offset="100%" stopColor="#162A45" />
         <stop offset="0%" stopColor="#1E3A5F" />
         <stop offset="100%" stopColor="#162A45" />
       </linearGradient>
       <linearGradient id="gc2" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stopColor="rgba(255,255,255,0.10)" />
         <stop offset="100%" stopColor="rgba(255,255,255,0.04)" />
+        <stop offset="0%" stopColor="rgba(255,255,255,0.10)" />
+        <stop offset="100%" stopColor="rgba(255,255,255,0.04)" />
       </linearGradient>
       <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0%" stopColor="#0485F7" />
         <stop offset="100%" stopColor="#1A52D9" />
+        <stop offset="0%" stopColor="#0485F7" />
+        <stop offset="100%" stopColor="#1A52D9" />
       </linearGradient>
       <linearGradient id="gGreen" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stopColor="#00BC7D" />
+        <stop offset="100%" stopColor="#009966" />
         <stop offset="0%" stopColor="#00BC7D" />
         <stop offset="100%" stopColor="#009966" />
       </linearGradient>
@@ -138,8 +201,23 @@ const AuthIllustration = () => (
           floodColor="#000"
           floodOpacity="0.3"
         />
+        <feDropShadow
+          dx="0"
+          dy="4"
+          stdDeviation="12"
+          floodColor="#000"
+          floodOpacity="0.3"
+        />
       </filter>
     </defs>
+    <ellipse
+      cx="200"
+      cy="200"
+      rx="160"
+      ry="100"
+      fill="rgba(4,133,247,0.07)"
+      filter="url(#authGlow)"
+    />
     <ellipse
       cx="200"
       cy="200"
@@ -167,7 +245,53 @@ const AuthIllustration = () => (
         rx="14"
         fill="rgba(4,133,247,0.18)"
       />
+      <rect
+        x="90"
+        y="60"
+        width="200"
+        height="250"
+        rx="14"
+        fill="url(#gc1)"
+        stroke="rgba(255,255,255,0.1)"
+        strokeWidth="1"
+      />
+      <rect
+        x="90"
+        y="60"
+        width="200"
+        height="42"
+        rx="14"
+        fill="rgba(4,133,247,0.18)"
+      />
       <rect x="90" y="88" width="200" height="14" fill="rgba(4,133,247,0.18)" />
+      <rect
+        x="104"
+        y="73"
+        width="56"
+        height="16"
+        rx="8"
+        fill="rgba(4,133,247,0.35)"
+        stroke="rgba(4,133,247,0.5)"
+        strokeWidth="0.8"
+      />
+      <rect
+        x="109"
+        y="78"
+        width="32"
+        height="6"
+        rx="3"
+        fill="rgba(255,255,255,0.4)"
+      />
+      <rect
+        x="238"
+        y="74"
+        width="36"
+        height="14"
+        rx="7"
+        fill="rgba(0,188,125,0.25)"
+        stroke="rgba(0,188,125,0.4)"
+        strokeWidth="0.8"
+      />
       <rect
         x="104"
         y="73"
@@ -237,7 +361,136 @@ const AuthIllustration = () => (
         rx="2.5"
         fill="rgba(255,255,255,0.14)"
       />
+      <rect
+        x="104"
+        y="120"
+        width="18"
+        height="18"
+        rx="5"
+        fill="rgba(4,133,247,0.25)"
+      />
+      <rect
+        x="128"
+        y="123"
+        width="100"
+        height="5"
+        rx="2.5"
+        fill="rgba(255,255,255,0.2)"
+      />
+      <rect
+        x="128"
+        y="132"
+        width="72"
+        height="4"
+        rx="2"
+        fill="rgba(255,255,255,0.1)"
+      />
+      <circle
+        cx="112"
+        cy="157"
+        r="7"
+        fill="none"
+        stroke="rgba(255,255,255,0.18)"
+        strokeWidth="1.2"
+      />
+      <rect
+        x="126"
+        y="153"
+        width="80"
+        height="5"
+        rx="2.5"
+        fill="rgba(255,255,255,0.14)"
+      />
       <circle cx="112" cy="176" r="7" fill="url(#gBlue)" />
+      <path
+        d="M109 176l2 2 4-4"
+        stroke="white"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <rect
+        x="126"
+        y="172"
+        width="96"
+        height="5"
+        rx="2.5"
+        fill="rgba(255,255,255,0.28)"
+      />
+      <circle
+        cx="112"
+        cy="195"
+        r="7"
+        fill="none"
+        stroke="rgba(255,255,255,0.18)"
+        strokeWidth="1.2"
+      />
+      <rect
+        x="126"
+        y="191"
+        width="64"
+        height="5"
+        rx="2.5"
+        fill="rgba(255,255,255,0.12)"
+      />
+      <circle
+        cx="112"
+        cy="214"
+        r="7"
+        fill="none"
+        stroke="rgba(255,255,255,0.18)"
+        strokeWidth="1.2"
+      />
+      <rect
+        x="126"
+        y="210"
+        width="80"
+        height="5"
+        rx="2.5"
+        fill="rgba(255,255,255,0.12)"
+      />
+      <line
+        x1="104"
+        y1="235"
+        x2="276"
+        y2="235"
+        stroke="rgba(255,255,255,0.08)"
+        strokeWidth="1"
+      />
+      <rect
+        x="104"
+        y="245"
+        width="44"
+        height="20"
+        rx="10"
+        fill="rgba(0,188,125,0.22)"
+        stroke="rgba(0,188,125,0.3)"
+        strokeWidth="0.8"
+      />
+      <rect
+        x="108"
+        y="250"
+        width="36"
+        height="10"
+        rx="3"
+        fill="rgba(0,188,125,0.4)"
+      />
+      <rect
+        x="154"
+        y="249"
+        width="60"
+        height="5"
+        rx="2.5"
+        fill="rgba(255,255,255,0.14)"
+      />
+      <rect
+        x="154"
+        y="258"
+        width="40"
+        height="4"
+        rx="2"
+        fill="rgba(255,255,255,0.08)"
+      />
       <path
         d="M109 176l2 2 4-4"
         stroke="white"
@@ -385,8 +638,90 @@ const AuthIllustration = () => (
         fill="url(#gBlue)"
         fillOpacity="0.12"
       />
+      <rect
+        x="302"
+        y="44"
+        width="130"
+        height="108"
+        rx="12"
+        fill="url(#gc2)"
+        stroke="rgba(255,255,255,0.1)"
+        strokeWidth="1"
+      />
+      <rect
+        x="316"
+        y="58"
+        width="52"
+        height="6"
+        rx="3"
+        fill="rgba(255,255,255,0.2)"
+      />
+      <rect
+        x="316"
+        y="72"
+        width="36"
+        height="22"
+        rx="7"
+        fill="url(#gBlue)"
+        fillOpacity="0.9"
+      />
+      <rect
+        x="358"
+        y="76"
+        width="28"
+        height="12"
+        rx="6"
+        fill="rgba(0,188,125,0.25)"
+      />
+      <rect
+        x="361"
+        y="79"
+        width="22"
+        height="6"
+        rx="3"
+        fill="rgba(0,188,125,0.5)"
+      />
+      <polyline
+        points="316,126 328,118 340,122 352,112 364,116 376,106 388,110 400,102"
+        stroke="#0485F7"
+        strokeWidth="1.8"
+        fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M316 126L328 118L340 122L352 112L364 116L376 106L388 110L400 102L400 140L316 140Z"
+        fill="url(#gBlue)"
+        fillOpacity="0.12"
+      />
     </g>
     <g className="auth-float-c" filter="url(#authShadow)">
+      <rect
+        x="22"
+        y="272"
+        width="152"
+        height="104"
+        rx="12"
+        fill="url(#gc2)"
+        stroke="rgba(255,255,255,0.1)"
+        strokeWidth="1"
+      />
+      <rect
+        x="36"
+        y="286"
+        width="60"
+        height="6"
+        rx="3"
+        fill="rgba(255,255,255,0.2)"
+      />
+      <rect
+        x="36"
+        y="304"
+        width="124"
+        height="5"
+        rx="2.5"
+        fill="rgba(255,255,255,0.08)"
+      />
       <rect
         x="22"
         y="272"
@@ -422,7 +757,21 @@ const AuthIllustration = () => (
         strokeLinecap="round"
         strokeLinejoin="round"
       />
+      <path
+        d="M41.5 324l2 2 3.5-3.5"
+        stroke="white"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
       <circle cx="62" cy="324" r="5" fill="url(#gGreen)" />
+      <path
+        d="M59.5 324l2 2 3.5-3.5"
+        stroke="white"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
       <path
         d="M59.5 324l2 2 3.5-3.5"
         stroke="white"
@@ -448,8 +797,40 @@ const AuthIllustration = () => (
         stroke="rgba(255,255,255,0.2)"
         strokeWidth="1.2"
       />
+      <circle
+        cx="98"
+        cy="324"
+        r="5"
+        fill="none"
+        stroke="rgba(255,255,255,0.2)"
+        strokeWidth="1.2"
+      />
+      <circle
+        cx="116"
+        cy="324"
+        r="5"
+        fill="none"
+        stroke="rgba(255,255,255,0.2)"
+        strokeWidth="1.2"
+      />
       <circle cx="44" cy="346" r="3.5" fill="#0485F7" fillOpacity="0.6" />
       <circle cx="44" cy="346" r="2" fill="#0485F7" />
+      <rect
+        x="54"
+        y="343"
+        width="96"
+        height="5"
+        rx="2.5"
+        fill="rgba(255,255,255,0.16)"
+      />
+      <rect
+        x="54"
+        y="352"
+        width="64"
+        height="4"
+        rx="2"
+        fill="rgba(255,255,255,0.08)"
+      />
       <rect
         x="54"
         y="343"
@@ -924,6 +1305,457 @@ const StudentIllustration = () => (
       strokeWidth="1"
       strokeDasharray="3 5"
     />
+    <line
+      x1="290"
+      y1="175"
+      x2="302"
+      y2="140"
+      stroke="rgba(4,133,247,0.25)"
+      strokeWidth="1"
+      strokeDasharray="3 5"
+    />
+    <line
+      x1="174"
+      y1="310"
+      x2="174"
+      y2="282"
+      stroke="rgba(4,133,247,0.2)"
+      strokeWidth="1"
+      strokeDasharray="3 5"
+    />
+  </svg>
+);
+
+const StudentIllustration = () => (
+  <svg
+    viewBox="0 0 440 400"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className="w-full"
+    style={{ maxWidth: 420 }}
+  >
+    <defs>
+      <linearGradient id="sgc1" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stopColor="#122B20" />
+        <stop offset="100%" stopColor="#0D2018" />
+      </linearGradient>
+      <linearGradient id="sgc2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stopColor="rgba(255,255,255,0.10)" />
+        <stop offset="100%" stopColor="rgba(255,255,255,0.04)" />
+      </linearGradient>
+      <linearGradient id="sgBlue" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stopColor="#0485F7" />
+        <stop offset="100%" stopColor="#1A52D9" />
+      </linearGradient>
+      <linearGradient id="sgGreen" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stopColor="#00BC7D" />
+        <stop offset="100%" stopColor="#009966" />
+      </linearGradient>
+      <filter id="sglow">
+        <feGaussianBlur stdDeviation="8" result="blur" />
+        <feComposite in="SourceGraphic" in2="blur" operator="over" />
+      </filter>
+      <filter id="sshadow">
+        <feDropShadow
+          dx="0"
+          dy="4"
+          stdDeviation="12"
+          floodColor="#000"
+          floodOpacity="0.3"
+        />
+      </filter>
+    </defs>
+    <ellipse
+      cx="200"
+      cy="200"
+      rx="160"
+      ry="100"
+      fill="rgba(0,188,125,0.07)"
+      filter="url(#sglow)"
+    />
+    <g className="auth-float-a" filter="url(#sshadow)">
+      <rect
+        x="90"
+        y="60"
+        width="200"
+        height="255"
+        rx="14"
+        fill="url(#sgc1)"
+        stroke="rgba(255,255,255,0.1)"
+        strokeWidth="1"
+      />
+      <rect
+        x="90"
+        y="60"
+        width="200"
+        height="42"
+        rx="14"
+        fill="rgba(0,188,125,0.18)"
+      />
+      <rect x="90" y="88" width="200" height="14" fill="rgba(0,188,125,0.18)" />
+      <rect
+        x="104"
+        y="73"
+        width="48"
+        height="16"
+        rx="8"
+        fill="rgba(0,188,125,0.35)"
+        stroke="rgba(0,188,125,0.5)"
+        strokeWidth="0.8"
+      />
+      <rect
+        x="109"
+        y="78"
+        width="30"
+        height="6"
+        rx="3"
+        fill="rgba(255,255,255,0.4)"
+      />
+      <rect
+        x="236"
+        y="74"
+        width="38"
+        height="14"
+        rx="7"
+        fill="rgba(4,133,247,0.22)"
+        stroke="rgba(4,133,247,0.4)"
+        strokeWidth="0.8"
+      />
+      <rect
+        x="241"
+        y="78"
+        width="28"
+        height="6"
+        rx="3"
+        fill="rgba(4,133,247,0.5)"
+      />
+      <rect
+        x="104"
+        y="104"
+        width="172"
+        height="4"
+        rx="2"
+        fill="rgba(255,255,255,0.07)"
+      />
+      <rect x="104" y="104" width="52" height="4" rx="2" fill="url(#sgGreen)" />
+      <rect
+        x="104"
+        y="118"
+        width="152"
+        height="6"
+        rx="3"
+        fill="rgba(255,255,255,0.22)"
+      />
+      <rect
+        x="104"
+        y="128"
+        width="112"
+        height="5"
+        rx="2.5"
+        fill="rgba(255,255,255,0.12)"
+      />
+      <circle
+        cx="112"
+        cy="150"
+        r="7"
+        fill="none"
+        stroke="rgba(255,255,255,0.18)"
+        strokeWidth="1.2"
+      />
+      <rect
+        x="126"
+        y="146"
+        width="90"
+        height="5"
+        rx="2.5"
+        fill="rgba(255,255,255,0.14)"
+      />
+      <circle cx="112" cy="170" r="7" fill="url(#sgBlue)" />
+      <path
+        d="M109 170l2 2 4-4"
+        stroke="white"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <rect
+        x="126"
+        y="166"
+        width="100"
+        height="5"
+        rx="2.5"
+        fill="rgba(255,255,255,0.30)"
+      />
+      <circle
+        cx="112"
+        cy="190"
+        r="7"
+        fill="none"
+        stroke="rgba(255,255,255,0.18)"
+        strokeWidth="1.2"
+      />
+      <rect
+        x="126"
+        y="186"
+        width="76"
+        height="5"
+        rx="2.5"
+        fill="rgba(255,255,255,0.12)"
+      />
+      <circle
+        cx="112"
+        cy="210"
+        r="7"
+        fill="none"
+        stroke="rgba(255,255,255,0.18)"
+        strokeWidth="1.2"
+      />
+      <rect
+        x="126"
+        y="206"
+        width="86"
+        height="5"
+        rx="2.5"
+        fill="rgba(255,255,255,0.12)"
+      />
+      <line
+        x1="104"
+        y1="230"
+        x2="276"
+        y2="230"
+        stroke="rgba(255,255,255,0.07)"
+        strokeWidth="1"
+      />
+      <rect
+        x="104"
+        y="240"
+        width="60"
+        height="24"
+        rx="12"
+        fill="rgba(255,255,255,0.06)"
+        stroke="rgba(255,255,255,0.1)"
+        strokeWidth="0.8"
+      />
+      <rect
+        x="112"
+        y="248"
+        width="28"
+        height="6"
+        rx="3"
+        fill="rgba(255,255,255,0.18)"
+      />
+      <rect
+        x="176"
+        y="240"
+        width="80"
+        height="24"
+        rx="12"
+        fill="url(#sgBlue)"
+        fillOpacity="0.9"
+      />
+      <rect
+        x="190"
+        y="248"
+        width="36"
+        height="6"
+        rx="3"
+        fill="rgba(255,255,255,0.5)"
+      />
+      <path
+        d="M238 253l3 3-3 3"
+        stroke="white"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </g>
+    <g className="auth-float-b" filter="url(#sshadow)">
+      <rect
+        x="302"
+        y="44"
+        width="130"
+        height="112"
+        rx="12"
+        fill="url(#sgc2)"
+        stroke="rgba(255,255,255,0.1)"
+        strokeWidth="1"
+      />
+      <rect
+        x="316"
+        y="58"
+        width="54"
+        height="6"
+        rx="3"
+        fill="rgba(255,255,255,0.2)"
+      />
+      <rect
+        x="316"
+        y="72"
+        width="44"
+        height="28"
+        rx="8"
+        fill="url(#sgBlue)"
+        fillOpacity="0.9"
+      />
+      <rect
+        x="321"
+        y="78"
+        width="34"
+        height="16"
+        rx="4"
+        fill="rgba(255,255,255,0.28)"
+      />
+      <rect
+        x="366"
+        y="72"
+        width="28"
+        height="16"
+        rx="8"
+        fill="rgba(0,188,125,0.28)"
+        stroke="rgba(0,188,125,0.45)"
+        strokeWidth="0.8"
+      />
+      <rect
+        x="371"
+        y="77"
+        width="18"
+        height="6"
+        rx="3"
+        fill="rgba(0,188,125,0.6)"
+      />
+      <rect
+        x="366"
+        y="93"
+        width="26"
+        height="5"
+        rx="2.5"
+        fill="rgba(255,255,255,0.16)"
+      />
+      <polyline
+        points="316,126 328,118 340,122 352,112 364,116 376,106 388,110 400,104"
+        stroke="#00BC7D"
+        strokeWidth="1.8"
+        fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M316 126L328 118L340 122L352 112L364 116L376 106L388 110L400 104L400 144L316 144Z"
+        fill="url(#sgGreen)"
+        fillOpacity="0.10"
+      />
+    </g>
+    <g className="auth-float-c" filter="url(#sshadow)">
+      <rect
+        x="22"
+        y="272"
+        width="158"
+        height="108"
+        rx="12"
+        fill="url(#sgc2)"
+        stroke="rgba(255,255,255,0.1)"
+        strokeWidth="1"
+      />
+      <rect
+        x="36"
+        y="286"
+        width="58"
+        height="6"
+        rx="3"
+        fill="rgba(255,255,255,0.2)"
+      />
+      <circle cx="40" cy="312" r="7" fill="url(#sgGreen)" />
+      <path
+        d="M37.5 312l2 2 3-3"
+        stroke="white"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="60" cy="312" r="7" fill="url(#sgGreen)" />
+      <path
+        d="M57.5 312l2 2 3-3"
+        stroke="white"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="80" cy="312" r="7" fill="url(#sgGreen)" />
+      <path
+        d="M77.5 312l2 2 3-3"
+        stroke="white"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="100" cy="312" r="7" fill="url(#sgBlue)" />
+      <circle cx="100" cy="312" r="2.5" fill="rgba(255,255,255,0.8)" />
+      <circle
+        cx="120"
+        cy="312"
+        r="7"
+        fill="none"
+        stroke="rgba(255,255,255,0.15)"
+        strokeWidth="1.2"
+      />
+      <circle
+        cx="140"
+        cy="312"
+        r="7"
+        fill="none"
+        stroke="rgba(255,255,255,0.15)"
+        strokeWidth="1.2"
+      />
+      <circle
+        cx="160"
+        cy="312"
+        r="7"
+        fill="none"
+        stroke="rgba(255,255,255,0.15)"
+        strokeWidth="1.2"
+      />
+      <circle cx="36" cy="336" r="3.5" fill="#00BC7D" fillOpacity="0.6" />
+      <circle cx="36" cy="336" r="2" fill="#00BC7D" />
+      <rect
+        x="46"
+        y="333"
+        width="90"
+        height="5"
+        rx="2.5"
+        fill="rgba(255,255,255,0.16)"
+      />
+      <rect
+        x="46"
+        y="342"
+        width="60"
+        height="4"
+        rx="2"
+        fill="rgba(255,255,255,0.08)"
+      />
+    </g>
+    <circle cx="358" cy="186" r="5" fill="#00BC7D" fillOpacity="0.5" />
+    <circle cx="358" cy="186" r="2.5" fill="#00BC7D" />
+    <circle cx="52" cy="128" r="6" fill="#0485F7" fillOpacity="0.3" />
+    <circle cx="52" cy="128" r="3" fill="#0485F7" fillOpacity="0.7" />
+    <circle cx="408" cy="296" r="4" fill="#F59E0B" fillOpacity="0.5" />
+    <line
+      x1="290"
+      y1="175"
+      x2="302"
+      y2="140"
+      stroke="rgba(0,188,125,0.2)"
+      strokeWidth="1"
+      strokeDasharray="3 5"
+    />
+    <line
+      x1="180"
+      y1="315"
+      x2="180"
+      y2="288"
+      stroke="rgba(0,188,125,0.2)"
+      strokeWidth="1"
+      strokeDasharray="3 5"
+    />
   </svg>
 );
 
@@ -945,22 +1777,41 @@ const panelVariants = {
     transition: { duration: 0.14, ease: "easeIn" },
   }),
 } satisfies Variants;
+} satisfies Variants;
 
 const fieldVariants = {
   enter: { opacity: 0, y: 10 },
   center: { opacity: 1, y: 0, transition: { duration: 0.22, ease: "easeOut" } },
+} satisfies Variants;
 } satisfies Variants;
 
 const Auth: React.FC<AuthProps> = ({
   defaultTab = "login",
   defaultRole = "teacher",
 }) => {
+const Auth: React.FC<AuthProps> = ({
+  defaultTab = "login",
+  defaultRole = "teacher",
+}) => {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const roleFromUrl = parsePortalRole(searchParams.get("role"));
   const [activeTab, setActiveTab] = useState<"login" | "signup">(defaultTab);
   const [tabDir, setTabDir] = useState(0);
-  const [activeRole, setActiveRole] = useState<"teacher" | "student">(
-    defaultRole,
+  const [activeRole, setActiveRole] = useState<AuthPortalRole>(
+    roleFromUrl ?? defaultRole,
   );
+  const requestRole = portalToUserRole(activeRole);
+
+  useEffect(() => {
+    const fromUrl = parsePortalRole(searchParams.get("role"));
+    if (fromUrl) {
+      setActiveRole(fromUrl);
+      return;
+    }
+    navigate(authPath(activeTab, activeRole), { replace: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- sync URL once when role query is missing
+  }, [searchParams]);
 
   // Login state
   const [showLoginPw, setShowLoginPw] = useState(false);
@@ -971,6 +1822,26 @@ const Auth: React.FC<AuthProps> = ({
   const [showSignupPw, setShowSignupPw] = useState(false);
   const [signupError, setSignupError] = useState("");
   const [agreedTerms, setAgreedTerms] = useState(false);
+  const [pwStrength, setPwStrength] = useState({
+    score: 0,
+    label: "",
+    color: "",
+  });
+
+  // Student login state
+  const [showStudentLoginPw, setShowStudentLoginPw] = useState(false);
+  const [studentLoginError, setStudentLoginError] = useState("");
+  const [studentRememberMe, setStudentRememberMe] = useState(false);
+
+  // Student signup state
+  const [showStudentSignupPw, setShowStudentSignupPw] = useState(false);
+  const [studentSignupError, setStudentSignupError] = useState("");
+  const [studentAgreedTerms, setStudentAgreedTerms] = useState(false);
+  const [studentPwStrength, setStudentPwStrength] = useState({
+    score: 0,
+    label: "",
+    color: "",
+  });
   const [pwStrength, setPwStrength] = useState({
     score: 0,
     label: "",
@@ -1022,58 +1893,62 @@ const Auth: React.FC<AuthProps> = ({
     },
   });
 
+  const clearAuthErrors = () => {
+    setLoginError("");
+    setSignupError("");
+    setStudentLoginError("");
+    setStudentSignupError("");
+  };
+
+  const switchRole = (role: AuthPortalRole) => {
+    if (role === activeRole) return;
+    setActiveRole(role);
+    clearAuthErrors();
+    navigate(authPath(activeTab, role), { replace: true });
+  };
+
   const switchTab = (tab: "login" | "signup") => {
     if (tab === activeTab) return;
     setTabDir(tab === "signup" ? 1 : -1);
     setActiveTab(tab);
-    navigate(tab === "login" ? "/login" : "/signup", { replace: true });
+    clearAuthErrors();
+    navigate(authPath(tab, activeRole), { replace: true });
   };
 
-  const onLoginSubmit = async (data: LoginValues) => {
-    setLoginError("");
+  const handleLoginSubmit = async (data: LoginValues) => {
+    const setError =
+      activeRole === "student" ? setStudentLoginError : setLoginError;
+    setError("");
     try {
-      await authService.login(data);
-      navigate("/dashboard");
+      const { user } = await authService.login({ ...data, role: requestRole });
+      const mismatch = getRoleMismatchMessage(user.role, requestRole);
+      if (mismatch) {
+        authService.clearSession();
+        setError(mismatch);
+        return;
+      }
+      navigate(getHomePathForRole(user.role));
     } catch (err) {
-      setLoginError(parseApiError(err));
+      setError(parseApiError(err));
     }
   };
 
-  const onSignupSubmit = async (data: SignupValues) => {
-    setSignupError("");
+  const handleSignupSubmit = async (
+    data: SignupValues | StudentSignupValues,
+  ) => {
+    const setError =
+      activeRole === "student" ? setStudentSignupError : setSignupError;
+    setError("");
     try {
-      await authService.signup({
+      const { user } = await authService.signup({
         name: `${data.firstName} ${data.lastName}`.trim(),
         email: data.email,
         password: data.password,
+        role: requestRole,
       });
-      navigate("/dashboard");
+      navigate(getHomePathForRole(user.role));
     } catch (err) {
-      setSignupError(parseApiError(err));
-    }
-  };
-
-  const onStudentLoginSubmit = async (data: LoginValues) => {
-    setStudentLoginError("");
-    try {
-      await authService.login(data);
-      navigate("/dashboard");
-    } catch (err) {
-      setStudentLoginError(parseApiError(err));
-    }
-  };
-
-  const onStudentSignupSubmit = async (data: StudentSignupValues) => {
-    setStudentSignupError("");
-    try {
-      await authService.signup({
-        name: `${data.firstName} ${data.lastName}`.trim(),
-        email: data.email,
-        password: data.password,
-      });
-      navigate("/dashboard");
-    } catch (err) {
-      setStudentSignupError(parseApiError(err));
+      setError(parseApiError(err));
     }
   };
 
@@ -1123,7 +1998,42 @@ const Auth: React.FC<AuthProps> = ({
           background: "#0C1220",
           transition: "background 0.5s ease",
         }}
+        className="auth-left-panel hidden lg:flex flex-col p-12 justify-between relative overflow-hidden"
+        style={{
+          background: "#0C1220",
+          transition: "background 0.5s ease",
+        }}
       >
+        {/* Ambient glows */}
+        <div
+          className="pointer-events-none absolute rounded-full"
+          style={{
+            width: 500,
+            height: 500,
+            top: -140,
+            left: -120,
+            background:
+              activeRole === "student"
+                ? "radial-gradient(circle, rgba(0,188,125,0.16) 0%, transparent 70%)"
+                : "radial-gradient(circle, rgba(4,133,247,0.18) 0%, transparent 70%)",
+            transition: "background 0.5s ease",
+          }}
+        />
+        <div
+          className="pointer-events-none absolute rounded-full"
+          style={{
+            width: 360,
+            height: 360,
+            bottom: 60,
+            right: -80,
+            background:
+              activeRole === "student"
+                ? "radial-gradient(circle, rgba(4,133,247,0.08) 0%, transparent 70%)"
+                : "radial-gradient(circle, rgba(0,188,125,0.10) 0%, transparent 70%)",
+            transition: "background 0.5s ease",
+          }}
+        />
+
         {/* Ambient glows */}
         <div
           className="pointer-events-none absolute rounded-full"
@@ -1162,9 +2072,23 @@ const Auth: React.FC<AuthProps> = ({
               background: "#0485F7",
               boxShadow:
                 "0 0 0 1px rgba(255,255,255,0.15), 0 4px 12px rgba(4,133,247,0.4)",
+              boxShadow:
+                "0 0 0 1px rgba(255,255,255,0.15), 0 4px 12px rgba(4,133,247,0.4)",
             }}
           >
             <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+              <path
+                d="M10 2L3 6v8l7 4 7-4V6L10 2z"
+                stroke="white"
+                strokeWidth="1.6"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M10 2v12M3 6l7 4 7-4"
+                stroke="white"
+                strokeWidth="1.6"
+                strokeLinejoin="round"
+              />
               <path
                 d="M10 2L3 6v8l7 4 7-4V6L10 2z"
                 stroke="white"
@@ -1187,6 +2111,194 @@ const Auth: React.FC<AuthProps> = ({
           </span>
         </div>
 
+        {/* Teacher content */}
+        <AnimatePresence mode="wait" initial={false}>
+          {activeRole === "teacher" ? (
+            <motion.div
+              key="lc-teacher"
+              className="flex-1 flex flex-col relative z-10"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1, transition: { duration: 0.3 } }}
+              exit={{ opacity: 0, transition: { duration: 0.2 } }}
+            >
+              <div className="flex-1 flex items-center justify-center py-9">
+                <AuthIllustration />
+              </div>
+              <div>
+                <h2
+                  className="font-bold text-white mb-2.5"
+                  style={{
+                    fontFamily: "'Work Sans', Inter, sans-serif",
+                    fontSize: 26,
+                    lineHeight: "34px",
+                    letterSpacing: "-0.5px",
+                  }}
+                >
+                  Generate{" "}
+                  <span
+                    style={{
+                      background: "linear-gradient(90deg,#4DAAFF,#7BC8FF)",
+                      WebkitBackgroundClip: "text",
+                      WebkitTextFillColor: "transparent",
+                      backgroundClip: "text",
+                    }}
+                  >
+                    better exams
+                  </span>
+                  ,<br />
+                  faster than ever.
+                </h2>
+                <p
+                  className="text-[13px] leading-[21px] mb-6"
+                  style={{ color: "rgba(255,255,255,0.44)", maxWidth: 340 }}
+                >
+                  Upload your material and let{" "}
+                  {configs.appNameShort ?? configs.appName} build a structured,
+                  high-quality assessment in seconds.
+                </p>
+                <div className="flex flex-col gap-3">
+                  {(
+                    [
+                      {
+                        text: "AI-powered questions from any document",
+                        color: "#4DAAFF",
+                      },
+                      {
+                        text: "Full control over difficulty and question mix",
+                        color: "#4DDBAA",
+                      },
+                      {
+                        text: "Review, edit and assign with one click",
+                        color: "#FFD47E",
+                      },
+                    ] as const
+                  ).map(({ text, color }) => (
+                    <div
+                      key={text}
+                      className="flex items-center gap-2.5 text-[13px]"
+                      style={{ color: "rgba(255,255,255,0.88)" }}
+                    >
+                      <div
+                        className="w-[22px] h-[22px] rounded-[6px] flex items-center justify-center flex-shrink-0"
+                        style={{
+                          background: "rgba(255,255,255,0.06)",
+                          border: "1px solid rgba(255,255,255,0.1)",
+                        }}
+                      >
+                        <svg
+                          width="12"
+                          height="12"
+                          viewBox="0 0 12 12"
+                          fill="none"
+                        >
+                          <path
+                            d="M1.5 6.5l2.5 2.5L10.5 2"
+                            stroke={color}
+                            strokeWidth="1.6"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </div>
+                      {text}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          ) : (
+            <motion.div
+              key="lc-student"
+              className="flex-1 flex flex-col relative z-10"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1, transition: { duration: 0.3 } }}
+              exit={{ opacity: 0, transition: { duration: 0.2 } }}
+            >
+              <div className="flex-1 flex items-center justify-center py-9">
+                <StudentIllustration />
+              </div>
+              <div>
+                <h2
+                  className="font-bold text-white mb-2.5"
+                  style={{
+                    fontFamily: "'Work Sans', Inter, sans-serif",
+                    fontSize: 26,
+                    lineHeight: "34px",
+                    letterSpacing: "-0.5px",
+                  }}
+                >
+                  Study smarter,
+                  <br />
+                  <span
+                    style={{
+                      background: "linear-gradient(90deg,#3DDFAA,#7BEECE)",
+                      WebkitBackgroundClip: "text",
+                      WebkitTextFillColor: "transparent",
+                      backgroundClip: "text",
+                    }}
+                  >
+                    score higher.
+                  </span>
+                </h2>
+                <p
+                  className="text-[13px] leading-[21px] mb-6"
+                  style={{ color: "rgba(255,255,255,0.44)", maxWidth: 340 }}
+                >
+                  Join your class, take assessments and see your results —
+                  everything your teacher assigns, right here.
+                </p>
+                <div className="flex flex-col gap-3">
+                  {(
+                    [
+                      {
+                        text: "Join any class instantly with a code",
+                        color: "#4DDBAA",
+                      },
+                      {
+                        text: "Get instant feedback on every question",
+                        color: "#4DAAFF",
+                      },
+                      {
+                        text: "Track your scores and progress over time",
+                        color: "#FFD47E",
+                      },
+                    ] as const
+                  ).map(({ text, color }) => (
+                    <div
+                      key={text}
+                      className="flex items-center gap-2.5 text-[13px]"
+                      style={{ color: "rgba(255,255,255,0.88)" }}
+                    >
+                      <div
+                        className="w-[22px] h-[22px] rounded-[6px] flex items-center justify-center flex-shrink-0"
+                        style={{
+                          background: "rgba(255,255,255,0.06)",
+                          border: "1px solid rgba(255,255,255,0.1)",
+                        }}
+                      >
+                        <svg
+                          width="12"
+                          height="12"
+                          viewBox="0 0 12 12"
+                          fill="none"
+                        >
+                          <path
+                            d="M1.5 6.5l2.5 2.5L10.5 2"
+                            stroke={color}
+                            strokeWidth="1.6"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </div>
+                      {text}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
         {/* Teacher content */}
         <AnimatePresence mode="wait" initial={false}>
           {activeRole === "teacher" ? (
@@ -1411,7 +2523,7 @@ const Auth: React.FC<AuthProps> = ({
             />
             <button
               type="button"
-              onClick={() => setActiveRole("teacher")}
+              onClick={() => switchRole("teacher")}
               className="flex flex-1 items-center justify-center gap-[7px] h-[38px] text-[13px] font-medium transition-colors"
               style={{
                 color: activeRole === "teacher" ? "#0485F7" : "#8A8D96",
@@ -1430,7 +2542,7 @@ const Auth: React.FC<AuthProps> = ({
             </button>
             <button
               type="button"
-              onClick={() => setActiveRole("student")}
+              onClick={() => switchRole("student")}
               className="flex flex-1 items-center justify-center gap-[7px] h-[38px] text-[13px] font-medium transition-colors"
               style={{
                 color: activeRole === "student" ? "#00BC7D" : "#8A8D96",
@@ -1485,7 +2597,9 @@ const Auth: React.FC<AuthProps> = ({
           <div className="relative">
             <AnimatePresence mode="wait" custom={tabDir} initial={false}>
               {activeRole === "teacher" && activeTab === "login" ? (
+              {activeRole === "teacher" && activeTab === "login" ? (
                 <motion.div
+                  key="teacher-login"
                   key="teacher-login"
                   custom={tabDir}
                   variants={panelVariants}
@@ -1519,7 +2633,7 @@ const Auth: React.FC<AuthProps> = ({
 
                   <form
                     className="flex flex-col gap-4"
-                    onSubmit={loginForm.handleSubmit(onLoginSubmit)}
+                    onSubmit={loginForm.handleSubmit(handleLoginSubmit)}
                     noValidate
                   >
                     {/* Email */}
@@ -1527,8 +2641,15 @@ const Auth: React.FC<AuthProps> = ({
                       variants={fieldVariants}
                       className="flex flex-col gap-1.5"
                     >
+                    <motion.div
+                      variants={fieldVariants}
+                      className="flex flex-col gap-1.5"
+                    >
                       <label className={labelBase}>
                         Email{" "}
+                        <span className="text-[#FF383C] text-[12px] ml-0.5">
+                          *
+                        </span>
                         <span className="text-[#FF383C] text-[12px] ml-0.5">
                           *
                         </span>
@@ -1576,6 +2697,25 @@ const Auth: React.FC<AuthProps> = ({
                               strokeWidth="1.3"
                               strokeLinecap="round"
                             />
+                          <svg
+                            width="11"
+                            height="11"
+                            viewBox="0 0 12 12"
+                            fill="none"
+                          >
+                            <circle
+                              cx="6"
+                              cy="6"
+                              r="5"
+                              stroke="currentColor"
+                              strokeWidth="1.2"
+                            />
+                            <path
+                              d="M6 4v3M6 8.5v.5"
+                              stroke="currentColor"
+                              strokeWidth="1.3"
+                              strokeLinecap="round"
+                            />
                           </svg>
                           {le.email.message}
                         </p>
@@ -1587,8 +2727,15 @@ const Auth: React.FC<AuthProps> = ({
                       variants={fieldVariants}
                       className="flex flex-col gap-1.5"
                     >
+                    <motion.div
+                      variants={fieldVariants}
+                      className="flex flex-col gap-1.5"
+                    >
                       <label className={labelBase}>
                         Password{" "}
+                        <span className="text-[#FF383C] text-[12px] ml-0.5">
+                          *
+                        </span>
                         <span className="text-[#FF383C] text-[12px] ml-0.5">
                           *
                         </span>
@@ -1621,7 +2768,17 @@ const Auth: React.FC<AuthProps> = ({
                                       ? "Hide password"
                                       : "Show password"
                                   }
+                                  aria-label={
+                                    showLoginPw
+                                      ? "Hide password"
+                                      : "Show password"
+                                  }
                                 >
+                                  {showLoginPw ? (
+                                    <Eye size={14} />
+                                  ) : (
+                                    <EyeOff size={14} />
+                                  )}
                                   {showLoginPw ? (
                                     <Eye size={14} />
                                   ) : (
@@ -1654,6 +2811,25 @@ const Auth: React.FC<AuthProps> = ({
                               strokeWidth="1.3"
                               strokeLinecap="round"
                             />
+                          <svg
+                            width="11"
+                            height="11"
+                            viewBox="0 0 12 12"
+                            fill="none"
+                          >
+                            <circle
+                              cx="6"
+                              cy="6"
+                              r="5"
+                              stroke="currentColor"
+                              strokeWidth="1.2"
+                            />
+                            <path
+                              d="M6 4v3M6 8.5v.5"
+                              stroke="currentColor"
+                              strokeWidth="1.3"
+                              strokeLinecap="round"
+                            />
                           </svg>
                           {le.password.message}
                         </p>
@@ -1661,6 +2837,10 @@ const Auth: React.FC<AuthProps> = ({
                     </motion.div>
 
                     {/* Remember + Forgot */}
+                    <motion.div
+                      variants={fieldVariants}
+                      className="flex items-center justify-between"
+                    >
                     <motion.div
                       variants={fieldVariants}
                       className="flex items-center justify-between"
@@ -1692,9 +2872,25 @@ const Auth: React.FC<AuthProps> = ({
                                 strokeLinecap="round"
                                 strokeLinejoin="round"
                               />
+                            <svg
+                              width="10"
+                              height="10"
+                              viewBox="0 0 10 10"
+                              fill="none"
+                            >
+                              <path
+                                d="M2 5l2 2 4-4"
+                                stroke="white"
+                                strokeWidth="1.6"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              />
                             </svg>
                           )}
                         </div>
+                        <span className="text-[13px] text-[#5C5E64]">
+                          Keep me signed in
+                        </span>
                         <span className="text-[13px] text-[#5C5E64]">
                           Keep me signed in
                         </span>
@@ -1717,12 +2913,27 @@ const Auth: React.FC<AuthProps> = ({
                           borderRadius: 24,
                           boxShadow:
                             "0 1px 2px rgba(0,0,0,0.1), 0 4px 12px rgba(4,133,247,0.32)",
+                          boxShadow:
+                            "0 1px 2px rgba(0,0,0,0.1), 0 4px 12px rgba(4,133,247,0.32)",
                           letterSpacing: "-0.1px",
                         }}
                         isPending={loginSubmitting}
                         isDisabled={!loginValid}
                       >
                         Sign in
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 14 14"
+                          fill="none"
+                        >
+                          <path
+                            d="M3 7h8M8 4l3 3-3 3"
+                            stroke="white"
+                            strokeWidth="1.6"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
                         <svg
                           width="14"
                           height="14"
@@ -1767,7 +2978,15 @@ const Auth: React.FC<AuthProps> = ({
                       className="flex-1 h-px"
                       style={{ background: "#E4E5E9" }}
                     />
+                    <div
+                      className="flex-1 h-px"
+                      style={{ background: "#E4E5E9" }}
+                    />
                     or continue with
+                    <div
+                      className="flex-1 h-px"
+                      style={{ background: "#E4E5E9" }}
+                    />
                     <div
                       className="flex-1 h-px"
                       style={{ background: "#E4E5E9" }}
@@ -1780,9 +2999,12 @@ const Auth: React.FC<AuthProps> = ({
                       as="a"
                       href={configs.googleAuthUrl}
                       variant="primary"
+                      variant="primary"
                       className="w-full h-[40px] text-[14px] font-medium text-[#111218] bg-white"
                       style={{
                         borderRadius: 24,
+                        boxShadow:
+                          "0 0 0 1px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.05)",
                         boxShadow:
                           "0 0 0 1px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.05)",
                       }}
@@ -1793,7 +3015,9 @@ const Auth: React.FC<AuthProps> = ({
                   </motion.div>
                 </motion.div>
               ) : activeRole === "teacher" && activeTab === "signup" ? (
+              ) : activeRole === "teacher" && activeTab === "signup" ? (
                 <motion.div
+                  key="teacher-signup"
                   key="teacher-signup"
                   custom={tabDir}
                   variants={panelVariants}
@@ -1801,6 +3025,7 @@ const Auth: React.FC<AuthProps> = ({
                   animate="center"
                   exit="exit"
                 >
+                  {/* ── TEACHER SIGN UP ── */}
                   {/* ── TEACHER SIGN UP ── */}
                   <motion.div variants={fieldVariants} className="mb-7">
                     <h1
@@ -1827,7 +3052,7 @@ const Auth: React.FC<AuthProps> = ({
 
                   <form
                     className="flex flex-col gap-4"
-                    onSubmit={signupForm.handleSubmit(onSignupSubmit)}
+                    onSubmit={signupForm.handleSubmit(handleSignupSubmit)}
                     noValidate
                   >
                     {/* First + Last name row */}
@@ -1835,9 +3060,16 @@ const Auth: React.FC<AuthProps> = ({
                       variants={fieldVariants}
                       className="grid grid-cols-2 gap-3"
                     >
+                    <motion.div
+                      variants={fieldVariants}
+                      className="grid grid-cols-2 gap-3"
+                    >
                       <div className="flex flex-col gap-1.5">
                         <label className={labelBase}>
                           First name{" "}
+                          <span className="text-[#FF383C] text-[12px] ml-0.5">
+                            *
+                          </span>
                           <span className="text-[#FF383C] text-[12px] ml-0.5">
                             *
                           </span>
@@ -1865,12 +3097,18 @@ const Auth: React.FC<AuthProps> = ({
                           <p className="text-[12px] text-[#EF4444]">
                             {se.firstName.message}
                           </p>
+                          <p className="text-[12px] text-[#EF4444]">
+                            {se.firstName.message}
+                          </p>
                         )}
                       </div>
 
                       <div className="flex flex-col gap-1.5">
                         <label className={labelBase}>
                           Last name{" "}
+                          <span className="text-[#FF383C] text-[12px] ml-0.5">
+                            *
+                          </span>
                           <span className="text-[#FF383C] text-[12px] ml-0.5">
                             *
                           </span>
@@ -1898,6 +3136,9 @@ const Auth: React.FC<AuthProps> = ({
                           <p className="text-[12px] text-[#EF4444]">
                             {se.lastName.message}
                           </p>
+                          <p className="text-[12px] text-[#EF4444]">
+                            {se.lastName.message}
+                          </p>
                         )}
                       </div>
                     </motion.div>
@@ -1907,8 +3148,15 @@ const Auth: React.FC<AuthProps> = ({
                       variants={fieldVariants}
                       className="flex flex-col gap-1.5"
                     >
+                    <motion.div
+                      variants={fieldVariants}
+                      className="flex flex-col gap-1.5"
+                    >
                       <label className={labelBase}>
                         Email{" "}
+                        <span className="text-[#FF383C] text-[12px] ml-0.5">
+                          *
+                        </span>
                         <span className="text-[#FF383C] text-[12px] ml-0.5">
                           *
                         </span>
@@ -1956,6 +3204,25 @@ const Auth: React.FC<AuthProps> = ({
                               strokeWidth="1.3"
                               strokeLinecap="round"
                             />
+                          <svg
+                            width="11"
+                            height="11"
+                            viewBox="0 0 12 12"
+                            fill="none"
+                          >
+                            <circle
+                              cx="6"
+                              cy="6"
+                              r="5"
+                              stroke="currentColor"
+                              strokeWidth="1.2"
+                            />
+                            <path
+                              d="M6 4v3M6 8.5v.5"
+                              stroke="currentColor"
+                              strokeWidth="1.3"
+                              strokeLinecap="round"
+                            />
                           </svg>
                           {se.email.message}
                         </p>
@@ -1967,8 +3234,15 @@ const Auth: React.FC<AuthProps> = ({
                       variants={fieldVariants}
                       className="flex flex-col gap-1.5"
                     >
+                    <motion.div
+                      variants={fieldVariants}
+                      className="flex flex-col gap-1.5"
+                    >
                       <label className={labelBase}>
                         Password{" "}
+                        <span className="text-[#FF383C] text-[12px] ml-0.5">
+                          *
+                        </span>
                         <span className="text-[#FF383C] text-[12px] ml-0.5">
                           *
                         </span>
@@ -2005,7 +3279,17 @@ const Auth: React.FC<AuthProps> = ({
                                       ? "Hide password"
                                       : "Show password"
                                   }
+                                  aria-label={
+                                    showSignupPw
+                                      ? "Hide password"
+                                      : "Show password"
+                                  }
                                 >
+                                  {showSignupPw ? (
+                                    <Eye size={14} />
+                                  ) : (
+                                    <EyeOff size={14} />
+                                  )}
                                   {showSignupPw ? (
                                     <Eye size={14} />
                                   ) : (
@@ -2029,6 +3313,8 @@ const Auth: React.FC<AuthProps> = ({
                                   background:
                                     i <= pwStrength.score &&
                                     pwStrength.score > 0
+                                    i <= pwStrength.score &&
+                                    pwStrength.score > 0
                                       ? pwStrength.color
                                       : undefined,
                                 }}
@@ -2045,6 +3331,25 @@ const Auth: React.FC<AuthProps> = ({
                           )}
                           {se.password && !pwStrength.label && (
                             <p className="text-[12px] text-[#EF4444] flex items-center gap-1">
+                              <svg
+                                width="11"
+                                height="11"
+                                viewBox="0 0 12 12"
+                                fill="none"
+                              >
+                                <circle
+                                  cx="6"
+                                  cy="6"
+                                  r="5"
+                                  stroke="currentColor"
+                                  strokeWidth="1.2"
+                                />
+                                <path
+                                  d="M6 4v3M6 8.5v.5"
+                                  stroke="currentColor"
+                                  strokeWidth="1.3"
+                                  strokeLinecap="round"
+                                />
                               <svg
                                 width="11"
                                 height="11"
@@ -2101,6 +3406,19 @@ const Auth: React.FC<AuthProps> = ({
                                 strokeLinecap="round"
                                 strokeLinejoin="round"
                               />
+                            <svg
+                              width="10"
+                              height="10"
+                              viewBox="0 0 10 10"
+                              fill="none"
+                            >
+                              <path
+                                d="M2 5l2 2 4-4"
+                                stroke="white"
+                                strokeWidth="1.6"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              />
                             </svg>
                           )}
                         </div>
@@ -2135,12 +3453,27 @@ const Auth: React.FC<AuthProps> = ({
                           borderRadius: 24,
                           boxShadow:
                             "0 1px 2px rgba(0,0,0,0.1), 0 4px 12px rgba(4,133,247,0.32)",
+                          boxShadow:
+                            "0 1px 2px rgba(0,0,0,0.1), 0 4px 12px rgba(4,133,247,0.32)",
                           letterSpacing: "-0.1px",
                         }}
                         isPending={signupSubmitting}
                         isDisabled={!signupValid || !agreedTerms}
                       >
                         Create account
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 14 14"
+                          fill="none"
+                        >
+                          <path
+                            d="M3 7h8M8 4l3 3-3 3"
+                            stroke="white"
+                            strokeWidth="1.6"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
                         <svg
                           width="14"
                           height="14"
@@ -2185,7 +3518,15 @@ const Auth: React.FC<AuthProps> = ({
                       className="flex-1 h-px"
                       style={{ background: "#E4E5E9" }}
                     />
+                    <div
+                      className="flex-1 h-px"
+                      style={{ background: "#E4E5E9" }}
+                    />
                     or sign up with
+                    <div
+                      className="flex-1 h-px"
+                      style={{ background: "#E4E5E9" }}
+                    />
                     <div
                       className="flex-1 h-px"
                       style={{ background: "#E4E5E9" }}
@@ -2198,9 +3539,12 @@ const Auth: React.FC<AuthProps> = ({
                       as="a"
                       href={configs.googleAuthUrl}
                       variant="primary"
+                      variant="primary"
                       className="w-full h-[40px] text-[14px] font-medium text-[#111218] bg-white"
                       style={{
                         borderRadius: 24,
+                        boxShadow:
+                          "0 0 0 1px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.05)",
                         boxShadow:
                           "0 0 0 1px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.05)",
                       }}
@@ -2245,9 +3589,7 @@ const Auth: React.FC<AuthProps> = ({
 
                   <form
                     className="flex flex-col gap-4"
-                    onSubmit={studentLoginForm.handleSubmit(
-                      onStudentLoginSubmit,
-                    )}
+                    onSubmit={studentLoginForm.handleSubmit(handleLoginSubmit)}
                     noValidate
                   >
                     <motion.div
@@ -2547,9 +3889,7 @@ const Auth: React.FC<AuthProps> = ({
 
                   <form
                     className="flex flex-col gap-4"
-                    onSubmit={studentSignupForm.handleSubmit(
-                      onStudentSignupSubmit,
-                    )}
+                    onSubmit={studentSignupForm.handleSubmit(handleSignupSubmit)}
                     noValidate
                   >
                     {/* First + Last name */}
@@ -2683,68 +4023,6 @@ const Auth: React.FC<AuthProps> = ({
                       )}
                     </motion.div>
 
-                    {/* Class code — student only */}
-                    <motion.div
-                      variants={fieldVariants}
-                      className="flex flex-col gap-1.5"
-                    >
-                      <label className={labelBase}>
-                        Class code{" "}
-                        <span className="text-[#FF383C] text-[12px] ml-0.5">
-                          *
-                        </span>
-                      </label>
-                      <div
-                        className={`auth-input-group-wrap ${sse.classCode ? "is-error" : ""}`}
-                      >
-                        <Controller
-                          control={studentSignupForm.control}
-                          name="classCode"
-                          render={({ field }) => (
-                            <InputGroup className="w-full">
-                              <InputGroup.Prefix>
-                                <KeyRound size={15} color="#8A8D96" />
-                              </InputGroup.Prefix>
-                              <InputGroup.Input
-                                {...field}
-                                className={inputBase}
-                                placeholder="e.g. MATH-2024-A"
-                                type="text"
-                                autoComplete="off"
-                                onChange={(e) =>
-                                  field.onChange(e.target.value.toUpperCase())
-                                }
-                              />
-                            </InputGroup>
-                          )}
-                        />
-                      </div>
-                      {sse.classCode && (
-                        <p className="text-[12px] text-[#EF4444] flex items-center gap-1">
-                          <svg
-                            width="11"
-                            height="11"
-                            viewBox="0 0 12 12"
-                            fill="none"
-                          >
-                            <circle
-                              cx="6"
-                              cy="6"
-                              r="5"
-                              stroke="currentColor"
-                              strokeWidth="1.2"
-                            />
-                            <path
-                              d="M6 4v3M6 8.5v.5"
-                              stroke="currentColor"
-                              strokeWidth="1.3"
-                              strokeLinecap="round"
-                            />
-                          </svg>
-                          {sse.classCode.message}
-                        </p>
-                      )}
-                    </motion.div>
 
                     {/* Password + strength */}
                     <motion.div

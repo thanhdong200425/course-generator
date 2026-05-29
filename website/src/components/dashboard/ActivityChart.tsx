@@ -1,14 +1,44 @@
 import { useState, useEffect, useCallback } from 'react';
-import type { ActivityPoint } from '../../data/dashboard.mock';
+import type { TeacherDashboardActivityPoint } from '../../types/dtos/teacher-dashboard.dto';
 
 type Range = '7d' | '30d' | '90d';
 
 interface ActivityChartProps {
-  data: Record<Range, ActivityPoint[]>;
+  data: Record<Range, TeacherDashboardActivityPoint[]>;
 }
 
 function easeOut(t: number) {
   return 1 - Math.pow(1 - t, 3);
+}
+
+function xAxisLabelAnchor(
+  index: number,
+  count: number,
+): 'start' | 'middle' | 'end' {
+  if (count <= 1) return 'middle';
+  if (index === 0) return 'start';
+  if (index === count - 1) return 'end';
+  return 'middle';
+}
+
+/** Integer Y-axis ticks for exam counts (avoids duplicate 0,0,1,1,1 labels). */
+function buildCountAxisTicks(maxValue: number): number[] {
+  if (maxValue <= 0) return [0, 1];
+
+  const top = Math.max(maxValue, Math.ceil(maxValue * 1.15));
+  if (top <= 4) {
+    return Array.from({ length: top + 1 }, (_, i) => i);
+  }
+
+  const step = Math.max(1, Math.ceil(top / 4));
+  const ticks: number[] = [];
+  for (let v = 0; v <= top; v += step) {
+    ticks.push(v);
+  }
+  if (ticks[ticks.length - 1] !== top) {
+    ticks.push(top);
+  }
+  return ticks;
 }
 
 export const ActivityChart: React.FC<ActivityChartProps> = ({ data }) => {
@@ -16,13 +46,16 @@ export const ActivityChart: React.FC<ActivityChartProps> = ({ data }) => {
   const [animProgress, setAnimProgress] = useState(1);
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
 
-  const points = data[range];
+  const points = data[range] ?? [];
   const W = 640, H = 220;
-  const pad = { l: 40, r: 16, t: 16, b: 28 };
+  const pad = { l: 40, r: range === '7d' ? 36 : 28, t: 16, b: range === '7d' ? 28 : 36 };
   const innerW = W - pad.l - pad.r;
   const innerH = H - pad.t - pad.b;
-  const max = Math.max(...points.map(d => d.value)) * 1.15;
+  const maxVal = points.length > 0 ? Math.max(...points.map((d) => d.value)) : 0;
+  const yTicks = buildCountAxisTicks(maxVal);
+  const scaleMax = yTicks[yTicks.length - 1] ?? 1;
   const step = innerW / Math.max(points.length - 1, 1);
+  const baselineY = pad.t + innerH;
 
   useEffect(() => {
     setAnimProgress(0);
@@ -37,16 +70,29 @@ export const ActivityChart: React.FC<ActivityChartProps> = ({ data }) => {
     return () => cancelAnimationFrame(rafId);
   }, [range]);
 
-  const coords = points.map((d, i) => ({
-    x: pad.l + i * step,
-    y: pad.t + innerH - (d.value / max) * innerH * animProgress,
-    raw: d,
-  }));
+  const coords = points.map((d, i) => {
+    const value = Number.isFinite(d.value) ? d.value : 0;
+    const y =
+      maxVal === 0
+        ? baselineY
+        : pad.t + innerH - (value / scaleMax) * innerH * animProgress;
+    return {
+      x: pad.l + i * step,
+      y: Number.isFinite(y) ? y : baselineY,
+      raw: d,
+    };
+  });
 
-  const linePath = coords.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
-  const areaPath = `${linePath} L ${coords[coords.length - 1].x} ${pad.t + innerH} L ${coords[0].x} ${pad.t + innerH} Z`;
-  const yTicks = [0, 0.25, 0.5, 0.75, 1].map(t => Math.round(max * t));
-
+  const linePath =
+    coords.length > 0
+      ? coords
+          .map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
+          .join(' ')
+      : `M ${pad.l} ${baselineY} L ${pad.l + innerW} ${baselineY}`;
+  const areaPath =
+    coords.length > 0
+      ? `${linePath} L ${coords[coords.length - 1].x.toFixed(1)} ${baselineY} L ${coords[0].x.toFixed(1)} ${baselineY} Z`
+      : `M ${pad.l} ${baselineY} L ${pad.l + innerW} ${baselineY} L ${pad.l + innerW} ${pad.t} L ${pad.l} ${pad.t} Z`;
   const handleMouseMove = useCallback((e: React.MouseEvent<SVGSVGElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const x = ((e.clientX - rect.left) / rect.width) * W;
@@ -82,10 +128,16 @@ export const ActivityChart: React.FC<ActivityChartProps> = ({ data }) => {
         </div>
       </div>
 
-      <div className="relative">
+      {points.length === 0 ? (
+        <div className="flex items-center justify-center h-48 text-sm text-gray-400">
+          No session activity in this range yet.
+        </div>
+      ) : (
+      <div className="relative overflow-visible">
         <svg
           viewBox={`0 0 ${W} ${H}`}
-          className="w-full h-auto block"
+          className="w-full h-auto block overflow-visible"
+          overflow="visible"
           onMouseMove={handleMouseMove}
           onMouseLeave={() => setHoverIdx(null)}
         >
@@ -96,21 +148,32 @@ export const ActivityChart: React.FC<ActivityChartProps> = ({ data }) => {
             </linearGradient>
           </defs>
 
-          {yTicks.map((t, i) => {
-            const y = pad.t + innerH - (i / 4) * innerH;
+          {yTicks.map((tick) => {
+            const y = pad.t + innerH - (tick / scaleMax) * innerH;
             return (
-              <g key={i}>
+              <g key={tick}>
                 <line x1={pad.l} y1={y} x2={W - pad.r} y2={y} stroke="#EEF1F4" strokeWidth="1" />
-                <text x={pad.l - 8} y={y + 3} textAnchor="end" fontSize="10" fill="#A1A1AA">{t}</text>
+                <text x={pad.l - 8} y={y + 3} textAnchor="end" fontSize="10" fill="#A1A1AA">
+                  {tick}
+                </text>
               </g>
             );
           })}
 
           {points.map((d, i) => {
             const x = pad.l + i * step;
-            if (points.length > 14 && i % Math.ceil(points.length / 7) !== 0) return null;
+            const tickEvery =
+              points.length <= 7 ? 1 : Math.ceil(points.length / 7);
+            if (i % tickEvery !== 0 && i !== points.length - 1) return null;
             return (
-              <text key={i} x={x} y={H - 8} textAnchor="middle" fontSize="10" fill="#A1A1AA">
+              <text
+                key={i}
+                x={x}
+                y={H - 6}
+                textAnchor={xAxisLabelAnchor(i, points.length)}
+                fontSize="9"
+                fill="#A1A1AA"
+              >
                 {d.label}
               </text>
             );
@@ -142,6 +205,7 @@ export const ActivityChart: React.FC<ActivityChartProps> = ({ data }) => {
           </div>
         )}
       </div>
+      )}
     </div>
   );
 };

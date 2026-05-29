@@ -1,4 +1,18 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { authService } from '../../services/auth.service';
+import { storage } from '../../utils/storage.utils';
+import type { User } from '../../types';
+
+function getInitials(name: string): string {
+  return (
+    name
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((part) => part[0]?.toUpperCase() ?? '')
+      .join('') || '?'
+  );
+}
 
 type NavId = 'analytics' | 'tests' | 'grades' | 'settings';
 
@@ -53,6 +67,45 @@ interface Props {
 }
 
 export const StudentDashboardLayout: React.FC<Props> = ({ activeNav, onNav, children }) => {
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [user, setUser] = useState<User | null>(null);
+  const profileRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const cached = storage.get<User>('graduation_current_user');
+    if (cached) {
+      setUser(cached);
+      return;
+    }
+    authService.getProfile().then((data) => {
+      if (data) setUser(data);
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!profileOpen) return;
+
+    const onPointerDown = (event: MouseEvent) => {
+      if (
+        profileRef.current &&
+        !profileRef.current.contains(event.target as Node)
+      ) {
+        setProfileOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', onPointerDown);
+    return () => document.removeEventListener('mousedown', onPointerDown);
+  }, [profileOpen]);
+
+  const displayName = user?.name?.trim() || 'Student';
+  const initials = getInitials(displayName);
+
+  const handleLogout = () => {
+    setProfileOpen(false);
+    authService.logout();
+  };
+
   return (
     <div className="sd-app">
       <aside className="sd-sidebar">
@@ -82,12 +135,42 @@ export const StudentDashboardLayout: React.FC<Props> = ({ activeNav, onNav, chil
 
         <div className="sd-sidebar-divider" />
 
-        <div className="sd-sidebar-profile">
-          <div className="sd-sidebar-avatar">AC</div>
-          <div>
-            <div className="sd-sidebar-profile-name">Alex Chen</div>
-            <div className="sd-sidebar-profile-role">Student</div>
-          </div>
+        <div className="sd-sidebar-profile-wrap" ref={profileRef}>
+          <button
+            type="button"
+            className="sd-sidebar-profile"
+            onClick={() => setProfileOpen((open) => !open)}
+            aria-expanded={profileOpen}
+            aria-haspopup="menu"
+          >
+            <div className="sd-sidebar-avatar">{initials}</div>
+            <div className="sd-sidebar-profile-text">
+              <div className="sd-sidebar-profile-name">{displayName}</div>
+              <div className="sd-sidebar-profile-role">Student</div>
+            </div>
+          </button>
+
+          {profileOpen && (
+            <div className="sd-sidebar-profile-menu" role="menu">
+              <button
+                type="button"
+                className="sd-sidebar-logout-btn"
+                role="menuitem"
+                onClick={handleLogout}
+              >
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden>
+                  <path
+                    d="M5 2H3.5A1.5 1.5 0 0 0 2 3.5v7A1.5 1.5 0 0 0 3.5 12H5M9 10l3-3-3-3M12 7H5"
+                    stroke="currentColor"
+                    strokeWidth="1.3"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                Log out
+              </button>
+            </div>
+          )}
         </div>
       </aside>
 

@@ -105,18 +105,58 @@
   background: rgba(255,255,255,0.07);
   margin: 14px 0;
 }
+.sd-sidebar-profile-wrap {
+  position: relative;
+  z-index: 2;
+}
 .sd-sidebar-profile {
   display: flex;
   align-items: center;
   gap: 10px;
+  width: 100%;
   padding: 10px;
+  border: none;
   border-radius: 10px;
+  background: transparent;
   cursor: pointer;
   transition: background 0.15s;
-  position: relative;
-  z-index: 1;
+  text-align: left;
 }
 .sd-sidebar-profile:hover { background: rgba(255,255,255,0.06); }
+.sd-sidebar-profile-text {
+  min-width: 0;
+  flex: 1;
+}
+.sd-sidebar-profile-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 8px);
+  padding: 6px;
+  border-radius: 10px;
+  background: #151d2e;
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+}
+.sd-sidebar-logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: rgba(255,255,255,0.88);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.sd-sidebar-logout-btn:hover {
+  background: rgba(239,68,68,0.14);
+  color: #fca5a5;
+}
 .sd-sidebar-avatar {
   width: 32px;
   height: 32px;
@@ -278,6 +318,10 @@
 .sd-delta-up   { color: #00BC7D; background: rgba(0,188,125,0.10); }
 .sd-delta-down { color: #EF4444; background: rgba(239,68,68,0.08); }
 .sd-delta-neu  { color: #8A8D96; background: #F0F1F4; }
+.sd-mc-footer-label-only {
+  color: #8A8D96;
+  font-size: 12px;
+}
 
 /* ── Section card ── */
 .sd-section-card {
@@ -285,6 +329,17 @@
   border-radius: 16px;
   box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 4px 18px rgba(0,0,0,0.06);
   padding: 24px;
+}
+.sd-error-banner {
+  color: #6B7180;
+  font-size: 14px;
+  text-align: center;
+}
+.sd-chart-empty {
+  color: #8A8D96;
+  font-size: 13px;
+  text-align: center;
+  padding: 48px 16px;
 }
 .sd-sc-header {
   display: flex;

@@ -1,16 +1,47 @@
 import { storage } from '../utils/storage.utils';
-import type { 
-  User, 
-  LoginDTO, 
-  SignupDTO, 
-  AuthResponseDTO 
+import type {
+  User,
+  UserRole,
+  LoginDTO,
+  SignupDTO,
+  AuthResponseDTO,
 } from '../types';
 
 const CURRENT_USER_KEY = 'graduation_current_user';
 const TOKEN_KEY = 'auth_token';
 
+function normalizeAuthUser(
+  user: User | undefined,
+  fallbackRole?: UserRole,
+): User | undefined {
+  if (!user) {
+    return undefined;
+  }
+
+  return {
+    ...user,
+    role: user.role ?? fallbackRole,
+  };
+}
+
+function persistAuthSession(
+  token: string | undefined,
+  user: User | undefined,
+  fallbackRole?: UserRole,
+): { user: User; token: string } | null {
+  const normalizedUser = normalizeAuthUser(user, fallbackRole);
+
+  if (!token || !normalizedUser?.role) {
+    return null;
+  }
+
+  storage.set(TOKEN_KEY, token);
+  storage.set(CURRENT_USER_KEY, normalizedUser);
+
+  return { user: normalizedUser, token };
+}
+
 export const authService = {
-  // ... (login and signup remain the same)
   login: async (credentials: LoginDTO): Promise<AuthResponseDTO> => {
     try {
       const { axiosInstance } = await import('../api/axios.instance');
@@ -21,20 +52,15 @@ export const authService = {
         credentials
       );
       
-      console.log('DEBUG: Login Response from BE:', response);
-      
       const token = response.token || response.accessToken || response.data?.token || response.data?.accessToken;
-      const user = response.user || response.data?.user;
+      const rawUser = response.user || response.data?.user;
+      const session = persistAuthSession(token, rawUser, credentials.role);
 
-      if (token && user) {
-        storage.set(TOKEN_KEY, token);
-        storage.set(CURRENT_USER_KEY, user);
-        console.log('DEBUG: Token & User saved to storage');
-      } else {
-        console.warn('DEBUG: Response structure issue. Token:', !!token, 'User:', !!user);
+      if (!session) {
+        throw new Error('Invalid authentication response from server');
       }
       
-      return { user, token };
+      return session;
     } catch (error: any) {
       console.error('Login Error:', error);
       throw error;
@@ -51,27 +77,28 @@ export const authService = {
         userData
       );
       
-      console.log('DEBUG: Signup Response from BE:', response);
-      
       const token = response.token || response.accessToken || response.data?.token || response.data?.accessToken;
-      const user = response.user || response.data?.user;
+      const rawUser = response.user || response.data?.user;
+      const session = persistAuthSession(token, rawUser, userData.role);
 
-      if (token && user) {
-        storage.set(TOKEN_KEY, token);
-        storage.set(CURRENT_USER_KEY, user);
-        console.log('DEBUG: Token & User saved to storage (Signup)');
+      if (!session) {
+        throw new Error('Invalid authentication response from server');
       }
       
-      return { user, token };
+      return session;
     } catch (error: any) {
       console.error('Signup Error:', error);
       throw error;
     }
   },
   
-  logout: () => {
+  clearSession: () => {
     storage.remove(CURRENT_USER_KEY);
     storage.remove(TOKEN_KEY);
+  },
+
+  logout: () => {
+    authService.clearSession();
     window.location.href = '/login';
   },
   
