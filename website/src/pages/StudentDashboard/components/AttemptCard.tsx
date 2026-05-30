@@ -1,10 +1,16 @@
 import React from 'react';
-import type { Attempt } from '../mock';
-import { scoreColor } from '../mock';
+import type { TestComparisonAttempt } from '@/types/dtos/student-analytics.dto';
+
+function accuracyColor(percent: number): string {
+  if (percent >= 85) return '#00BC7D';
+  if (percent >= 70) return '#0485F7';
+  if (percent >= 55) return '#F59E0B';
+  return '#EF4444';
+}
 
 interface AttemptCardProps {
-  attempt: Attempt;
-  prev: Attempt | null;
+  attempt: TestComparisonAttempt;
+  prev: TestComparisonAttempt | null;
   bestScore: number;
 }
 
@@ -39,7 +45,7 @@ export const AttemptCard: React.FC<AttemptCardProps> = ({ attempt, prev, bestSco
         </div>
         <div className="sd-ac-stat">
           <span className="sd-ac-stat-l">Accuracy</span>
-          <span className="sd-ac-stat-v" style={{ color: scoreColor(attempt.accuracy) }}>
+          <span className="sd-ac-stat-v" style={{ color: accuracyColor(attempt.accuracy) }}>
             {attempt.accuracy}%
           </span>
         </div>

@@ -1,20 +1,26 @@
 import { useMemo } from "react";
-import type { StatItem } from "../../data/dashboard.mock";
+import type { TeacherDashboardStat } from '../../types/dtos/teacher-dashboard.dto';
 
-type StatTileProps = StatItem;
+type StatTileProps = TeacherDashboardStat;
 
 function SparklineSvg({ data }: { data: number[] }) {
   const path = useMemo(() => {
-    const w = 88,
-      h = 28;
-    const min = Math.min(...data),
-      max = Math.max(...data);
+    const w = 88;
+    const h = 28;
+    if (data.length === 0) {
+      return `M 0 ${h} L ${w} ${h}`;
+    }
+    const min = Math.min(...data);
+    const max = Math.max(...data);
     const range = max - min || 1;
+    const xDenom = Math.max(data.length - 1, 1);
     return data
       .map((v, i) => {
-        const x = (i / (data.length - 1)) * w;
-        const y = h - ((v - min) / range) * h;
-        return `${i === 0 ? "M" : "L"} ${x.toFixed(1)} ${y.toFixed(1)}`;
+        const x = (i / xDenom) * w;
+        const safeV = Number.isFinite(v) ? v : 0;
+        const y = h - ((safeV - min) / range) * h;
+        const safeY = Number.isFinite(y) ? y : h;
+        return `${i === 0 ? "M" : "L"} ${x.toFixed(1)} ${safeY.toFixed(1)}`;
       })
       .join(" ");
   }, [data]);

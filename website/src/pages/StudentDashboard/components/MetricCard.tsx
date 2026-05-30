@@ -6,7 +6,7 @@ interface MetricCardProps {
   unit: string;
   icon: React.ReactNode;
   iconBg: string;
-  delta: number;
+  delta?: number | null;
   deltaUnit: string;
   deltaLabel: string;
 }
@@ -14,8 +14,8 @@ interface MetricCardProps {
 export const MetricCard: React.FC<MetricCardProps> = ({
   label, value, unit, icon, iconBg, delta, deltaUnit, deltaLabel,
 }) => {
-  const up = delta > 0;
-  const down = delta < 0;
+  const up = delta != null && delta > 0;
+  const down = delta != null && delta < 0;
   const deltaClass = up ? 'sd-delta-up' : down ? 'sd-delta-down' : 'sd-delta-neu';
   const arrow = up ? '▲' : down ? '▼' : '→';
 
@@ -29,10 +29,14 @@ export const MetricCard: React.FC<MetricCardProps> = ({
         {value}<em>{unit}</em>
       </div>
       <div className="sd-mc-footer">
-        <span className={`sd-mc-delta ${deltaClass}`}>
-          {arrow} {Math.abs(delta)}{deltaUnit}
+        {delta != null && (
+          <span className={`sd-mc-delta ${deltaClass}`}>
+            {arrow} {Math.abs(delta).toFixed(1)}{deltaUnit}
+          </span>
+        )}
+        <span className={delta == null ? 'sd-mc-footer-label-only' : undefined}>
+          {deltaLabel}
         </span>
-        <span>{deltaLabel}</span>
       </div>
     </div>
   );
