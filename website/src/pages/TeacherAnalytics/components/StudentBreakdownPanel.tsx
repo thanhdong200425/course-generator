@@ -90,7 +90,7 @@ export const StudentBreakdownPanel: React.FC<Props> = ({
                   </svg>
                 )}
               </div>
-              <span>Q{answer.orderIndex + 1}</span>
+              <span>Q{answer.orderIndex}</span>
               <span className="ml-auto opacity-70">{ok ? "Correct" : "Incorrect"}</span>
             </div>
           );

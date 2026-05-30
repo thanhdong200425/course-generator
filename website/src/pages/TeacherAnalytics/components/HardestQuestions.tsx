@@ -19,9 +19,12 @@ function progressColor(pct: number): ProgressColor {
 export const HardestQuestions: React.FC<Props> = ({ questionAccuracy }) => {
   if (!questionAccuracy.length) return null;
 
-  const worst = [...questionAccuracy]
-    .sort((a, b) => a.correctRate - b.correctRate)
-    .slice(0, 8);
+  const sorted = [...questionAccuracy].sort((a, b) => {
+    if (a.correctRate !== b.correctRate) {
+      return a.correctRate - b.correctRate;
+    }
+    return a.orderIndex - b.orderIndex;
+  });
 
   return (
     <Card>
@@ -33,13 +36,13 @@ export const HardestQuestions: React.FC<Props> = ({ questionAccuracy }) => {
           </div>
         </div>
         <div className="flex flex-col gap-3 mt-4">
-          {worst.map(({ orderIndex, correctRate }) => {
+          {sorted.map(({ orderIndex, correctRate }) => {
             const pct = Math.round(correctRate * 100);
             const col = scoreColor((correctRate * 10));
             return (
               <ProgressBar
                 key={orderIndex}
-                aria-label={`Question ${orderIndex + 1}, ${pct}% correct`}
+                aria-label={`Question ${orderIndex}, ${pct}% correct`}
                 value={pct}
                 color={progressColor(pct)}
                 size="sm"
@@ -47,7 +50,7 @@ export const HardestQuestions: React.FC<Props> = ({ questionAccuracy }) => {
               >
                 <div className="flex justify-between">
                   <span className="text-xs font-medium text-gray-700">
-                    Q{orderIndex + 1}
+                    Q{orderIndex}
                   </span>
                   <span className="text-xs font-semibold" style={{ color: col }}>
                     {pct}%

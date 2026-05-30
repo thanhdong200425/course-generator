@@ -1,7 +1,7 @@
-import type { SubjectItem } from '../../data/dashboard.mock';
+import type { TeacherDashboardSubject } from '../../types/dtos/teacher-dashboard.dto';
 
 interface SubjectBreakdownProps {
-  subjects: SubjectItem[];
+  subjects: TeacherDashboardSubject[];
 }
 
 export const SubjectBreakdown: React.FC<SubjectBreakdownProps> = ({ subjects }) => {

@@ -1,16 +1,16 @@
 import { useNavigate } from 'react-router-dom';
 import { StatusChip } from '../common/StatusChip';
-import type { MockExam } from '../../data/dashboard.mock';
+import type { TeacherDashboardRecentExam } from '../../types/dtos/teacher-dashboard.dto';
 
 interface RecentExamsCardProps {
-  exams: MockExam[];
+  exams: TeacherDashboardRecentExam[];
   onViewAll: () => void;
 }
 
 export const RecentExamsCard: React.FC<RecentExamsCardProps> = ({ exams, onViewAll }) => {
   const navigate = useNavigate();
 
-  const handleRowClick = (exam: MockExam) => {
+  const handleRowClick = (exam: TeacherDashboardRecentExam) => {
     if (exam.status === 'generating') {
       navigate('/generating');
     } else {
