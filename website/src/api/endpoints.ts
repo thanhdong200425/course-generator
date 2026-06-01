@@ -4,6 +4,12 @@ export const API_ENDPOINTS = {
     SIGNUP: "/auth/register",
     ME: "/auth/me",
   },
+  ADMIN: {
+    AUTH: {
+      LOGIN: "/admin/auth/login",
+      ME: "/admin/auth/me",
+    },
+  },
   EXAMS: {
     BASE: "/exams",
     BY_ID: (id: string) => `/exams/${id}`,

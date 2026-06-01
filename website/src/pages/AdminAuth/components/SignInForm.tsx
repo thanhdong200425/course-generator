@@ -6,6 +6,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { AnimatePresence, motion } from "framer-motion";
 import { Mail, Lock, Eye, EyeOff } from "lucide-react";
+import { useAdminLoginMutation } from "@/services/admin-auth.service";
+import { parseApiError } from "@/utils/auth.utils";
 const inputBase =
   "h-[38px] bg-[#F2F3F5] text-[14px] text-[#111218] placeholder:text-[#8A8D96] placeholder:text-[13px] outline-none border-none w-full";
 const labelBase = "text-[12px] font-semibold text-[#5C5E64]";
@@ -25,8 +27,6 @@ export default function SignInForm({
   onSuccess: () => void;
 }) {
   const [showPw, setShowPw] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-  const [apiError, setApiError] = useState("");
 
   const {
     control,
@@ -37,13 +37,19 @@ export default function SignInForm({
     defaultValues: { email: "", password: "" },
   });
 
-  async function onSubmit(_data: SignInValues) {
-    setApiError("");
-    setSubmitting(true);
-    // TODO: replace with real admin login endpoint when available
-    await new Promise((r) => setTimeout(r, 1400));
-    setSubmitting(false);
-    onSuccess();
+  const loginMutation = useAdminLoginMutation({
+    onSuccess: () => onSuccess(),
+  });
+
+  const apiError = loginMutation.isError
+    ? parseApiError(loginMutation.error)
+    : "";
+
+  function onSubmit(data: SignInValues) {
+    loginMutation.mutate({
+      email: data.email.trim(),
+      password: data.password,
+    });
   }
 
   return (
@@ -92,7 +98,10 @@ export default function SignInForm({
         </p>
       </div>
 
-      <form className="flex flex-col gap-[18px]" onSubmit={handleSubmit(onSubmit)}>
+      <form
+        className="flex flex-col gap-[18px]"
+        onSubmit={handleSubmit(onSubmit)}
+      >
         {/* Error banner */}
         <AnimatePresence>
           {apiError && (
@@ -140,7 +149,9 @@ export default function SignInForm({
         {/* Email */}
         <div className="flex flex-col gap-1.5">
           <label className={labelBase}>Email address</label>
-          <div className={`auth-input-group-wrap ${errors.email ? "is-error" : ""}`}>
+          <div
+            className={`auth-input-group-wrap ${errors.email ? "is-error" : ""}`}
+          >
             <Controller
               control={control}
               name="email"
@@ -234,7 +245,7 @@ export default function SignInForm({
             boxShadow: "0 2px 10px rgba(4,133,247,0.30)",
             letterSpacing: "-0.2px",
           }}
-          isPending={submitting}
+          isPending={loginMutation.isPending}
         >
           Sign In
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -249,13 +260,16 @@ export default function SignInForm({
         </Button>
       </form>
 
-      <p className="text-center mt-5" style={{ fontSize: 12.5, color: "#8A8D96" }}>
+      <p
+        className="text-center mt-5"
+        style={{ fontSize: 12.5, color: "#8A8D96" }}
+      >
         Not an administrator?{" "}
         <Link
           to="/login"
           style={{ color: "#5C5E64", fontWeight: 500, textDecoration: "none" }}
         >
-          Back to main sign in
+          Back to sign in
         </Link>
       </p>
     </>

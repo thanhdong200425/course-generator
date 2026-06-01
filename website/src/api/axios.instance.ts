@@ -33,13 +33,20 @@ axiosInstance.interceptors.response.use(
 
     if (response) {
       switch (response.status) {
-        case 401:
-          // Unauthorized: Clear local storage and redirect to login
-          storage.remove("auth_token");
-          if (window.location.pathname !== "/login") {
-            window.location.href = "/login";
+        case 401: {
+          const requestUrl = error.config?.url ?? "";
+          const isLoginAttempt =
+            requestUrl.endsWith("/auth/login") ||
+            requestUrl.endsWith("/admin/auth/login");
+
+          if (!isLoginAttempt) {
+            storage.remove("auth_token");
+            if (window.location.pathname !== "/login") {
+              window.location.href = "/login";
+            }
           }
           break;
+        }
         case 500:
           console.error("SERVER ERROR: The server encountered an issue.");
           break;

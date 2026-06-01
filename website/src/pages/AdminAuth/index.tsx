@@ -50,7 +50,9 @@ export default function AdminAuth() {
               >
                 <SignInForm
                   onForgot={() => setView("forgot")}
-                  onSuccess={() => setView("success")}
+                  onSuccess={() => {
+                    console.log("success");
+                  }}
                 />
               </motion.div>
             )}
