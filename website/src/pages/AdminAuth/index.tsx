@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import LeftPanel from "./components/LeftPanel";
 import SignInForm from "./components/SignInForm";
@@ -13,6 +14,7 @@ const slideVariants = {
 };
 
 export default function AdminAuth() {
+  const navigate = useNavigate();
   const [view, setView] = useState<View>("signin");
 
   return (
@@ -50,9 +52,7 @@ export default function AdminAuth() {
               >
                 <SignInForm
                   onForgot={() => setView("forgot")}
-                  onSuccess={() => {
-                    console.log("success");
-                  }}
+                  onSuccess={() => navigate("/admin/users")}
                 />
               </motion.div>
             )}

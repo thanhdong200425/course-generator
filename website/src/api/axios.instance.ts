@@ -13,7 +13,10 @@ const axiosInstance = axios.create({
 // Request Interceptor: Inject JWT
 axiosInstance.interceptors.request.use(
   (config) => {
-    const token = storage.get<string>("auth_token");
+    const isAdminRoute = config.url?.startsWith("/admin");
+    const token = isAdminRoute
+      ? storage.get<string>("admin_auth_token")
+      : storage.get<string>("auth_token");
     if (token && config.headers) {
       config.headers.Authorization = `Bearer ${token}`;
     }
@@ -35,14 +38,17 @@ axiosInstance.interceptors.response.use(
       switch (response.status) {
         case 401: {
           const requestUrl = error.config?.url ?? "";
-          const isLoginAttempt =
-            requestUrl.endsWith("/auth/login") ||
-            requestUrl.endsWith("/admin/auth/login");
+          const isAdminLoginAttempt = requestUrl.includes("admin");
 
-          if (!isLoginAttempt) {
+          if (!isAdminLoginAttempt) {
             storage.remove("auth_token");
             if (window.location.pathname !== "/login") {
               window.location.href = "/login";
+            }
+          } else {
+            storage.remove("admin_auth_token");
+            if (window.location.pathname !== "/admin/login") {
+              window.location.href = "/admin/login";
             }
           }
           break;

@@ -9,6 +9,12 @@ export const API_ENDPOINTS = {
       LOGIN: "/admin/auth/login",
       ME: "/admin/auth/me",
     },
+    USERS: {
+      BASE: "/admin/users",
+      SUSPEND: (id: string) => `/admin/users/${id}/suspend`,
+      ACTIVATE: (id: string) => `/admin/users/${id}/activate`,
+      DELETE: (id: string) => `/admin/users/${id}`,
+    },
   },
   EXAMS: {
     BASE: "/exams",
