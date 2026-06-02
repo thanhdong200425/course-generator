@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
-import { Button, InputGroup, Checkbox } from "@heroui/react";
+import { Button, InputGroup, Checkbox, toast } from "@heroui/react";
 import { useQueryClient } from "@tanstack/react-query";
 import { cn } from "@/utils/cn";
 import AdminSidebar from "./components/AdminSidebar";
@@ -13,6 +13,7 @@ import {
   useSuspendUserMutation,
   useActivateUserMutation,
   useDeleteUserMutation,
+  useSendResetLinkMutation,
 } from "@/services/admin-users.service";
 
 const SELECT_BG_IMG =
@@ -38,6 +39,7 @@ export default function AdminUsers() {
   const [panelUser, setPanelUser] = useState<AdminUserItem | null>(null);
   const [showInvite, setShowInvite] = useState(false);
   const [confirm, setConfirm] = useState<ConfirmState | null>(null);
+  const [resetSuccess, setResetSuccess] = useState(false);
 
   useEffect(() => {
     setUsers(fetchedUsers);
@@ -51,6 +53,13 @@ export default function AdminUsers() {
   });
   const deleteMutation = useDeleteUserMutation({
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["admin", "users"] }),
+  });
+  const sendResetLinkMutation = useSendResetLinkMutation({
+    onSuccess: (_data, userId) => {
+      setResetSuccess(true);
+      const email = users.find((u) => u.id === userId)?.email;
+      toast.success(`Reset link sent to ${email ?? "user"}`);
+    },
   });
 
   /* ── Derived state ── */
@@ -138,6 +147,12 @@ export default function AdminUsers() {
   function executeConfirm() {
     if (!confirm) return;
     const ids = new Set(confirm.targets.map((u) => u.id));
+
+    if (confirm.type === "reset-password") {
+      const target = confirm.targets[0];
+      if (target) sendResetLinkMutation.mutate(target.id);
+      return;
+    }
 
     if (confirm.type === "delete") {
       confirm.targets.forEach((u) => deleteMutation.mutate(u.id));
@@ -621,9 +636,12 @@ export default function AdminUsers() {
           confirmLabel={confirm.confirmLabel}
           danger={confirm.danger}
           onConfirm={executeConfirm}
-          onClose={() => setConfirm(null)}
+          onClose={() => { setConfirm(null); setResetSuccess(false); }}
+          isLoading={confirm.type === "reset-password" && sendResetLinkMutation.isPending}
+          isSuccess={confirm.type === "reset-password" && resetSuccess}
         />
       )}
+
     </div>
   );
 }

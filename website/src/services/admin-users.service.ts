@@ -93,3 +93,13 @@ export function useDeleteUserMutation(
 ): UseMutationResult<void, Error, string> {
   return useMutation({ mutationFn: deleteUser, ...options });
 }
+
+export async function sendResetLink(id: string): Promise<void> {
+  await axiosInstance.post(API_ENDPOINTS.ADMIN.USERS.SEND_RESET_LINK(id));
+}
+
+export function useSendResetLinkMutation(
+  options?: Omit<UseMutationOptions<void, Error, string>, "mutationFn">,
+): UseMutationResult<void, Error, string> {
+  return useMutation({ mutationFn: sendResetLink, ...options });
+}

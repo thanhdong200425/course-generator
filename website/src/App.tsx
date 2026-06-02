@@ -20,6 +20,7 @@ import TeacherAnalytics from './pages/TeacherAnalytics';
 import StudentDashboard from './pages/StudentDashboard';
 import AdminAuth from './pages/AdminAuth';
 import AdminUsers from './pages/AdminUsers';
+import ResetPassword from './pages/ResetPassword';
 
 import { SettingsProvider } from './contexts/SettingsContext';
 
@@ -50,6 +51,7 @@ const App = () => {
           <Route path="/student-dashboard" element={<StudentDashboard />} />
           <Route path="/admin/login" element={<AdminAuth />} />
           <Route path="/admin/users" element={<AdminUsers />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Router>

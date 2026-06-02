@@ -34,6 +34,7 @@ import AuthCheckbox from "./AuthCheckbox";
 import PasswordInputWithToggle from "../../components/common/PasswordInputWithToggle";
 import TextDivider from "../../components/common/TextDivider";
 import GoogleAuthButton from "../../components/common/GoogleAuthButton";
+import SuspendedModal from "./SuspendedModal";
 
 const Auth: React.FC<AuthProps> = ({
   defaultTab = "login",
@@ -58,6 +59,8 @@ const Auth: React.FC<AuthProps> = ({
     navigate(authPath(activeTab, activeRole), { replace: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- sync URL once when role query is missing
   }, [searchParams]);
+
+  const [suspendedModal, setSuspendedModal] = useState(false);
 
   // Login state
   const [showLoginPw, setShowLoginPw] = useState(false);
@@ -153,7 +156,11 @@ const Auth: React.FC<AuthProps> = ({
         return;
       }
       navigate(getHomePathForRole(user.role));
-    } catch (err) {
+    } catch (err: any) {
+      if (err?.response?.status === 403) {
+        setSuspendedModal(true);
+        return;
+      }
       setError(parseApiError(err));
     }
   };
@@ -216,6 +223,10 @@ const Auth: React.FC<AuthProps> = ({
       className="auth-shell min-h-screen grid"
       style={{ gridTemplateColumns: "46fr 54fr" }}
     >
+      <SuspendedModal
+        open={suspendedModal}
+        onClose={() => setSuspendedModal(false)}
+      />
       {/* ═══ LEFT PANEL ═══ */}
       <div
         className="auth-left-panel hidden lg:flex flex-col p-12 justify-between relative overflow-hidden"
