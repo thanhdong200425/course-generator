@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { Button } from '@heroui/react';
 import { cn } from '@/utils/cn';
 import { ROLE_STYLE } from '../mock';
@@ -6,6 +7,9 @@ import { ROLE_STYLE } from '../mock';
 const STORAGE_KEY = 'admin-sidebar-collapsed';
 
 export default function AdminSidebar() {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+
   const [collapsed, setCollapsed] = useState(() => {
     try {
       return localStorage.getItem(STORAGE_KEY) === 'true';
@@ -85,12 +89,29 @@ export default function AdminSidebar() {
         </Button>
       </div>
 
+      {!collapsed && <SectionLabel>Overview</SectionLabel>}
+
+      <NavItem
+        collapsed={collapsed}
+        label="Analytics"
+        active={pathname === '/admin/analytics'}
+        onClick={() => navigate('/admin/analytics')}
+        icon={
+          <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+            <rect x="1.5" y="8" width="3.5" height="5" rx="1" stroke="currentColor" strokeWidth="1.3" />
+            <rect x="5.75" y="5" width="3.5" height="8" rx="1" stroke="currentColor" strokeWidth="1.3" />
+            <rect x="10" y="2" width="3.5" height="11" rx="1" stroke="currentColor" strokeWidth="1.3" />
+          </svg>
+        }
+      />
+
       {!collapsed && <SectionLabel>Manage</SectionLabel>}
 
       <NavItem
         collapsed={collapsed}
         label="Users"
-        active
+        active={pathname === '/admin/users'}
+        onClick={() => navigate('/admin/users')}
         icon={
           <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
             <circle cx="5.5" cy="5" r="2.5" stroke="currentColor" strokeWidth="1.3" />
@@ -178,16 +199,19 @@ function NavItem({
   active,
   disabled,
   collapsed,
+  onClick,
 }: {
   icon: React.ReactNode;
   label: string;
   active?: boolean;
   disabled?: boolean;
   collapsed: boolean;
+  onClick?: () => void;
 }) {
   return (
     <div
       title={collapsed ? label : undefined}
+      onClick={!disabled ? onClick : undefined}
       className={cn(
         'flex items-center rounded-[30px] text-[13px] font-medium relative z-[1]',
         'transition-[color,background,width,padding] duration-150',
