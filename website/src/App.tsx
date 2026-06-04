@@ -1,28 +1,32 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import Login from './pages/Login';
-import Signup from './pages/Signup';
-import CreateExam from './pages/CreateExam';
-import LoadingPage from './pages/Loading';
-import Results from './pages/Results';
-import Profile from './pages/Profile';
-import Dashboard from './pages/Dashboard/Dashboard';
-import UploadHub from './pages/UploadHub/UploadHub';
-import GeneratedExams from './pages/GeneratedExams/GeneratedExams';
-import ExamDetail from './pages/ExamDetail/ExamDetail';
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Navigate,
+} from "react-router-dom";
+import Login from "./pages/Login";
+import Signup from "./pages/Signup";
+import CreateExam from "./pages/CreateExam";
+import LoadingPage from "./pages/Loading";
+import Results from "./pages/Results";
+import Profile from "./pages/Profile";
+import Dashboard from "./pages/Dashboard/Dashboard";
+import UploadHub from "./pages/UploadHub/UploadHub";
+import GeneratedExams from "./pages/GeneratedExams/GeneratedExams";
+import ExamDetail from "./pages/ExamDetail/ExamDetail";
+import Generating from "./pages/Generating/Generating";
+import Review from "./pages/Review/Review";
+import JoinExam from "./pages/JoinExam";
+import ExamLobby from "./pages/ExamLobby";
+import TakeExam from "./pages/TakeExam";
+import ExamResult from "./pages/ExamResult";
+import TeacherAnalytics from "./pages/TeacherAnalytics";
+import StudentDashboard from "./pages/StudentDashboard";
+import AdminAuth from "./pages/AdminAuth";
+import AdminUsers from "./pages/AdminUsers";
+import ResetPassword from "./pages/ResetPassword";
 
-import Generating from './pages/Generating/Generating';
-import Review from './pages/Review/Review';
-import JoinExam from './pages/JoinExam';
-import ExamLobby from './pages/ExamLobby';
-import TakeExam from './pages/TakeExam';
-import ExamResult from './pages/ExamResult';
-import TeacherAnalytics from './pages/TeacherAnalytics';
-import StudentDashboard from './pages/StudentDashboard';
-import AdminAuth from './pages/AdminAuth';
-import AdminUsers from './pages/AdminUsers';
-import ResetPassword from './pages/ResetPassword';
-
-import { SettingsProvider } from './contexts/SettingsContext';
+import { SettingsProvider } from "./contexts/SettingsContext";
 
 const App = () => {
   return (
