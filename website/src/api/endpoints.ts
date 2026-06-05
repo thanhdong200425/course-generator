@@ -17,6 +17,10 @@ export const API_ENDPOINTS = {
       DELETE: (id: string) => `/admin/users/${id}`,
       SEND_RESET_LINK: (id: string) => `/admin/users/${id}/send-reset-link`,
     },
+    ANALYTICS: {
+      OVERVIEW: "/admin/analytics/overview",
+      DAU_CHART: "/admin/analytics/dau-chart",
+    },
   },
   EXAMS: {
     BASE: "/exams",

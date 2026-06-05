@@ -1,6 +1,10 @@
 import { useState, useMemo, useRef, useCallback } from 'react';
 import { cn } from '@/utils/cn';
-import { ALL_DAU } from '../mock';
+
+interface DAUChartProps {
+  data: { date: Date; value: number }[];
+  isLoading?: boolean;
+}
 
 const VW = 880;
 const VH = 220;
@@ -32,14 +36,14 @@ function fmtFull(date: Date) {
   return date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
 }
 
-export default function DAUChart() {
+export default function DAUChart({ data: allData, isLoading }: DAUChartProps) {
   const [range, setRange] = useState(30);
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
   const [hoverPos, setHoverPos] = useState({ x: 0, y: 0 });
   const svgRef = useRef<SVGSVGElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const data = useMemo(() => ALL_DAU.slice(ALL_DAU.length - range), [range]);
+  const data = useMemo(() => allData.slice(Math.max(0, allData.length - range)), [allData, range]);
   const maxVal = useMemo(
     () => Math.ceil((Math.max(...data.map((d) => d.value)) * 1.2) / 50) * 50,
     [data],
@@ -114,7 +118,7 @@ export default function DAUChart() {
   const hovered = hoverIdx !== null ? pts[hoverIdx] : null;
 
   return (
-    <div className="bg-white rounded-2xl shadow-[0_1px_3px_rgba(0,0,0,0.04),0_4px_18px_rgba(0,0,0,0.06)]">
+    <div className={cn("bg-white rounded-2xl shadow-[0_1px_3px_rgba(0,0,0,0.04),0_4px_18px_rgba(0,0,0,0.06)]", isLoading && "opacity-60 pointer-events-none")}>
       <div className="flex items-start justify-between px-6 pt-[22px]">
         <div>
           <div className="font-['Work_Sans'] text-base font-bold tracking-[-0.3px] text-[#111218] mb-0.5">
