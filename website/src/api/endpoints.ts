@@ -3,6 +3,30 @@ export const API_ENDPOINTS = {
     LOGIN: "/auth/login",
     SIGNUP: "/auth/register",
     ME: "/auth/me",
+    RESET_PASSWORD: "/auth/reset-password",
+  },
+  ADMIN: {
+    AUTH: {
+      LOGIN: "/admin/auth/login",
+      ME: "/admin/auth/me",
+    },
+    USERS: {
+      BASE: "/admin/users",
+      SUSPEND: (id: string) => `/admin/users/${id}/suspend`,
+      ACTIVATE: (id: string) => `/admin/users/${id}/activate`,
+      DELETE: (id: string) => `/admin/users/${id}`,
+      SEND_RESET_LINK: (id: string) => `/admin/users/${id}/send-reset-link`,
+    },
+    ANALYTICS: {
+      OVERVIEW: "/admin/analytics/overview",
+      DAU_CHART: "/admin/analytics/dau-chart",
+    },
+    CREDITS: {
+      TEACHERS: "/admin/credits/teachers",
+      TEACHER_LOGS: (id: string) => `/admin/credits/teachers/${id}/logs`,
+      UPDATE_QUOTA: (id: string) => `/admin/credits/teachers/${id}/quota`,
+      SETTINGS: "/admin/credits/settings",
+    },
   },
   EXAMS: {
     BASE: "/exams",

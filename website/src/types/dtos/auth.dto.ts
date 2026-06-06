@@ -1,4 +1,4 @@
-import type { User, UserRole } from '../models/user.model';
+import type { AdminUser, User, UserRole } from '../models/user.model';
 
 export interface LoginDTO {
   email: string;
@@ -16,5 +16,15 @@ export interface SignupDTO {
 
 export interface AuthResponseDTO {
   user: User;
+  token: string;
+}
+
+export interface AdminLoginDTO {
+  email: string;
+  password: string;
+}
+
+export interface AdminAuthResponseDTO {
+  admin: AdminUser;
   token: string;
 }

@@ -1,4 +1,5 @@
 import type { UserRole } from '../types/models/user.model';
+import type { AuthPortalRole, ApiErrorResponse } from '../pages/Auth/auth.types';
 
 export function getHomePathForRole(role?: UserRole): string {
   return role === 'STUDENT' ? '/student-dashboard' : '/dashboard';
@@ -16,4 +17,52 @@ export function getRoleMismatchMessage(
   return expected === 'STUDENT'
     ? 'This account is registered as a teacher. Please sign in using the Teacher tab.'
     : 'This account is registered as a student. Please sign in using the Student tab.';
+}
+
+export function parsePortalRole(value: string | null): AuthPortalRole | null {
+  if (value === 'teacher' || value === 'student') {
+    return value;
+  }
+  return null;
+}
+
+export function portalToUserRole(portal: AuthPortalRole): UserRole {
+  return portal === 'student' ? 'STUDENT' : 'TEACHER';
+}
+
+export function authPath(tab: 'login' | 'signup', role: AuthPortalRole): string {
+  return `${tab === 'login' ? '/login' : '/signup'}?role=${role}`;
+}
+
+export function parseApiError(err: unknown): string {
+  const response = (err as ApiErrorResponse).response;
+  if (!response)
+    return 'Could not connect to the server. Please check your connection.';
+  const { status, data } = response;
+  if (status === 401) return 'Invalid email or password.';
+  if (status === 409) return 'This email is already registered.';
+  if (status === 400) {
+    const msg = data.message;
+    if (Array.isArray(msg)) {
+      if (msg.some((m) => m.includes('longer than or equal to 8 characters')))
+        return 'Password must be at least 8 characters long.';
+      if (msg.some((m) => m.includes('must be an email')))
+        return 'Invalid email format.';
+      return msg[0] || 'Invalid request.';
+    }
+    return msg || 'Invalid request.';
+  }
+  return 'A server error occurred. Please try again later.';
+}
+
+export function calcStrength(pw: string): { score: number; label: string; color: string } {
+  if (!pw.length) return { score: 0, label: '', color: '' };
+  let score = 0;
+  if (pw.length >= 8) score++;
+  if (pw.length >= 12) score++;
+  if (/[A-Z]/.test(pw) && /[0-9]/.test(pw)) score++;
+  if (/[^A-Za-z0-9]/.test(pw)) score++;
+  const labels = ['', 'Weak', 'Fair', 'Good', 'Strong'];
+  const colors = ['', '#EF4444', '#F59E0B', '#0485F7', '#00BC7D'];
+  return { score, label: labels[score] ?? '', color: colors[score] ?? '' };
 }

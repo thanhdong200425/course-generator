@@ -1,25 +1,35 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import Login from './pages/Login';
-import Signup from './pages/Signup';
-import CreateExam from './pages/CreateExam';
-import LoadingPage from './pages/Loading';
-import Results from './pages/Results';
-import Profile from './pages/Profile';
-import Dashboard from './pages/Dashboard/Dashboard';
-import UploadHub from './pages/UploadHub/UploadHub';
-import GeneratedExams from './pages/GeneratedExams/GeneratedExams';
-import ExamDetail from './pages/ExamDetail/ExamDetail';
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Navigate,
+} from "react-router-dom";
+import Login from "./pages/Login";
+import Signup from "./pages/Signup";
+import CreateExam from "./pages/CreateExam";
+import LoadingPage from "./pages/Loading";
+import Results from "./pages/Results";
+import Profile from "./pages/Profile";
+import Dashboard from "./pages/Dashboard/Dashboard";
+import UploadHub from "./pages/UploadHub/UploadHub";
+import GeneratedExams from "./pages/GeneratedExams/GeneratedExams";
+import ExamDetail from "./pages/ExamDetail/ExamDetail";
+import Generating from "./pages/Generating/Generating";
+import Review from "./pages/Review/Review";
+import JoinExam from "./pages/JoinExam";
+import ExamLobby from "./pages/ExamLobby";
+import TakeExam from "./pages/TakeExam";
+import ExamResult from "./pages/ExamResult";
+import TeacherAnalytics from "./pages/TeacherAnalytics";
+import StudentDashboard from "./pages/StudentDashboard";
+import AdminAuth from "./pages/AdminAuth";
+import AdminUsers from "./pages/AdminUsers";
+import AdminAnalytics from "./pages/AdminAnalytics";
+import AdminCredits from "./pages/AdminCredits";
+import ResetPassword from "./pages/ResetPassword";
+import AdminProtectedRoute from "./components/AdminProtectedRoute";
 
-import Generating from './pages/Generating/Generating';
-import Review from './pages/Review/Review';
-import JoinExam from './pages/JoinExam';
-import ExamLobby from './pages/ExamLobby';
-import TakeExam from './pages/TakeExam';
-import ExamResult from './pages/ExamResult';
-import TeacherAnalytics from './pages/TeacherAnalytics';
-import StudentDashboard from './pages/StudentDashboard';
-
-import { SettingsProvider } from './contexts/SettingsContext';
+import { SettingsProvider } from "./contexts/SettingsContext";
 
 const App = () => {
   return (
@@ -46,6 +56,32 @@ const App = () => {
           <Route path="/exam-result" element={<ExamResult />} />
           <Route path="/analytics" element={<TeacherAnalytics />} />
           <Route path="/student-dashboard" element={<StudentDashboard />} />
+          <Route path="/admin/login" element={<AdminAuth />} />
+          <Route
+            path="/admin/users"
+            element={
+              <AdminProtectedRoute>
+                <AdminUsers />
+              </AdminProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/analytics"
+            element={
+              <AdminProtectedRoute>
+                <AdminAnalytics />
+              </AdminProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/credits"
+            element={
+              <AdminProtectedRoute>
+                <AdminCredits />
+              </AdminProtectedRoute>
+            }
+          />
+          <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Router>
