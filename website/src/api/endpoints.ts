@@ -21,6 +21,12 @@ export const API_ENDPOINTS = {
       OVERVIEW: "/admin/analytics/overview",
       DAU_CHART: "/admin/analytics/dau-chart",
     },
+    CREDITS: {
+      TEACHERS: "/admin/credits/teachers",
+      TEACHER_LOGS: (id: string) => `/admin/credits/teachers/${id}/logs`,
+      UPDATE_QUOTA: (id: string) => `/admin/credits/teachers/${id}/quota`,
+      SETTINGS: "/admin/credits/settings",
+    },
   },
   EXAMS: {
     BASE: "/exams",

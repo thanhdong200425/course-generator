@@ -136,6 +136,29 @@ export default function AdminSidebar() {
 
       <div className={cn('h-px bg-white/[0.07] relative z-[1]', collapsed ? 'my-2 mx-1' : 'my-3')} />
 
+      {!collapsed && <SectionLabel>AI</SectionLabel>}
+
+      <NavItem
+        collapsed={collapsed}
+        label="AI Credits"
+        active={pathname === '/admin/credits'}
+        onClick={() => navigate('/admin/credits')}
+        icon={
+          <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+            <circle cx="7.5" cy="7.5" r="5.5" stroke="currentColor" strokeWidth="1.3" />
+            <circle cx="7.5" cy="7.5" r="2.2" stroke="currentColor" strokeWidth="1.3" />
+            <path
+              d="M7.5 2V3.5M7.5 11.5V13M2 7.5H3.5M11.5 7.5H13"
+              stroke="currentColor"
+              strokeWidth="1.2"
+              strokeLinecap="round"
+            />
+          </svg>
+        }
+      />
+
+      <div className={cn('h-px bg-white/[0.07] relative z-[1]', collapsed ? 'my-2 mx-1' : 'my-3')} />
+
       {!collapsed && <SectionLabel>System</SectionLabel>}
 
       <NavItem
