@@ -9,6 +9,7 @@ import {
   Card,
   Dropdown,
   Label,
+  Tabs,
   Tooltip,
   toast,
 } from "@heroui/react";
@@ -19,6 +20,7 @@ import axios from "axios";
 import axiosInstance from "../../api/axios.instance";
 import { API_ENDPOINTS } from "../../api/endpoints";
 import { EXAM_STEPS } from "../../constants/steps";
+import SlideSettings from "./components/SlideSettings";
 
 interface PdfUploadResponse {
   id: string;
@@ -764,7 +766,10 @@ const UploadHub: React.FC = () => {
                           </div>
                         </div>
                         <div className="card-info-section">
-                          <Tooltip content={file.name} delay={500}>
+                          <Tooltip delay={500}>
+                            <Tooltip.Content>
+                              <p>{file.name}</p>
+                            </Tooltip.Content>
                             <h4 className="file-name">{file.name}</h4>
                           </Tooltip>
                           <p className="file-meta">{renderFileMeta(file)}</p>
@@ -782,14 +787,32 @@ const UploadHub: React.FC = () => {
               <div className="settings-header">
                 <h3>Generator Settings</h3>
               </div>
-              <div className="settings-group">
-                <label className="settings-label">Material Type</label>
-                <Button className="material-type-trigger">
-                  <span>Assessment</span>
-                </Button>
-              </div>
-              <div className="settings-group">
-                <label className="settings-label">Question Types</label>
+              <Tabs
+                defaultSelectedKey="exam"
+                aria-label="Creation mode"
+                className="flex flex-col gap-6 w-full"
+              >
+                <Tabs.List className="flex w-full p-1 gap-1 rounded-[28px] bg-white border border-slate-200">
+                  <Tabs.Tab
+                    id="exam"
+                    className="flex-1 flex items-center justify-center h-8 px-2 rounded-3xl text-[#586064] text-sm font-medium cursor-pointer outline-none transition-all data-[hovered]:text-[#18181b] data-[selected]:bg-blue-600 data-[selected]:text-white data-[selected]:shadow-[0_2px_8px_rgba(37,99,235,0.3)] data-[focus-visible]:[outline:2px_solid_#2563eb] data-[focus-visible]:[outline-offset:2px]"
+                  >
+                    Creating exam
+                  </Tabs.Tab>
+                  <Tabs.Tab
+                    id="slide"
+                    className="flex-1 flex items-center justify-center h-8 px-2 rounded-3xl text-[#586064] text-sm font-medium cursor-pointer outline-none transition-all data-[hovered]:text-[#18181b] data-[selected]:bg-blue-600 data-[selected]:text-white data-[selected]:shadow-[0_2px_8px_rgba(37,99,235,0.3)] data-[focus-visible]:[outline:2px_solid_#2563eb] data-[focus-visible]:[outline-offset:2px]"
+                  >
+                    Creating slide
+                  </Tabs.Tab>
+                </Tabs.List>
+
+                <Tabs.Panel
+                  id="exam"
+                  className="flex flex-col gap-6 outline-none"
+                >
+                  <div className="settings-group">
+                    <label className="settings-label">Question Types</label>
                 <CheckboxGroup
                   value={questionTypes}
                   onChange={setQuestionTypes}
@@ -913,7 +936,16 @@ const UploadHub: React.FC = () => {
                     All {numQuestions} questions allocated
                   </p>
                 )}
-              </div>
+                  </div>
+                </Tabs.Panel>
+
+                <Tabs.Panel
+                  id="slide"
+                  className="flex flex-col gap-6 outline-none"
+                >
+                  <SlideSettings />
+                </Tabs.Panel>
+              </Tabs>
               <div className="flex flex-col gap-2 w-full">
                 <Button
                   className="generate-button"

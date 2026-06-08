@@ -381,26 +381,6 @@
   transform: scale(0.95);
 }
 
-.material-type-trigger {
-  display: flex !important;
-  width: 100% !important;
-  height: 40px !important;
-  padding: 4px 8px !important;
-  align-items: center !important;
-  justify-content: center !important;
-  align-self: center;
-  gap: 2px !important;
-  border-radius: 28px !important;
-  background: #FFFFFF !important;
-  border: 1px solid #E2E8F0 !important;
-  color: #18181B !important;
-  font-family: inherit;
-  font-size: 14px !important;
-  font-weight: 500 !important;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
 .estimated-processing-text {
   font-size: 10px;
   text-align: center;
