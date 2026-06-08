@@ -9,7 +9,7 @@ export const Sidebar: React.FC = () => {
       title: "Main",
       items: [
         { label: "Dashboard", path: "/dashboard", icon: <HomeIcon /> },
-        { label: "Upload Hub", path: "/upload-hub", icon: <UploadHubIcon /> },
+        { label: "Exam Builder", path: "/upload-hub", icon: <UploadHubIcon /> },
         {
           label: "Generated Exams",
           path: "/generated-exams",
