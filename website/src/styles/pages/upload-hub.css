@@ -283,7 +283,6 @@
 
 .settings-header {
   display: flex;
-  padding-bottom: 32px;
   flex-direction: column;
   align-items: flex-start;
   align-self: stretch;
