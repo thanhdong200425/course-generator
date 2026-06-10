@@ -3,12 +3,15 @@ export const API_ENDPOINTS = {
     LOGIN: "/auth/login",
     SIGNUP: "/auth/register",
     ME: "/auth/me",
+    PASSWORD: "/auth/password",
     RESET_PASSWORD: "/auth/reset-password",
   },
   ADMIN: {
     AUTH: {
       LOGIN: "/admin/auth/login",
       ME: "/admin/auth/me",
+      PROFILE: "/admin/auth/profile",
+      PASSWORD: "/admin/auth/password",
     },
     USERS: {
       BASE: "/admin/users",
@@ -21,6 +24,7 @@ export const API_ENDPOINTS = {
       OVERVIEW: "/admin/analytics/overview",
       DAU_CHART: "/admin/analytics/dau-chart",
     },
+    HEALTH: "/admin/health",
     CREDITS: {
       TEACHERS: "/admin/credits/teachers",
       TEACHER_LOGS: (id: string) => `/admin/credits/teachers/${id}/logs`,
@@ -70,6 +74,10 @@ export const API_ENDPOINTS = {
     MY_TESTS: "/student/analytics/my-tests",
     MY_TEST_RESULTS: (sessionId: string) =>
       `/student/analytics/my-tests/${sessionId}/results`,
+  },
+  TEACHER: {
+    ACTIVITY_FEED: "/teacher/activity-feed",
+    CREDITS_SUMMARY: "/teacher/credits/summary",
   },
   PDF_MANIPULATION: {
     LIST: "/pdf-upload",
