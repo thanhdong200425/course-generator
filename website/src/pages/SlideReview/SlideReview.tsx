@@ -1,22 +1,12 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import {
-  DndContext,
-  closestCenter,
-  PointerSensor,
-  useSensor,
-  useSensors,
-  type DragEndEvent,
-} from "@dnd-kit/core";
-import {
-  SortableContext,
-  verticalListSortingStrategy,
-} from "@dnd-kit/sortable";
 import { Button, Chip } from "@heroui/react";
 import { Check, ChevronDown, Download } from "lucide-react";
 import { DashboardLayout } from "../../layouts/DashboardLayout";
 import { EXAM_STEPS } from "@/constants/steps";
-import SortableSlideCard from "@/components/SortableSlideCard";
+import { normalizeLayout } from "@/constants/slideLayouts";
+import SlideListItem from "@/components/SlideListItem";
+import SlideEditorPanel from "@/components/SlideEditorPanel";
 import SaveSlideDeckModal from "@/components/modals/SaveSlideDeckModal";
 import type {
   GeneratedSlideResponse,
@@ -49,47 +39,67 @@ const SlideReview: React.FC = () => {
     () =>
       (rawSlides ?? []).map((s, i) => ({
         _id: `slide-${i}`,
+        layout: normalizeLayout(s.layout),
         title: s.title,
         bullets: s.bullets,
         notes: s.notes,
       })),
   );
+  const [selectedId, setSelectedId] = useState<string | null>(
+    () => (rawSlides && rawSlides.length > 0 ? "slide-0" : null),
+  );
   const [modalOpen, setModalOpen] = useState(false);
   const [downloadOpen, setDownloadOpen] = useState(false);
+
+  // Generates collision-free ids for duplicated slides.
+  const idCounter = useRef(0);
+  const makeId = () => `new-${idCounter.current++}`;
 
   useEffect(() => {
     if (!rawSlides) navigate("/dashboard", { replace: true });
   }, [navigate, rawSlides]);
-
-  const sensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 8 } }),
-  );
-
-  const handleDragEnd = (event: DragEndEvent) => {
-    const { active, over } = event;
-    if (!over || active.id === over.id) return;
-    setSlides((prev) => {
-      const from = prev.findIndex((s) => s._id === active.id);
-      const to = prev.findIndex((s) => s._id === over.id);
-      if (from === -1 || to === -1) return prev;
-      const next = [...prev];
-      const [moved] = next.splice(from, 1);
-      next.splice(to, 0, moved);
-      return next;
-    });
-  };
 
   const patchSlide = (id: string, patch: Partial<Slide>) =>
     setSlides((prev) =>
       prev.map((s) => (s._id === id ? { ...s, ...patch } : s)),
     );
 
-  const removeSlide = (id: string) =>
-    setSlides((prev) => prev.filter((s) => s._id !== id));
+  const removeSlide = (id: string) => {
+    const idx = slides.findIndex((s) => s._id === id);
+    const next = slides.filter((s) => s._id !== id);
+    setSlides(next);
+    if (id === selectedId) {
+      const fallback = next[idx] ?? next[idx - 1] ?? null;
+      setSelectedId(fallback?._id ?? null);
+    }
+  };
+
+  const duplicateSlide = (id: string) => {
+    const idx = slides.findIndex((s) => s._id === id);
+    if (idx === -1) return;
+    const original = slides[idx];
+    const copy: EditableSlide = {
+      ...original,
+      _id: makeId(),
+      bullets: [...original.bullets],
+    };
+    const next = [...slides];
+    next.splice(idx + 1, 0, copy);
+    setSlides(next);
+    setSelectedId(copy._id);
+  };
+
+  const selectedIndex = slides.findIndex((s) => s._id === selectedId);
+  const selectedSlide = selectedIndex === -1 ? null : slides[selectedIndex];
 
   const plainSlides: Slide[] = useMemo(
     () =>
-      slides.map(({ title, bullets, notes }) => ({ title, bullets, notes })),
+      slides.map(({ title, bullets, notes, layout }) => ({
+        title,
+        bullets,
+        notes,
+        layout,
+      })),
     [slides],
   );
 
@@ -106,7 +116,7 @@ const SlideReview: React.FC = () => {
 
   return (
     <DashboardLayout backgroundColor="#F8F9FA">
-      <div className="flex flex-col w-full max-w-5xl mx-auto px-4 py-8">
+      <div className="flex flex-col w-full max-w-7xl mx-auto px-4 py-8">
         {/* Stepper */}
         <div className="upload-hub-stepper mb-12">
           {EXAM_STEPS.map((step, index) => {
@@ -127,7 +137,7 @@ const SlideReview: React.FC = () => {
         </div>
 
         {/* Header */}
-        <div className="flex items-center justify-between mb-8">
+        <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-3">
             <h1 className="text-[#2B3437] text-[24px] font-bold leading-8 m-0">
               Review your slides
@@ -180,36 +190,48 @@ const SlideReview: React.FC = () => {
           </div>
         </div>
 
-        {/* Slide list */}
-        <div className="w-full space-y-5">
-          <DndContext
-            sensors={sensors}
-            collisionDetection={closestCenter}
-            onDragEnd={handleDragEnd}
-          >
-            <SortableContext
-              items={slides.map((s) => s._id)}
-              strategy={verticalListSortingStrategy}
-            >
+        {/* Caption */}
+        <p className="text-[13px] text-slate-400 mb-4">
+          Click any slide to edit it on the right · {slides.length} slides
+        </p>
+
+        {slides.length === 0 ? (
+          <p className="py-16 text-center text-slate-400 text-sm">
+            No slides left. Go back and generate again.
+          </p>
+        ) : (
+          <div className="flex flex-col lg:flex-row gap-6 items-start">
+            {/* Slide list */}
+            <div className="flex-1 min-w-0 w-full space-y-4">
               {slides.map((slide, index) => (
-                <SortableSlideCard
+                <SlideListItem
                   key={slide._id}
-                  id={slide._id}
-                  index={index}
                   slide={slide}
-                  onChange={(patch) => patchSlide(slide._id, patch)}
+                  index={index}
+                  selected={slide._id === selectedId}
+                  onSelect={() => setSelectedId(slide._id)}
+                  onDuplicate={() => duplicateSlide(slide._id)}
                   onRemove={() => removeSlide(slide._id)}
                 />
               ))}
-            </SortableContext>
-          </DndContext>
+            </div>
 
-          {slides.length === 0 && (
-            <p className="py-16 text-center text-slate-400 text-sm">
-              No slides left. Go back and generate again.
-            </p>
-          )}
-        </div>
+            {/* Editor panel */}
+            <div className="w-full lg:w-[400px] shrink-0 lg:sticky lg:top-8">
+              {selectedSlide ? (
+                <SlideEditorPanel
+                  slide={selectedSlide}
+                  index={selectedIndex}
+                  onChange={(patch) => patchSlide(selectedSlide._id, patch)}
+                />
+              ) : (
+                <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-8 text-center text-[13px] text-slate-400">
+                  Select a slide to edit it here.
+                </div>
+              )}
+            </div>
+          </div>
+        )}
       </div>
 
       <SaveSlideDeckModal
