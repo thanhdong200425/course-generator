@@ -27,6 +27,10 @@
   @apply lg:col-span-2 p-8;
 }
 
+#profile-security-card {
+  @apply lg:col-span-2 lg:col-start-2 p-8;
+}
+
 .profile-stat-item {
   @apply text-center;
 }

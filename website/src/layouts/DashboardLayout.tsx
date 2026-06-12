@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Sidebar } from '../components/Sidebar';
 import { LanguageSwitcher } from '../components/common/LanguageSwitcher';
@@ -14,6 +14,7 @@ interface LayoutProps {
 }
 
 import { useSettings } from '../contexts/SettingsContext';
+import { useNeedsAttentionCount } from '../services/teacher-activity.service';
 import { BackToTop } from '../components/BackToTop';
 
 const SIDEBAR_COLLAPSED_KEY = 'sidebar_collapsed';
@@ -22,6 +23,7 @@ const RAIL_WIDTH = 76;
 export const DashboardLayout: React.FC<LayoutProps> = ({ children, backgroundColor }) => {
   const { t } = useTranslation();
   const { toggleSettings } = useSettings();
+  const needsAttentionCount = useNeedsAttentionCount();
   const [user, setUser] = useState<User | null>(null);
   const [sidebarWidth, setSidebarWidth] = useState(256);
   const [isResizing, setIsResizing] = useState(false);
@@ -167,10 +169,18 @@ export const DashboardLayout: React.FC<LayoutProps> = ({ children, backgroundCol
             ) : (
               <>
                 <div className="flex items-center gap-2">
-                  <button className="relative p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all">
+                  <Link
+                    to="/notifications"
+                    aria-label={`Notifications${needsAttentionCount > 0 ? `, ${needsAttentionCount} need attention` : ''}`}
+                    className="relative p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all"
+                  >
                     <BellIcon />
-                    <span className="absolute right-2 top-2 h-2 w-2 rounded-full border border-white bg-blue-500" />
-                  </button>
+                    {needsAttentionCount > 0 && (
+                      <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full border border-white bg-blue-500 px-0.5 text-[9px] font-bold text-white">
+                        {needsAttentionCount > 9 ? '9+' : needsAttentionCount}
+                      </span>
+                    )}
+                  </Link>
                   <button className="p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all">
                     <HelpIcon />
                   </button>

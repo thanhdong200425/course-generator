@@ -1,35 +1,36 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Button } from '@heroui/react';
 import { cn } from '@/utils/cn';
-import { ROLE_STYLE } from '../mock';
-
-const STORAGE_KEY = 'admin-sidebar-collapsed';
+import {
+  loadAdminSidebarCollapsed,
+  saveAdminSidebarCollapsed,
+} from '@/utils/admin-sidebar.storage';
+import { adminAuthService } from '@/services/admin-auth.service';
+import { getInitials, ROLE_STYLE } from '../mock';
 
 export default function AdminSidebar() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
 
-  const [collapsed, setCollapsed] = useState(() => {
-    try {
-      return localStorage.getItem(STORAGE_KEY) === 'true';
-    } catch {
-      return false;
-    }
-  });
+  const adminUser = adminAuthService.getAdminUser();
+  const footerName = adminUser?.name ?? 'System Admin';
+  const footerInitials = getInitials(footerName);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, String(collapsed));
-    } catch {
-      /* ignore */
-    }
-  }, [collapsed]);
+  const [collapsed, setCollapsed] = useState(loadAdminSidebarCollapsed);
+
+  const toggleCollapsed = () => {
+    setCollapsed((current) => {
+      const next = !current;
+      saveAdminSidebarCollapsed(next);
+      return next;
+    });
+  };
 
   return (
     <aside
       className={cn(
-        'shrink-0 bg-[#0C1220] flex flex-col py-6 relative overflow-hidden',
+        'h-full min-h-0 shrink-0 bg-[#0C1220] flex flex-col py-6 relative overflow-hidden',
         'transition-[width,padding] duration-200 ease-out',
         collapsed ? 'w-[68px] px-2' : 'w-[224px] px-[14px]',
       )}
@@ -63,7 +64,7 @@ export default function AdminSidebar() {
         <Button
           isIconOnly
           variant="ghost"
-          onPress={() => setCollapsed((c) => !c)}
+          onPress={toggleCollapsed}
           aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           className={cn(
             'min-w-7 w-7 h-7 rounded-lg text-white/50 shrink-0',
@@ -164,7 +165,8 @@ export default function AdminSidebar() {
       <NavItem
         collapsed={collapsed}
         label="Settings"
-        disabled
+        active={pathname === '/admin/settings'}
+        onClick={() => navigate('/admin/settings')}
         icon={
           <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
             <circle cx="7.5" cy="7.5" r="2.2" stroke="currentColor" strokeWidth="1.3" />
@@ -181,10 +183,12 @@ export default function AdminSidebar() {
       {/* Footer */}
       <div className="mt-auto relative z-[1]">
         <div className={cn('h-px bg-white/[0.07]', collapsed ? 'mb-2 mx-1' : 'mb-2')} />
-        <div
-          title={collapsed ? 'System Admin' : undefined}
+        <button
+          type="button"
+          title={collapsed ? footerName : undefined}
+          onClick={() => navigate('/admin/profile')}
           className={cn(
-            'flex items-center rounded-[10px] cursor-pointer hover:bg-white/[0.06] transition-colors',
+            'flex w-full items-center rounded-[10px] cursor-pointer hover:bg-white/[0.06] transition-colors text-left',
             collapsed ? 'justify-center p-2' : 'gap-2.5 p-2.5',
           )}
         >
@@ -192,17 +196,17 @@ export default function AdminSidebar() {
             className="w-8 h-8 rounded-full grid place-items-center text-[11px] font-bold text-white shrink-0"
             style={{ background: ROLE_STYLE.Admin.gradient }}
           >
-            SA
+            {footerInitials}
           </div>
           {!collapsed && (
             <div className="min-w-0">
               <div className="text-[12.5px] font-semibold text-white/[0.88] tracking-[-0.2px] truncate">
-                System Admin
+                {footerName}
               </div>
               <div className="text-[11px] text-white/40 mt-px">Administrator</div>
             </div>
           )}
-        </div>
+        </button>
       </div>
     </aside>
   );

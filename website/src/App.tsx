@@ -29,10 +29,14 @@ import AdminAuth from "./pages/AdminAuth";
 import AdminUsers from "./pages/AdminUsers";
 import AdminAnalytics from "./pages/AdminAnalytics";
 import AdminCredits from "./pages/AdminCredits";
+import AdminSettings from "./pages/AdminSettings";
+import AdminProfile from "./pages/AdminProfile";
 import ResetPassword from "./pages/ResetPassword";
 import AdminProtectedRoute from "./components/AdminProtectedRoute";
 
 import { SettingsProvider } from "./contexts/SettingsContext";
+import Notifications from "./pages/Notifications";
+import Settings from "./pages/Settings";
 
 const App = () => {
   return (
@@ -55,6 +59,8 @@ const App = () => {
           <Route path="/loading" element={<LoadingPage />} />
           <Route path="/results" element={<Results />} />
           <Route path="/profile" element={<Profile />} />
+          <Route path="/notifications" element={<Notifications />} />
+          <Route path="/settings" element={<Settings />} />
           <Route path="/join" element={<JoinExam />} />
           <Route path="/join/:code" element={<JoinExam />} />
           <Route path="/exam-lobby" element={<ExamLobby />} />
@@ -84,6 +90,22 @@ const App = () => {
             element={
               <AdminProtectedRoute>
                 <AdminCredits />
+              </AdminProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/settings"
+            element={
+              <AdminProtectedRoute>
+                <AdminSettings />
+              </AdminProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/profile"
+            element={
+              <AdminProtectedRoute>
+                <AdminProfile />
               </AdminProtectedRoute>
             }
           />
