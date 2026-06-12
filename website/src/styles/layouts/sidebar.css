@@ -74,3 +74,82 @@
 .theme-toggle-btn-inactive {
   @apply text-slate-400 hover:text-slate-600;
 }
+
+/* ──────────────────────────────────────────────
+   Collapse / expand toggle button
+   ────────────────────────────────────────────── */
+.sidebar-collapse-toggle {
+  position: absolute;
+  top: 58px;
+  right: -13px;
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  cursor: pointer;
+  z-index: 70;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.sidebar-collapse-toggle:hover {
+  color: #2563eb;
+  border-color: #bfdbfe;
+  background: #eff6ff;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.18);
+}
+.sidebar-collapse-toggle:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* ──────────────────────────────────────────────
+   Collapsed (icon-only rail) state
+   ────────────────────────────────────────────── */
+/* Smooth interior transitions while the rail width animates */
+.sidebar-brand-text,
+.sidebar-nav-label,
+.theme-toggle-label {
+  transition: opacity 0.18s ease;
+}
+.sidebar-nav-link,
+.theme-toggle-btn,
+#sidebar-logo-row {
+  transition: padding 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+    gap 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#sidebar.sidebar-collapsed #sidebar-logo-row {
+  @apply justify-center px-0;
+}
+#sidebar.sidebar-collapsed #sidebar-logo-wrapper {
+  @apply gap-0;
+}
+#sidebar.sidebar-collapsed .sidebar-brand-text {
+  display: none;
+}
+
+#sidebar.sidebar-collapsed .sidebar-section-label {
+  display: none;
+}
+#sidebar.sidebar-collapsed .sidebar-nav-link {
+  @apply justify-center gap-0 px-0;
+}
+#sidebar.sidebar-collapsed .sidebar-nav-label,
+#sidebar.sidebar-collapsed .sidebar-chevron {
+  display: none;
+}
+
+#sidebar.sidebar-collapsed .theme-toggle-wrapper {
+  flex-direction: column;
+}
+#sidebar.sidebar-collapsed .theme-toggle-btn {
+  @apply gap-0 px-0;
+}
+#sidebar.sidebar-collapsed .theme-toggle-label {
+  display: none;
+}

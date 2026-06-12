@@ -1,34 +1,40 @@
 import React, { useState } from "react";
 import { NavLink } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
-export const Sidebar: React.FC = () => {
+interface SidebarProps {
+  collapsed?: boolean;
+}
+
+export const Sidebar: React.FC<SidebarProps> = ({ collapsed = false }) => {
+  const { t } = useTranslation();
   const [theme, setTheme] = useState<"light" | "dark">("light");
 
   const sections = [
     {
-      title: "Main",
+      title: t("sidebar.sectionMain"),
       items: [
-        { label: "Dashboard", path: "/dashboard", icon: <HomeIcon /> },
-        { label: "Upload Hub", path: "/upload-hub", icon: <UploadHubIcon /> },
+        { label: t("nav.dashboard"), path: "/dashboard", icon: <HomeIcon /> },
+        { label: t("nav.uploadHub"), path: "/upload-hub", icon: <UploadHubIcon /> },
         {
-          label: "Generated Exams",
+          label: t("nav.generatedExams"),
           path: "/generated-exams",
           icon: <BankIcon />,
         },
-        { label: "Results", path: "/analytics", icon: <BarChartIcon /> },
-        { label: "Profile", path: "/profile", icon: <ProfileIcon /> },
+        { label: t("nav.results"), path: "/analytics", icon: <BarChartIcon /> },
+        { label: t("nav.profile"), path: "/profile", icon: <ProfileIcon /> },
       ],
     },
     {
-      title: "Settings",
+      title: t("sidebar.sectionSettings"),
       items: [
         {
-          label: "Notification",
+          label: t("nav.notification"),
           path: "/notifications",
           icon: <NotificationIcon />,
         },
         {
-          label: "Settings",
+          label: t("nav.settings"),
           path: "/settings",
           icon: <SettingsIcon />,
           hasChevron: true,
@@ -38,18 +44,18 @@ export const Sidebar: React.FC = () => {
   ];
 
   return (
-    <aside id="sidebar">
+    <aside id="sidebar" className={collapsed ? "sidebar-collapsed" : ""}>
       <div id="sidebar-logo-row">
         <div id="sidebar-logo-wrapper">
           <div id="sidebar-logo-icon">
             <LogoIcon />
           </div>
-          <div className="overflow-hidden">
+          <div className="sidebar-brand-text overflow-hidden">
             <span className="block text-lg font-bold text-[#001D45] truncate tracking-tight leading-none">
-              TestMaker
+              {t("brand.name")}
             </span>
             <span className="block text-[9px] text-gray-400 uppercase tracking-widest font-bold mt-1">
-              Scholar Portal
+              {t("brand.tagline")}
             </span>
           </div>
         </div>
@@ -64,13 +70,14 @@ export const Sidebar: React.FC = () => {
                 <NavLink
                   key={item.path}
                   to={item.path}
+                  title={collapsed ? item.label : undefined}
                   className={({ isActive }) => `
                     sidebar-nav-link
                     ${isActive ? "sidebar-nav-link-active" : "sidebar-nav-link-inactive"}
                   `}
                 >
                   {item.icon}
-                  <span className="flex-1">{item.label}</span>
+                  <span className="sidebar-nav-label flex-1">{item.label}</span>
                   {item.hasChevron && <ChevronDownIcon />}
                 </NavLink>
               ))}
@@ -83,17 +90,19 @@ export const Sidebar: React.FC = () => {
         <div className="theme-toggle-wrapper">
           <button
             onClick={() => setTheme("light")}
+            title={collapsed ? t("sidebar.themeLight") : undefined}
             className={`theme-toggle-btn ${theme === "light" ? "theme-toggle-btn-active" : "theme-toggle-btn-inactive"}`}
           >
             <SunIcon />
-            <span>Light</span>
+            <span className="theme-toggle-label">{t("sidebar.themeLight")}</span>
           </button>
           <button
             onClick={() => setTheme("dark")}
+            title={collapsed ? t("sidebar.themeDark") : undefined}
             className={`theme-toggle-btn ${theme === "dark" ? "theme-toggle-btn-active" : "theme-toggle-btn-inactive"}`}
           >
             <MoonIcon />
-            <span>Dark</span>
+            <span className="theme-toggle-label">{t("sidebar.themeDark")}</span>
           </button>
         </div>
       </div>
@@ -254,7 +263,7 @@ const SettingsIcon = () => (
 
 const ChevronDownIcon = () => (
   <svg
-    className="w-4 h-4 text-slate-400"
+    className="sidebar-chevron w-4 h-4 text-slate-400"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"

@@ -1,0 +1,48 @@
+{
+  "brand": {
+    "name": "TestMaker",
+    "tagline": "Scholar Portal"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "uploadHub": "Upload Hub",
+    "generatedExams": "Generated Exams",
+    "results": "Results",
+    "profile": "Profile",
+    "notification": "Notification",
+    "settings": "Settings"
+  },
+  "sidebar": {
+    "sectionMain": "Main",
+    "sectionSettings": "Settings",
+    "themeLight": "Light",
+    "themeDark": "Dark"
+  },
+  "studentNav": {
+    "sectionOverview": "Overview",
+    "analytics": "Analytics",
+    "myTests": "My Tests",
+    "grades": "Grades",
+    "settings": "Settings"
+  },
+  "header": {
+    "searchLabel": "Search",
+    "searchPlaceholder": "Search exams or questions...",
+    "settings": "Settings"
+  },
+  "roles": {
+    "instructor": "Instructor",
+    "student": "Student"
+  },
+  "auth": {
+    "logout": "Logout"
+  },
+  "common": {
+    "loading": "Loading..."
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "vi": "Tiếng Việt"
+  }
+}

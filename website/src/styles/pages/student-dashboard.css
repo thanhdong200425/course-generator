@@ -14,6 +14,11 @@
 }
 
 /* ── Sidebar ── */
+.sd-sidebar-shell {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+}
 .sd-sidebar {
   width: 224px;
   flex-shrink: 0;
@@ -23,6 +28,84 @@
   padding: 24px 14px;
   overflow: hidden;
   position: relative;
+  transition: width 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+    padding 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Collapse / expand toggle (dark theme) */
+.sd-sidebar-toggle {
+  position: absolute;
+  top: 26px;
+  right: -13px;
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  background: #151d2e;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.65);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 5;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+.sd-sidebar-toggle:hover {
+  color: #fff;
+  background: #1d2840;
+  border-color: rgba(255, 255, 255, 0.24);
+}
+.sd-sidebar-toggle svg {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Collapsed (icon-only rail) state ── */
+.sd-sidebar-item-label,
+.sd-sidebar-brand-name {
+  transition: opacity 0.18s ease;
+}
+.sd-sidebar-collapsed .sd-sidebar {
+  width: 72px;
+  padding-left: 12px;
+  padding-right: 12px;
+}
+.sd-sidebar-collapsed .sd-sidebar-toggle svg {
+  transform: rotate(180deg);
+}
+.sd-sidebar-collapsed .sd-sidebar-brand {
+  justify-content: center;
+  padding: 0;
+}
+.sd-sidebar-collapsed .sd-sidebar-brand-name {
+  display: none;
+}
+.sd-sidebar-collapsed .sd-sidebar-section-label {
+  display: none;
+}
+.sd-sidebar-collapsed .sd-sidebar-item {
+  justify-content: center;
+  padding: 0;
+  gap: 0;
+}
+.sd-sidebar-collapsed .sd-sidebar-item-label {
+  display: none;
+}
+.sd-sidebar-collapsed .sd-sidebar-profile {
+  justify-content: center;
+  padding: 10px 0;
+}
+.sd-sidebar-collapsed .sd-sidebar-profile-text {
+  display: none;
+}
+/* Collapsed: the rail's overflow:hidden would clip an absolutely-positioned
+   menu, so anchor it as a fixed flyout above the avatar instead. */
+.sd-sidebar-collapsed .sd-sidebar-profile-menu {
+  position: fixed;
+  left: 14px;
+  right: auto;
+  bottom: 80px;
+  transform: none;
+  width: 160px;
 }
 .sd-sidebar::after {
   content: '';
@@ -137,6 +220,11 @@
   background: #151d2e;
   border: 1px solid rgba(255,255,255,0.08);
   box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+}
+.sd-sidebar-menu-divider {
+  height: 1px;
+  background: rgba(255,255,255,0.08);
+  margin: 4px 6px;
 }
 .sd-sidebar-logout-btn {
   display: flex;

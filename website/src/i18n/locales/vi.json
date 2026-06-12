@@ -1,0 +1,48 @@
+{
+  "brand": {
+    "name": "TestMaker",
+    "tagline": "Cổng học thuật"
+  },
+  "nav": {
+    "dashboard": "Bảng điều khiển",
+    "uploadHub": "Trung tâm tải lên",
+    "generatedExams": "Đề thi đã tạo",
+    "results": "Kết quả",
+    "profile": "Hồ sơ",
+    "notification": "Thông báo",
+    "settings": "Cài đặt"
+  },
+  "sidebar": {
+    "sectionMain": "Chính",
+    "sectionSettings": "Cài đặt",
+    "themeLight": "Sáng",
+    "themeDark": "Tối"
+  },
+  "studentNav": {
+    "sectionOverview": "Tổng quan",
+    "analytics": "Phân tích",
+    "myTests": "Bài kiểm tra của tôi",
+    "grades": "Điểm số",
+    "settings": "Cài đặt"
+  },
+  "header": {
+    "searchLabel": "Tìm kiếm",
+    "searchPlaceholder": "Tìm đề thi hoặc câu hỏi...",
+    "settings": "Cài đặt"
+  },
+  "roles": {
+    "instructor": "Giảng viên",
+    "student": "Sinh viên"
+  },
+  "auth": {
+    "logout": "Đăng xuất"
+  },
+  "common": {
+    "loading": "Đang tải..."
+  },
+  "language": {
+    "label": "Ngôn ngữ",
+    "en": "English",
+    "vi": "Tiếng Việt"
+  }
+}
