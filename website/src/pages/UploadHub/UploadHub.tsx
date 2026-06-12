@@ -69,20 +69,43 @@ const UploadHub: React.FC = () => {
   }, [filesReady, form]);
 
   const onValid = async (data: UploadHubFormValues) => {
+    const doneFiles = files.filter((f) => f.status === "done" && f.uploadId);
+    const uploadIds = doneFiles.map((f) => f.uploadId!);
+
+    setIsGenerating(true);
+
     if (data.mode === "slide") {
-      // TODO: wire slide generation once the backend endpoint is available.
-      toast.info("Slide generation is coming soon.");
+      try {
+        const response = (await axiosInstance.post(
+          API_ENDPOINTS.SLIDE_GENERATION.GENERATE_SLIDES,
+          {
+            uploadIds,
+            numSlides: data.numSlides,
+            density: data.density,
+            language: data.language,
+          },
+        )) as unknown as { jobId: string };
+
+        navigate(`/generating?jobId=${response.jobId}`, {
+          state: {
+            jobKind: "slide",
+            numSlides: data.numSlides,
+            density: data.density,
+            language: data.language,
+          },
+        });
+      } catch {
+        toast.danger("Failed to start slide generation. Please try again.");
+        setIsGenerating(false);
+      }
       return;
     }
 
-    const doneFiles = files.filter((f) => f.status === "done" && f.uploadId);
-
-    setIsGenerating(true);
     try {
       const response = (await axiosInstance.post(
         API_ENDPOINTS.EXAM_GENERATION.GENERATE_QUESTIONS,
         {
-          uploadIds: doneFiles.map((f) => f.uploadId!),
+          uploadIds,
           numQuestions: data.numQuestions,
           difficultyDist: {
             easy: data.easyCount,
@@ -94,6 +117,7 @@ const UploadHub: React.FC = () => {
 
       navigate(`/generating?jobId=${response.jobId}`, {
         state: {
+          jobKind: "exam",
           difficultyEasy: data.easyCount,
           difficultyMedium: data.mediumCount,
           difficultyHard: data.hardCount,

@@ -13,9 +13,12 @@ import Profile from "./pages/Profile";
 import Dashboard from "./pages/Dashboard/Dashboard";
 import UploadHub from "./pages/UploadHub/UploadHub";
 import GeneratedExams from "./pages/GeneratedExams/GeneratedExams";
+import GeneratedSlides from "./pages/GeneratedSlides/GeneratedSlides";
 import ExamDetail from "./pages/ExamDetail/ExamDetail";
 import Generating from "./pages/Generating/Generating";
 import Review from "./pages/Review/Review";
+import SlideReview from "./pages/SlideReview/SlideReview";
+import SlideDeckDetail from "./pages/SlideDeckDetail/SlideDeckDetail";
 import JoinExam from "./pages/JoinExam";
 import ExamLobby from "./pages/ExamLobby";
 import TakeExam from "./pages/TakeExam";
@@ -42,9 +45,12 @@ const App = () => {
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/upload-hub" element={<UploadHub />} />
           <Route path="/generated-exams" element={<GeneratedExams />} />
+          <Route path="/generated-slides" element={<GeneratedSlides />} />
           <Route path="/exams/:id" element={<ExamDetail />} />
+          <Route path="/slide-decks/:id" element={<SlideDeckDetail />} />
           <Route path="/generating" element={<Generating />} />
           <Route path="/review" element={<Review />} />
+          <Route path="/slide-review" element={<SlideReview />} />
           <Route path="/create-exam" element={<CreateExam />} />
           <Route path="/loading" element={<LoadingPage />} />
           <Route path="/results" element={<Results />} />

@@ -23,11 +23,18 @@ const steps = [
   { id: '03', label: 'Review' }
 ];
 
+type JobKind = 'exam' | 'slide';
+
 const Generating: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [searchParams] = useSearchParams();
   const jobId = searchParams.get('jobId');
+
+  const navState = (location.state as { jobKind?: JobKind } | null) ?? {};
+  const jobKind: JobKind = navState.jobKind ?? 'exam';
+  const isSlide = jobKind === 'slide';
+  const noun = isSlide ? 'Slides' : 'Questions';
 
   const [progress, setProgress] = useState(0);
   const [statusLabel, setStatusLabel] = useState('Starting…');
@@ -36,14 +43,18 @@ const Generating: React.FC = () => {
 
   useEffect(() => {
     if (!jobId) {
-      navigate('/upload');
+      navigate('/upload-hub');
       return;
     }
+
+    const statusEndpoint = isSlide
+      ? API_ENDPOINTS.SLIDE_GENERATION.JOB_STATUS(jobId)
+      : API_ENDPOINTS.EXAM_GENERATION.JOB_STATUS(jobId);
 
     const poll = async () => {
       try {
         const data = (await axiosInstance.get(
-          API_ENDPOINTS.EXAM_GENERATION.JOB_STATUS(jobId),
+          statusEndpoint,
         )) as unknown as JobStatusResponse;
 
         setProgress(data.progress);
@@ -52,13 +63,24 @@ const Generating: React.FC = () => {
           clearInterval(intervalRef.current!);
           setProgress(100);
           setStatusLabel('Done');
-          setTimeout(() => navigate('/review', { state: { questions: data.result, ...(location.state as object ?? {}) } }), 500);
+          const baseState = (location.state as object) ?? {};
+          setTimeout(() => {
+            if (isSlide) {
+              navigate('/slide-review', {
+                state: { slides: data.result, ...baseState },
+              });
+            } else {
+              navigate('/review', {
+                state: { questions: data.result, ...baseState },
+              });
+            }
+          }, 500);
         } else if (data.status === 'FAILED') {
           clearInterval(intervalRef.current!);
           setError(data.error ?? 'Generation failed.');
           setStatusLabel('Failed');
         } else if (data.status === 'RUNNING') {
-          setStatusLabel('Generating Questions…');
+          setStatusLabel(`Generating ${noun}…`);
         }
       } catch {
         // swallow transient network errors; keep polling
@@ -71,7 +93,7 @@ const Generating: React.FC = () => {
     return () => {
       if (intervalRef.current) clearInterval(intervalRef.current);
     };
-  }, [jobId, navigate]);
+  }, [jobId, navigate, isSlide, noun, location.state]);
 
   return (
     <DashboardLayout backgroundColor="#F8F9FA">
@@ -114,20 +136,22 @@ const Generating: React.FC = () => {
           </div>
 
           <h2 className="generating-status-title">
-            {error ? 'Generation Failed' : 'Generating Questions'}
+            {error ? 'Generation Failed' : `Generating ${noun}`}
           </h2>
           <p className="generating-status-desc">
             {error
               ? error
               : statusLabel === 'Starting…'
               ? 'Our AI is preparing to analyze your materials…'
+              : isSlide
+              ? 'Our AI is analyzing your materials to build presentation slides.'
               : 'Our AI is analyzing your materials to create high-quality assessment questions.'}
           </p>
 
           {error && (
             <button
               className="mt-4 text-sm text-blue-600 underline"
-              onClick={() => navigate('/upload')}
+              onClick={() => navigate('/upload-hub')}
             >
               Go back and try again
             </button>

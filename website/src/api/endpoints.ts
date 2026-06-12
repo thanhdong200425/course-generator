@@ -42,6 +42,17 @@ export const API_ENDPOINTS = {
     GENERATE_QUESTIONS: "/generate-questions",
     JOB_STATUS: (jobId: string) => `/generate-questions/jobs/${jobId}`,
   },
+  /** @see SlideGenerationController */
+  SLIDE_GENERATION: {
+    GENERATE_SLIDES: "/generate-slides",
+    JOB_STATUS: (jobId: string) => `/generate-slides/jobs/${jobId}`,
+  },
+  /** @see SlidesController */
+  SLIDE_DECKS: {
+    BASE: "/slide-decks",
+    SAVE: "/slide-decks/save",
+    BY_ID: (id: string) => `/slide-decks/${id}`,
+  },
   SUBJECTS: {
     BASE: "/subjects",
   },
