@@ -41,6 +41,11 @@ export const API_ENDPOINTS = {
     BASE: "/questions",
     BY_ID: (id: string) => `/questions/${id}`,
   },
+  EXAM_QUESTIONS: {
+    BASE: "/exam-questions",
+    BY_ID: (id: string) => `/exam-questions/${id}`,
+    REORDER: "/exam-questions/reorder",
+  },
   /** @see ExamGenerationController */
   EXAM_GENERATION: {
     GENERATE_QUESTIONS: "/generate-questions",
