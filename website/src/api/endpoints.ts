@@ -4,6 +4,7 @@ export const API_ENDPOINTS = {
     SIGNUP: "/auth/register",
     ME: "/auth/me",
     PASSWORD: "/auth/password",
+    FORGOT_PASSWORD: "/auth/forgot-password",
     RESET_PASSWORD: "/auth/reset-password",
   },
   ADMIN: {

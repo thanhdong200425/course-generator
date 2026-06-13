@@ -145,4 +145,11 @@ export const authService = {
 
     await axiosInstance.patch(API_ENDPOINTS.AUTH.PASSWORD, payload);
   },
+
+  forgotPassword: async (email: string): Promise<void> => {
+    const { axiosInstance } = await import('../api/axios.instance');
+    const { API_ENDPOINTS } = await import('../api/endpoints');
+
+    await axiosInstance.post(API_ENDPOINTS.AUTH.FORGOT_PASSWORD, { email });
+  },
 };

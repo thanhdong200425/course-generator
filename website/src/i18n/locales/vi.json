@@ -37,7 +37,23 @@
     "student": "Sinh viên"
   },
   "auth": {
-    "logout": "Đăng xuất"
+    "logout": "Đăng xuất",
+    "forgotPassword": {
+      "title": "Quên mật khẩu?",
+      "subtitle": "Nhập email liên kết với tài khoản của bạn, chúng tôi sẽ gửi liên kết để đặt lại mật khẩu.",
+      "emailLabel": "Email",
+      "emailPlaceholder": "ban@truong.edu.vn",
+      "submit": "Gửi liên kết đặt lại",
+      "backToLogin": "Quay lại đăng nhập",
+      "genericError": "Đã xảy ra lỗi. Vui lòng thử lại.",
+      "successTitle": "Kiểm tra email của bạn",
+      "successSubtitle": "Nếu tồn tại tài khoản với email {{email}}, chúng tôi đã gửi liên kết để đặt lại mật khẩu. Liên kết sẽ hết hạn sau 24 giờ.",
+      "resend": "Chưa nhận được? Gửi lại",
+      "errors": {
+        "emailRequired": "Vui lòng nhập email",
+        "emailInvalid": "Vui lòng nhập địa chỉ email hợp lệ"
+      }
+    }
   },
   "common": {
     "loading": "Đang tải..."

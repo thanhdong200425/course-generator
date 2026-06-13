@@ -37,7 +37,23 @@
     "student": "Student"
   },
   "auth": {
-    "logout": "Logout"
+    "logout": "Logout",
+    "forgotPassword": {
+      "title": "Forgot password?",
+      "subtitle": "Enter the email linked to your account and we'll send you a link to reset your password.",
+      "emailLabel": "Email",
+      "emailPlaceholder": "you@school.edu",
+      "submit": "Send reset link",
+      "backToLogin": "Back to login",
+      "genericError": "Something went wrong. Please try again.",
+      "successTitle": "Check your email",
+      "successSubtitle": "If an account exists for {{email}}, we've sent a link to reset your password. The link expires in 24 hours.",
+      "resend": "Didn't get it? Send again",
+      "errors": {
+        "emailRequired": "Enter your email",
+        "emailInvalid": "Enter a valid email address"
+      }
+    }
   },
   "common": {
     "loading": "Loading..."
