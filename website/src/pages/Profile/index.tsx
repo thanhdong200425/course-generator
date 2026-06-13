@@ -4,6 +4,8 @@ import { Card, Input, Button, Spinner } from '@heroui/react';
 import InputField from '../../components/common/InputField';
 import { authService } from '../../services/auth.service';
 import type { User } from '../../types';
+import ProfilePasswordSection from './components/ProfilePasswordSection';
+import ProfileSummaryCard from './components/ProfileSummaryCard';
 
 const ProfilePage: React.FC = () => {
   const [user, setUser] = useState<User | null>(null);
@@ -14,6 +16,7 @@ const ProfilePage: React.FC = () => {
   const [isEditing, setIsEditing] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [message, setMessage] = useState('');
+  const [isSuccess, setIsSuccess] = useState(false);
 
   useEffect(() => {
     authService.getProfile().then(data => {
@@ -31,14 +34,15 @@ const ProfilePage: React.FC = () => {
     e.preventDefault();
     setIsLoading(true);
     setMessage('');
+    setIsSuccess(false);
 
     if (!formData.name.trim()) {
-      setMessage('Họ và tên không được để trống');
+      setMessage('Full name is required');
       setIsLoading(false);
       return;
     }
     if (!formData.email.trim()) {
-      setMessage('Vui lòng nhập email');
+      setMessage('Please enter your email');
       setIsLoading(false);
       return;
     }
@@ -47,91 +51,71 @@ const ProfilePage: React.FC = () => {
       const updated = await authService.updateProfile(formData);
       setUser(updated);
       setIsEditing(false);
-      setMessage('Cập nhật hồ sơ thành công!');
+      setIsSuccess(true);
+      setMessage('Profile updated successfully!');
       setTimeout(() => setMessage(''), 3000);
     } catch (err: any) {
       const response = err.response;
       if (response) {
         const { status, data } = response;
         if (status === 409) {
-          setMessage('Email này đã được sử dụng bởi một tài khoản khác');
+          setMessage('This email is already used by another account');
         } else if (status === 400) {
           const message = data.message;
           if (Array.isArray(message)) {
             if (message.some((m: string) => m.includes('must be an email'))) {
-              setMessage('Định dạng email không hợp lệ');
+              setMessage('Invalid email format');
             } else if (message.some((m: string) => m.includes('should not be empty'))) {
-              setMessage('Họ và tên không được để trống');
+              setMessage('Full name is required');
             } else {
-              setMessage(message[0] || 'Dữ liệu cập nhật không hợp lệ');
+              setMessage(message[0] || 'Invalid update data');
             }
           } else {
-            setMessage(message || 'Dữ liệu cập nhật không hợp lệ');
+            setMessage(message || 'Invalid update data');
           }
         } else if (status === 401) {
-          setMessage('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.');
+          setMessage('Session expired. Please sign in again.');
         } else {
-          setMessage('Đã xảy ra lỗi hệ thống. Vui lòng thử lại sau.');
+          setMessage('A system error occurred. Please try again later.');
         }
       } else {
-        setMessage('Không thể kết nối đến máy chủ. Vui lòng kiểm tra kết nối mạng.');
+        setMessage('Cannot reach the server. Check your network connection.');
       }
     } finally {
       setIsLoading(false);
     }
   };
 
-  if (!user) return <DashboardLayout><div>Đang tải...</div></DashboardLayout>;
+  if (!user) return <DashboardLayout><div>Loading...</div></DashboardLayout>;
 
   return (
     <DashboardLayout>
       <div id="profile-page-wrapper">
         <div id="profile-header">
-          <h2 className="text-3xl font-bold text-gray-900 mb-2">Hồ sơ của tôi</h2>
-          <p className="text-gray-500">Quản lý danh tính học thuật và các tùy chọn học tập của bạn.</p>
+          <h2 className="text-3xl font-bold text-gray-900 mb-2">My Profile</h2>
+          <p className="text-gray-500">Manage your academic identity and teaching preferences.</p>
         </div>
 
         <div id="profile-main-grid">
-          {/* Avatar Column */}
-          <Card id="profile-avatar-card">
-            <Card.Content>
-              <div id="profile-avatar-box">
-                <img src={`https://ui-avatars.com/api/?name=${user.name}&size=128&background=0056D2&color=fff`} alt="Avatar" />
-              </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-1">{user.name}</h3>
-              <p className="text-sm text-gray-500 font-medium uppercase tracking-widest mb-6">Giảng viên</p>
+          <ProfileSummaryCard user={user} />
 
-              <div id="profile-stats-row">
-                <div className="profile-stat-item">
-                  <p className="profile-stat-value">124</p>
-                  <p className="profile-stat-label">Đề thi</p>
-                </div>
-                <div className="profile-stat-item">
-                  <p className="profile-stat-value">3.2k</p>
-                  <p className="profile-stat-label">Câu hỏi</p>
-                </div>
-              </div>
-            </Card.Content>
-          </Card>
-
-          {/* Form Column */}
           <Card id="profile-info-card">
             <Card.Content>
               <div className="flex justify-between items-center mb-8">
-                <h4 className="font-bold text-[#001D45] uppercase text-xs tracking-wider">Thông tin tài khoản</h4>
+                <h4 className="font-bold text-[#001D45] uppercase text-xs tracking-wider">Account Information</h4>
                 {!isEditing && (
                   <button
                     onClick={() => setIsEditing(true)}
                     className="text-sm text-primary font-bold hover:underline"
                   >
-                    Chỉnh sửa hồ sơ
+                    Edit profile
                   </button>
                 )}
               </div>
 
               <form onSubmit={handleUpdate} className="space-y-6">
                 <InputField
-                  label="Họ và tên"
+                  label="Full name"
                   inputComponent={
                     <Input
                       value={formData.name}
@@ -145,7 +129,7 @@ const ProfilePage: React.FC = () => {
                 />
 
                 <InputField
-                  label="Email trường / Tổ chức"
+                  label="Institutional email"
                   inputComponent={
                     <Input
                       type="email"
@@ -163,18 +147,24 @@ const ProfilePage: React.FC = () => {
                   <div className="flex gap-4 pt-4">
                     <Button type="submit" isDisabled={isLoading}>
                       {isLoading && <Spinner size="sm" />}
-                      Lưu thay đổi
+                      Save changes
                     </Button>
-                    <Button type="button" variant="outline" onClick={() => setIsEditing(false)}>Hủy</Button>
+                    <Button type="button" variant="outline" onClick={() => setIsEditing(false)}>Cancel</Button>
                   </div>
                 )}
 
                 {message && (
-                  <p className={`text-sm font-bold ${message.includes('thành công') ? 'text-green-600' : 'text-red-500'}`}>
+                  <p className={`text-sm font-bold ${isSuccess ? 'text-green-600' : 'text-red-500'}`}>
                     {message}
                   </p>
                 )}
               </form>
+            </Card.Content>
+          </Card>
+
+          <Card id="profile-security-card">
+            <Card.Content>
+              <ProfilePasswordSection />
             </Card.Content>
           </Card>
         </div>

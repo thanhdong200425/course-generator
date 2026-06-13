@@ -269,8 +269,10 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
-  border: 1px solid #f1f5f9;
-  box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.02);
+  border: 1px solid #e2e8f0;
+  box-shadow:
+    0 1px 3px rgba(15, 23, 42, 0.05),
+    0 4px 16px rgba(15, 23, 42, 0.06);
 }
 
 .settings-group {
@@ -281,7 +283,6 @@
 
 .settings-header {
   display: flex;
-  padding-bottom: 32px;
   flex-direction: column;
   align-items: flex-start;
   align-self: stretch;
@@ -377,26 +378,6 @@
 
 .generate-button:active {
   transform: scale(0.95);
-}
-
-.material-type-trigger {
-  display: flex !important;
-  width: 100% !important;
-  height: 40px !important;
-  padding: 4px 8px !important;
-  align-items: center !important;
-  justify-content: center !important;
-  align-self: center;
-  gap: 2px !important;
-  border-radius: 28px !important;
-  background: #FFFFFF !important;
-  border: 1px solid #E2E8F0 !important;
-  color: #18181B !important;
-  font-family: inherit;
-  font-size: 14px !important;
-  font-weight: 500 !important;
-  cursor: pointer;
-  transition: all 0.2s ease;
 }
 
 .estimated-processing-text {

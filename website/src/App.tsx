@@ -13,9 +13,12 @@ import Profile from "./pages/Profile";
 import Dashboard from "./pages/Dashboard/Dashboard";
 import UploadHub from "./pages/UploadHub/UploadHub";
 import GeneratedExams from "./pages/GeneratedExams/GeneratedExams";
+import GeneratedSlides from "./pages/GeneratedSlides/GeneratedSlides";
 import ExamDetail from "./pages/ExamDetail/ExamDetail";
 import Generating from "./pages/Generating/Generating";
 import Review from "./pages/Review/Review";
+import SlideReview from "./pages/SlideReview/SlideReview";
+import SlideDeckDetail from "./pages/SlideDeckDetail/SlideDeckDetail";
 import JoinExam from "./pages/JoinExam";
 import ExamLobby from "./pages/ExamLobby";
 import TakeExam from "./pages/TakeExam";
@@ -26,10 +29,14 @@ import AdminAuth from "./pages/AdminAuth";
 import AdminUsers from "./pages/AdminUsers";
 import AdminAnalytics from "./pages/AdminAnalytics";
 import AdminCredits from "./pages/AdminCredits";
+import AdminSettings from "./pages/AdminSettings";
+import AdminProfile from "./pages/AdminProfile";
 import ResetPassword from "./pages/ResetPassword";
 import AdminProtectedRoute from "./components/AdminProtectedRoute";
 
 import { SettingsProvider } from "./contexts/SettingsContext";
+import Notifications from "./pages/Notifications";
+import Settings from "./pages/Settings";
 
 const App = () => {
   return (
@@ -42,13 +49,18 @@ const App = () => {
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/upload-hub" element={<UploadHub />} />
           <Route path="/generated-exams" element={<GeneratedExams />} />
+          <Route path="/generated-slides" element={<GeneratedSlides />} />
           <Route path="/exams/:id" element={<ExamDetail />} />
+          <Route path="/slide-decks/:id" element={<SlideDeckDetail />} />
           <Route path="/generating" element={<Generating />} />
           <Route path="/review" element={<Review />} />
+          <Route path="/slide-review" element={<SlideReview />} />
           <Route path="/create-exam" element={<CreateExam />} />
           <Route path="/loading" element={<LoadingPage />} />
           <Route path="/results" element={<Results />} />
           <Route path="/profile" element={<Profile />} />
+          <Route path="/notifications" element={<Notifications />} />
+          <Route path="/settings" element={<Settings />} />
           <Route path="/join" element={<JoinExam />} />
           <Route path="/join/:code" element={<JoinExam />} />
           <Route path="/exam-lobby" element={<ExamLobby />} />
@@ -78,6 +90,22 @@ const App = () => {
             element={
               <AdminProtectedRoute>
                 <AdminCredits />
+              </AdminProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/settings"
+            element={
+              <AdminProtectedRoute>
+                <AdminSettings />
+              </AdminProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/profile"
+            element={
+              <AdminProtectedRoute>
+                <AdminProfile />
               </AdminProtectedRoute>
             }
           />

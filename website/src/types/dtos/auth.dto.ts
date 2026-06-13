@@ -28,3 +28,8 @@ export interface AdminAuthResponseDTO {
   admin: AdminUser;
   token: string;
 }
+
+export interface ChangePasswordPayload {
+  currentPassword: string;
+  newPassword: string;
+}

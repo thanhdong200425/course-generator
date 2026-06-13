@@ -5,6 +5,7 @@ import type {
   LoginDTO,
   SignupDTO,
   AuthResponseDTO,
+  ChangePasswordPayload,
 } from '../types';
 
 const CURRENT_USER_KEY = 'graduation_current_user';
@@ -136,5 +137,12 @@ export const authService = {
       console.error('Update Profile Error:', error);
       throw error;
     }
-  }
+  },
+
+  changePassword: async (payload: ChangePasswordPayload): Promise<void> => {
+    const { axiosInstance } = await import('../api/axios.instance');
+    const { API_ENDPOINTS } = await import('../api/endpoints');
+
+    await axiosInstance.patch(API_ENDPOINTS.AUTH.PASSWORD, payload);
+  },
 };

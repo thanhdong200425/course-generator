@@ -39,8 +39,16 @@ export function parseApiError(err: unknown): string {
   if (!response)
     return 'Could not connect to the server. Please check your connection.';
   const { status, data } = response;
-  if (status === 401) return 'Invalid email or password.';
-  if (status === 409) return 'This email is already registered.';
+  if (status === 401) {
+    const msg = data?.message;
+    if (typeof msg === 'string') return msg;
+    return 'Invalid email or password.';
+  }
+  if (status === 409) {
+    const msg = data?.message;
+    if (typeof msg === 'string') return msg;
+    return 'This email is already registered.';
+  }
   if (status === 400) {
     const msg = data.message;
     if (Array.isArray(msg)) {

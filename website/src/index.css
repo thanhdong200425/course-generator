@@ -22,6 +22,19 @@
 @import './styles/pages/exam-detail.css';
 @import './styles/pages/student-dashboard.css';
 
+@layer base {
+  html,
+  body {
+    margin: 0;
+    min-height: 100%;
+    background-color: #f2f3f5;
+  }
+
+  #root {
+    min-height: 100%;
+  }
+}
+
 @theme {
   --color-primary: #0056D2;
   --color-success: #28A745;
