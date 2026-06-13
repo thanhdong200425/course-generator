@@ -145,7 +145,7 @@ export const DashboardLayout: React.FC<LayoutProps> = ({ children, backgroundCol
         className="flex-1 flex flex-col h-full"
       >
         <header id="dashboard-header">
-          <SearchField name="search" className="w-full max-w-[720px]">
+          <SearchField name="search" className="w-full max-w-180 shadow-md rounded-lg">
             <Label className="sr-only">{t('header.searchLabel')}</Label>
             <SearchField.Group className="premium-search-field-group">
               <SearchField.SearchIcon className="text-gray-400" />

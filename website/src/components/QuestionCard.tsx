@@ -55,18 +55,6 @@ export function QuestionCard({ q, index }: { q: Question; index: number }) {
 
         <div className="flex gap-1 shrink-0">
           <button
-            title="Regenerate"
-            className="w-7 h-7 flex items-center justify-center rounded-md hover:bg-gray-100 text-gray-400 hover:text-gray-600 transition-colors"
-          >
-            <RegenerateIcon />
-          </button>
-          <button
-            title="Edit"
-            className="w-7 h-7 flex items-center justify-center rounded-md hover:bg-gray-100 text-gray-400 hover:text-gray-600 transition-colors"
-          >
-            <EditIcon />
-          </button>
-          <button
             title={expanded ? "Collapse" : "Expand"}
             onClick={() => setExpanded((v) => !v)}
             className="w-7 h-7 flex items-center justify-center rounded-md hover:bg-gray-100 text-gray-400 hover:text-gray-600 transition-colors"

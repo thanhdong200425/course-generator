@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { Separator, Skeleton } from "@heroui/react";
+import { Dropdown, Separator, Skeleton, toast } from "@heroui/react";
 import { DashboardLayout } from "../../layouts/DashboardLayout";
 import { DifficultyBar } from "../../components/DifficultyBar";
 import { QuestionCard, QuestionCardSkeleton } from "../../components/QuestionCard";
@@ -11,12 +11,20 @@ import { BackIcon, EditIcon, ShareIcon } from "./icons";
 import { ShareExamModal } from "./ShareExamModal";
 
 type DifficultyFilter = "all" | "easy" | "medium" | "hard";
+type DifficultySort = "asc" | "desc" | null;
+
+const DIFFICULTY_RANK: Record<string, number> = { EASY: 0, MEDIUM: 1, HARD: 2 };
+
+const sortItemCls =
+  "px-3 py-2 rounded-lg cursor-pointer flex items-center justify-between gap-2 text-[13px] font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50";
 
 const ExamDetail = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const [diffFilter, setDiffFilter] = useState<DifficultyFilter>("all");
+  const [diffSort, setDiffSort] = useState<DifficultySort>(null);
   const [shareOpen, setShareOpen] = useState(false);
+  const [isExporting, setIsExporting] = useState(false);
 
   const { data: exam, isLoading, isError, error } = useExamByIdQuery(id!);
 
@@ -79,11 +87,49 @@ const ExamDetail = () => {
       ? questions
       : questions.filter((q) => q.difficulty.toLowerCase() === diffFilter);
 
+  const sortedQuestions = diffSort
+    ? [...filteredQuestions].sort((a, b) => {
+        const delta =
+          (DIFFICULTY_RANK[a.difficulty] ?? 0) -
+          (DIFFICULTY_RANK[b.difficulty] ?? 0);
+        return diffSort === "asc" ? delta : -delta;
+      })
+    : filteredQuestions;
+
   const diffCount: Record<DifficultyFilter, number> = {
     all: total,
     easy: easyCt,
     medium: medCt,
     hard: hardCt,
+  };
+
+  const handleExport = async (format: "pdf" | "docx") => {
+    if (isExporting) return;
+    setIsExporting(true);
+    try {
+      if (format === "docx") {
+        const { exportExamModelToDocx } = await import(
+          "../../utils/exportUtils"
+        );
+        await exportExamModelToDocx(exam);
+      } else {
+        const { exportExamCardsToPdf } = await import(
+          "../../utils/exportUtils"
+        );
+        const header = document.getElementById("exam-export-header");
+        const cards = Array.from(
+          document.querySelectorAll<HTMLElement>(".exam-export-card"),
+        );
+        await exportExamCardsToPdf(exam, header, cards);
+      }
+    } catch (err) {
+      console.error(`Export to ${format} failed:`, err);
+      toast.danger("Xuất file thất bại", {
+        description: "Vui lòng thử lại sau.",
+      });
+    } finally {
+      setIsExporting(false);
+    }
   };
 
   return (
@@ -105,7 +151,10 @@ const ExamDetail = () => {
         </div>
 
         {/* Header hero */}
-        <section className="relative bg-linear-to-br from-blue-50/60 to-white border border-gray-100 rounded-2xl px-7 py-6 grid grid-cols-[1fr_auto] gap-8 items-center overflow-hidden">
+        <section
+          id="exam-export-header"
+          className="relative bg-linear-to-br from-blue-50/60 to-white border border-gray-100 rounded-2xl px-7 py-6 grid grid-cols-[1fr_auto] gap-8 items-center overflow-hidden"
+        >
           <div className="absolute w-64 h-64 right-[-80px] top-[-100px] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.06)_0%,transparent_70%)] pointer-events-none" />
 
           <div>
@@ -190,43 +239,98 @@ const ExamDetail = () => {
             )}
           </div>
           <div className="flex gap-2">
-            <button className="inline-flex items-center gap-1.5 h-8 px-3 bg-white border border-gray-200 rounded-lg text-xs text-gray-700 hover:bg-gray-50 transition-colors">
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                <path
-                  d="M2 4h8M3.5 6.5h5M5 9h2"
-                  stroke="currentColor"
-                  strokeWidth="1.4"
-                  strokeLinecap="round"
-                />
-              </svg>
-              Sort
-            </button>
-            <button className="inline-flex items-center gap-1.5 h-8 px-3 bg-white border border-gray-200 rounded-lg text-xs text-gray-700 hover:bg-gray-50 transition-colors">
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                <path
-                  d="M6 2v8M3 5l3-3 3 3"
-                  stroke="currentColor"
-                  strokeWidth="1.4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-              Export
-            </button>
+            <Dropdown>
+              <Dropdown.Trigger className="inline-flex items-center gap-1.5 h-8 px-3 bg-white border border-gray-200 rounded-lg text-xs text-gray-700 hover:bg-gray-50 transition-colors cursor-pointer data-pressed:scale-[0.98]">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                  <path
+                    d="M2 4h8M3.5 6.5h5M5 9h2"
+                    stroke="currentColor"
+                    strokeWidth="1.4"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                Sort
+              </Dropdown.Trigger>
+              <Dropdown.Popover className="min-w-56 p-1 bg-white border border-gray-200 rounded-xl shadow-xl z-100">
+                <Dropdown.Menu className="flex flex-col gap-0.5">
+                  <Dropdown.Item
+                    key="asc"
+                    textValue="Difficulty: Easy to Hard"
+                    className={sortItemCls}
+                    onPress={() => setDiffSort("asc")}
+                  >
+                    <span>Difficulty: Easy → Hard</span>
+                    {diffSort === "asc" && (
+                      <span className="text-blue-600">✓</span>
+                    )}
+                  </Dropdown.Item>
+                  <Dropdown.Item
+                    key="desc"
+                    textValue="Difficulty: Hard to Easy"
+                    className={sortItemCls}
+                    onPress={() => setDiffSort("desc")}
+                  >
+                    <span>Difficulty: Hard → Easy</span>
+                    {diffSort === "desc" && (
+                      <span className="text-blue-600">✓</span>
+                    )}
+                  </Dropdown.Item>
+                </Dropdown.Menu>
+              </Dropdown.Popover>
+            </Dropdown>
+            <Dropdown>
+              <Dropdown.Trigger
+                isDisabled={isExporting}
+                className="inline-flex items-center gap-1.5 h-8 px-3 bg-white border border-gray-200 rounded-lg text-xs text-gray-700 hover:bg-gray-50 transition-colors cursor-pointer data-pressed:scale-[0.98] data-disabled:opacity-50 data-disabled:cursor-not-allowed"
+              >
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                  <path
+                    d="M6 2v8M3 5l3-3 3 3"
+                    stroke="currentColor"
+                    strokeWidth="1.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                {isExporting ? "Exporting…" : "Export"}
+              </Dropdown.Trigger>
+              <Dropdown.Popover className="min-w-52 p-1 bg-white border border-gray-200 rounded-xl shadow-xl z-100">
+                <Dropdown.Menu className="flex flex-col gap-0.5">
+                  <Dropdown.Item
+                    key="pdf"
+                    textValue="PDF Document"
+                    className={sortItemCls}
+                    onPress={() => handleExport("pdf")}
+                  >
+                    PDF Document (.pdf)
+                  </Dropdown.Item>
+                  <Dropdown.Item
+                    key="docx"
+                    textValue="Word Document"
+                    className={sortItemCls}
+                    onPress={() => handleExport("docx")}
+                  >
+                    Word Document (.docx)
+                  </Dropdown.Item>
+                </Dropdown.Menu>
+              </Dropdown.Popover>
+            </Dropdown>
           </div>
         </div>
 
         {/* Questions list */}
         <div className="flex flex-col gap-3">
-          {filteredQuestions.length === 0 ? (
+          {sortedQuestions.length === 0 ? (
             <div className="py-12 text-center text-gray-400 text-sm">
               {questions.length === 0
                 ? "No questions available for this exam yet."
                 : "No questions match this filter."}
             </div>
           ) : (
-            filteredQuestions.map((q, i) => (
-              <QuestionCard key={q.id} q={q} index={i + 1} />
+            sortedQuestions.map((q, i) => (
+              <div key={q.id} className="exam-export-card">
+                <QuestionCard q={q} index={i + 1} />
+              </div>
             ))
           )}
         </div>
