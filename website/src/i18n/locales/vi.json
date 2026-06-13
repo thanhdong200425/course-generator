@@ -6,7 +6,9 @@
   "nav": {
     "dashboard": "Bảng điều khiển",
     "uploadHub": "Trình tạo đề thi",
+    "generatedContent": "Nội dung đã tạo",
     "generatedExams": "Đề thi đã tạo",
+    "generatedSlides": "Slide đã tạo",
     "results": "Kết quả",
     "profile": "Hồ sơ",
     "notification": "Thông báo",

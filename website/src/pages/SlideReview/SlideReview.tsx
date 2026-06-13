@@ -162,7 +162,7 @@ const SlideReview: React.FC = () => {
                     onClick={() => handleDownload("pptx")}
                     className="w-full text-left px-3 py-2 rounded-lg text-[13px] font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600 flex items-center justify-between"
                   >
-                    PowerPoint (.pptx)
+                    PowerPoint
                     <span className="text-[10px] font-bold bg-orange-50 text-orange-500 px-1.5 py-0.5 rounded">
                       PPTX
                     </span>
@@ -171,7 +171,7 @@ const SlideReview: React.FC = () => {
                     onClick={() => handleDownload("pdf")}
                     className="w-full text-left px-3 py-2 rounded-lg text-[13px] font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600 flex items-center justify-between"
                   >
-                    PDF Document (.pdf)
+                    PDF Document
                     <span className="text-[10px] font-bold bg-red-50 text-red-500 px-1.5 py-0.5 rounded">
                       PDF
                     </span>

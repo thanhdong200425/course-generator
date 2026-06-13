@@ -2,7 +2,6 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Sidebar } from '../components/Sidebar';
-import { LanguageSwitcher } from '../components/common/LanguageSwitcher';
 import { authService } from '../services/auth.service';
 import { storage } from '../utils/storage.utils';
 import type { User } from '../types';
@@ -110,7 +109,7 @@ export const DashboardLayout: React.FC<LayoutProps> = ({ children, backgroundCol
         }}
         className="relative flex flex-col h-full"
       >
-        <Sidebar collapsed={collapsed} />
+        <Sidebar collapsed={collapsed} user={user} onLogout={handleLogout} />
 
         {/* Collapse / expand toggle */}
         <button
@@ -181,35 +180,6 @@ export const DashboardLayout: React.FC<LayoutProps> = ({ children, backgroundCol
                       </span>
                     )}
                   </Link>
-                  <button className="p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all">
-                    <HelpIcon />
-                  </button>
-                </div>
-                <div className="h-6 w-px bg-gray-100 mx-2"></div>
-                <div id="dashboard-profile-trigger" className="group relative flex items-center gap-3 cursor-pointer p-1 rounded-2xl hover:bg-white/40 transition-colors">
-                  <div className="text-right hidden sm:block">
-                    <p className="text-sm font-bold text-slate-900 leading-tight">
-                      {user?.name || t('common.loading')}
-                    </p>
-                    <p className="text-[10px] text-slate-500 font-bold uppercase tracking-wide">
-                      {t('roles.instructor')}
-                    </p>
-                  </div>
-                  <div className="w-10 h-10 rounded-full bg-linear-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center text-sm font-bold shadow-md border-2 border-white">
-                    {(user?.name || 'G')[0].toUpperCase()}
-                  </div>
-
-                  <div className="absolute right-0 top-full mt-2 w-52 bg-white rounded-xl shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50 p-2">
-                    <LanguageSwitcher tone="light" />
-                    <div className="my-1 h-px bg-gray-100" />
-                    <button
-                      onClick={handleLogout}
-                      className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 rounded-lg font-medium transition-colors flex items-center gap-2"
-                    >
-                      <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
-                      {t('auth.logout')}
-                    </button>
-                  </div>
                 </div>
               </>
             )}

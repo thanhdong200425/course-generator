@@ -1,4 +1,4 @@
-import { Copy, Pencil, Trash2 } from "lucide-react";
+import {  CopyPlus, Pencil, Trash2 } from "lucide-react";
 import { cn } from "@/utils/cn";
 import { SLIDE_LAYOUT_LABEL, normalizeLayout } from "@/constants/slideLayouts";
 import type { Slide } from "@/types/models/slide-deck.model";
@@ -92,7 +92,7 @@ const SlideListItem: React.FC<SlideListItemProps> = ({
           aria-label="Duplicate slide"
           className="rounded-lg p-1.5 transition hover:bg-slate-100 hover:text-slate-600"
         >
-          <Copy size={16} />
+          <CopyPlus size={16} />
         </button>
         <button
           type="button"

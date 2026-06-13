@@ -6,7 +6,9 @@
   "nav": {
     "dashboard": "Dashboard",
     "uploadHub": "Exam Builder",
-    "generatedExams": "Generated Exams",
+    "generatedContent": "Generated Content",
+    "generatedExams": "Exams",
+    "generatedSlides": "Slides",
     "results": "Results",
     "profile": "Profile",
     "notification": "Notification",
