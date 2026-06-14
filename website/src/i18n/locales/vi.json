@@ -38,6 +38,13 @@
   },
   "auth": {
     "logout": "Đăng xuất",
+    "google": {
+      "signingIn": "Đang đăng nhập bằng Google…",
+      "errorTitle": "Đăng nhập thất bại",
+      "failed": "Không thể đăng nhập bằng Google. Vui lòng thử lại.",
+      "suspended": "Tài khoản này đã bị khóa. Vui lòng liên hệ bộ phận hỗ trợ.",
+      "backToLogin": "Quay lại đăng nhập"
+    },
     "forgotPassword": {
       "title": "Quên mật khẩu?",
       "subtitle": "Nhập email liên kết với tài khoản của bạn, chúng tôi sẽ gửi liên kết để đặt lại mật khẩu.",

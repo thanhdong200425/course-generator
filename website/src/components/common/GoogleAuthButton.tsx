@@ -1,12 +1,34 @@
 import { Button } from "@heroui/react";
 import GoogleIcon from "@/components/svg/GoogleIcon";
 import { configs } from "@/configs";
+import type { UserRole } from "@/types/models/user.model";
 
-export default function GoogleAuthButton() {
+interface GoogleAuthButtonProps {
+  /**
+   * Portal role the user is signing in as. Forwarded to the backend as a query
+   * param so a brand-new Google account is created with the correct role.
+   */
+  role?: UserRole;
+  label?: string;
+}
+
+export default function GoogleAuthButton({
+  role,
+  label,
+}: GoogleAuthButtonProps) {
+  const handlePress = () => {
+    const base = configs.googleAuthUrl;
+    const url =
+      role && base && base !== "#"
+        ? `${base}?role=${encodeURIComponent(role)}`
+        : base;
+    window.location.assign(url);
+  };
+
   return (
     <Button
       variant="primary"
-      onPress={() => window.location.assign(configs.googleAuthUrl)}
+      onPress={handlePress}
       className="w-full h-[40px] text-[14px] font-medium text-[#111218] bg-white"
       style={{
         borderRadius: 24,
@@ -15,7 +37,7 @@ export default function GoogleAuthButton() {
     >
       <span className="flex items-center justify-center gap-2">
         <GoogleIcon />
-        Continue with Google
+        {label ?? "Continue with Google"}
       </span>
     </Button>
   );

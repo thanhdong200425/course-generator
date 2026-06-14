@@ -152,4 +152,22 @@ export const authService = {
 
     await axiosInstance.post(API_ENDPOINTS.AUTH.FORGOT_PASSWORD, { email });
   },
+
+  /**
+   * Completes the redirect-based Google sign-in: the backend has already
+   * issued the JWT and bounced back with it in the URL. We persist the token,
+   * load the profile (which carries the role), and store the session.
+   */
+  completeGoogleLogin: async (token: string): Promise<User> => {
+    storage.set(TOKEN_KEY, token);
+
+    const user = await authService.getProfile();
+    if (!user?.role) {
+      authService.clearSession();
+      throw new Error('Could not load your Google account profile');
+    }
+
+    storage.set(CURRENT_USER_KEY, user);
+    return user;
+  },
 };

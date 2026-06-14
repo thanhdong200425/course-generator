@@ -38,6 +38,13 @@
   },
   "auth": {
     "logout": "Logout",
+    "google": {
+      "signingIn": "Signing you in with Google…",
+      "errorTitle": "Sign-in failed",
+      "failed": "We couldn't sign you in with Google. Please try again.",
+      "suspended": "This account has been suspended. Please contact support.",
+      "backToLogin": "Back to login"
+    },
     "forgotPassword": {
       "title": "Forgot password?",
       "subtitle": "Enter the email linked to your account and we'll send you a link to reset your password.",
