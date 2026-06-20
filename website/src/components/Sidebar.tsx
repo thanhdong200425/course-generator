@@ -246,25 +246,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </Popover.Dialog>
           </Popover.Content>
         </Popover>
-
-        <div className="theme-toggle-wrapper">
-          <button
-            onClick={() => setTheme("light")}
-            title={collapsed ? t("sidebar.themeLight") : undefined}
-            className={`theme-toggle-btn ${theme === "light" ? "theme-toggle-btn-active" : "theme-toggle-btn-inactive"}`}
-          >
-            <SunIcon />
-            <span className="theme-toggle-label">{t("sidebar.themeLight")}</span>
-          </button>
-          <button
-            onClick={() => setTheme("dark")}
-            title={collapsed ? t("sidebar.themeDark") : undefined}
-            className={`theme-toggle-btn ${theme === "dark" ? "theme-toggle-btn-active" : "theme-toggle-btn-inactive"}`}
-          >
-            <MoonIcon />
-            <span className="theme-toggle-label">{t("sidebar.themeDark")}</span>
-          </button>
-        </div>
       </div>
     </aside>
   );
