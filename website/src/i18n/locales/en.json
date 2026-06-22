@@ -63,11 +63,425 @@
     }
   },
   "common": {
-    "loading": "Loading..."
+    "loading": "Loading...",
+    "generate": "Generate",
+    "starting": "Starting…",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "close": "Close",
+    "delete": "Delete",
+    "selectAll": "Select all",
+    "deselectAll": "Deselect all"
   },
   "language": {
     "label": "Language",
     "en": "English",
     "vi": "Tiếng Việt"
+  },
+  "wizard": {
+    "steps": {
+      "config": "Config",
+      "generating": "Generating",
+      "review": "Review"
+    },
+    "phases": {
+      "configure": {
+        "label": "Configure",
+        "subtitle": "Exam parameters"
+      },
+      "generate": {
+        "label": "Generate",
+        "subtitle": "AI question generation"
+      },
+      "review": {
+        "label": "Review",
+        "subtitle": "Review and publish"
+      }
+    }
+  },
+  "difficulty": {
+    "easy": "Easy",
+    "medium": "Medium",
+    "hard": "Hard"
+  },
+  "dashboard": {
+    "eyebrow": "Teacher dashboard",
+    "welcome": "Welcome back, {{name}}",
+    "subtitle": "Here's how your classes are doing today. Keep your students moving forward.",
+    "createExam": "Create new exam",
+    "pendingReview": "Pending review",
+    "sessions_one": "{{count}} session",
+    "sessions_other": "{{count}} sessions",
+    "activeStudents": "Active students",
+    "defaultName": "Instructor",
+    "loadError": "Could not load dashboard. Please try again later.",
+    "noExams": "No exams yet. Create your first exam to see activity here.",
+    "noSubjects": "No subjects yet.",
+    "activity": {
+      "title": "Exam activity",
+      "subtitle": "Exams generated and reviewed",
+      "empty": "No session activity in this range yet.",
+      "examsCount_one": "{{count}} exam",
+      "examsCount_other": "{{count}} exams"
+    },
+    "subjects": {
+      "title": "By subject",
+      "subtitle": "Most active topics this month"
+    },
+    "recentExams": {
+      "title": "Recent exams",
+      "subtitle": "Top activity highlights",
+      "viewAll": "View all →",
+      "columns": {
+        "exam": "Exam",
+        "subject": "Subject",
+        "status": "Status",
+        "updated": "Updated"
+      },
+      "questionsCount_one": "{{count}} question",
+      "questionsCount_other": "{{count}} questions"
+    }
+  },
+  "generating": {
+    "titleQuestions": "Generating Questions",
+    "titleSlides": "Generating Slides",
+    "titleFailed": "Generation Failed",
+    "progressDone": "Done",
+    "descStarting": "Our AI is preparing to analyze your materials…",
+    "descSlides": "Our AI is analyzing your materials to build presentation slides.",
+    "descQuestions": "Our AI is analyzing your materials to create high-quality assessment questions.",
+    "descFailed": "Something went wrong while generating. Please go back and try again.",
+    "goBack": "Go back and try again"
+  },
+  "uploadHub": {
+    "generatorSettings": "Generator Settings",
+    "tabExam": "Creating exam",
+    "tabSlide": "Creating slide",
+    "creationMode": "Creation mode",
+    "estimatedProcessing": "Estimated processing: {{seconds}} seconds",
+    "uploadedFiles": "Uploaded files",
+    "loadingUploads": "Loading previous uploads…",
+    "questionTypes": "Question Types",
+    "optionMultiple": "Multiple choices",
+    "optionSingle": "Single answer",
+    "numQuestions": "Number of Questions",
+    "focusLabel": "Focus / topics (optional)",
+    "focusPlaceholder": "e.g. sorting algorithms, recursion, time complexity",
+    "difficultyDistribution": "Difficulty Distribution",
+    "remaining": "{{count}} remaining",
+    "allAllocated": "All {{count}} questions allocated",
+    "numSlides": "Number of slides",
+    "slideDensity": "Slide density",
+    "outputLanguage": "Output language",
+    "dropzoneTitle": "Architect Your Curriculum",
+    "dropzoneDesc": "Drop your lecture notes, textbooks, or research papers here to begin the synthesis.",
+    "density": {
+      "concise": "Concise",
+      "balanced": "Balanced",
+      "detailed": "Detailed"
+    },
+    "language": {
+      "en": "English",
+      "vi": "Vietnamese"
+    },
+    "fileCard": {
+      "generatingPreviews": "Generating previews...",
+      "uploading": "Uploading {{progress}}%",
+      "reviewConfirm": "Review & Confirm",
+      "processing": "Processing {{progress}}%",
+      "processingFailed": "Processing failed",
+      "uploadedAt": "{{size}} • Uploaded {{time}}",
+      "deleteFile": "Delete file"
+    },
+    "pageModal": {
+      "title": "Select PDF pages to process",
+      "subtitle": "{{numPages}} pages • {{selected}} selected",
+      "hint": "💡 Click each page to select or deselect. Only content from selected pages will be extracted.",
+      "noPreview": "No preview available",
+      "page": "Page {{page}}",
+      "zoomIn": "Zoom in",
+      "deleteUploaded": "Delete uploaded file",
+      "deleteUploadedTooltip": "Permanently delete the uploaded file",
+      "confirmProcess": "Confirm & Process ({{count}})"
+    },
+    "toasts": {
+      "alreadyUploaded": "This file has already been uploaded.",
+      "processStartFailed": "Failed to start processing. Please try again.",
+      "retrievingPreviews": "Retrieving PDF previews...",
+      "previewFailed": "Failed to retrieve previews. Please try again.",
+      "fileDeleted": "File deleted successfully.",
+      "deleteFailed": "Failed to delete file from server.",
+      "unsupportedOne": "{{name}} is not a supported file type.",
+      "unsupportedMany": "{{count}} files are not supported file types.",
+      "startFailed": "Failed to start generation. Please try again.",
+      "slideStartFailed": "Failed to start slide generation. Please try again."
+    }
+  },
+  "validation": {
+    "selectQuestionType": "Select at least one question type",
+    "sourceRequired": "Upload and process at least one file first",
+    "allocateAll": "Allocate all {{count}} questions across difficulty levels",
+    "titleRequired": "Title is required",
+    "subjectRequired": "Subject is required",
+    "chapterRequired": "Chapter is required"
+  },
+  "status": {
+    "ready": "Ready",
+    "draft": "Draft",
+    "generating": "Generating",
+    "failed": "Failed"
+  },
+  "createExam": {
+    "header": {
+      "title": "Exam parameters",
+      "subtitle": "Define the subject-matter scope for the AI-generated assessment.",
+      "aiReady": "AI ready"
+    },
+    "fields": {
+      "subject": "Subject *",
+      "chapter": "Chapter / Topic",
+      "chapterPlaceholder": "Select a chapter…",
+      "questionCount": "Number of questions *",
+      "questionCountHint": "From 5 to 100 questions",
+      "additionalRequirements": "Additional requirements",
+      "additionalRequirementsPlaceholder": "e.g. Focus on computational exercises, use domain-specific terminology…",
+      "charCount": "{{count}}/300 characters"
+    },
+    "difficulty": {
+      "structureTitle": "Difficulty structure",
+      "total": "Total: {{assigned}} / {{total}} questions",
+      "exactCount": "Count matches"
+    },
+    "bloom": {
+      "easy": "Remembering",
+      "medium": "Understanding",
+      "hard": "Higher-order application"
+    },
+    "ready": {
+      "title": "Are you ready?",
+      "description": "The AI will generate a unique list of questions based on the parameters you provide.",
+      "questionCountChip_one": "{{count}} question",
+      "questionCountChip_other": "{{count}} questions",
+      "subjectFallback": "Subject",
+      "generating": "Initializing AI…",
+      "startButton": "Start generating",
+      "eta": "Estimated time: ~45 seconds"
+    },
+    "toast": {
+      "subjectsLoadFailed": "Unable to load the subject list.",
+      "chaptersLoadFailed": "Unable to load the chapter list.",
+      "noChapterTitle": "Please select at least one chapter.",
+      "noChapterDescription": "Add at least one chapter or topic before generating the exam.",
+      "generateFailed": "Unable to generate questions.",
+      "tryAgainLater": "Please try again later."
+    }
+  },
+  "review": {
+    "title": "Review your exam",
+    "export": "Export",
+    "exportPdf": "PDF Document (.pdf)",
+    "exportDocx": "Word Document (.docx)",
+    "exportMarkdown": "Markdown (.md)",
+    "saveExam": "Save exam"
+  },
+  "generatedExams": {
+    "title": "Generated Exams",
+    "examCount_one": "{{count}} exam total",
+    "examCount_other": "{{count}} exams total",
+    "createNew": "Create new exam",
+    "searchPlaceholder": "Search exams…",
+    "filterBySubject": "Filter by subject",
+    "allSubjects": "All subjects",
+    "sortBy": "Sort by",
+    "status": {
+      "all": "All",
+      "ready": "Ready"
+    },
+    "sort": {
+      "updated": "Recently updated",
+      "title": "Name A–Z",
+      "questions": "Most questions"
+    },
+    "loadError": "Failed to load exams: {{message}}",
+    "unknownError": "Unknown error",
+    "emptyFiltered": "No exams match these filters.",
+    "questionCount_one": "{{count}} question",
+    "questionCount_other": "{{count}} questions",
+    "open": "Open",
+    "moreOptions": "More options"
+  },
+  "examDetail": {
+    "breadcrumb": "Generated Exams",
+    "backToExams": "Back to Generated Exams",
+    "loadFailed": "Failed to load exam: {{error}}",
+    "unknownError": "Unknown error",
+    "notFound": "Exam not found.",
+    "titlePlaceholder": "Exam title",
+    "questionsCount_one": "{{count}} question",
+    "questionsCount_other": "{{count}} questions",
+    "createdAt": "Created {{date}}",
+    "saving": "Saving…",
+    "saveChanges": "Save changes",
+    "editExam": "Edit exam",
+    "share": "Share",
+    "difficultyMix": "Difficulty mix",
+    "easyCount": "{{count}} easy",
+    "mediumCount": "{{count}} medium",
+    "hardCount": "{{count}} hard",
+    "filterAll": "All",
+    "sort": "Sort",
+    "sortEasyToHard": "Difficulty: Easy → Hard",
+    "sortHardToEasy": "Difficulty: Hard → Easy",
+    "export": "Export",
+    "exporting": "Exporting…",
+    "exportPdf": "PDF Document (.pdf)",
+    "exportDocx": "Word Document (.docx)",
+    "editingCount_one": "Editing {{count}} question",
+    "editingCount_other": "Editing {{count}} questions",
+    "addQuestion": "+ Add question",
+    "noChapterTooltip": "This exam has no chapter, so new questions can't be created.",
+    "noQuestionsYet": "No questions yet. Use “Add question” to create one.",
+    "deleteQuestion": "Delete question",
+    "noQuestionsAvailable": "No questions available for this exam yet.",
+    "noQuestionsMatch": "No questions match this filter.",
+    "toast": {
+      "exportFailed": "Failed to export file",
+      "tryAgainLater": "Please try again later.",
+      "cannotSave": "Unable to save",
+      "questionRequirements": "Each question needs content and all 4 answer options.",
+      "updateSuccess": "Exam updated successfully",
+      "updateFailed": "Failed to update exam"
+    }
+  },
+  "results": {
+    "eyebrow": "Generation result",
+    "meta_one": "Completed on {{date}} • {{count}} question",
+    "meta_other": "Completed on {{date}} • {{count}} questions",
+    "emptyState": "No exam data available. Create an exam from the configuration page.",
+    "goToCreate": "Go to exam creation",
+    "saveExam": "Save exam",
+    "saving": "Saving...",
+    "edit": "Edit",
+    "download": "Download",
+    "formatPdf": "PDF format",
+    "formatDocx": "DOCX format",
+    "exportToLms": "Export to LMS",
+    "saveEdit": "Save changes",
+    "saveSuccessTitle": "Exam saved successfully",
+    "saveSuccessDescription": "The exam has been saved to your library.",
+    "saveErrorTitle": "Failed to save exam",
+    "saveErrorDescription": "Please try again later.",
+    "exportError": "An error occurred while exporting the {{format}} file.",
+    "difficultyBadge": "Difficulty: {{score}}",
+    "bloomBadge": "Bloom Level {{level}}",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "stemPlaceholder": "Enter the question...",
+    "optionPlaceholder": "Option {{label}}",
+    "markCorrect": "Mark as correct answer",
+    "explanation": "Explanation",
+    "explanationPlaceholder": "Enter the explanation..."
+  },
+  "loading": {
+    "badge": "AI IN PROGRESS",
+    "heading": "Synthesizing Academic Content",
+    "subheading": "Our Digital Scholar is cross-referencing global curriculum standards and pedagogical models to build a custom exam for you.",
+    "pauseButton": "Pause generation",
+    "footerNote": "This usually takes about {{seconds}} seconds. Please don't close this tab.",
+    "exam": {
+      "placeholderTitle": "Exam in progress"
+    },
+    "steps": {
+      "retrieve": {
+        "label": "Retrieve",
+        "desc": "Gathering data"
+      },
+      "initialize": {
+        "label": "Initialize",
+        "desc": "Drafting questions"
+      },
+      "validate": {
+        "label": "Validate",
+        "desc": "Checking logic"
+      },
+      "rank": {
+        "label": "Rank",
+        "desc": "Balancing difficulty"
+      },
+      "finalize": {
+        "label": "Finalize",
+        "desc": "Formatting & publishing"
+      }
+    },
+    "status": {
+      "done": "DONE",
+      "running": "RUNNING",
+      "waiting": "WAITING",
+      "success": "SUCCESS",
+      "info": "INFO",
+      "pending": "PENDING"
+    },
+    "logs": {
+      "retrievedChunks_one": "Vector database lookup: found {{count}} pedagogical context entry.",
+      "retrievedChunks_other": "Vector database lookup: found {{count}} pedagogical context entries.",
+      "topicsVerified": "Topic mapping: \"Dynamics\", \"Quantum Tunneling Effect\" verified.",
+      "buildingDistractors": "Building multiple-choice distractor patterns...",
+      "synthesizingQuestion": "Synthesizing question 4: High complexity, Bloom's Taxonomy Level 5.",
+      "completed": "Exam generation complete. Ready for review."
+    },
+    "opsLog": {
+      "title": "AI activity log",
+      "pendingMessage": "Awaiting the validation chain for the Physics exam..."
+    },
+    "insight": {
+      "title": "Scholar's perspective",
+      "bodyPrefix": "Our AI is currently prioritizing",
+      "emphasis": "concept interleaving",
+      "bodySuffix": ". This technique ensures that questions require students to synthesize multiple principles, increasing the exam's value for assessment.",
+      "systemTemperature": "System temperature",
+      "optimal": "Optimal"
+    }
+  },
+  "saveExamModal": {
+    "heading": "Save Exam",
+    "titleLabel": "Exam title",
+    "titlePlaceholder": "e.g. Chapter 3 Mid-term Quiz",
+    "saving": "Saving…",
+    "saveSuccess": "Exam saved successfully!",
+    "saveFailed": "Failed to save exam. Please try again.",
+    "subjectsLoadFailed": "Failed to load subjects.",
+    "chaptersLoadFailed": "Failed to load chapters."
+  },
+  "shareExamModal": {
+    "subtitleActive": "Share the invite code or link with your students",
+    "subtitleDraft": "Configure sharing options for this exam",
+    "timeLimitLabel": "Time limit (minutes)",
+    "timeLimitPlaceholder": "e.g. 45 (leave empty for untimed)",
+    "inviteCodeLabel": "Invite code",
+    "statusActive": "Active",
+    "generatingCode": "Generating...",
+    "publicLinkLabel": "Public link",
+    "generatingLink": "Generating link...",
+    "copy": "Copy",
+    "done": "Done",
+    "publishing": "Publishing...",
+    "acceptSubmissions": "Accept submissions",
+    "toastInviteCodeCopied": "Invite code copied to clipboard",
+    "toastLinkCopied": "Link copied to clipboard",
+    "toastCopyFailed": "Could not copy to clipboard"
+  },
+  "questionEditor": {
+    "collapse": "Collapse",
+    "expand": "Expand",
+    "answer": "Answer",
+    "explanation": "Explanation",
+    "questionPlaceholder": "Enter question text…",
+    "explanationPlaceholder": "Add explanation…",
+    "difficulty": "Difficulty",
+    "optionPlaceholder": "Option {{label}}",
+    "correctAnswer": "Correct answer",
+    "markAsCorrect": "Mark as correct",
+    "correct": "Correct",
+    "markCorrect": "Mark correct"
   }
 }

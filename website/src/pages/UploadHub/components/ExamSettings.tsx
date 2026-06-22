@@ -7,6 +7,7 @@ import {
   TextArea,
 } from "@heroui/react";
 import { Controller, type UseFormReturn } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import {
   MAX_QUESTIONS,
   MIN_QUESTIONS,
@@ -19,6 +20,7 @@ interface ExamSettingsProps {
 
 /** "Creating exam" settings: question types, count and difficulty split. */
 export default function ExamSettings({ form }: ExamSettingsProps) {
+  const { t } = useTranslation();
   const { control, watch, setValue } = form;
   const numQuestions = watch("numQuestions");
   const easyCount = watch("easyCount");
@@ -30,7 +32,7 @@ export default function ExamSettings({ form }: ExamSettingsProps) {
   return (
     <>
       <div className="settings-group">
-        <label className="settings-label">Question Types</label>
+        <label className="settings-label">{t("uploadHub.questionTypes")}</label>
         <Controller
           control={control}
           name="questionTypes"
@@ -47,7 +49,7 @@ export default function ExamSettings({ form }: ExamSettingsProps) {
                 </Checkbox.Control>
                 <Checkbox.Content>
                   <Label htmlFor="q-multiple" className="checkbox-label">
-                    Multiple choices
+                    {t("uploadHub.optionMultiple")}
                   </Label>
                 </Checkbox.Content>
               </Checkbox>
@@ -57,7 +59,7 @@ export default function ExamSettings({ form }: ExamSettingsProps) {
                 </Checkbox.Control>
                 <Checkbox.Content>
                   <Label htmlFor="q-single" className="checkbox-label">
-                    Single answer
+                    {t("uploadHub.optionSingle")}
                   </Label>
                 </Checkbox.Content>
               </Checkbox>
@@ -67,7 +69,7 @@ export default function ExamSettings({ form }: ExamSettingsProps) {
       </div>
 
       <div className="settings-group">
-        <label className="settings-label">Focus / topics (optional)</label>
+        <label className="settings-label">{t("uploadHub.focusLabel")}</label>
         <Controller
           control={control}
           name="focus"
@@ -76,7 +78,7 @@ export default function ExamSettings({ form }: ExamSettingsProps) {
               <TextArea
                 value={field.value ?? ""}
                 onChange={(e) => field.onChange(e.target.value)}
-                placeholder="e.g. sorting algorithms, recursion, time complexity"
+                placeholder={t("uploadHub.focusPlaceholder")}
                 className="w-full"
                 maxLength={300}
               />
@@ -107,7 +109,7 @@ export default function ExamSettings({ form }: ExamSettingsProps) {
                 }}
                 className="max-w-md gap-3 mb-3"
               >
-                <Label>Number of Questions</Label>
+                <Label>{t("uploadHub.numQuestions")}</Label>
                  <Chip size="sm" className="font-bold text-[10px]">
                   {field.value}
                 </Chip>
@@ -122,32 +124,32 @@ export default function ExamSettings({ form }: ExamSettingsProps) {
 
       <div className="settings-group">
         <div className="flex justify-between items-center w-full mb-2">
-          <Label>Difficulty Distribution</Label>
+          <Label>{t("uploadHub.difficultyDistribution")}</Label>
           <Chip
             size="sm"
             className={`diff-remaining-badge ${allocated === numQuestions ? "allocated" : ""}`}
           >
-            {numQuestions - allocated} remaining
+            {t("uploadHub.remaining", { count: numQuestions - allocated })}
           </Chip>
         </div>
         {(
           [
             {
-              label: "Easy",
+              label: "difficulty.easy",
               name: "easyCount",
               value: easyCount,
               others: mediumCount + hardCount,
               cls: "diff-easy",
             },
             {
-              label: "Medium",
+              label: "difficulty.medium",
               name: "mediumCount",
               value: mediumCount,
               others: easyCount + hardCount,
               cls: "diff-medium",
             },
             {
-              label: "Hard",
+              label: "difficulty.hard",
               name: "hardCount",
               value: hardCount,
               others: easyCount + mediumCount,
@@ -159,8 +161,8 @@ export default function ExamSettings({ form }: ExamSettingsProps) {
           const set = (next: number) =>
             setValue(name, next, { shouldValidate: true });
           return (
-            <div key={label} className="diff-row">
-              <span className={`diff-label ${cls}`}>{label}</span>
+            <div key={name} className="diff-row">
+              <span className={`diff-label ${cls}`}>{t(label)}</span>
               <div className="diff-stepper">
                 <button
                   className="diff-btn"
@@ -193,7 +195,7 @@ export default function ExamSettings({ form }: ExamSettingsProps) {
         })}
         {allocated === numQuestions && (
           <p className="diff-allocated-msg">
-            All {numQuestions} questions allocated
+            {t("uploadHub.allAllocated", { count: numQuestions })}
           </p>
         )}
       </div>

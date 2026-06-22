@@ -1,6 +1,7 @@
 import { useCallback, useRef, type DragEvent } from "react";
 import { Chip } from "@heroui/react";
 import { motion } from "framer-motion";
+import { useTranslation } from "react-i18next";
 import { UploadIcon } from "./icons";
 
 interface UploadDropzoneProps {
@@ -9,6 +10,7 @@ interface UploadDropzoneProps {
 
 /** Drag-and-drop / click-to-browse zone that forwards selected files upward. */
 export default function UploadDropzone({ onFiles }: UploadDropzoneProps) {
+  const { t } = useTranslation();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const onDrop = useCallback(
@@ -42,11 +44,8 @@ export default function UploadDropzone({ onFiles }: UploadDropzoneProps) {
         <div className="upload-icon-wrapper group-hover:scale-110 transition-transform duration-300">
           <UploadIcon />
         </div>
-        <h2 className="dropzone-title">Architect Your Curriculum</h2>
-        <p className="dropzone-desc">
-          Drop your lecture notes, textbooks, or research papers here to begin
-          the synthesis.
-        </p>
+        <h2 className="dropzone-title">{t("uploadHub.dropzoneTitle")}</h2>
+        <p className="dropzone-desc">{t("uploadHub.dropzoneDesc")}</p>
         <div className="type-badges">
           <Chip size="sm" className="file-type-badge">
             PDF

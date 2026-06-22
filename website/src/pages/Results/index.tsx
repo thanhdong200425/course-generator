@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { DashboardLayout } from "../../layouts/DashboardLayout";
 import { StepIndicator } from "../../components/StepIndicator";
 import { getExamWizardSteps } from "../../configs/examWizardSteps";
@@ -13,6 +14,7 @@ export type ResultsLocationState = {
 };
 
 const ResultsPage: React.FC = () => {
+  const { t } = useTranslation();
   const location = useLocation();
   const state = location.state as ResultsLocationState | null;
   const initialExam = state?.exam;
@@ -41,7 +43,7 @@ const ResultsPage: React.FC = () => {
       }
     } catch (error) {
       console.error(`Export to ${format} failed:`, error);
-      alert(`Có lỗi xảy ra khi xuất file ${format.toUpperCase()}.`);
+      alert(t("results.exportError", { format: format.toUpperCase() }));
     }
   };
 
@@ -50,16 +52,14 @@ const ResultsPage: React.FC = () => {
       <DashboardLayout>
         <div id="results-page-wrapper">
           <div className="mb-6 w-full">
-            <StepIndicator steps={getExamWizardSteps(3)} />
+            <StepIndicator steps={getExamWizardSteps(3, t)} />
           </div>
-          <p className="text-gray-500 mb-4">
-            Không có dữ liệu đề thi. Hãy tạo đề từ trang cấu hình.
-          </p>
+          <p className="text-gray-500 mb-4">{t("results.emptyState")}</p>
           <Link
             to="/create-exam"
             className="text-blue-600 font-semibold hover:underline"
           >
-            Đi tới tạo đề
+            {t("results.goToCreate")}
           </Link>
         </div>
       </DashboardLayout>
@@ -125,13 +125,13 @@ const ResultsPage: React.FC = () => {
 
     try {
       await saveExamMutation.mutateAsync(saveBody);
-      toast.success("Lưu đề thi thành công", {
-        description: "Đề thi đã được lưu vào thư viện của bạn.",
+      toast.success(t("results.saveSuccessTitle"), {
+        description: t("results.saveSuccessDescription"),
       });
     } catch (err) {
       console.error("Save failed:", err);
-      toast.danger("Lưu đề thi thất bại", {
-        description: "Vui lòng thử lại sau.",
+      toast.danger(t("results.saveErrorTitle"), {
+        description: t("results.saveErrorDescription"),
       });
     }
   };
@@ -191,7 +191,7 @@ const ResultsPage: React.FC = () => {
     <DashboardLayout>
       <div id="results-page-wrapper">
         <div id="step-indicator-container" className="mb-6 w-full">
-          <StepIndicator steps={getExamWizardSteps(3)} />
+          <StepIndicator steps={getExamWizardSteps(3, t)} />
         </div>
         <div id="results-header">
           <div id="results-title-section">
@@ -199,14 +199,16 @@ const ResultsPage: React.FC = () => {
               id="results-label"
               className="text-xs font-bold text-blue-600 uppercase tracking-[0.2em] mb-2 block"
             >
-              Kết quả khởi tạo
+              {t("results.eyebrow")}
             </span>
             <h2 className="text-3xl font-extrabold text-gray-900 mb-2">
               {exam.title}
             </h2>
             <p id="results-meta" className="text-gray-500 font-medium">
-              Hoàn tất vào ngày {new Date(exam.createdAt).toLocaleDateString()}{" "}
-              • {exam.questionCount} Câu hỏi
+              {t("results.meta", {
+                date: new Date(exam.createdAt).toLocaleDateString(),
+                count: exam.questionCount,
+              })}
             </p>
           </div>
           <div
@@ -220,13 +222,15 @@ const ResultsPage: React.FC = () => {
                   disabled={saveExamMutation.isPending}
                   className="h-10 px-6 bg-green-600 text-white rounded-lg text-sm font-bold shadow-lg shadow-green-100 hover:bg-green-700 transition-all font-inter disabled:opacity-50"
                 >
-                  {saveExamMutation.isPending ? "Đang lưu..." : "Lưu đề thi"}
+                  {saveExamMutation.isPending
+                    ? t("results.saving")
+                    : t("results.saveExam")}
                 </button>
                 <button
                   onClick={handleEditClick}
                   className="h-10 px-6 border border-gray-200 bg-white rounded-lg text-sm font-bold text-gray-700 hover:bg-gray-50 transition-all font-inter"
                 >
-                  Chỉnh sửa
+                  {t("results.edit")}
                 </button>
 
                 <div className="relative">
@@ -234,7 +238,7 @@ const ResultsPage: React.FC = () => {
                     onClick={() => setIsDownloadOpen(!isDownloadOpen)}
                     className="h-10 px-6 border border-gray-200 rounded-lg text-sm font-bold text-gray-700 hover:bg-gray-50 transition-all flex items-center gap-2 font-inter"
                   >
-                    Tải xuống
+                    {t("results.download")}
                     <svg
                       className={`w-4 h-4 transition-transform ${isDownloadOpen ? "rotate-180" : ""}`}
                       fill="none"
@@ -252,7 +256,7 @@ const ResultsPage: React.FC = () => {
                         onClick={() => handleDownload("pdf")}
                         className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors flex items-center justify-between font-inter"
                       >
-                        Định dạng PDF
+                        {t("results.formatPdf")}
                         <span className="text-[10px] font-bold bg-red-50 text-red-500 px-1.5 py-0.5 rounded">
                           PDF
                         </span>
@@ -261,7 +265,7 @@ const ResultsPage: React.FC = () => {
                         onClick={() => handleDownload("docx")}
                         className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors flex items-center justify-between font-inter"
                       >
-                        Định dạng DOCX
+                        {t("results.formatDocx")}
                         <span className="text-[10px] font-bold bg-blue-50 text-blue-500 px-1.5 py-0.5 rounded">
                           DOCX
                         </span>
@@ -271,7 +275,7 @@ const ResultsPage: React.FC = () => {
                 </div>
 
                 <button className="h-10 px-6 bg-[#0056D2] text-white rounded-lg text-sm font-bold shadow-lg shadow-blue-100 hover:bg-blue-700 transition-all font-inter">
-                  Xuất sang LMS
+                  {t("results.exportToLms")}
                 </button>
               </>
             ) : (
@@ -280,13 +284,13 @@ const ResultsPage: React.FC = () => {
                   onClick={handleCancelEdit}
                   className="h-10 px-6 border border-gray-200 bg-white rounded-lg text-sm font-bold text-gray-700 hover:bg-gray-50 transition-all font-inter"
                 >
-                  Hủy
+                  {t("common.cancel")}
                 </button>
                 <button
                   onClick={handleSaveEdit}
                   className="h-10 px-6 bg-green-600 text-white rounded-lg text-sm font-bold shadow-lg shadow-green-100 hover:bg-green-700 transition-all font-inter"
                 >
-                  Lưu chỉnh sửa
+                  {t("results.saveEdit")}
                 </button>
               </>
             )}
@@ -305,10 +309,12 @@ const ResultsPage: React.FC = () => {
                   <span
                     className={`question-badge ${q.difficulty_score > 0.6 ? "question-difficulty-high" : "question-difficulty-low"}`}
                   >
-                    Độ khó: {Math.round(q.difficulty_score * 10)}
+                    {t("results.difficultyBadge", {
+                      score: Math.round(q.difficulty_score * 10),
+                    })}
                   </span>
                   <span className="question-badge question-bloom">
-                    Bloom Mức {q.bloom_level}
+                    {t("results.bloomBadge", { level: q.bloom_level })}
                   </span>
                 </div>
                 {isEditing && (
@@ -317,7 +323,7 @@ const ResultsPage: React.FC = () => {
                       onClick={() => moveQuestion(i, "up")}
                       disabled={i === 0}
                       className="p-1 rounded bg-gray-100 hover:bg-gray-200 disabled:opacity-50 text-gray-600 transition-colors"
-                      title="Di chuyển lên"
+                      title={t("results.moveUp")}
                     >
                       ↑
                     </button>
@@ -325,7 +331,7 @@ const ResultsPage: React.FC = () => {
                       onClick={() => moveQuestion(i, "down")}
                       disabled={i === currentQuestions.length - 1}
                       className="p-1 rounded bg-gray-100 hover:bg-gray-200 disabled:opacity-50 text-gray-600 transition-colors"
-                      title="Di chuyển xuống"
+                      title={t("results.moveDown")}
                     >
                       ↓
                     </button>
@@ -341,7 +347,7 @@ const ResultsPage: React.FC = () => {
                     handleQuestionChange(i, "stem", e.target.value)
                   }
                   rows={2}
-                  placeholder="Nhập câu hỏi..."
+                  placeholder={t("results.stemPlaceholder")}
                 />
               ) : (
                 <h3 className="question-stem">{q.stem}</h3>
@@ -370,7 +376,9 @@ const ResultsPage: React.FC = () => {
                               handleOptionChange(i, idx, e.target.value)
                             }
                             className="flex-1 border-b border-gray-300 bg-transparent px-2 py-1 focus:outline-none focus:border-blue-500 text-sm"
-                            placeholder={`Phương án ${label}`}
+                            placeholder={t("results.optionPlaceholder", {
+                              label,
+                            })}
                           />
                           <input
                             type="radio"
@@ -380,7 +388,7 @@ const ResultsPage: React.FC = () => {
                               handleCorrectAnswerChange(i, choice)
                             }
                             className="w-4 h-4 text-blue-600 cursor-pointer"
-                            title="Chọn làm đáp án đúng"
+                            title={t("results.markCorrect")}
                           />
                         </div>
                       ) : (
@@ -396,7 +404,7 @@ const ResultsPage: React.FC = () => {
 
               <div className="explanation-box mt-4">
                 <h4 className="explanation-header">
-                  <span className="text-sm">👁️</span> Giải thích
+                  <span className="text-sm">👁️</span> {t("results.explanation")}
                 </h4>
                 {isEditing ? (
                   <textarea
@@ -406,7 +414,7 @@ const ResultsPage: React.FC = () => {
                       handleQuestionChange(i, "explanation", e.target.value)
                     }
                     rows={2}
-                    placeholder="Nhập phần giải thích..."
+                    placeholder={t("results.explanationPlaceholder")}
                   />
                 ) : (
                   <p className="text-sm text-gray-600 italic leading-relaxed">

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useSearchParams, useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Check } from 'lucide-react';
 import { Card } from "@heroui/react";
 import { DashboardLayout } from '../../layouts/DashboardLayout';
@@ -18,14 +19,15 @@ interface JobStatusResponse {
 }
 
 const steps = [
-  { id: '01', label: 'Config' },
-  { id: '02', label: 'Generating' },
-  { id: '03', label: 'Review' }
+  { id: '01', key: 'wizard.steps.config' },
+  { id: '02', key: 'wizard.steps.generating' },
+  { id: '03', key: 'wizard.steps.review' },
 ];
 
 type JobKind = 'exam' | 'slide';
 
 const Generating: React.FC = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
   const [searchParams] = useSearchParams();
@@ -34,11 +36,11 @@ const Generating: React.FC = () => {
   const navState = (location.state as { jobKind?: JobKind } | null) ?? {};
   const jobKind: JobKind = navState.jobKind ?? 'exam';
   const isSlide = jobKind === 'slide';
-  const noun = isSlide ? 'Slides' : 'Questions';
 
   const [progress, setProgress] = useState(0);
-  const [statusLabel, setStatusLabel] = useState('Starting…');
-  const [error, setError] = useState<string | null>(null);
+  const [phase, setPhase] = useState<'starting' | 'running' | 'done' | 'failed'>(
+    'starting',
+  );
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
@@ -62,7 +64,7 @@ const Generating: React.FC = () => {
         if (data.status === 'DONE') {
           clearInterval(intervalRef.current!);
           setProgress(100);
-          setStatusLabel('Done');
+          setPhase('done');
           const baseState = (location.state as object) ?? {};
           setTimeout(() => {
             if (isSlide) {
@@ -77,10 +79,9 @@ const Generating: React.FC = () => {
           }, 500);
         } else if (data.status === 'FAILED') {
           clearInterval(intervalRef.current!);
-          setError(data.error ?? 'Generation failed.');
-          setStatusLabel('Failed');
+          setPhase('failed');
         } else if (data.status === 'RUNNING') {
-          setStatusLabel(`Generating ${noun}…`);
+          setPhase('running');
         }
       } catch {
         // swallow transient network errors; keep polling
@@ -93,7 +94,7 @@ const Generating: React.FC = () => {
     return () => {
       if (intervalRef.current) clearInterval(intervalRef.current);
     };
-  }, [jobId, navigate, isSlide, noun, location.state]);
+  }, [jobId, navigate, isSlide, location.state]);
 
   return (
     <DashboardLayout backgroundColor="#F8F9FA">
@@ -107,7 +108,7 @@ const Generating: React.FC = () => {
             return (
               <div key={step.id} className={`step-item ${isActive || isCompleted ? 'step-active' : 'step-inactive'}`}>
                 <div className="step-number">{isCompleted ? <Check width={16} height={16} /> : step.id}</div>
-                <div className="step-label">{step.label}</div>
+                <div className="step-label">{t(step.key)}</div>
               </div>
             );
           })}
@@ -122,7 +123,7 @@ const Generating: React.FC = () => {
                 strokeWidth="8" fill="transparent"
               />
               <circle
-                className={`progress-bar ${error ? 'stroke-red-500' : ''}`}
+                className={`progress-bar ${phase === 'failed' ? 'stroke-red-500' : ''}`}
                 cx="50" cy="50" r="45"
                 strokeWidth="8" fill="transparent"
                 strokeDasharray={283}
@@ -131,29 +132,33 @@ const Generating: React.FC = () => {
             </svg>
             <div className="progress-text-container">
               <span className="progress-percentage">{Math.round(progress)}%</span>
-              <span className="progress-label">Done</span>
+              <span className="progress-label">{t('generating.progressDone')}</span>
             </div>
           </div>
 
           <h2 className="generating-status-title">
-            {error ? 'Generation Failed' : `Generating ${noun}`}
+            {phase === 'failed'
+              ? t('generating.titleFailed')
+              : isSlide
+              ? t('generating.titleSlides')
+              : t('generating.titleQuestions')}
           </h2>
           <p className="generating-status-desc">
-            {error
-              ? error
-              : statusLabel === 'Starting…'
-              ? 'Our AI is preparing to analyze your materials…'
+            {phase === 'failed'
+              ? t('generating.descFailed')
+              : phase === 'starting'
+              ? t('generating.descStarting')
               : isSlide
-              ? 'Our AI is analyzing your materials to build presentation slides.'
-              : 'Our AI is analyzing your materials to create high-quality assessment questions.'}
+              ? t('generating.descSlides')
+              : t('generating.descQuestions')}
           </p>
 
-          {error && (
+          {phase === 'failed' && (
             <button
               className="mt-4 text-sm text-blue-600 underline"
               onClick={() => navigate('/upload-hub')}
             >
-              Go back and try again
+              {t('generating.goBack')}
             </button>
           )}
         </Card>

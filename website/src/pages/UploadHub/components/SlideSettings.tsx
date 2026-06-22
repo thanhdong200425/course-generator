@@ -1,5 +1,6 @@
 import { Chip, ListBox, Select, Slider } from "@heroui/react";
 import { Controller, type Control } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import SegmentedControl from "@/components/common/SegmentedControl";
 import {
   MAX_SLIDES,
@@ -8,14 +9,14 @@ import {
 } from "../upload-hub.schemas";
 
 const DENSITY_OPTIONS = [
-  { key: "concise", label: "Concise" },
-  { key: "balanced", label: "Balanced" },
-  { key: "detailed", label: "Detailed" },
+  { key: "concise", labelKey: "uploadHub.density.concise" },
+  { key: "balanced", labelKey: "uploadHub.density.balanced" },
+  { key: "detailed", labelKey: "uploadHub.density.detailed" },
 ];
 
 const LANGUAGE_OPTIONS = [
-  { key: "en", label: "English" },
-  { key: "vi", label: "Vietnamese" },
+  { key: "en", labelKey: "uploadHub.language.en" },
+  { key: "vi", labelKey: "uploadHub.language.vi" },
 ];
 
 interface SlideSettingsProps {
@@ -24,6 +25,16 @@ interface SlideSettingsProps {
 
 /** Settings panel for the "Creating slide" generator mode, driven by RHF. */
 export default function SlideSettings({ control }: SlideSettingsProps) {
+  const { t } = useTranslation();
+  const densityOptions = DENSITY_OPTIONS.map((o) => ({
+    key: o.key,
+    label: t(o.labelKey),
+  }));
+  const languageOptions = LANGUAGE_OPTIONS.map((o) => ({
+    key: o.key,
+    label: t(o.labelKey),
+  }));
+
   return (
     <div className="flex flex-col gap-6 w-full">
       <div className="settings-group">
@@ -34,7 +45,7 @@ export default function SlideSettings({ control }: SlideSettingsProps) {
             <>
               <div className="flex justify-between items-center w-full mb-1">
                 <label className="settings-label">
-                  Number of slides
+                  {t("uploadHub.numSlides")}
                   <span className="text-red-500 ml-0.5">*</span>
                 </label>
                 <Chip size="sm" className="font-bold text-[10px]">
@@ -80,14 +91,14 @@ export default function SlideSettings({ control }: SlideSettingsProps) {
       </div>
 
       <div className="settings-group">
-        <label className="settings-label">Slide density</label>
+        <label className="settings-label">{t("uploadHub.slideDensity")}</label>
         <Controller
           control={control}
           name="density"
           render={({ field }) => (
             <SegmentedControl
-              aria-label="Slide density"
-              options={DENSITY_OPTIONS}
+              aria-label={t("uploadHub.slideDensity")}
+              options={densityOptions}
               value={field.value}
               onChange={field.onChange}
             />
@@ -96,13 +107,13 @@ export default function SlideSettings({ control }: SlideSettingsProps) {
       </div>
 
       <div className="settings-group">
-        <label className="settings-label">Output language</label>
+        <label className="settings-label">{t("uploadHub.outputLanguage")}</label>
         <Controller
           control={control}
           name="language"
           render={({ field }) => (
             <Select
-              aria-label="Output language"
+              aria-label={t("uploadHub.outputLanguage")}
               value={field.value}
               onChange={(key) => key && field.onChange(String(key))}
               className="w-full"
@@ -113,7 +124,7 @@ export default function SlideSettings({ control }: SlideSettingsProps) {
               </Select.Trigger>
               <Select.Popover>
                 <ListBox>
-                  {LANGUAGE_OPTIONS.map((option) => (
+                  {languageOptions.map((option) => (
                     <ListBox.Item
                       key={option.key}
                       id={option.key}

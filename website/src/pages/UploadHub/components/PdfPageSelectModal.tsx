@@ -1,4 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
+import { useTranslation } from "react-i18next";
 import type { SelectPagesModal } from "../upload-hub.types";
 import { CheckIcon, CloseIcon, SearchPlusIcon, TrashIcon } from "./icons";
 
@@ -24,6 +25,7 @@ export default function PdfPageSelectModal({
   onDeleteFile,
   onZoom,
 }: PdfPageSelectModalProps) {
+  const { t } = useTranslation();
   return (
     <AnimatePresence>
       {modal.isOpen && (
@@ -43,9 +45,14 @@ export default function PdfPageSelectModal({
             {/* Header */}
             <div className="pdf-edit-header flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
               <div>
-                <h2 className="pdf-edit-title">Select PDF pages to process</h2>
+                <h2 className="pdf-edit-title">
+                  {t("uploadHub.pageModal.title")}
+                </h2>
                 <p className="pdf-edit-subtitle">
-                  {modal.numPages} pages • {modal.selectedPages.length} selected
+                  {t("uploadHub.pageModal.subtitle", {
+                    numPages: modal.numPages,
+                    selected: modal.selectedPages.length,
+                  })}
                 </p>
               </div>
               <div className="flex items-center gap-2">
@@ -54,19 +61,19 @@ export default function PdfPageSelectModal({
                   onClick={onSelectAll}
                 >
                   <CheckIcon size={14} />
-                  Select all
+                  {t("common.selectAll")}
                 </button>
                 <button
                   className="px-3 py-1.5 text-xs font-semibold bg-slate-100 text-slate-600 rounded-lg border border-slate-200 hover:bg-slate-200 transition-all flex items-center gap-1 shadow-sm cursor-pointer"
                   onClick={onDeselectAll}
                 >
                   <CloseIcon size={14} />
-                  Deselect all
+                  {t("common.deselectAll")}
                 </button>
                 <button
                   className="pdf-edit-close ml-2"
                   onClick={onClose}
-                  title="Close"
+                  title={t("common.close")}
                 >
                   ✕
                 </button>
@@ -76,8 +83,7 @@ export default function PdfPageSelectModal({
             {/* Grid thumbnails */}
             <div className="pdf-edit-body !p-4 max-h-[60vh] overflow-y-auto pr-2">
               <p className="pdf-edit-hint mb-4">
-                💡 Click each page to select or deselect. Only content from
-                selected pages will be extracted.
+                {t("uploadHub.pageModal.hint")}
               </p>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 {modal.previews.map((item) => {
@@ -97,7 +103,9 @@ export default function PdfPageSelectModal({
                           <>
                             <img
                               src={item.thumbnail}
-                              alt={`Page ${item.page}`}
+                              alt={t("uploadHub.pageModal.page", {
+                                page: item.page,
+                              })}
                               className="w-full h-full object-cover"
                             />
                             <button
@@ -106,14 +114,14 @@ export default function PdfPageSelectModal({
                                 e.stopPropagation();
                                 onZoom(item.thumbnail);
                               }}
-                              title="Zoom in"
+                              title={t("uploadHub.pageModal.zoomIn")}
                             >
                               <SearchPlusIcon />
                             </button>
                           </>
                         ) : (
                           <span className="text-xs text-slate-400">
-                            No preview available
+                            {t("uploadHub.pageModal.noPreview")}
                           </span>
                         )}
                       </div>
@@ -121,7 +129,7 @@ export default function PdfPageSelectModal({
                         <span
                           className={`text-sm font-bold ${isSelected ? "text-blue-600" : "text-slate-500"}`}
                         >
-                          Page {item.page}
+                          {t("uploadHub.pageModal.page", { page: item.page })}
                         </span>
                         <div
                           className={`w-5 h-5 rounded flex items-center justify-center border ${
@@ -147,13 +155,13 @@ export default function PdfPageSelectModal({
                   if (modal.cardId) onDeleteFile(modal.cardId);
                   onClose();
                 }}
-                title="Permanently delete the uploaded file"
+                title={t("uploadHub.pageModal.deleteUploadedTooltip")}
               >
                 <TrashIcon />
-                Delete uploaded file
+                {t("uploadHub.pageModal.deleteUploaded")}
               </button>
               <button className="pdf-edit-btn-cancel" onClick={onClose}>
-                Cancel
+                {t("common.cancel")}
               </button>
               <button
                 className="pdf-edit-btn-confirm"
@@ -161,7 +169,9 @@ export default function PdfPageSelectModal({
                 disabled={modal.selectedPages.length === 0}
               >
                 <CheckIcon strokeWidth={2.5} />
-                Confirm & Process ({modal.selectedPages.length})
+                {t("uploadHub.pageModal.confirmProcess", {
+                  count: modal.selectedPages.length,
+                })}
               </button>
             </div>
           </motion.div>

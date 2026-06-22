@@ -1,5 +1,6 @@
 import { useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { Button, Skeleton } from "@heroui/react";
 import { motion, type Variants } from "framer-motion";
 import { DashboardLayout } from "../../layouts/DashboardLayout";
@@ -32,12 +33,18 @@ const MoreIcon = () => (
 
 type StatusFilter = "all" | "ready";
 
-const STATUS_OPTIONS: { value: StatusFilter; label: string }[] = [
-  { value: "all", label: "All" },
-  { value: "ready", label: "Ready" },
+const STATUS_OPTIONS: { value: StatusFilter; labelKey: string }[] = [
+  { value: "all", labelKey: "generatedExams.status.all" },
+  { value: "ready", labelKey: "generatedExams.status.ready" },
 ];
 
 const SORT_OPTIONS = EXAM_SORT_OPTIONS;
+
+const SORT_LABEL_KEYS: Record<string, string> = {
+  updated: "generatedExams.sort.updated",
+  title: "generatedExams.sort.title",
+  questions: "generatedExams.sort.questions",
+};
 
 const containerVariants: Variants = {
   hidden: {},
@@ -71,6 +78,7 @@ const ExamCardSkeleton = () => (
 );
 
 const GeneratedExams = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
@@ -114,10 +122,12 @@ const GeneratedExams = () => {
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-2xl font-bold text-gray-900 tracking-tight">
-              Generated Exams
+              {t("generatedExams.title")}
             </h1>
             <p className="text-sm text-gray-400 mt-1">
-              {isLoading ? "Loading…" : `${exams.length} exams total`}
+              {isLoading
+                ? t("common.loading")
+                : t("generatedExams.examCount", { count: exams.length })}
             </p>
           </div>
           <button
@@ -125,7 +135,7 @@ const GeneratedExams = () => {
             onClick={() => navigate("/upload-hub")}
           >
             <PlusIcon />
-            Create new exam
+            {t("generatedExams.createNew")}
           </button>
         </div>
 
@@ -158,7 +168,7 @@ const GeneratedExams = () => {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search exams…"
+              placeholder={t("generatedExams.searchPlaceholder")}
               className="w-full h-9 pl-8 pr-3 bg-white border border-gray-200 rounded-lg text-[13px] text-gray-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30"
             />
           </div>
@@ -170,11 +180,11 @@ const GeneratedExams = () => {
               onChange={(e) => setSubjectFilter(e.target.value)}
               className={selectClass}
               style={{ background: `white ${chevronBg}` }}
-              aria-label="Filter by subject"
+              aria-label={t("generatedExams.filterBySubject")}
             >
               {subjects.map((s) => (
                 <option key={s} value={s}>
-                  {s === "all" ? "All subjects" : s}
+                  {s === "all" ? t("generatedExams.allSubjects") : s}
                 </option>
               ))}
             </select>
@@ -192,7 +202,7 @@ const GeneratedExams = () => {
                     : "text-gray-500 hover:text-gray-800"
                 }`}
               >
-                {opt.label}
+                {t(opt.labelKey)}
               </button>
             ))}
           </div>
@@ -204,11 +214,13 @@ const GeneratedExams = () => {
               onChange={(e) => setSort(e.target.value)}
               className={selectClass}
               style={{ background: `white ${chevronBg}` }}
-              aria-label="Sort by"
+              aria-label={t("generatedExams.sortBy")}
             >
               {SORT_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
-                  {opt.label}
+                  {SORT_LABEL_KEYS[opt.value]
+                    ? t(SORT_LABEL_KEYS[opt.value])
+                    : opt.label}
                 </option>
               ))}
             </select>
@@ -218,7 +230,9 @@ const GeneratedExams = () => {
         {/* Error state */}
         {isError && (
           <div className="py-10 text-center text-sm text-red-500">
-            Failed to load exams: {error?.message ?? "Unknown error"}
+            {t("generatedExams.loadError", {
+              message: error?.message ?? t("generatedExams.unknownError"),
+            })}
           </div>
         )}
 
@@ -241,7 +255,7 @@ const GeneratedExams = () => {
           !isError &&
           (filtered.length === 0 ? (
             <div className="py-16 text-center text-gray-400 text-sm">
-              No exams match these filters.
+              {t("generatedExams.emptyFiltered")}
             </div>
           ) : (
             <motion.div
@@ -289,7 +303,9 @@ const GeneratedExams = () => {
                           {subjectLabel}
                         </span>
                         <span className="text-[11px] font-medium bg-gray-100 text-gray-500 px-2 py-0.5 rounded-md">
-                          {exam.totalQuestions} questions
+                          {t("generatedExams.questionCount", {
+                            count: exam.totalQuestions,
+                          })}
                         </span>
                       </div>
                       <div className="flex items-center gap-2.5 mt-1">
@@ -317,11 +333,11 @@ const GeneratedExams = () => {
                           handleOpen(exam);
                         }}
                       >
-                        Open
+                        {t("generatedExams.open")}
                       </Button>
                       <button
                         className="w-7 h-7 flex items-center justify-center rounded-md hover:bg-gray-100 transition-colors"
-                        aria-label="More options"
+                        aria-label={t("generatedExams.moreOptions")}
                         onClick={(e) => e.stopPropagation()}
                       >
                         <MoreIcon />

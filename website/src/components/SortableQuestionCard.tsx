@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import {
   useFieldArray,
   Controller,
@@ -45,6 +46,7 @@ const SortableQuestionCard: React.FC<SortableQuestionCardProps> = ({
   setValue,
   watch,
 }) => {
+  const { t } = useTranslation();
   const {
     attributes,
     listeners,
@@ -133,7 +135,7 @@ const SortableQuestionCard: React.FC<SortableQuestionCardProps> = ({
               <textarea
                 {...register(`questions.${index}.text`)}
                 className="font-[Inter,system-ui,sans-serif] text-[15px] font-medium leading-[22px] tracking-[-0.234px] text-[#2B3437] w-full max-w-[680px] resize-none border-[1.5px] border-transparent rounded-lg bg-transparent px-2 py-1 -mx-2 -my-1 outline-none transition-colors overflow-hidden hover:border-slate-200 hover:bg-zinc-50 focus:border-[#0162DD] focus:bg-white"
-                placeholder="Enter question text…"
+                placeholder={t("questionEditor.questionPlaceholder")}
                 rows={2}
                 onInput={(e) => {
                   const el = e.currentTarget;
@@ -147,7 +149,7 @@ const SortableQuestionCard: React.FC<SortableQuestionCardProps> = ({
                   name={`questions.${index}.difficulty`}
                   render={({ field }) => (
                     <Select
-                      aria-label="Difficulty"
+                      aria-label={t("questionEditor.difficulty")}
                       value={field.value ?? "Easy"}
                       onChange={(key) =>
                         field.onChange(key ? String(key) : "Easy")
@@ -168,17 +170,22 @@ const SortableQuestionCard: React.FC<SortableQuestionCardProps> = ({
                       </Select.Trigger>
                       <Select.Popover>
                         <ListBox>
-                          {(["Easy", "Medium", "Hard"] as const).map((lvl) => (
-                            <ListBox.Item
-                              key={lvl}
-                              id={lvl}
-                              textValue={lvl}
-                              className="px-8"
-                            >
-                              {lvl}
-                              <ListBox.ItemIndicator />
-                            </ListBox.Item>
-                          ))}
+                          {(["Easy", "Medium", "Hard"] as const).map((lvl) => {
+                            const lvlLabel = t(
+                              `difficulty.${lvl.toLowerCase()}`,
+                            );
+                            return (
+                              <ListBox.Item
+                                key={lvl}
+                                id={lvl}
+                                textValue={lvlLabel}
+                                className="px-8"
+                              >
+                                {lvlLabel}
+                                <ListBox.ItemIndicator />
+                              </ListBox.Item>
+                            );
+                          })}
                         </ListBox>
                       </Select.Popover>
                     </Select>
@@ -253,7 +260,7 @@ const SortableQuestionCard: React.FC<SortableQuestionCardProps> = ({
             <textarea
               {...register(`questions.${index}.explanation`)}
               className="flex-1 font-[Inter,system-ui,sans-serif] text-[13px] font-normal leading-5 text-[#3B4F6B] resize-none border-0 outline-none bg-transparent p-0 overflow-hidden w-full"
-              placeholder="Add explanation…"
+              placeholder={t("questionEditor.explanationPlaceholder")}
               rows={2}
               onInput={(e) => {
                 const el = e.currentTarget;

@@ -1,5 +1,6 @@
 import { Card, Dropdown, Label, Tooltip } from "@heroui/react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useTranslation } from "react-i18next";
 import type { UploadedFile } from "../upload-hub.types";
 import { CheckIcon, DotsIcon, FileIcon, PencilIcon, TrashIcon } from "./icons";
 
@@ -19,15 +20,18 @@ function fileIconClass(type: string) {
 }
 
 function FileMeta({ file }: { file: UploadedFile }) {
+  const { t } = useTranslation();
   if (file.status === "transferring") {
     if (file.progress >= 100) {
       return (
-        <span className="text-blue-500 font-bold">Generating previews...</span>
+        <span className="text-blue-500 font-bold">
+          {t("uploadHub.fileCard.generatingPreviews")}
+        </span>
       );
     }
     return (
       <span className="text-blue-500 font-bold">
-        Uploading {file.progress}%
+        {t("uploadHub.fileCard.uploading", { progress: file.progress })}
       </span>
     );
   }
@@ -35,24 +39,26 @@ function FileMeta({ file }: { file: UploadedFile }) {
     return (
       <span className="text-amber-600 font-bold flex items-center gap-1">
         <PencilIcon />
-        Review & Confirm
+        {t("uploadHub.fileCard.reviewConfirm")}
       </span>
     );
   }
   if (file.status === "processing") {
     return (
       <span className="text-blue-500 font-bold">
-        Processing {file.progress}%
+        {t("uploadHub.fileCard.processing", { progress: file.progress })}
       </span>
     );
   }
   if (file.status === "error") {
-    return <span className="text-red-500 font-bold">Processing failed</span>;
+    return (
+      <span className="text-red-500 font-bold">
+        {t("uploadHub.fileCard.processingFailed")}
+      </span>
+    );
   }
   return (
-    <>
-      {file.size} • Uploaded {file.uploadTime}
-    </>
+    <>{t("uploadHub.fileCard.uploadedAt", { size: file.size, time: file.uploadTime })}</>
   );
 }
 
@@ -62,6 +68,7 @@ export default function UploadedFileCard({
   onCardClick,
   onDelete,
 }: UploadedFileCardProps) {
+  const { t } = useTranslation();
   const isBusy = file.status === "transferring" || file.status === "processing";
   const isParsing = file.currentStep === "PARSING" && file.status !== "done";
 
@@ -122,13 +129,15 @@ export default function UploadedFileCard({
                 <Dropdown.Menu>
                   <Dropdown.Item
                     key="delete-file"
-                    textValue="Delete file"
+                    textValue={t("uploadHub.fileCard.deleteFile")}
                     className="px-3 py-2 rounded-lg hover:bg-red-50 cursor-pointer text-sm font-bold text-red-600 transition-colors"
                     onPress={() => onDelete(file.id)}
                   >
                     <div className="flex items-center gap-2">
                       <TrashIcon />
-                      <Label className="cursor-pointer">Delete file</Label>
+                      <Label className="cursor-pointer">
+                        {t("uploadHub.fileCard.deleteFile")}
+                      </Label>
                     </div>
                   </Dropdown.Item>
                 </Dropdown.Menu>

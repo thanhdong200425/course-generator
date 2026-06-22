@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { motion, type Variants } from "framer-motion";
 import { Skeleton } from "@heroui/react";
 import { DashboardLayout } from "../../layouts/DashboardLayout";
@@ -51,6 +52,7 @@ function DashboardSkeleton() {
 }
 
 const Dashboard = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { data, isLoading, isError } = useTeacherDashboardQuery();
 
@@ -59,7 +61,7 @@ const Dashboard = () => {
     [data?.recentExams],
   );
 
-  const firstName = data?.teacherName?.split(" ")[0] ?? "Instructor";
+  const firstName = data?.teacherName?.split(" ")[0] ?? t("dashboard.defaultName");
 
   return (
     <DashboardLayout>
@@ -67,7 +69,7 @@ const Dashboard = () => {
         <DashboardSkeleton />
       ) : isError || !data ? (
         <div className="text-center py-16 text-red-500 text-sm">
-          Could not load dashboard. Please try again later.
+          {t("dashboard.loadError")}
         </div>
       ) : (
         <motion.div
@@ -84,14 +86,13 @@ const Dashboard = () => {
 
             <div>
               <p className="text-xs font-medium tracking-wide uppercase text-blue-700 mb-2">
-                Teacher dashboard
+                {t("dashboard.eyebrow")}
               </p>
               <h1 className="text-3xl font-bold text-gray-900 tracking-tight mb-2 leading-tight">
-                Welcome back, {firstName}
+                {t("dashboard.welcome", { name: firstName })}
               </h1>
               <p className="text-sm text-gray-500 max-w-lg">
-                Here&apos;s how your classes are doing today. Keep your students moving
-                forward.
+                {t("dashboard.subtitle")}
               </p>
               <div className="flex gap-2.5 mt-5">
                 <button
@@ -100,7 +101,7 @@ const Dashboard = () => {
                   onClick={() => navigate("/upload-hub")}
                 >
                   <IconPlus width={14} height={14} />
-                  Create new exam
+                  {t("dashboard.createExam")}
                 </button>
               </div>
             </div>
@@ -109,16 +110,17 @@ const Dashboard = () => {
               <div className="flex gap-2.5">
                 <div className="flex-1 flex flex-col bg-white border border-gray-100 rounded-xl p-3 shadow-md">
                   <p className="text-[11px] leading-4 text-gray-400 whitespace-nowrap">
-                    Pending review
+                    {t("dashboard.pendingReview")}
                   </p>
                   <p className="font-semibold text-base text-gray-900 mt-auto pt-1">
-                    {data.hero.pendingReviewCount} session
-                    {data.hero.pendingReviewCount !== 1 ? "s" : ""}
+                    {t("dashboard.sessions", {
+                      count: data.hero.pendingReviewCount,
+                    })}
                   </p>
                 </div>
                 <div className="flex-1 flex flex-col bg-white border border-gray-100 rounded-xl p-3 shadow-md">
                   <p className="text-[11px] leading-4 text-gray-400 whitespace-nowrap">
-                    Active students
+                    {t("dashboard.activeStudents")}
                   </p>
                   <p className="font-semibold text-base text-gray-900 mt-auto pt-1">
                     {data.hero.activeStudentCount}
@@ -152,14 +154,14 @@ const Dashboard = () => {
               />
             ) : (
               <div className="bg-white border border-gray-100 rounded-xl p-8 text-center text-sm text-gray-400">
-                No exams yet. Create your first exam to see activity here.
+                {t("dashboard.noExams")}
               </div>
             )}
             {data.subjects.length > 0 ? (
               <SubjectBreakdown subjects={data.subjects} />
             ) : (
               <div className="bg-white border border-gray-100 rounded-xl p-8 text-center text-sm text-gray-400">
-                No subjects yet.
+                {t("dashboard.noSubjects")}
               </div>
             )}
           </motion.section>

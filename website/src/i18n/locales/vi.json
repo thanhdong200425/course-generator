@@ -63,11 +63,415 @@
     }
   },
   "common": {
-    "loading": "Đang tải..."
+    "loading": "Đang tải...",
+    "generate": "Tạo",
+    "starting": "Đang bắt đầu…",
+    "cancel": "Hủy",
+    "confirm": "Xác nhận",
+    "close": "Đóng",
+    "delete": "Xóa",
+    "selectAll": "Chọn tất cả",
+    "deselectAll": "Bỏ chọn tất cả"
   },
   "language": {
     "label": "Ngôn ngữ",
     "en": "English",
     "vi": "Tiếng Việt"
+  },
+  "wizard": {
+    "steps": {
+      "config": "Cấu hình",
+      "generating": "Đang tạo",
+      "review": "Xem xét"
+    },
+    "phases": {
+      "configure": {
+        "label": "Cấu hình",
+        "subtitle": "Thông số đề thi"
+      },
+      "generate": {
+        "label": "Tạo đề",
+        "subtitle": "Sinh câu hỏi AI"
+      },
+      "review": {
+        "label": "Kiểm tra",
+        "subtitle": "Xem xét và xuất bản"
+      }
+    }
+  },
+  "difficulty": {
+    "easy": "Dễ",
+    "medium": "Trung bình",
+    "hard": "Khó"
+  },
+  "dashboard": {
+    "eyebrow": "Bảng điều khiển giảng viên",
+    "welcome": "Chào mừng trở lại, {{name}}",
+    "subtitle": "Đây là tình hình các lớp của bạn hôm nay. Hãy tiếp tục đồng hành cùng học viên.",
+    "createExam": "Tạo đề thi mới",
+    "pendingReview": "Chờ duyệt",
+    "sessions_other": "{{count}} phiên",
+    "activeStudents": "Học viên đang hoạt động",
+    "defaultName": "Giảng viên",
+    "loadError": "Không thể tải bảng điều khiển. Vui lòng thử lại sau.",
+    "noExams": "Chưa có đề thi nào. Tạo đề thi đầu tiên để xem hoạt động tại đây.",
+    "noSubjects": "Chưa có môn học nào.",
+    "activity": {
+      "title": "Hoạt động đề thi",
+      "subtitle": "Đề thi đã tạo và đã duyệt",
+      "empty": "Chưa có hoạt động nào trong khoảng thời gian này.",
+      "examsCount_other": "{{count}} đề thi"
+    },
+    "subjects": {
+      "title": "Theo môn học",
+      "subtitle": "Chủ đề hoạt động nhiều nhất tháng này"
+    },
+    "recentExams": {
+      "title": "Đề thi gần đây",
+      "subtitle": "Hoạt động nổi bật",
+      "viewAll": "Xem tất cả →",
+      "columns": {
+        "exam": "Đề thi",
+        "subject": "Môn học",
+        "status": "Trạng thái",
+        "updated": "Cập nhật"
+      },
+      "questionsCount_other": "{{count}} câu hỏi"
+    }
+  },
+  "generating": {
+    "titleQuestions": "Đang tạo câu hỏi",
+    "titleSlides": "Đang tạo slide",
+    "titleFailed": "Tạo nội dung thất bại",
+    "progressDone": "Hoàn tất",
+    "descStarting": "AI đang chuẩn bị phân tích tài liệu của bạn…",
+    "descSlides": "AI đang phân tích tài liệu để tạo slide trình chiếu.",
+    "descQuestions": "AI đang phân tích tài liệu để tạo câu hỏi đánh giá chất lượng cao.",
+    "descFailed": "Đã xảy ra lỗi trong quá trình tạo. Vui lòng quay lại và thử lại.",
+    "goBack": "Quay lại và thử lại"
+  },
+  "uploadHub": {
+    "generatorSettings": "Cài đặt trình tạo",
+    "tabExam": "Tạo đề thi",
+    "tabSlide": "Tạo slide",
+    "creationMode": "Chế độ tạo",
+    "estimatedProcessing": "Thời gian xử lý ước tính: {{seconds}} giây",
+    "uploadedFiles": "Tệp đã tải lên",
+    "loadingUploads": "Đang tải các tệp đã tải lên trước đó…",
+    "questionTypes": "Loại câu hỏi",
+    "optionMultiple": "Nhiều đáp án",
+    "optionSingle": "Một đáp án",
+    "numQuestions": "Số lượng câu hỏi",
+    "focusLabel": "Trọng tâm / chủ đề (tùy chọn)",
+    "focusPlaceholder": "ví dụ: thuật toán sắp xếp, đệ quy, độ phức tạp thời gian",
+    "difficultyDistribution": "Phân bổ độ khó",
+    "remaining": "Còn lại {{count}}",
+    "allAllocated": "Đã phân bổ đủ {{count}} câu hỏi",
+    "numSlides": "Số lượng slide",
+    "slideDensity": "Mật độ slide",
+    "outputLanguage": "Ngôn ngữ đầu ra",
+    "dropzoneTitle": "Kiến tạo chương trình học của bạn",
+    "dropzoneDesc": "Thả bài giảng, giáo trình hoặc tài liệu nghiên cứu vào đây để bắt đầu tổng hợp.",
+    "density": {
+      "concise": "Ngắn gọn",
+      "balanced": "Cân bằng",
+      "detailed": "Chi tiết"
+    },
+    "language": {
+      "en": "Tiếng Anh",
+      "vi": "Tiếng Việt"
+    },
+    "fileCard": {
+      "generatingPreviews": "Đang tạo bản xem trước...",
+      "uploading": "Đang tải lên {{progress}}%",
+      "reviewConfirm": "Xem lại & xác nhận",
+      "processing": "Đang xử lý {{progress}}%",
+      "processingFailed": "Xử lý thất bại",
+      "uploadedAt": "{{size}} • Đã tải lên {{time}}",
+      "deleteFile": "Xóa tệp"
+    },
+    "pageModal": {
+      "title": "Chọn trang PDF để xử lý",
+      "subtitle": "{{numPages}} trang • đã chọn {{selected}}",
+      "hint": "💡 Nhấp vào từng trang để chọn hoặc bỏ chọn. Chỉ nội dung từ các trang đã chọn mới được trích xuất.",
+      "noPreview": "Không có bản xem trước",
+      "page": "Trang {{page}}",
+      "zoomIn": "Phóng to",
+      "deleteUploaded": "Xóa tệp đã tải lên",
+      "deleteUploadedTooltip": "Xóa vĩnh viễn tệp đã tải lên",
+      "confirmProcess": "Xác nhận & xử lý ({{count}})"
+    },
+    "toasts": {
+      "alreadyUploaded": "Tệp này đã được tải lên trước đó.",
+      "processStartFailed": "Không thể bắt đầu xử lý. Vui lòng thử lại.",
+      "retrievingPreviews": "Đang truy xuất bản xem trước PDF...",
+      "previewFailed": "Không thể truy xuất bản xem trước. Vui lòng thử lại.",
+      "fileDeleted": "Đã xóa tệp thành công.",
+      "deleteFailed": "Không thể xóa tệp khỏi máy chủ.",
+      "unsupportedOne": "{{name}} không phải là định dạng tệp được hỗ trợ.",
+      "unsupportedMany": "{{count}} tệp không phải là định dạng được hỗ trợ.",
+      "startFailed": "Không thể bắt đầu tạo. Vui lòng thử lại.",
+      "slideStartFailed": "Không thể bắt đầu tạo slide. Vui lòng thử lại."
+    }
+  },
+  "validation": {
+    "selectQuestionType": "Chọn ít nhất một loại câu hỏi",
+    "sourceRequired": "Hãy tải lên và xử lý ít nhất một tệp trước",
+    "allocateAll": "Phân bổ đủ {{count}} câu hỏi cho các mức độ khó",
+    "titleRequired": "Vui lòng nhập tiêu đề",
+    "subjectRequired": "Vui lòng chọn môn học",
+    "chapterRequired": "Vui lòng chọn chương"
+  },
+  "status": {
+    "ready": "Sẵn sàng",
+    "draft": "Bản nháp",
+    "generating": "Đang tạo",
+    "failed": "Thất bại"
+  },
+  "createExam": {
+    "header": {
+      "title": "Thông số đề thi",
+      "subtitle": "Xác định phạm vi chuyên môn cho bài đánh giá do AI tạo ra.",
+      "aiReady": "AI sẵn sàng"
+    },
+    "fields": {
+      "subject": "Môn học *",
+      "chapter": "Chương / Chủ đề",
+      "chapterPlaceholder": "Chọn chương…",
+      "questionCount": "Số lượng câu hỏi *",
+      "questionCountHint": "Từ 5 đến 100 câu",
+      "additionalRequirements": "Yêu cầu bổ sung",
+      "additionalRequirementsPlaceholder": "Ví dụ: Tập trung vào phần bài tập tính toán, sử dụng thuật ngữ chuyên môn…",
+      "charCount": "{{count}}/300 ký tự"
+    },
+    "difficulty": {
+      "structureTitle": "Cấu trúc độ khó",
+      "total": "Tổng: {{assigned}} / {{total}} câu",
+      "exactCount": "Đúng số lượng"
+    },
+    "bloom": {
+      "easy": "Nhận biết",
+      "medium": "Thông hiểu",
+      "hard": "Vận dụng cao"
+    },
+    "ready": {
+      "title": "Bạn đã sẵn sàng?",
+      "description": "Hệ thống AI sẽ tạo danh sách câu hỏi duy nhất dựa trên các thông số bạn cung cấp.",
+      "questionCountChip_other": "{{count}} câu hỏi",
+      "subjectFallback": "Môn học",
+      "generating": "Đang khởi tạo AI…",
+      "startButton": "Bắt đầu tạo đề",
+      "eta": "Thời gian dự kiến: ~45 giây"
+    },
+    "toast": {
+      "subjectsLoadFailed": "Không thể tải danh sách môn học.",
+      "chaptersLoadFailed": "Không thể tải danh sách chương.",
+      "noChapterTitle": "Vui lòng chọn ít nhất một chương.",
+      "noChapterDescription": "Hãy thêm ít nhất một chương hoặc chủ đề trước khi tạo đề.",
+      "generateFailed": "Không thể tạo câu hỏi.",
+      "tryAgainLater": "Vui lòng thử lại sau."
+    }
+  },
+  "review": {
+    "title": "Xem lại đề thi",
+    "export": "Xuất",
+    "exportPdf": "Tài liệu PDF (.pdf)",
+    "exportDocx": "Tài liệu Word (.docx)",
+    "exportMarkdown": "Markdown (.md)",
+    "saveExam": "Lưu đề thi"
+  },
+  "generatedExams": {
+    "title": "Đề thi đã tạo",
+    "examCount_other": "Tổng cộng {{count}} đề thi",
+    "createNew": "Tạo đề thi mới",
+    "searchPlaceholder": "Tìm kiếm đề thi…",
+    "filterBySubject": "Lọc theo môn học",
+    "allSubjects": "Tất cả môn học",
+    "sortBy": "Sắp xếp theo",
+    "status": {
+      "all": "Tất cả",
+      "ready": "Sẵn sàng"
+    },
+    "sort": {
+      "updated": "Cập nhật gần đây",
+      "title": "Tên A–Z",
+      "questions": "Nhiều câu hỏi nhất"
+    },
+    "loadError": "Không thể tải đề thi: {{message}}",
+    "unknownError": "Lỗi không xác định",
+    "emptyFiltered": "Không có đề thi nào khớp với bộ lọc này.",
+    "questionCount_other": "{{count}} câu hỏi",
+    "open": "Mở",
+    "moreOptions": "Tùy chọn khác"
+  },
+  "examDetail": {
+    "breadcrumb": "Đề thi đã tạo",
+    "backToExams": "Quay lại Đề thi đã tạo",
+    "loadFailed": "Không thể tải đề thi: {{error}}",
+    "unknownError": "Lỗi không xác định",
+    "notFound": "Không tìm thấy đề thi.",
+    "titlePlaceholder": "Tiêu đề đề thi",
+    "questionsCount_other": "{{count}} câu hỏi",
+    "createdAt": "Tạo {{date}}",
+    "saving": "Đang lưu…",
+    "saveChanges": "Lưu thay đổi",
+    "editExam": "Chỉnh sửa đề thi",
+    "share": "Chia sẻ",
+    "difficultyMix": "Phân bố độ khó",
+    "easyCount": "{{count}} dễ",
+    "mediumCount": "{{count}} trung bình",
+    "hardCount": "{{count}} khó",
+    "filterAll": "Tất cả",
+    "sort": "Sắp xếp",
+    "sortEasyToHard": "Độ khó: Dễ → Khó",
+    "sortHardToEasy": "Độ khó: Khó → Dễ",
+    "export": "Xuất file",
+    "exporting": "Đang xuất…",
+    "exportPdf": "Tài liệu PDF (.pdf)",
+    "exportDocx": "Tài liệu Word (.docx)",
+    "editingCount_other": "Đang chỉnh sửa {{count}} câu hỏi",
+    "addQuestion": "+ Thêm câu hỏi",
+    "noChapterTooltip": "Đề thi này chưa gắn chương nên không thể tạo câu hỏi mới.",
+    "noQuestionsYet": "Chưa có câu hỏi nào. Dùng “Thêm câu hỏi” để tạo mới.",
+    "deleteQuestion": "Xóa câu hỏi",
+    "noQuestionsAvailable": "Đề thi này chưa có câu hỏi nào.",
+    "noQuestionsMatch": "Không có câu hỏi nào khớp với bộ lọc này.",
+    "toast": {
+      "exportFailed": "Xuất file thất bại",
+      "tryAgainLater": "Vui lòng thử lại sau.",
+      "cannotSave": "Không thể lưu",
+      "questionRequirements": "Mỗi câu hỏi cần nội dung và đủ 4 phương án.",
+      "updateSuccess": "Cập nhật đề thi thành công",
+      "updateFailed": "Cập nhật đề thi thất bại"
+    }
+  },
+  "results": {
+    "eyebrow": "Kết quả khởi tạo",
+    "meta_other": "Hoàn tất vào ngày {{date}} • {{count}} câu hỏi",
+    "emptyState": "Không có dữ liệu đề thi. Hãy tạo đề từ trang cấu hình.",
+    "goToCreate": "Đi tới tạo đề",
+    "saveExam": "Lưu đề thi",
+    "saving": "Đang lưu...",
+    "edit": "Chỉnh sửa",
+    "download": "Tải xuống",
+    "formatPdf": "Định dạng PDF",
+    "formatDocx": "Định dạng DOCX",
+    "exportToLms": "Xuất sang LMS",
+    "saveEdit": "Lưu chỉnh sửa",
+    "saveSuccessTitle": "Lưu đề thi thành công",
+    "saveSuccessDescription": "Đề thi đã được lưu vào thư viện của bạn.",
+    "saveErrorTitle": "Lưu đề thi thất bại",
+    "saveErrorDescription": "Vui lòng thử lại sau.",
+    "exportError": "Có lỗi xảy ra khi xuất file {{format}}.",
+    "difficultyBadge": "Độ khó: {{score}}",
+    "bloomBadge": "Bloom Mức {{level}}",
+    "moveUp": "Di chuyển lên",
+    "moveDown": "Di chuyển xuống",
+    "stemPlaceholder": "Nhập câu hỏi...",
+    "optionPlaceholder": "Phương án {{label}}",
+    "markCorrect": "Chọn làm đáp án đúng",
+    "explanation": "Giải thích",
+    "explanationPlaceholder": "Nhập phần giải thích..."
+  },
+  "loading": {
+    "badge": "AI ĐANG HOẠT ĐỘNG",
+    "heading": "Đang Tổng Hợp Nội Dung Học Thuật",
+    "subheading": "Học giả Kỹ thuật số của chúng tôi đang đối chiếu các tiêu chuẩn chương trình học toàn cầu và các mô hình sư phạm để xây dựng đề thi tùy chỉnh cho bạn.",
+    "pauseButton": "Tạm dừng tạo đề",
+    "footerNote": "Thường mất khoảng {{seconds}} giây. Đừng đóng tab này.",
+    "exam": {
+      "placeholderTitle": "Đề đang tạo"
+    },
+    "steps": {
+      "retrieve": {
+        "label": "Truy xuất",
+        "desc": "Thu thập dữ liệu"
+      },
+      "initialize": {
+        "label": "Khởi tạo",
+        "desc": "Soạn thảo câu hỏi"
+      },
+      "validate": {
+        "label": "Xác thực",
+        "desc": "Kiểm tra logic"
+      },
+      "rank": {
+        "label": "Xếp hạng",
+        "desc": "Cân bằng độ khó"
+      },
+      "finalize": {
+        "label": "Hoàn thiện",
+        "desc": "Định dạng & Xuất bản"
+      }
+    },
+    "status": {
+      "done": "HOÀN THÀNH",
+      "running": "ĐANG CHẠY",
+      "waiting": "ĐANG CHỜ",
+      "success": "THÀNH CÔNG",
+      "info": "THÔNG TIN",
+      "pending": "CHỜ"
+    },
+    "logs": {
+      "retrievedChunks_other": "Truy xuất cơ sở dữ liệu vector: tìm thấy {{count}} mục ngữ cảnh sư phạm.",
+      "topicsVerified": "Ánh xạ chủ đề: \"Động lực học\", \"Hiệu ứng đường hầm lượng tử\" đã được xác minh.",
+      "buildingDistractors": "Xây dựng các mô hình phương án nhiễu trắc nghiệm...",
+      "synthesizingQuestion": "Tổng hợp câu hỏi 4: Độ phức tạp cao, Thang đo Bloom Cấp độ 5.",
+      "completed": "Hoàn tất tạo đề thi. Sẵn sàng để xem lại."
+    },
+    "opsLog": {
+      "title": "Nhật ký hoạt động AI",
+      "pendingMessage": "Đang chờ chuỗi xác thực cho đề thi Vật lý..."
+    },
+    "insight": {
+      "title": "Góc nhìn học giả",
+      "bodyPrefix": "AI của chúng tôi hiện đang ưu tiên",
+      "emphasis": "đan xen các khái niệm",
+      "bodySuffix": ". Kỹ thuật này đảm bảo rằng các câu hỏi yêu cầu sinh viên tổng hợp nhiều nguyên tắc, tăng giá trị của bài thi cho việc đánh giá.",
+      "systemTemperature": "Nhiệt độ hệ thống",
+      "optimal": "Tối ưu"
+    }
+  },
+  "saveExamModal": {
+    "heading": "Lưu đề thi",
+    "titleLabel": "Tiêu đề đề thi",
+    "titlePlaceholder": "VD: Bài kiểm tra giữa kỳ Chương 3",
+    "saving": "Đang lưu…",
+    "saveSuccess": "Đã lưu đề thi thành công!",
+    "saveFailed": "Không thể lưu đề thi. Vui lòng thử lại.",
+    "subjectsLoadFailed": "Không thể tải danh sách môn học.",
+    "chaptersLoadFailed": "Không thể tải danh sách chương."
+  },
+  "shareExamModal": {
+    "subtitleActive": "Chia sẻ mã mời hoặc liên kết cho học viên của bạn",
+    "subtitleDraft": "Thiết lập tùy chọn chia sẻ cho đề thi này",
+    "timeLimitLabel": "Thời gian làm bài (phút)",
+    "timeLimitPlaceholder": "VD: 45 (để trống nếu không giới hạn thời gian)",
+    "inviteCodeLabel": "Mã mời",
+    "statusActive": "Đang hoạt động",
+    "generatingCode": "Đang tạo...",
+    "publicLinkLabel": "Liên kết công khai",
+    "generatingLink": "Đang tạo liên kết...",
+    "copy": "Sao chép",
+    "done": "Hoàn tất",
+    "publishing": "Đang xuất bản...",
+    "acceptSubmissions": "Nhận bài làm",
+    "toastInviteCodeCopied": "Đã sao chép mã mời vào bộ nhớ tạm",
+    "toastLinkCopied": "Đã sao chép liên kết vào bộ nhớ tạm",
+    "toastCopyFailed": "Không thể sao chép vào bộ nhớ tạm"
+  },
+  "questionEditor": {
+    "collapse": "Thu gọn",
+    "expand": "Mở rộng",
+    "answer": "Đáp án",
+    "explanation": "Giải thích",
+    "questionPlaceholder": "Nhập nội dung câu hỏi…",
+    "explanationPlaceholder": "Thêm giải thích…",
+    "difficulty": "Độ khó",
+    "optionPlaceholder": "Phương án {{label}}",
+    "correctAnswer": "Đáp án đúng",
+    "markAsCorrect": "Đánh dấu là đúng",
+    "correct": "Đúng",
+    "markCorrect": "Đánh dấu đúng"
   }
 }

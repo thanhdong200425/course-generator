@@ -27,7 +27,7 @@ const examMember = z.object({
   sourceReady: z.boolean(),
   questionTypes: z
     .array(z.enum(QUESTION_TYPES))
-    .min(1, "Select at least one question type"),
+    .min(1, "validation.selectQuestionType"),
   numQuestions: z.number().int().min(MIN_QUESTIONS).max(MAX_QUESTIONS),
   easyCount: z.number().int().min(0),
   mediumCount: z.number().int().min(0),
@@ -51,7 +51,8 @@ export const uploadHubSchema = z
       ctx.addIssue({
         code: "custom",
         path: ["sourceReady"],
-        message: "Upload and process at least one file first",
+        // i18n key; resolve with t(error.message) where displayed.
+        message: "validation.sourceRequired",
       });
     }
 
@@ -61,7 +62,8 @@ export const uploadHubSchema = z
         ctx.addIssue({
           code: "custom",
           path: ["hardCount"],
-          message: `Allocate all ${data.numQuestions} questions across difficulty levels`,
+          // i18n key; resolve with t(error.message, { count }) where displayed.
+          message: "validation.allocateAll",
         });
       }
     }

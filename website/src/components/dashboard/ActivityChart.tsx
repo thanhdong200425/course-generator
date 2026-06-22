@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { TeacherDashboardActivityPoint } from '../../types/dtos/teacher-dashboard.dto';
 
 type Range = '7d' | '30d' | '90d';
@@ -42,6 +43,7 @@ function buildCountAxisTicks(maxValue: number): number[] {
 }
 
 export const ActivityChart: React.FC<ActivityChartProps> = ({ data }) => {
+  const { t } = useTranslation();
   const [range, setRange] = useState<Range>('7d');
   const [animProgress, setAnimProgress] = useState(1);
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
@@ -108,8 +110,8 @@ export const ActivityChart: React.FC<ActivityChartProps> = ({ data }) => {
     <div className="bg-white border border-gray-100 rounded-xl p-5 flex flex-col gap-4">
       <div className="flex justify-between items-start gap-4">
         <div>
-          <p className="text-[15px] font-semibold text-gray-900 tracking-tight">Exam activity</p>
-          <p className="text-xs text-gray-400 mt-0.5">Exams generated and reviewed</p>
+          <p className="text-[15px] font-semibold text-gray-900 tracking-tight">{t('dashboard.activity.title')}</p>
+          <p className="text-xs text-gray-400 mt-0.5">{t('dashboard.activity.subtitle')}</p>
         </div>
         <div className="flex bg-gray-100 rounded-lg p-0.5 gap-0.5">
           {(['7d', '30d', '90d'] as Range[]).map(r => (
@@ -130,7 +132,7 @@ export const ActivityChart: React.FC<ActivityChartProps> = ({ data }) => {
 
       {points.length === 0 ? (
         <div className="flex items-center justify-center h-48 text-sm text-gray-400">
-          No session activity in this range yet.
+          {t('dashboard.activity.empty')}
         </div>
       ) : (
       <div className="relative overflow-visible">
@@ -201,7 +203,7 @@ export const ActivityChart: React.FC<ActivityChartProps> = ({ data }) => {
             style={{ top: 56, left: `${(coords[hoverIdx].x / W) * 100}%`, transform: 'translateX(-50%)' }}
           >
             <p className="text-gray-400 text-[11px]">{points[hoverIdx].label}</p>
-            <p className="font-semibold text-gray-900 mt-0.5">{points[hoverIdx].value} exams</p>
+            <p className="font-semibold text-gray-900 mt-0.5">{t('dashboard.activity.examsCount', { count: points[hoverIdx].value })}</p>
           </div>
         )}
       </div>
