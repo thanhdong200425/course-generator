@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Button, Card } from '@heroui/react';
 
 interface ActivityEmptyStateProps {
@@ -8,6 +9,7 @@ interface ActivityEmptyStateProps {
 export default function ActivityEmptyState({
   filterLabel,
 }: ActivityEmptyStateProps) {
+  const { t } = useTranslation();
   return (
     <Card className="border border-gray-100 bg-white/80 shadow-sm">
       <Card.Content className="flex flex-col items-center justify-center py-16 px-6 text-center">
@@ -24,20 +26,24 @@ export default function ActivityEmptyState({
             <path d="M13.73 21a2 2 0 0 1-3.46 0" />
           </svg>
         </div>
-        <h3 className="text-base font-bold text-slate-900">No activity yet</h3>
+        <h3 className="text-base font-bold text-slate-900">
+          {t('notifications.empty.title')}
+        </h3>
         <p className="mt-1 max-w-sm text-sm text-slate-500">
           {filterLabel
-            ? `No activity in "${filterLabel}" for your account.`
-            : 'Generate an exam or upload a textbook to see updates here.'}
+            ? t('notifications.empty.filtered', { filterLabel })
+            : t('notifications.empty.generic')}
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link to="/upload-hub">
             <Button variant="outline" className="font-semibold">
-              Upload Hub
+              {t('notifications.empty.uploadHub')}
             </Button>
           </Link>
           <Link to="/create-exam">
-            <Button className="font-semibold">Create exam</Button>
+            <Button className="font-semibold">
+              {t('notifications.empty.createExam')}
+            </Button>
           </Link>
         </div>
       </Card.Content>

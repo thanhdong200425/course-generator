@@ -1,5 +1,6 @@
 import { Button, Chip } from '@heroui/react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import type {
   ActivityItem as ActivityItemType,
   ActivityType,
@@ -9,17 +10,26 @@ import { cn } from '@/utils/cn';
 
 const TYPE_CHIP: Record<
   ActivityType,
-  { label: string; color: 'success' | 'warning' | 'danger' | 'accent' | 'default' }
+  {
+    labelKey: string;
+    color: 'success' | 'warning' | 'danger' | 'accent' | 'default';
+  }
 > = {
-  EXAM_GENERATED: { label: 'exam', color: 'success' },
-  EXAM_FAILED: { label: 'exam', color: 'danger' },
-  EXAM_REVIEW_PENDING: { label: 'review', color: 'warning' },
-  SESSION_SUBMISSION: { label: 'session', color: 'accent' },
-  SESSION_STARTED: { label: 'session', color: 'accent' },
-  CREDIT_WARNING: { label: 'credit', color: 'warning' },
-  CREDIT_BLOCKED: { label: 'credit', color: 'danger' },
-  PDF_UPLOAD: { label: 'upload', color: 'default' },
-  CREDIT_USAGE: { label: 'credit', color: 'accent' },
+  EXAM_GENERATED: { labelKey: 'notifications.chip.exam', color: 'success' },
+  EXAM_FAILED: { labelKey: 'notifications.chip.exam', color: 'danger' },
+  EXAM_REVIEW_PENDING: {
+    labelKey: 'notifications.chip.review',
+    color: 'warning',
+  },
+  SESSION_SUBMISSION: {
+    labelKey: 'notifications.chip.session',
+    color: 'accent',
+  },
+  SESSION_STARTED: { labelKey: 'notifications.chip.session', color: 'accent' },
+  CREDIT_WARNING: { labelKey: 'notifications.chip.credit', color: 'warning' },
+  CREDIT_BLOCKED: { labelKey: 'notifications.chip.credit', color: 'danger' },
+  PDF_UPLOAD: { labelKey: 'notifications.chip.upload', color: 'default' },
+  CREDIT_USAGE: { labelKey: 'notifications.chip.credit', color: 'accent' },
 };
 
 interface ActivityItemProps {
@@ -28,6 +38,7 @@ interface ActivityItemProps {
 
 export default function ActivityItem({ item }: ActivityItemProps) {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const chip = TYPE_CHIP[item.type];
 
   const handleClick = () => {
@@ -57,7 +68,7 @@ export default function ActivityItem({ item }: ActivityItemProps) {
           <h4 className="text-sm font-semibold text-slate-900">{item.title}</h4>
           <div className="flex shrink-0 items-center gap-2">
             <Chip size="sm" color={chip.color} variant="soft" className="text-[10px] uppercase">
-              {chip.label}
+              {t(chip.labelKey)}
             </Chip>
             <time
               className="text-[11px] font-medium text-slate-400"

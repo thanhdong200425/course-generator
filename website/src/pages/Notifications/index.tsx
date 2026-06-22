@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Skeleton } from '@heroui/react';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
 import { useActivityPrefs } from '@/utils/useActivityPrefs';
@@ -16,15 +17,16 @@ import ActivityFilters from './components/ActivityFilters';
 import ActivityGroup from './components/ActivityGroup';
 import ActivityEmptyState from './components/ActivityEmptyState';
 
-const FILTER_LABELS: Record<ActivityFilter, string> = {
-  all: 'All',
-  exam: 'Exams',
-  session: 'Sessions',
-  upload: 'Uploads',
-  credit: 'Credits',
+const FILTER_LABEL_KEYS: Record<ActivityFilter, string> = {
+  all: 'notifications.filters.all',
+  exam: 'notifications.filters.exam',
+  session: 'notifications.filters.session',
+  upload: 'notifications.filters.upload',
+  credit: 'notifications.filters.credit',
 };
 
 export default function NotificationsPage() {
+  const { t } = useTranslation();
   const [filter, setFilter] = useState<ActivityFilter>('all');
   const [teacherName, setTeacherName] = useState<string>();
   const prefs = useActivityPrefs();
@@ -69,7 +71,7 @@ export default function NotificationsPage() {
 
         {isError && (
           <p className="rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-error">
-            Could not load your activity feed. Please sign in again.
+            {t('notifications.loadError')}
           </p>
         )}
 
@@ -82,7 +84,7 @@ export default function NotificationsPage() {
             </div>
 
             {isEmpty ? (
-              <ActivityEmptyState filterLabel={FILTER_LABELS[filter]} />
+              <ActivityEmptyState filterLabel={t(FILTER_LABEL_KEYS[filter])} />
             ) : (
               <div className="flex flex-col gap-8">
                 {groups.map((group) => (

@@ -223,7 +223,13 @@
     "allocateAll": "Allocate all {{count}} questions across difficulty levels",
     "titleRequired": "Title is required",
     "subjectRequired": "Subject is required",
-    "chapterRequired": "Chapter is required"
+    "chapterRequired": "Chapter is required",
+    "nameRequired": "Full name is required",
+    "emailRequired": "Please enter your email",
+    "emailInvalid": "Invalid email format",
+    "currentPasswordRequired": "Enter your current password.",
+    "newPasswordTooShort": "New password must be at least 8 characters.",
+    "passwordsDoNotMatch": "New passwords do not match."
   },
   "status": {
     "ready": "Ready",
@@ -483,5 +489,147 @@
     "markAsCorrect": "Mark as correct",
     "correct": "Correct",
     "markCorrect": "Mark correct"
+  },
+  "profile": {
+    "title": "My Profile",
+    "subtitle": "Manage your academic identity and teaching preferences.",
+    "accountInfo": "Account Information",
+    "editProfile": "Edit profile",
+    "fullNameLabel": "Full name",
+    "emailLabel": "Institutional email",
+    "saveChanges": "Save changes",
+    "updateSuccess": "Profile updated successfully!",
+    "errors": {
+      "emailTaken": "This email is already used by another account",
+      "invalidData": "Invalid update data",
+      "sessionExpired": "Session expired. Please sign in again.",
+      "serverError": "A system error occurred. Please try again later.",
+      "networkError": "Cannot reach the server. Check your network connection."
+    },
+    "summary": {
+      "exams": "Exams",
+      "questions": "Questions"
+    },
+    "password": {
+      "securityHeading": "Security",
+      "securitySubtitle": "Update your password to keep your account secure.",
+      "changeTitle": "Change password",
+      "changeHint": "Use at least 8 characters. Avoid reusing your current password.",
+      "currentLabel": "Current password",
+      "currentPlaceholder": "Your current password",
+      "newLabel": "New password",
+      "newPlaceholder": "At least 8 characters",
+      "confirmLabel": "Confirm new password",
+      "confirmPlaceholder": "Re-enter new password",
+      "updating": "Updating…",
+      "updateButton": "Update password",
+      "updateSuccess": "Password updated successfully."
+    }
+  },
+  "notifications": {
+    "loadError": "Could not load your activity feed. Please sign in again.",
+    "filters": {
+      "ariaLabel": "Filter activity",
+      "all": "All",
+      "exam": "Exams",
+      "session": "Sessions",
+      "upload": "Uploads",
+      "credit": "Credits"
+    },
+    "header": {
+      "title": "Notifications",
+      "subtitle": "Recent updates from your exams, sessions, and AI pipeline",
+      "scopedTo": "scoped to"
+    },
+    "needsAttention": {
+      "title": "Needs attention",
+      "empty": "No items need your attention right now."
+    },
+    "empty": {
+      "title": "No activity yet",
+      "filtered": "No activity in \"{{filterLabel}}\" for your account.",
+      "generic": "Generate an exam or upload a textbook to see updates here.",
+      "uploadHub": "Upload Hub",
+      "createExam": "Create exam"
+    },
+    "chip": {
+      "exam": "exam",
+      "review": "review",
+      "session": "session",
+      "credit": "credit",
+      "upload": "upload"
+    },
+    "dateGroups": {
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "earlier": "Earlier"
+    }
+  },
+  "settings": {
+    "page": {
+      "title": "Settings",
+      "subtitle": "AI usage quota and what appears on your Notifications feed"
+    },
+    "credits": {
+      "title": "AI Credits",
+      "description": "Monthly token quota for the exam generation pipeline. Quota is assigned by administrators.",
+      "loadError": "Could not load your credit quota. Please try again later.",
+      "loadErrorShort": "Could not load your credit quota.",
+      "usageHeading": "AI credits this month",
+      "usageLine": "{{used}} / {{quota}} credits · 1 credit = 1,000 tokens",
+      "footer": "Alert at {{threshold}}% quota · Resets on {{resetDate}}",
+      "status": {
+        "ok": "Normal",
+        "warning": "Low",
+        "blocked": "Exhausted"
+      }
+    },
+    "activity": {
+      "title": "Activity visibility",
+      "description": "Choose which updates appear on the Notifications page. Preferences are stored on this device.",
+      "feedGroup": "Activity feed",
+      "attentionGroup": "Needs attention",
+      "saveSuccess": "Activity preferences saved",
+      "saveError": "Could not save your preferences. Please try again."
+    },
+    "actions": {
+      "save": "Save changes",
+      "reset": "Reset to defaults",
+      "savedAt": "Saved at {{time}}"
+    },
+    "prefs": {
+      "EXAM_GENERATED": {
+        "label": "Exam generation complete",
+        "description": "When the question pipeline finishes successfully"
+      },
+      "EXAM_FAILED": {
+        "label": "Exam generation failed",
+        "description": "Failed jobs and validation errors"
+      },
+      "EXAM_REVIEW_PENDING": {
+        "label": "Questions pending review",
+        "description": "Draft questions that need your approval"
+      },
+      "SESSION_SUBMISSION": {
+        "label": "Student submissions",
+        "description": "When students submit an exam session"
+      },
+      "PDF_UPLOAD": {
+        "label": "Textbook uploads",
+        "description": "PDF indexed or processing failed in Upload Hub"
+      },
+      "CREDIT_USAGE": {
+        "label": "AI credit usage",
+        "description": "Per-run token usage after generation"
+      },
+      "CREDIT_WARNING": {
+        "label": "AI credit warning",
+        "description": "Shown in Needs attention when quota is running low"
+      },
+      "CREDIT_BLOCKED": {
+        "label": "AI credits exhausted",
+        "description": "Shown in Needs attention when monthly quota is reached"
+      }
+    }
   }
 }

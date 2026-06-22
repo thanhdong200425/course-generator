@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import type { ActivityPrefConfigItem } from '../activity-prefs.config';
 import type { ActivityVisibilityPrefs } from '@/types/models/activity-prefs.model';
 import PrefToggleRow from './PrefToggleRow';
@@ -15,6 +16,8 @@ export default function ActivityPrefsGroup({
   prefs,
   onToggle,
 }: ActivityPrefsGroupProps) {
+  const { t } = useTranslation();
+
   if (items.length === 0) return null;
 
   return (
@@ -26,8 +29,8 @@ export default function ActivityPrefsGroup({
         {items.map((item) => (
           <PrefToggleRow
             key={item.key}
-            label={item.label}
-            description={item.description}
+            label={t(item.labelKey)}
+            description={t(item.descriptionKey)}
             checked={prefs[item.key]}
             onChange={(checked) => onToggle(item.key, checked)}
           />

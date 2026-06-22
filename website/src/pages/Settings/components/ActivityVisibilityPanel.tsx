@@ -1,4 +1,6 @@
 import { useMemo, useState } from 'react';
+import { toast } from '@heroui/react';
+import { useTranslation } from 'react-i18next';
 import type { ActivityPrefKey } from '@/types/models/activity-prefs.model';
 import type { ActivityVisibilityPrefs } from '@/types/models/activity-prefs.model';
 import {
@@ -12,6 +14,7 @@ import ActivityPrefsGroup from './ActivityPrefsGroup';
 import SettingsFormActions from './SettingsFormActions';
 
 export default function ActivityVisibilityPanel() {
+  const { t } = useTranslation();
   const [prefs, setPrefs] = useState<ActivityVisibilityPrefs>(() => loadActivityPrefs());
   const [savedAt, setSavedAt] = useState<string | null>(null);
 
@@ -29,8 +32,13 @@ export default function ActivityVisibilityPanel() {
   };
 
   const handleSave = () => {
-    saveActivityPrefs(prefs);
-    setSavedAt(new Date().toISOString());
+    try {
+      saveActivityPrefs(prefs);
+      setSavedAt(new Date().toISOString());
+      toast.success(t('settings.activity.saveSuccess'));
+    } catch {
+      toast.danger(t('settings.activity.saveError'));
+    }
   };
 
   const handleReset = () => {
@@ -41,18 +49,18 @@ export default function ActivityVisibilityPanel() {
 
   return (
     <SettingsSection
-      title="Activity visibility"
-      description="Choose which updates appear on the Notifications page. Preferences are stored on this device."
+      title={t('settings.activity.title')}
+      description={t('settings.activity.description')}
     >
       <div className="flex flex-col gap-6">
         <ActivityPrefsGroup
-          title="Activity feed"
+          title={t('settings.activity.feedGroup')}
           items={feedItems}
           prefs={prefs}
           onToggle={handleToggle}
         />
         <ActivityPrefsGroup
-          title="Needs attention"
+          title={t('settings.activity.attentionGroup')}
           items={attentionItems}
           prefs={prefs}
           onToggle={handleToggle}
