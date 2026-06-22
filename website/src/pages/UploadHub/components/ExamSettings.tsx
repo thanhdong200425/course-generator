@@ -4,6 +4,7 @@ import {
   Chip,
   Label,
   Slider,
+  TextArea,
 } from "@heroui/react";
 import { Controller, type UseFormReturn } from "react-hook-form";
 import {
@@ -61,6 +62,28 @@ export default function ExamSettings({ form }: ExamSettingsProps) {
                 </Checkbox.Content>
               </Checkbox>
             </CheckboxGroup>
+          )}
+        />
+      </div>
+
+      <div className="settings-group">
+        <label className="settings-label">Focus / topics (optional)</label>
+        <Controller
+          control={control}
+          name="focus"
+          render={({ field }) => (
+            <>
+              <TextArea
+                value={field.value ?? ""}
+                onChange={(e) => field.onChange(e.target.value)}
+                placeholder="e.g. sorting algorithms, recursion, time complexity"
+                className="w-full"
+                maxLength={300}
+              />
+              <p className="text-right text-[11px] text-slate-400">
+                {(field.value ?? "").length}/300
+              </p>
+            </>
           )}
         />
       </div>

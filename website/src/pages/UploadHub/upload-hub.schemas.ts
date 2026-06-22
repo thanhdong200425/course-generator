@@ -32,6 +32,8 @@ const examMember = z.object({
   easyCount: z.number().int().min(0),
   mediumCount: z.number().int().min(0),
   hardCount: z.number().int().min(0),
+  /** Optional teacher focus: what the exam should cover. Drives retrieval. */
+  focus: z.string().max(300).optional(),
 });
 
 const slideMember = z.object({
@@ -83,6 +85,7 @@ export interface UploadHubFormValues {
   easyCount: number;
   mediumCount: number;
   hardCount: number;
+  focus?: string;
   numSlides: number;
   density: (typeof SLIDE_DENSITIES)[number];
   language: (typeof SLIDE_LANGUAGES)[number];

@@ -39,6 +39,7 @@ const UploadHub: React.FC = () => {
       easyCount: 0,
       mediumCount: 0,
       hardCount: 0,
+      focus: "",
       numSlides: 8,
       density: "balanced",
       language: "en",
@@ -112,6 +113,8 @@ const UploadHub: React.FC = () => {
             medium: data.mediumCount,
             hard: data.hardCount,
           },
+          // Omit when blank so the backend uses its generic fallback query.
+          focus: data.focus?.trim() || undefined,
         },
       )) as unknown as { jobId: string };
 
