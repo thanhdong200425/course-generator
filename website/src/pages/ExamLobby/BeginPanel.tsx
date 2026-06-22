@@ -171,9 +171,11 @@ export const BeginPanel: React.FC<BeginPanelProps> = ({ exam }) => {
             : "none",
           letterSpacing: "-0.1px",
         }}
-        endContent={<ArrowRightIcon />}
       >
-        {isPending ? "Starting..." : "Begin Exam"}
+        <span className="inline-flex items-center justify-center gap-2">
+          {isPending ? "Starting..." : "Begin Exam"}
+          <ArrowRightIcon />
+        </span>
       </Button>
 
       {/* Footer note */}

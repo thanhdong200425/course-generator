@@ -44,6 +44,42 @@ export interface Exam {
   examItems?: ExamItem[];
 }
 
+/**
+ * A single AI-generated question in the wizard draft (pre-save) shape.
+ * Distinct from the persisted `Question` model — this is what the generation
+ * wizard produces client-side before the exam is saved to the backend.
+ */
+export interface GeneratedExamQuestion {
+  id: string;
+  stem: string;
+  choices: string[];
+  answer: string;
+  explanation?: string;
+  difficulty_score: number;
+  bloom_level: number;
+}
+
+/**
+ * Client-side draft exam produced by the generation wizard (Loading → Results)
+ * before it is persisted. Carries the raw generation metadata (subject label,
+ * chapters, grade) and the draft questions. The persisted `Exam` above uses a
+ * different, backend-aligned shape (`examItems[].question`).
+ */
+export interface GeneratedExam {
+  id: string;
+  title: string;
+  subject: string;
+  subjectId: string;
+  chapters: string[];
+  chapterId: string;
+  grade?: string;
+  questionCount: number;
+  status: ExamStatus;
+  createdAt: string;
+  progress?: number;
+  questions?: GeneratedExamQuestion[];
+}
+
 export interface ExamListItem {
   id: string;
   title: string;

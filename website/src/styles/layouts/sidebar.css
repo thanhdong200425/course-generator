@@ -21,7 +21,7 @@
 }
 
 #sidebar-logo-icon {
-  @apply w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-blue-200;
+  @apply w-10 h-10 flex items-center justify-center flex-shrink-0;
 }
 
 #sidebar-nav {
@@ -55,8 +55,65 @@
   color: #5C5E64;
 }
 
+/* Expandable nav group (e.g. Generated Content) */
+.sidebar-nav-group-toggle {
+  @apply w-full cursor-pointer;
+}
+
+.sidebar-nav-group-active {
+  @apply bg-blue-50;
+  color: #2563eb;
+}
+
+.sidebar-chevron {
+  transition: transform 0.2s ease;
+}
+
+.sidebar-chevron-open {
+  transform: rotate(180deg);
+}
+
+.sidebar-subnav {
+  @apply mt-0.5 ml-4 pl-3 space-y-0.5 border-l border-slate-100;
+}
+
+.sidebar-subnav-link {
+  @apply py-2;
+  font-size: 13px;
+}
+
 #sidebar-footer {
-  @apply p-4 border-t border-slate-100 bg-slate-50/50;
+  @apply p-4 border-t border-slate-100 bg-slate-50/50 flex flex-col gap-3;
+}
+
+/* User profile (moved from the header) */
+.sidebar-profile-trigger {
+  @apply flex items-center gap-3 w-full p-2 rounded-2xl cursor-pointer transition-colors hover:bg-white;
+}
+
+.sidebar-avatar {
+  @apply w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold text-white shadow-md border-2 border-white flex-shrink-0;
+  background-image: linear-gradient(to bottom right, #2563eb, #4338ca);
+}
+
+.sidebar-profile-info {
+  @apply flex-1 min-w-0 text-left;
+}
+
+.sidebar-profile-name {
+  @apply text-sm font-bold text-slate-900 leading-tight truncate;
+}
+
+.sidebar-profile-role {
+  @apply text-[10px] text-slate-500 font-bold uppercase tracking-wide;
+}
+
+.sidebar-profile-popover {
+  @apply w-52 bg-white rounded-xl shadow-xl border border-gray-100 p-2 z-[100];
+}
+
+#sidebar.sidebar-collapsed .sidebar-profile-trigger {
+  @apply justify-center p-0;
 }
 
 .theme-toggle-wrapper {

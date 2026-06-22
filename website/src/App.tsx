@@ -32,6 +32,8 @@ import AdminCredits from "./pages/AdminCredits";
 import AdminSettings from "./pages/AdminSettings";
 import AdminProfile from "./pages/AdminProfile";
 import ResetPassword from "./pages/ResetPassword";
+import ForgotPassword from "./pages/ForgotPassword";
+import AuthCallback from "./pages/AuthCallback";
 import AdminProtectedRoute from "./components/AdminProtectedRoute";
 
 import { SettingsProvider } from "./contexts/SettingsContext";
@@ -109,7 +111,9 @@ const App = () => {
               </AdminProtectedRoute>
             }
           />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/reset-password" element={<ResetPassword />} />
+          <Route path="/auth/callback" element={<AuthCallback />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Router>

@@ -1,6 +1,6 @@
 import { Drawer, Avatar, Button, Chip } from '@heroui/react';
 import type { AdminUserItem, ActionType } from '../mock';
-import { ROLE_STYLE, STATUS_STYLE, getInitials } from '../mock';
+import { ROLE_STYLE, getInitials } from '../mock';
 
 interface UserPanelProps {
   user: AdminUserItem | null;

@@ -2,7 +2,6 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Sidebar } from '../components/Sidebar';
-import { LanguageSwitcher } from '../components/common/LanguageSwitcher';
 import { authService } from '../services/auth.service';
 import { storage } from '../utils/storage.utils';
 import type { User } from '../types';
@@ -110,7 +109,7 @@ export const DashboardLayout: React.FC<LayoutProps> = ({ children, backgroundCol
         }}
         className="relative flex flex-col h-full"
       >
-        <Sidebar collapsed={collapsed} />
+        <Sidebar collapsed={collapsed} user={user} onLogout={handleLogout} />
 
         {/* Collapse / expand toggle */}
         <button
@@ -146,7 +145,7 @@ export const DashboardLayout: React.FC<LayoutProps> = ({ children, backgroundCol
         className="flex-1 flex flex-col h-full"
       >
         <header id="dashboard-header">
-          <SearchField name="search" className="w-full max-w-[720px]">
+          <SearchField name="search" className="w-full max-w-180 shadow-md rounded-lg">
             <Label className="sr-only">{t('header.searchLabel')}</Label>
             <SearchField.Group className="premium-search-field-group">
               <SearchField.SearchIcon className="text-gray-400" />
@@ -181,35 +180,6 @@ export const DashboardLayout: React.FC<LayoutProps> = ({ children, backgroundCol
                       </span>
                     )}
                   </Link>
-                  <button className="p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all">
-                    <HelpIcon />
-                  </button>
-                </div>
-                <div className="h-6 w-px bg-gray-100 mx-2"></div>
-                <div id="dashboard-profile-trigger" className="group relative flex items-center gap-3 cursor-pointer p-1 rounded-2xl hover:bg-white/40 transition-colors">
-                  <div className="text-right hidden sm:block">
-                    <p className="text-sm font-bold text-slate-900 leading-tight">
-                      {user?.name || t('common.loading')}
-                    </p>
-                    <p className="text-[10px] text-slate-500 font-bold uppercase tracking-wide">
-                      {t('roles.instructor')}
-                    </p>
-                  </div>
-                  <div className="w-10 h-10 rounded-full bg-linear-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center text-sm font-bold shadow-md border-2 border-white">
-                    {(user?.name || 'G')[0].toUpperCase()}
-                  </div>
-
-                  <div className="absolute right-0 top-full mt-2 w-52 bg-white rounded-xl shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50 p-2">
-                    <LanguageSwitcher tone="light" />
-                    <div className="my-1 h-px bg-gray-100" />
-                    <button
-                      onClick={handleLogout}
-                      className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 rounded-lg font-medium transition-colors flex items-center gap-2"
-                    >
-                      <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
-                      {t('auth.logout')}
-                    </button>
-                  </div>
                 </div>
               </>
             )}
@@ -226,23 +196,9 @@ export const DashboardLayout: React.FC<LayoutProps> = ({ children, backgroundCol
   );
 };
 
-const SearchIcon = () => (
-  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-    <circle cx="11" cy="11" r="8"></circle>
-    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-  </svg>
-);
-
 const BellIcon = () => (
   <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
     <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"></path>
-  </svg>
-);
-
-const HelpIcon = () => (
-  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-    <circle cx="12" cy="12" r="10"></circle>
-    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"></path>
   </svg>
 );
 

@@ -6,7 +6,9 @@
   "nav": {
     "dashboard": "Bảng điều khiển",
     "uploadHub": "Trình tạo đề thi",
+    "generatedContent": "Nội dung đã tạo",
     "generatedExams": "Đề thi đã tạo",
+    "generatedSlides": "Slide đã tạo",
     "results": "Kết quả",
     "profile": "Hồ sơ",
     "notification": "Thông báo",
@@ -35,7 +37,30 @@
     "student": "Sinh viên"
   },
   "auth": {
-    "logout": "Đăng xuất"
+    "logout": "Đăng xuất",
+    "google": {
+      "signingIn": "Đang đăng nhập bằng Google…",
+      "errorTitle": "Đăng nhập thất bại",
+      "failed": "Không thể đăng nhập bằng Google. Vui lòng thử lại.",
+      "suspended": "Tài khoản này đã bị khóa. Vui lòng liên hệ bộ phận hỗ trợ.",
+      "backToLogin": "Quay lại đăng nhập"
+    },
+    "forgotPassword": {
+      "title": "Quên mật khẩu?",
+      "subtitle": "Nhập email liên kết với tài khoản của bạn, chúng tôi sẽ gửi liên kết để đặt lại mật khẩu.",
+      "emailLabel": "Email",
+      "emailPlaceholder": "ban@truong.edu.vn",
+      "submit": "Gửi liên kết đặt lại",
+      "backToLogin": "Quay lại đăng nhập",
+      "genericError": "Đã xảy ra lỗi. Vui lòng thử lại.",
+      "successTitle": "Kiểm tra email của bạn",
+      "successSubtitle": "Nếu tồn tại tài khoản với email {{email}}, chúng tôi đã gửi liên kết để đặt lại mật khẩu. Liên kết sẽ hết hạn sau 24 giờ.",
+      "resend": "Chưa nhận được? Gửi lại",
+      "errors": {
+        "emailRequired": "Vui lòng nhập email",
+        "emailInvalid": "Vui lòng nhập địa chỉ email hợp lệ"
+      }
+    }
   },
   "common": {
     "loading": "Đang tải..."

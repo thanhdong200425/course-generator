@@ -81,7 +81,7 @@ export const QuestionPanel: React.FC<QuestionPanelProps> = ({
           </div>
 
           <Button
-            variant="bordered"
+            variant="outline"
             size="sm"
             onPress={onToggleFlag}
             aria-pressed={isFlagged}
@@ -91,8 +91,8 @@ export const QuestionPanel: React.FC<QuestionPanelProps> = ({
               background: isFlagged ? "rgba(245,158,11,0.07)" : "#fff",
               color: isFlagged ? "#B45309" : "#6B7180",
             }}
-            startContent={<FlagIcon filled={isFlagged} />}
           >
+            <FlagIcon filled={isFlagged} />
             Flag
           </Button>
         </div>
@@ -125,7 +125,7 @@ export const QuestionPanel: React.FC<QuestionPanelProps> = ({
         style={{ borderTop: "1px solid #E4E8EF", background: "#F4F6FA" }}
       >
         <Button
-          variant="bordered"
+          variant="outline"
           onPress={onPrev}
           isDisabled={isFirst}
           className="h-[38px] px-5 text-[13.5px] font-medium rounded-xl gap-1.5"
@@ -134,8 +134,8 @@ export const QuestionPanel: React.FC<QuestionPanelProps> = ({
             color: isFirst ? "#C4C7CF" : "#3D4150",
             background: "#fff",
           }}
-          startContent={<ChevronLeftIcon />}
         >
+          <ChevronLeftIcon />
           Previous
         </Button>
 
@@ -150,9 +150,9 @@ export const QuestionPanel: React.FC<QuestionPanelProps> = ({
             boxShadow: isLast ? "none" : "0 2px 8px rgba(0,86,210,0.28)",
             letterSpacing: "-0.1px",
           }}
-          endContent={<ChevronRightIcon />}
         >
           Next
+          <ChevronRightIcon />
         </Button>
       </div>
     </div>

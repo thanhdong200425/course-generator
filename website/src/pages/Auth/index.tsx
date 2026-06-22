@@ -754,7 +754,7 @@ const Auth: React.FC<AuthProps> = ({
                     <TextDivider />
                   </motion.div>
                   <motion.div variants={fieldVariants}>
-                    <GoogleAuthButton />
+                    <GoogleAuthButton role={requestRole} />
                   </motion.div>
                 </motion.div>
               ) : activeRole === "teacher" && activeTab === "signup" ? (
@@ -1026,7 +1026,7 @@ const Auth: React.FC<AuthProps> = ({
                     <TextDivider text="or sign up with" />
                   </motion.div>
                   <motion.div variants={fieldVariants}>
-                    <GoogleAuthButton />
+                    <GoogleAuthButton role={requestRole} />
                   </motion.div>
                 </motion.div>
               ) : activeRole === "student" && activeTab === "login" ? (
@@ -1189,7 +1189,7 @@ const Auth: React.FC<AuthProps> = ({
                     <TextDivider />
                   </motion.div>
                   <motion.div variants={fieldVariants}>
-                    <GoogleAuthButton />
+                    <GoogleAuthButton role={requestRole} />
                   </motion.div>
                 </motion.div>
               ) : (
@@ -1463,7 +1463,7 @@ const Auth: React.FC<AuthProps> = ({
                     <TextDivider text="or sign up with" />
                   </motion.div>
                   <motion.div variants={fieldVariants}>
-                    <GoogleAuthButton />
+                    <GoogleAuthButton role={requestRole} />
                   </motion.div>
                 </motion.div>
               )}

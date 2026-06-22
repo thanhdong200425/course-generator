@@ -4,6 +4,7 @@ export const API_ENDPOINTS = {
     SIGNUP: "/auth/register",
     ME: "/auth/me",
     PASSWORD: "/auth/password",
+    FORGOT_PASSWORD: "/auth/forgot-password",
     RESET_PASSWORD: "/auth/reset-password",
   },
   ADMIN: {
@@ -40,6 +41,11 @@ export const API_ENDPOINTS = {
   QUESTIONS: {
     BASE: "/questions",
     BY_ID: (id: string) => `/questions/${id}`,
+  },
+  EXAM_QUESTIONS: {
+    BASE: "/exam-questions",
+    BY_ID: (id: string) => `/exam-questions/${id}`,
+    REORDER: "/exam-questions/reorder",
   },
   /** @see ExamGenerationController */
   EXAM_GENERATION: {

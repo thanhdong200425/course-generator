@@ -1,4 +1,3 @@
-import { Chip } from '@heroui/react';
 import type { ActivityFilter } from '@/types/models/notification.model';
 import { cn } from '@/utils/cn';
 

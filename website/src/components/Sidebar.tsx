@@ -1,25 +1,66 @@
 import React, { useState } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { Popover } from "@heroui/react";
+import { LanguageSwitcher } from "./common/LanguageSwitcher";
+import type { User } from "../types";
 
 interface SidebarProps {
   collapsed?: boolean;
+  user?: User | null;
+  onLogout?: () => void;
 }
 
-export const Sidebar: React.FC<SidebarProps> = ({ collapsed = false }) => {
-  const { t } = useTranslation();
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+type NavLeaf = {
+  label: string;
+  path: string;
+  icon: React.ReactNode;
+  hasChevron?: boolean;
+};
 
-  const sections = [
+type NavGroup = {
+  label: string;
+  icon: React.ReactNode;
+  children: NavLeaf[];
+};
+
+type NavItem = NavLeaf | NavGroup;
+
+type NavSection = {
+  title: string;
+  items: NavItem[];
+};
+
+export const Sidebar: React.FC<SidebarProps> = ({
+  collapsed = false,
+  user,
+  onLogout,
+}) => {
+  const { t } = useTranslation();
+  const location = useLocation();
+  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
+
+  const sections: NavSection[] = [
     {
       title: t("sidebar.sectionMain"),
       items: [
         { label: t("nav.dashboard"), path: "/dashboard", icon: <HomeIcon /> },
         { label: t("nav.uploadHub"), path: "/upload-hub", icon: <UploadHubIcon /> },
         {
-          label: t("nav.generatedExams"),
-          path: "/generated-exams",
-          icon: <BankIcon />,
+          label: t("nav.generatedContent"),
+          icon: <LayersIcon />,
+          children: [
+            {
+              label: t("nav.generatedExams"),
+              path: "/generated-exams",
+              icon: <BankIcon />,
+            },
+            {
+              label: t("nav.generatedSlides"),
+              path: "/generated-slides",
+              icon: <PresentationIcon />,
+            },
+          ],
         },
         { label: t("nav.results"), path: "/analytics", icon: <BarChartIcon /> },
         { label: t("nav.profile"), path: "/profile", icon: <ProfileIcon /> },
@@ -48,7 +89,11 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed = false }) => {
       <div id="sidebar-logo-row">
         <div id="sidebar-logo-wrapper">
           <div id="sidebar-logo-icon">
-            <LogoIcon />
+            <img
+              src="/favicon-48.png"
+              alt={t("brand.name")}
+              className="w-full h-full object-contain"
+            />
           </div>
           <div className="sidebar-brand-text overflow-hidden">
             <span className="block text-lg font-bold text-[#001D45] truncate tracking-tight leading-none">
@@ -66,45 +111,140 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed = false }) => {
           <div key={section.title} className="sidebar-nav-section">
             <h4 className="sidebar-section-label">{section.title}</h4>
             <div className="space-y-0.5">
-              {section.items.map((item) => (
-                <NavLink
-                  key={item.path}
-                  to={item.path}
-                  title={collapsed ? item.label : undefined}
-                  className={({ isActive }) => `
-                    sidebar-nav-link
-                    ${isActive ? "sidebar-nav-link-active" : "sidebar-nav-link-inactive"}
-                  `}
-                >
-                  {item.icon}
-                  <span className="sidebar-nav-label flex-1">{item.label}</span>
-                  {item.hasChevron && <ChevronDownIcon />}
-                </NavLink>
-              ))}
+              {section.items.map((item) => {
+                if ("children" in item) {
+                  // Collapsed icon-rail: surface children as individual links
+                  if (collapsed) {
+                    return item.children.map((child) => (
+                      <NavLink
+                        key={child.path}
+                        to={child.path}
+                        title={child.label}
+                        className={({ isActive }) => `
+                          sidebar-nav-link
+                          ${isActive ? "sidebar-nav-link-active" : "sidebar-nav-link-inactive"}
+                        `}
+                      >
+                        {child.icon}
+                        <span className="sidebar-nav-label flex-1">{child.label}</span>
+                      </NavLink>
+                    ));
+                  }
+
+                  const childActive = item.children.some(
+                    (child) => location.pathname === child.path
+                  );
+                  const isOpen = openGroups[item.label] ?? childActive;
+
+                  return (
+                    <div key={item.label}>
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        onClick={() =>
+                          setOpenGroups((prev) => ({
+                            ...prev,
+                            [item.label]: !isOpen,
+                          }))
+                        }
+                        className={`sidebar-nav-link sidebar-nav-group-toggle ${
+                          childActive
+                            ? "sidebar-nav-group-active"
+                            : "sidebar-nav-link-inactive"
+                        }`}
+                      >
+                        {item.icon}
+                        <span className="sidebar-nav-label flex-1 text-left">
+                          {item.label}
+                        </span>
+                        <ChevronDownIcon
+                          className={isOpen ? "sidebar-chevron-open" : ""}
+                        />
+                      </button>
+                      {isOpen && (
+                        <div className="sidebar-subnav">
+                          {item.children.map((child) => (
+                            <NavLink
+                              key={child.path}
+                              to={child.path}
+                              className={({ isActive }) => `
+                                sidebar-nav-link sidebar-subnav-link
+                                ${isActive ? "sidebar-nav-link-active" : "sidebar-nav-link-inactive"}
+                              `}
+                            >
+                              {child.icon}
+                              <span className="sidebar-nav-label flex-1">
+                                {child.label}
+                              </span>
+                            </NavLink>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  );
+                }
+
+                return (
+                  <NavLink
+                    key={item.path}
+                    to={item.path}
+                    title={collapsed ? item.label : undefined}
+                    className={({ isActive }) => `
+                      sidebar-nav-link
+                      ${isActive ? "sidebar-nav-link-active" : "sidebar-nav-link-inactive"}
+                    `}
+                  >
+                    {item.icon}
+                    <span className="sidebar-nav-label flex-1">{item.label}</span>
+                    {item.hasChevron && <ChevronDownIcon />}
+                  </NavLink>
+                );
+              })}
             </div>
           </div>
         ))}
       </nav>
 
       <div id="sidebar-footer">
-        <div className="theme-toggle-wrapper">
-          <button
-            onClick={() => setTheme("light")}
-            title={collapsed ? t("sidebar.themeLight") : undefined}
-            className={`theme-toggle-btn ${theme === "light" ? "theme-toggle-btn-active" : "theme-toggle-btn-inactive"}`}
+        <Popover>
+          <Popover.Trigger
+            className="sidebar-profile-trigger"
+            title={collapsed ? user?.name || t("common.loading") : undefined}
           >
-            <SunIcon />
-            <span className="theme-toggle-label">{t("sidebar.themeLight")}</span>
-          </button>
-          <button
-            onClick={() => setTheme("dark")}
-            title={collapsed ? t("sidebar.themeDark") : undefined}
-            className={`theme-toggle-btn ${theme === "dark" ? "theme-toggle-btn-active" : "theme-toggle-btn-inactive"}`}
+            <div className="sidebar-avatar">
+              {(user?.name || "G")[0].toUpperCase()}
+            </div>
+            {!collapsed && (
+              <>
+                <div className="sidebar-profile-info">
+                  <p className="sidebar-profile-name">
+                    {user?.name || t("common.loading")}
+                  </p>
+                  <p className="sidebar-profile-role">
+                    {t("roles.instructor")}
+                  </p>
+                </div>
+                <ChevronDownIcon className="sidebar-chevron-open" />
+              </>
+            )}
+          </Popover.Trigger>
+          <Popover.Content
+            placement="top start"
+            className="sidebar-profile-popover"
           >
-            <MoonIcon />
-            <span className="theme-toggle-label">{t("sidebar.themeDark")}</span>
-          </button>
-        </div>
+            <Popover.Dialog className="outline-none">
+              <LanguageSwitcher tone="light" />
+              <div className="my-1 h-px bg-gray-100" />
+              <button
+                onClick={onLogout}
+                className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 rounded-lg font-medium transition-colors flex items-center gap-2"
+              >
+                <LogoutIcon />
+                {t("auth.logout")}
+              </button>
+            </Popover.Dialog>
+          </Popover.Content>
+        </Popover>
       </div>
     </aside>
   );
@@ -126,60 +266,6 @@ const HomeIcon = () => (
   </svg>
 );
 
-const SunIcon = () => (
-  <svg
-    width="16"
-    height="16"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2.5"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <circle cx="12" cy="12" r="5"></circle>
-    <line x1="12" y1="1" x2="12" y2="3"></line>
-    <line x1="12" y1="21" x2="12" y2="23"></line>
-    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-    <line x1="1" y1="12" x2="3" y2="12"></line>
-    <line x1="21" y1="12" x2="23" y2="12"></line>
-    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-  </svg>
-);
-
-const MoonIcon = () => (
-  <svg
-    width="16"
-    height="16"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2.5"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-  </svg>
-);
-
-const LogoIcon = () => (
-  <svg
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-    <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
-  </svg>
-);
-
 const BankIcon = () => (
   <svg
     className="w-5 h-5"
@@ -190,6 +276,39 @@ const BankIcon = () => (
   >
     <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
     <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+  </svg>
+);
+
+const LayersIcon = () => (
+  <svg
+    className="w-5 h-5"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <polygon points="12 2 2 7 12 12 22 7 12 2" />
+    <polyline points="2 17 12 22 22 17" />
+    <polyline points="2 12 12 17 22 12" />
+  </svg>
+);
+
+const PresentationIcon = () => (
+  <svg
+    className="w-5 h-5"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M2 3h20" />
+    <path d="M3 3v11a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V3" />
+    <path d="M12 15v6" />
+    <path d="M8 21h8" />
   </svg>
 );
 
@@ -261,9 +380,21 @@ const SettingsIcon = () => (
   </svg>
 );
 
-const ChevronDownIcon = () => (
+const LogoutIcon = () => (
   <svg
-    className="sidebar-chevron w-4 h-4 text-slate-400"
+    className="w-4 h-4"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+  >
+    <path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+  </svg>
+);
+
+const ChevronDownIcon = ({ className = "" }: { className?: string }) => (
+  <svg
+    className={`sidebar-chevron w-4 h-4 text-slate-400 ${className}`}
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"

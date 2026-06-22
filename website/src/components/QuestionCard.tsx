@@ -2,11 +2,7 @@ import { useState } from "react";
 import { Skeleton } from "@heroui/react";
 import { motion } from "framer-motion";
 import { toQuestionType } from "@/helpers/question";
-import {
-  ChevronIcon,
-  EditIcon,
-  RegenerateIcon,
-} from "@/pages/ExamDetail/icons";
+import { ChevronIcon } from "@/pages/ExamDetail/icons";
 import type { DifficultyLevel, Question } from "@/types/models/exam.model";
 
 const DIFF_COLOR: Record<DifficultyLevel, { bg: string; text: string }> = {
@@ -54,18 +50,6 @@ export function QuestionCard({ q, index }: { q: Question; index: number }) {
         </div>
 
         <div className="flex gap-1 shrink-0">
-          <button
-            title="Regenerate"
-            className="w-7 h-7 flex items-center justify-center rounded-md hover:bg-gray-100 text-gray-400 hover:text-gray-600 transition-colors"
-          >
-            <RegenerateIcon />
-          </button>
-          <button
-            title="Edit"
-            className="w-7 h-7 flex items-center justify-center rounded-md hover:bg-gray-100 text-gray-400 hover:text-gray-600 transition-colors"
-          >
-            <EditIcon />
-          </button>
           <button
             title={expanded ? "Collapse" : "Expand"}
             onClick={() => setExpanded((v) => !v)}

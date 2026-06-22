@@ -85,8 +85,7 @@ const ExamResult = () => {
           <Button
             onPress={() => navigate("/join")}
             size="sm"
-            variant="flat"
-            color="primary"
+            variant="secondary"
             className="rounded-full font-semibold"
           >
             Back to Home

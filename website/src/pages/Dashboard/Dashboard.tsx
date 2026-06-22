@@ -11,26 +11,6 @@ import { useTeacherDashboardQuery } from "../../services/teacher-dashboard.servi
 import type { TeacherDashboardRecentExam } from "../../types/dtos/teacher-dashboard.dto";
 import { IconPlus } from "@heroui/react";
 
-const TemplateIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-    <rect
-      x="2"
-      y="2"
-      width="10"
-      height="10"
-      rx="1.5"
-      stroke="currentColor"
-      strokeWidth="1.4"
-    />
-    <path
-      d="M5 7h4M5 5h4M5 9h2.5"
-      stroke="currentColor"
-      strokeWidth="1.4"
-      strokeLinecap="round"
-    />
-  </svg>
-);
-
 const containerVariants: Variants = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.07 } },
@@ -122,28 +102,25 @@ const Dashboard = () => {
                   <IconPlus width={14} height={14} />
                   Create new exam
                 </button>
-                <button
-                  type="button"
-                  className="inline-flex items-center gap-2 h-9 px-4 py-2 bg-white text-gray-800 text-sm font-medium rounded-xl border border-gray-200 hover:bg-gray-50 transition-colors active:scale-[0.98]"
-                >
-                  <TemplateIcon />
-                  Use a template
-                </button>
               </div>
             </div>
 
-            <div className="flex flex-col gap-2.5 min-w-[220px]">
+            <div className="flex flex-col gap-2.5 min-w-55">
               <div className="flex gap-2.5">
-                <div className="flex-1 bg-white border border-gray-100 rounded-xl p-3">
-                  <p className="text-[11px] text-gray-400">Pending review</p>
-                  <p className="font-semibold text-base text-gray-900 mt-1">
+                <div className="flex-1 flex flex-col bg-white border border-gray-100 rounded-xl p-3 shadow-md">
+                  <p className="text-[11px] leading-4 text-gray-400 whitespace-nowrap">
+                    Pending review
+                  </p>
+                  <p className="font-semibold text-base text-gray-900 mt-auto pt-1">
                     {data.hero.pendingReviewCount} session
                     {data.hero.pendingReviewCount !== 1 ? "s" : ""}
                   </p>
                 </div>
-                <div className="flex-1 bg-white border border-gray-100 rounded-xl p-3">
-                  <p className="text-[11px] text-gray-400">Active students</p>
-                  <p className="font-semibold text-base text-gray-900 mt-1">
+                <div className="flex-1 flex flex-col bg-white border border-gray-100 rounded-xl p-3 shadow-md">
+                  <p className="text-[11px] leading-4 text-gray-400 whitespace-nowrap">
+                    Active students
+                  </p>
+                  <p className="font-semibold text-base text-gray-900 mt-auto pt-1">
                     {data.hero.activeStudentCount}
                   </p>
                 </div>

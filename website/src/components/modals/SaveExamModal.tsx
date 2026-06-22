@@ -13,7 +13,6 @@ import type {
   ReviewLocationState,
 } from "../../pages/Review/Review";
 import InputField from "../common/InputField";
-import SelectField from "../common/SelectField";
 import { cn } from "@/utils/cn";
 
 const OPTION_LABELS = ["A", "B", "C", "D"] as const;
@@ -49,9 +48,9 @@ const SaveExamModal: React.FC<Props> = ({
 }) => {
   const navigate = useNavigate();
   const [subjects, setSubjects] = useState<Subject[]>([]);
-  const [chapters, setChapters] = useState<Chapter[]>([]);
-  const [loadingSubjects, setLoadingSubjects] = useState(false);
-  const [loadingChapters, setLoadingChapters] = useState(false);
+  const [, setChapters] = useState<Chapter[]>([]);
+  const [, setLoadingSubjects] = useState(false);
+  const [, setLoadingChapters] = useState(false);
   const [apiError, setApiError] = useState<string | null>(null);
 
   const needSubjectChapter =
