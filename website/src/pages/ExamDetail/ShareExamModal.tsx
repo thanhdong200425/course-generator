@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Copy } from "lucide-react";
 import { Button, Modal, toast } from "@heroui/react";
 import { getSubjects } from "../../services/exam.service";
@@ -14,12 +15,12 @@ interface ShareExamModalProps {
 
 const CopyIcon = () => <Copy className="size-3.5 shrink-0" strokeWidth={2} />;
 
-async function copyText(label: string, value: string) {
+async function copyText(value: string, successMessage: string, errorMessage: string) {
   try {
     await navigator.clipboard.writeText(value);
-    toast.success(`${label} copied to clipboard`);
+    toast.success(successMessage);
   } catch {
-    toast.danger("Could not copy to clipboard");
+    toast.danger(errorMessage);
   }
 }
 
@@ -30,6 +31,7 @@ export const ShareExamModal = ({
   examTitle,
   subjectId,
 }: ShareExamModalProps) => {
+  const { t } = useTranslation();
   const [, setSubjectName] = useState<string | null>(null);
   const [timeLimit, setTimeLimit] = useState<string>(""); // minutes as string for input
   const [generatedInviteCode, setGeneratedInviteCode] = useState<string>("");
@@ -104,9 +106,9 @@ export const ShareExamModal = ({
                     {examTitle}
                   </Modal.Heading>
                   <p className="text-sm text-gray-500 font-normal mt-0.5">
-                    {sessionData 
-                      ? "Share the invite code or link with your students" 
-                      : "Configure sharing options for this exam"}
+                    {sessionData
+                      ? t("shareExamModal.subtitleActive")
+                      : t("shareExamModal.subtitleDraft")}
                   </p>
                 </div>
                 <Modal.CloseTrigger className="shrink-0 mt-0.5 rounded-lg p-1.5 text-gray-400 hover:bg-gray-100 hover:text-gray-600" />
@@ -117,11 +119,11 @@ export const ShareExamModal = ({
               {/* FR-02: Time limit */}
               <div>
                 <label className="block text-xs font-medium text-gray-500 mb-2">
-                  Time limit (minutes)
+                  {t("shareExamModal.timeLimitLabel")}
                 </label>
                 <input
                   type="number"
-                  placeholder="e.g. 45 (leave empty for untimed)"
+                  placeholder={t("shareExamModal.timeLimitPlaceholder")}
                   value={timeLimit}
                   onChange={(e) => setTimeLimit(e.target.value)}
                   disabled={!!sessionData}
@@ -133,25 +135,33 @@ export const ShareExamModal = ({
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-medium text-gray-500">
-                    Invite code
+                    {t("shareExamModal.inviteCodeLabel")}
                   </span>
                   <span className={`inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${sessionData ? 'bg-emerald-50 text-emerald-600' : 'bg-gray-50 text-gray-600'}`}>
                     <span className={`size-1.5 rounded-full ${sessionData ? 'bg-emerald-500' : 'bg-gray-400'}`} />
-                    {sessionData ? 'Active' : 'Draft'}
+                    {sessionData
+                      ? t("shareExamModal.statusActive")
+                      : t("status.draft")}
                   </span>
                 </div>
                 <div className="flex items-center gap-2 rounded-xl bg-blue-50/80 border border-blue-100 px-4 py-3.5">
                   <span className="flex-1 text-xl font-bold tracking-wide text-blue-600">
-                    {inviteCode || "Generating..."}
+                    {inviteCode || t("shareExamModal.generatingCode")}
                   </span>
                   <Button
                     variant="secondary"
                     size="sm"
                     className="shrink-0 h-9 px-3 rounded-lg border border-gray-200 bg-white text-gray-800 text-sm font-medium gap-1.5"
-                    onPress={() => copyText("Invite code", inviteCode!)}
+                    onPress={() =>
+                      copyText(
+                        inviteCode!,
+                        t("shareExamModal.toastInviteCodeCopied"),
+                        t("shareExamModal.toastCopyFailed"),
+                      )
+                    }
                   >
                     <CopyIcon />
-                    Copy
+                    {t("shareExamModal.copy")}
                   </Button>
                 </div>
               </div>
@@ -159,20 +169,28 @@ export const ShareExamModal = ({
               {/* Public link row */}
               <div>
                 <span className="block text-xs font-medium text-gray-500 mb-2">
-                  Public link
+                  {t("shareExamModal.publicLinkLabel")}
                 </span>
                 <div className="flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2.5">
                   <span className="flex-1 text-sm text-gray-600 truncate min-w-0">
-                    {generatedInviteCode ? joinUrl : "Generating link..."}
+                    {generatedInviteCode
+                      ? joinUrl
+                      : t("shareExamModal.generatingLink")}
                   </span>
                   <Button
                     variant="secondary"
                     size="sm"
                     className="shrink-0 h-9 px-3 rounded-lg border border-gray-200 bg-white text-gray-800 text-sm font-medium gap-1.5"
-                    onPress={() => copyText("Link", joinUrl!)}
+                    onPress={() =>
+                      copyText(
+                        joinUrl!,
+                        t("shareExamModal.toastLinkCopied"),
+                        t("shareExamModal.toastCopyFailed"),
+                      )
+                    }
                   >
                     <CopyIcon />
-                    Copy
+                    {t("shareExamModal.copy")}
                   </Button>
                 </div>
               </div>
@@ -185,14 +203,16 @@ export const ShareExamModal = ({
                   isDisabled={isPending}
                   className="w-full h-11 rounded-xl bg-blue-600 text-white text-sm font-semibold shadow-[0_2px_8px_rgba(37,99,235,0.25)] hover:bg-blue-700 active:scale-[0.98] transition-all"
                 >
-                  {isPending ? "Publishing..." : "Accept submissions"}
+                  {isPending
+                    ? t("shareExamModal.publishing")
+                    : t("shareExamModal.acceptSubmissions")}
                 </Button>
               ) : (
                 <Button
                   className="w-full h-11 rounded-xl bg-gray-100 text-gray-800 text-sm font-semibold hover:bg-gray-200 active:scale-[0.98] transition-all"
                   onPress={onClose}
                 >
-                  Done
+                  {t("shareExamModal.done")}
                 </Button>
               )}
             </Modal.Footer>

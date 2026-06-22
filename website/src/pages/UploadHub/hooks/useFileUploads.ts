@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "@heroui/react";
+import { useTranslation } from "react-i18next";
 import axios from "axios";
 import axiosInstance from "../../../api/axios.instance";
 import { API_ENDPOINTS } from "../../../api/endpoints";
@@ -16,6 +17,7 @@ import type {
  * UploadHub consumes the returned state + callbacks and stays presentational.
  */
 export function useFileUploads() {
+  const { t } = useTranslation();
   const [files, setFiles] = useState<UploadedFile[]>([]);
   const [isLoadingFiles, setIsLoadingFiles] = useState(true);
   const [selectModal, setSelectModal] = useState<SelectPagesModal>({
@@ -201,14 +203,14 @@ export function useFileUploads() {
     } catch (error: unknown) {
       if (axios.isAxiosError(error) && error.response?.status === 409) {
         setFiles((prev) => prev.filter((f) => f.id !== cardId));
-        toast.danger("This file has already been uploaded.");
+        toast.danger(t("uploadHub.toasts.alreadyUploaded"));
       } else {
         setFiles((prev) =>
           prev.map((f) => (f.id === cardId ? { ...f, status: "error" } : f)),
         );
       }
     }
-  }, []);
+  }, [t]);
 
   /**
    * User bấm "Xác nhận & Xử lý" trong modal chọn trang.
@@ -232,12 +234,12 @@ export function useFileUploads() {
       );
       startPolling(cardId, uploadId);
     } catch {
-      toast.danger("Failed to start processing. Please try again.");
+      toast.danger(t("uploadHub.toasts.processStartFailed"));
       setFiles((prev) =>
         prev.map((f) => (f.id === cardId ? { ...f, status: "error" } : f)),
       );
     }
-  }, [selectModal, startPolling]);
+  }, [selectModal, startPolling, t]);
 
   const handleCardClick = useCallback(async (file: UploadedFile) => {
     if (
@@ -246,7 +248,7 @@ export function useFileUploads() {
       file.uploadId
     ) {
       try {
-        toast.info("Retrieving PDF previews...");
+        toast.info(t("uploadHub.toasts.retrievingPreviews"));
         const response = (await axiosInstance.get(
           API_ENDPOINTS.PDF_MANIPULATION.TEXT(file.uploadId),
         )) as unknown as {
@@ -264,10 +266,10 @@ export function useFileUploads() {
           selectedPages: Array.from({ length: numP }, (_, i) => i + 1),
         });
       } catch {
-        toast.danger("Failed to retrieve previews. Please try again.");
+        toast.danger(t("uploadHub.toasts.previewFailed"));
       }
     }
-  }, []);
+  }, [t]);
 
   const toggleSelectPage = useCallback((page: number) => {
     setSelectModal((prev) => {
@@ -306,13 +308,13 @@ export function useFileUploads() {
           await axiosInstance.delete(
             API_ENDPOINTS.PDF_MANIPULATION.DELETE(file.uploadId),
           );
-          toast.success("File deleted successfully.");
+          toast.success(t("uploadHub.toasts.fileDeleted"));
         } catch {
-          toast.danger("Failed to delete file from server.");
+          toast.danger(t("uploadHub.toasts.deleteFailed"));
         }
       }
     },
-    [files],
+    [files, t],
   );
 
   const handleFiles = useCallback(
@@ -338,10 +340,14 @@ export function useFileUploads() {
 
       if (unsupportedFiles.length > 0) {
         if (unsupportedFiles.length === 1) {
-          toast.danger(`${unsupportedFiles[0]} is not a supported file type.`);
+          toast.danger(
+            t("uploadHub.toasts.unsupportedOne", { name: unsupportedFiles[0] }),
+          );
         } else {
           toast.danger(
-            `${unsupportedFiles.length} files are not supported file types.`,
+            t("uploadHub.toasts.unsupportedMany", {
+              count: unsupportedFiles.length,
+            }),
           );
         }
       }
@@ -365,7 +371,7 @@ export function useFileUploads() {
         uploadFile(id, file);
       });
     },
-    [uploadFile],
+    [uploadFile, t],
   );
 
   // At least one file finished processing and none are still in flight.

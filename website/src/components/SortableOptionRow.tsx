@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import type { UseFormRegister } from "react-hook-form";
@@ -50,6 +51,7 @@ const SortableOptionRow: React.FC<SortableOptionRowProps> = ({
   register,
   onMarkCorrect,
 }) => {
+  const { t } = useTranslation();
   const {
     attributes,
     listeners,
@@ -101,22 +103,28 @@ const SortableOptionRow: React.FC<SortableOptionRowProps> = ({
             "flex-1 min-w-0 font-[Inter,system-ui,sans-serif] text-[14px] font-normal leading-5 tracking-[-0.15px] text-[#2B3437] border-0 outline-none bg-transparent",
             isCorrect && "text-emerald-700 font-semibold",
           )}
-          placeholder={`Option ${OPTION_LABELS[optionIndex]}`}
+          placeholder={t("questionEditor.optionPlaceholder", {
+            label: OPTION_LABELS[optionIndex],
+          })}
         />
       </div>
       <button
         type="button"
         onClick={onMarkCorrect}
         className="shrink-0 border-0 bg-transparent cursor-pointer px-2 py-1 rounded-md transition-colors hover:bg-black/5"
-        title={isCorrect ? "Correct answer" : "Mark as correct"}
+        title={
+          isCorrect
+            ? t("questionEditor.correctAnswer")
+            : t("questionEditor.markAsCorrect")
+        }
       >
         {isCorrect ? (
           <span className="flex items-center gap-1 text-emerald-500 font-[Inter,system-ui,sans-serif] text-[11px] font-medium leading-[16.5px] tracking-[0.064px] whitespace-nowrap">
-            Correct
+            {t("questionEditor.correct")}
           </span>
         ) : (
           <span className="font-[Inter,system-ui,sans-serif] text-[11px] font-medium text-slate-400 whitespace-nowrap">
-            Mark correct
+            {t("questionEditor.markCorrect")}
           </span>
         )}
       </button>

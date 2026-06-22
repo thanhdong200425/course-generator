@@ -1,5 +1,6 @@
 import { Button } from '@heroui/react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import type { ActivityItem } from '@/types/models/notification.model';
 import { cn } from '@/utils/cn';
 
@@ -17,19 +18,20 @@ interface NeedsAttentionStripProps {
 
 export default function NeedsAttentionStrip({ items }: NeedsAttentionStripProps) {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const isEmpty = items.length === 0;
 
   return (
     <section
-      aria-label="Needs attention"
+      aria-label={t('notifications.needsAttention.title')}
       className="flex flex-col gap-2 rounded-2xl border border-amber-100 bg-amber-50/30 p-4"
     >
       <h2 className="text-xs font-bold uppercase tracking-widest text-amber-700">
-        Needs attention
+        {t('notifications.needsAttention.title')}
       </h2>
       {isEmpty ? (
         <p className="rounded-xl border border-gray-100 bg-white px-4 py-3 text-sm text-slate-500">
-          No items need your attention right now.
+          {t('notifications.needsAttention.empty')}
         </p>
       ) : (
       <div className="flex flex-col gap-2">

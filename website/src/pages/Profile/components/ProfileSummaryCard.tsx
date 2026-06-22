@@ -1,4 +1,5 @@
 import { Card } from '@heroui/react';
+import { useTranslation } from 'react-i18next';
 import type { User } from '@/types';
 import { useTeacherDashboardQuery } from '@/services/teacher-dashboard.service';
 
@@ -11,6 +12,7 @@ function getStatValue(stats: { label: string; value: string }[], label: string):
 }
 
 export default function ProfileSummaryCard({ user }: ProfileSummaryCardProps) {
+  const { t } = useTranslation();
   const isTeacher = user.role !== 'STUDENT';
   const { data: dashboard, isLoading: statsLoading } = useTeacherDashboardQuery({
     enabled: isTeacher,
@@ -23,7 +25,7 @@ export default function ProfileSummaryCard({ user }: ProfileSummaryCardProps) {
     ? getStatValue(dashboard.stats, 'Questions generated')
     : '0';
 
-  const roleLabel = user.role === 'STUDENT' ? 'Student' : 'Instructor';
+  const roleLabel = user.role === 'STUDENT' ? t('roles.student') : t('roles.instructor');
 
   return (
     <Card id="profile-avatar-card">
@@ -45,13 +47,13 @@ export default function ProfileSummaryCard({ user }: ProfileSummaryCardProps) {
               <p className="profile-stat-value">
                 {statsLoading ? '—' : examCount}
               </p>
-              <p className="profile-stat-label">Exams</p>
+              <p className="profile-stat-label">{t('profile.summary.exams')}</p>
             </div>
             <div className="profile-stat-item">
               <p className="profile-stat-value">
                 {statsLoading ? '—' : questionCount}
               </p>
-              <p className="profile-stat-label">Questions</p>
+              <p className="profile-stat-label">{t('profile.summary.questions')}</p>
             </div>
           </div>
         )}

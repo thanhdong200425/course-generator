@@ -1,12 +1,13 @@
+import { useTranslation } from 'react-i18next';
 import type { ActivityFilter } from '@/types/models/notification.model';
 import { cn } from '@/utils/cn';
 
-const FILTERS: { id: ActivityFilter; label: string }[] = [
-  { id: 'all', label: 'All' },
-  { id: 'exam', label: 'Exams' },
-  { id: 'session', label: 'Sessions' },
-  { id: 'upload', label: 'Uploads' },
-  { id: 'credit', label: 'Credits' },
+const FILTERS: { id: ActivityFilter; labelKey: string }[] = [
+  { id: 'all', labelKey: 'notifications.filters.all' },
+  { id: 'exam', labelKey: 'notifications.filters.exam' },
+  { id: 'session', labelKey: 'notifications.filters.session' },
+  { id: 'upload', labelKey: 'notifications.filters.upload' },
+  { id: 'credit', labelKey: 'notifications.filters.credit' },
 ];
 
 interface ActivityFiltersProps {
@@ -18,10 +19,11 @@ export default function ActivityFilters({
   active,
   onChange,
 }: ActivityFiltersProps) {
+  const { t } = useTranslation();
   return (
     <div
       role="tablist"
-      aria-label="Filter activity"
+      aria-label={t('notifications.filters.ariaLabel')}
       className="flex gap-2 overflow-x-auto pb-1 scrollbar-none"
     >
       {FILTERS.map((f) => {
@@ -40,7 +42,7 @@ export default function ActivityFilters({
                 : 'border-gray-200 bg-white text-slate-600 hover:border-blue-200 hover:text-primary',
             )}
           >
-            {f.label}
+            {t(f.labelKey)}
           </button>
         );
       })}

@@ -1,20 +1,22 @@
 import { Skeleton } from '@heroui/react';
+import { useTranslation } from 'react-i18next';
 import { useTeacherCreditSummaryQuery } from '@/services/teacher-credits.service';
 import SettingsSection from './SettingsSection';
 import CreditUsageBar from './CreditUsageBar';
 
 export default function CreditsPanel() {
+  const { t } = useTranslation();
   const { data, isLoading, isError, error } = useTeacherCreditSummaryQuery();
 
   return (
     <SettingsSection
-      title="AI Credits"
-      description="Monthly token quota for the exam generation pipeline. Quota is assigned by administrators."
+      title={t('settings.credits.title')}
+      description={t('settings.credits.description')}
     >
       {isLoading && <CreditsPanelSkeleton />}
       {!isLoading && isError && (
         <CreditsPanelError
-          message={error?.message ?? 'Could not load your credit quota.'}
+          message={error?.message ?? t('settings.credits.loadErrorShort')}
         />
       )}
       {!isLoading && !isError && data && <CreditUsageBar credit={data} />}
@@ -38,14 +40,11 @@ function CreditsPanelSkeleton() {
   );
 }
 
-function CreditsPanelError({
-  message = 'Could not load your credit quota. Please try again later.',
-}: {
-  message?: string;
-}) {
+function CreditsPanelError({ message }: { message?: string }) {
+  const { t } = useTranslation();
   return (
     <p className="rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-error">
-      {message}
+      {message ?? t('settings.credits.loadError')}
     </p>
   );
 }

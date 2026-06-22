@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Skeleton } from "@heroui/react";
 import { motion } from "framer-motion";
 import { toQuestionType } from "@/helpers/question";
@@ -12,6 +13,7 @@ const DIFF_COLOR: Record<DifficultyLevel, { bg: string; text: string }> = {
 };
 
 export function QuestionCard({ q, index }: { q: Question; index: number }) {
+  const { t } = useTranslation();
   const [expanded, setExpanded] = useState(true);
   const label = q.difficulty;
   const type = toQuestionType([q.optionA, q.optionB, q.optionC, q.optionD]);
@@ -51,7 +53,11 @@ export function QuestionCard({ q, index }: { q: Question; index: number }) {
 
         <div className="flex gap-1 shrink-0">
           <button
-            title={expanded ? "Collapse" : "Expand"}
+            title={
+              expanded
+                ? t("questionEditor.collapse")
+                : t("questionEditor.expand")
+            }
             onClick={() => setExpanded((v) => !v)}
             className="w-7 h-7 flex items-center justify-center rounded-md hover:bg-gray-100 text-gray-400 hover:text-gray-600 transition-colors"
           >
@@ -170,7 +176,7 @@ export function QuestionCard({ q, index }: { q: Question; index: number }) {
               }}
             >
               <span className="text-[10px] uppercase tracking-wider opacity-60 mr-2">
-                Answer
+                {t("questionEditor.answer")}
               </span>
               {q.correctAnswer}
             </div>
@@ -186,7 +192,7 @@ export function QuestionCard({ q, index }: { q: Question; index: number }) {
               }}
             >
               <span className="text-[10px] uppercase tracking-wider opacity-60 mr-2">
-                Explanation
+                {t("questionEditor.explanation")}
               </span>
               {q.explanation}
             </div>

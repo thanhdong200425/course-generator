@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { useForm, useFieldArray } from "react-hook-form";
 import { useQueryClient } from "@tanstack/react-query";
 import {
@@ -140,6 +141,7 @@ const blankFormQuestion = (): EditFormQuestion => ({
 });
 
 const ExamDetail = () => {
+  const { t } = useTranslation();
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const [diffFilter, setDiffFilter] = useState<DifficultyFilter>("all");
@@ -203,15 +205,17 @@ const ExamDetail = () => {
         <div className="flex flex-col items-center gap-4 py-20 text-center">
           <p className="text-gray-400 text-sm">
             {isError
-              ? `Failed to load exam: ${error?.message ?? "Unknown error"}`
-              : "Exam not found."}
+              ? t("examDetail.loadFailed", {
+                  error: error?.message ?? t("examDetail.unknownError"),
+                })
+              : t("examDetail.notFound")}
           </p>
           <button
             onClick={() => navigate("/generated-exams")}
             className="inline-flex items-center gap-1 text-blue-600 hover:text-blue-800 text-sm font-medium transition-colors"
           >
             <BackIcon />
-            Back to Generated Exams
+            {t("examDetail.backToExams")}
           </button>
         </div>
       </DashboardLayout>
@@ -268,8 +272,8 @@ const ExamDetail = () => {
       }
     } catch (err) {
       console.error(`Export to ${format} failed:`, err);
-      toast.danger("Xuất file thất bại", {
-        description: "Vui lòng thử lại sau.",
+      toast.danger(t("examDetail.toast.exportFailed"), {
+        description: t("examDetail.toast.tryAgainLater"),
       });
     } finally {
       setIsExporting(false);
@@ -309,8 +313,8 @@ const ExamDetail = () => {
         !q.text.trim() || [0, 1, 2, 3].some((k) => !q.options[k]?.text.trim()),
     );
     if (invalid) {
-      toast.danger("Không thể lưu", {
-        description: "Mỗi câu hỏi cần nội dung và đủ 4 phương án.",
+      toast.danger(t("examDetail.toast.cannotSave"), {
+        description: t("examDetail.toast.questionRequirements"),
       });
       return;
     }
@@ -396,12 +400,12 @@ const ExamDetail = () => {
 
       await queryClient.invalidateQueries({ queryKey: ["exam", id] });
       await queryClient.invalidateQueries({ queryKey: ["exams"] });
-      toast.success("Cập nhật đề thi thành công");
+      toast.success(t("examDetail.toast.updateSuccess"));
       setIsEditing(false);
     } catch (err) {
       console.error("Save exam edits failed:", err);
-      toast.danger("Cập nhật đề thi thất bại", {
-        description: "Vui lòng thử lại sau.",
+      toast.danger(t("examDetail.toast.updateFailed"), {
+        description: t("examDetail.toast.tryAgainLater"),
       });
     } finally {
       setIsSaving(false);
@@ -418,7 +422,7 @@ const ExamDetail = () => {
             onClick={() => navigate("/generated-exams")}
           >
             <BackIcon />
-            Generated Exams
+            {t("examDetail.breadcrumb")}
           </button>
           <span>/</span>
           <span className="text-gray-600 truncate max-w-[40ch]">
@@ -446,7 +450,7 @@ const ExamDetail = () => {
               <input
                 value={editTitle}
                 onChange={(e) => setEditTitle(e.target.value)}
-                placeholder="Exam title"
+                placeholder={t("examDetail.titlePlaceholder")}
                 className="w-full max-w-[640px] text-2xl font-bold text-gray-900 tracking-tight leading-snug mb-3 bg-white border border-gray-200 rounded-lg px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors"
               />
             ) : (
@@ -455,9 +459,17 @@ const ExamDetail = () => {
               </h1>
             )}
             <div className="flex gap-3 text-[13px] text-gray-500 flex-wrap">
-              <span>{isEditing ? fields.length : total} questions</span>
+              <span>
+                {t("examDetail.questionsCount", {
+                  count: isEditing ? fields.length : total,
+                })}
+              </span>
               <Separator orientation="vertical" />
-              <span>Created {formatRelativeDate(exam.createdAt)}</span>
+              <span>
+                {t("examDetail.createdAt", {
+                  date: formatRelativeDate(exam.createdAt),
+                })}
+              </span>
             </div>
             <div className="flex gap-2.5 mt-5">
               {isEditing ? (
@@ -468,7 +480,7 @@ const ExamDetail = () => {
                     disabled={isSaving}
                     className="inline-flex items-center gap-2 h-9 px-4 bg-emerald-600 text-white text-sm font-medium rounded-xl shadow-[0_2px_8px_rgba(5,150,105,0.25)] hover:bg-emerald-700 transition-colors active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed"
                   >
-                    {isSaving ? "Saving…" : "Save changes"}
+                    {isSaving ? t("examDetail.saving") : t("examDetail.saveChanges")}
                   </button>
                   <button
                     type="button"
@@ -476,7 +488,7 @@ const ExamDetail = () => {
                     disabled={isSaving}
                     className="inline-flex items-center gap-2 h-9 px-4 bg-white text-gray-800 text-sm font-medium rounded-xl border border-gray-200 hover:bg-gray-50 transition-colors active:scale-[0.98] disabled:opacity-60"
                   >
-                    Cancel
+                    {t("common.cancel")}
                   </button>
                 </>
               ) : (
@@ -487,7 +499,7 @@ const ExamDetail = () => {
                     className="inline-flex items-center gap-2 h-9 px-4 bg-blue-600 text-white text-sm font-medium rounded-xl shadow-[0_2px_8px_rgba(37,99,235,0.25)] hover:bg-blue-700 transition-colors active:scale-[0.98]"
                   >
                     <EditIcon />
-                    Edit exam
+                    {t("examDetail.editExam")}
                   </button>
                   <button
                     type="button"
@@ -495,7 +507,7 @@ const ExamDetail = () => {
                     className="inline-flex items-center gap-2 h-9 px-4 bg-white text-gray-800 text-sm font-medium rounded-xl border border-gray-200 hover:bg-gray-50 transition-colors active:scale-[0.98]"
                   >
                     <ShareIcon />
-                    Share
+                    {t("examDetail.share")}
                   </button>
                 </>
               )}
@@ -504,7 +516,9 @@ const ExamDetail = () => {
 
           {/* Difficulty mix */}
           <div className="min-w-[240px] bg-white border border-gray-100 rounded-xl p-4">
-            <p className="text-[11px] text-gray-400 mb-2.5">Difficulty mix</p>
+            <p className="text-[11px] text-gray-400 mb-2.5">
+              {t("examDetail.difficultyMix")}
+            </p>
             <DifficultyBar
               easy={easyCt}
               medium={medCt}
@@ -514,15 +528,15 @@ const ExamDetail = () => {
             <div className="flex justify-between text-[11px] text-gray-400 mt-2.5">
               <span>
                 <span className="text-emerald-500 font-semibold">●</span>{" "}
-                {easyCt} easy
+                {t("examDetail.easyCount", { count: easyCt })}
               </span>
               <span>
-                <span className="text-amber-500 font-semibold">●</span> {medCt}{" "}
-                medium
+                <span className="text-amber-500 font-semibold">●</span>{" "}
+                {t("examDetail.mediumCount", { count: medCt })}
               </span>
               <span>
-                <span className="text-red-500 font-semibold">●</span> {hardCt}{" "}
-                hard
+                <span className="text-red-500 font-semibold">●</span>{" "}
+                {t("examDetail.hardCount", { count: hardCt })}
               </span>
             </div>
           </div>
@@ -543,7 +557,11 @@ const ExamDetail = () => {
                       : "text-gray-500 hover:text-gray-800"
                   }`}
                 >
-                  <span className="capitalize">{d}</span>
+                  <span>
+                    {d === "all"
+                      ? t("examDetail.filterAll")
+                      : t(`difficulty.${d}`)}
+                  </span>
                   <span className="text-gray-400 font-normal">
                     {diffCount[d]}
                   </span>
@@ -562,28 +580,28 @@ const ExamDetail = () => {
                     strokeLinecap="round"
                   />
                 </svg>
-                Sort
+                {t("examDetail.sort")}
               </Dropdown.Trigger>
               <Dropdown.Popover className="min-w-56 p-1 bg-white border border-gray-200 rounded-xl shadow-xl z-100">
                 <Dropdown.Menu className="flex flex-col gap-0.5">
                   <Dropdown.Item
                     key="asc"
-                    textValue="Difficulty: Easy to Hard"
+                    textValue={t("examDetail.sortEasyToHard")}
                     className={sortItemCls}
                     onPress={() => setDiffSort("asc")}
                   >
-                    <span>Difficulty: Easy → Hard</span>
+                    <span>{t("examDetail.sortEasyToHard")}</span>
                     {diffSort === "asc" && (
                       <span className="text-blue-600">✓</span>
                     )}
                   </Dropdown.Item>
                   <Dropdown.Item
                     key="desc"
-                    textValue="Difficulty: Hard to Easy"
+                    textValue={t("examDetail.sortHardToEasy")}
                     className={sortItemCls}
                     onPress={() => setDiffSort("desc")}
                   >
-                    <span>Difficulty: Hard → Easy</span>
+                    <span>{t("examDetail.sortHardToEasy")}</span>
                     {diffSort === "desc" && (
                       <span className="text-blue-600">✓</span>
                     )}
@@ -605,25 +623,25 @@ const ExamDetail = () => {
                     strokeLinejoin="round"
                   />
                 </svg>
-                {isExporting ? "Exporting…" : "Export"}
+                {isExporting ? t("examDetail.exporting") : t("examDetail.export")}
               </Dropdown.Trigger>
               <Dropdown.Popover className="min-w-52 p-1 bg-white border border-gray-200 rounded-xl shadow-xl z-100">
                 <Dropdown.Menu className="flex flex-col gap-0.5">
                   <Dropdown.Item
                     key="pdf"
-                    textValue="PDF Document"
+                    textValue={t("examDetail.exportPdf")}
                     className={sortItemCls}
                     onPress={() => handleExport("pdf")}
                   >
-                    PDF Document (.pdf)
+                    {t("examDetail.exportPdf")}
                   </Dropdown.Item>
                   <Dropdown.Item
                     key="docx"
-                    textValue="Word Document"
+                    textValue={t("examDetail.exportDocx")}
                     className={sortItemCls}
                     onPress={() => handleExport("docx")}
                   >
-                    Word Document (.docx)
+                    {t("examDetail.exportDocx")}
                   </Dropdown.Item>
                 </Dropdown.Menu>
               </Dropdown.Popover>
@@ -635,20 +653,18 @@ const ExamDetail = () => {
         {isEditing && (
           <div className="flex items-center justify-between gap-3">
             <p className="text-[13px] text-gray-500">
-              Editing {fields.length} question{fields.length === 1 ? "" : "s"}
+              {t("examDetail.editingCount", { count: fields.length })}
             </p>
             <button
               type="button"
               onClick={() => append(blankFormQuestion() as QuestionFormField)}
               disabled={!canAddQuestion}
               title={
-                canAddQuestion
-                  ? undefined
-                  : "This exam has no chapter, so new questions can't be created."
+                canAddQuestion ? undefined : t("examDetail.noChapterTooltip")
               }
               className="inline-flex items-center gap-1.5 h-8 px-3 bg-blue-600 text-white rounded-lg text-xs font-medium hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              + Add question
+              {t("examDetail.addQuestion")}
             </button>
           </div>
         )}
@@ -657,7 +673,7 @@ const ExamDetail = () => {
         {isEditing ? (
           fields.length === 0 ? (
             <div className="py-12 text-center text-gray-400 text-sm">
-              No questions yet. Use “Add question” to create one.
+              {t("examDetail.noQuestionsYet")}
             </div>
           ) : (
             <DndContext
@@ -673,7 +689,7 @@ const ExamDetail = () => {
                   <div key={field.rhfId} className="relative">
                     <button
                       type="button"
-                      title="Delete question"
+                      title={t("examDetail.deleteQuestion")}
                       onClick={() => remove(index)}
                       className="absolute top-5 right-5 z-10 w-8 h-8 flex items-center justify-center rounded-lg bg-white border border-slate-200 text-slate-400 hover:text-red-600 hover:border-red-200 hover:bg-red-50 transition-colors"
                     >
@@ -705,8 +721,8 @@ const ExamDetail = () => {
             {sortedQuestions.length === 0 ? (
               <div className="py-12 text-center text-gray-400 text-sm">
                 {questions.length === 0
-                  ? "No questions available for this exam yet."
-                  : "No questions match this filter."}
+                  ? t("examDetail.noQuestionsAvailable")
+                  : t("examDetail.noQuestionsMatch")}
               </div>
             ) : (
               sortedQuestions.map((q, i) => (

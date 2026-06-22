@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { DashboardLayout } from '../../layouts/DashboardLayout';
 import { Card, Input, Button, Spinner } from '@heroui/react';
 import InputField from '../../components/common/InputField';
@@ -8,6 +9,7 @@ import ProfilePasswordSection from './components/ProfilePasswordSection';
 import ProfileSummaryCard from './components/ProfileSummaryCard';
 
 const ProfilePage: React.FC = () => {
+  const { t } = useTranslation();
   const [user, setUser] = useState<User | null>(null);
   const [formData, setFormData] = useState({
     name: '',
@@ -37,12 +39,12 @@ const ProfilePage: React.FC = () => {
     setIsSuccess(false);
 
     if (!formData.name.trim()) {
-      setMessage('Full name is required');
+      setMessage(t('validation.nameRequired'));
       setIsLoading(false);
       return;
     }
     if (!formData.email.trim()) {
-      setMessage('Please enter your email');
+      setMessage(t('validation.emailRequired'));
       setIsLoading(false);
       return;
     }
@@ -52,48 +54,48 @@ const ProfilePage: React.FC = () => {
       setUser(updated);
       setIsEditing(false);
       setIsSuccess(true);
-      setMessage('Profile updated successfully!');
+      setMessage(t('profile.updateSuccess'));
       setTimeout(() => setMessage(''), 3000);
     } catch (err: any) {
       const response = err.response;
       if (response) {
         const { status, data } = response;
         if (status === 409) {
-          setMessage('This email is already used by another account');
+          setMessage(t('profile.errors.emailTaken'));
         } else if (status === 400) {
           const message = data.message;
           if (Array.isArray(message)) {
             if (message.some((m: string) => m.includes('must be an email'))) {
-              setMessage('Invalid email format');
+              setMessage(t('validation.emailInvalid'));
             } else if (message.some((m: string) => m.includes('should not be empty'))) {
-              setMessage('Full name is required');
+              setMessage(t('validation.nameRequired'));
             } else {
-              setMessage(message[0] || 'Invalid update data');
+              setMessage(message[0] || t('profile.errors.invalidData'));
             }
           } else {
-            setMessage(message || 'Invalid update data');
+            setMessage(message || t('profile.errors.invalidData'));
           }
         } else if (status === 401) {
-          setMessage('Session expired. Please sign in again.');
+          setMessage(t('profile.errors.sessionExpired'));
         } else {
-          setMessage('A system error occurred. Please try again later.');
+          setMessage(t('profile.errors.serverError'));
         }
       } else {
-        setMessage('Cannot reach the server. Check your network connection.');
+        setMessage(t('profile.errors.networkError'));
       }
     } finally {
       setIsLoading(false);
     }
   };
 
-  if (!user) return <DashboardLayout><div>Loading...</div></DashboardLayout>;
+  if (!user) return <DashboardLayout><div>{t('common.loading')}</div></DashboardLayout>;
 
   return (
     <DashboardLayout>
       <div id="profile-page-wrapper">
         <div id="profile-header">
-          <h2 className="text-3xl font-bold text-gray-900 mb-2">My Profile</h2>
-          <p className="text-gray-500">Manage your academic identity and teaching preferences.</p>
+          <h2 className="text-3xl font-bold text-gray-900 mb-2">{t('profile.title')}</h2>
+          <p className="text-gray-500">{t('profile.subtitle')}</p>
         </div>
 
         <div id="profile-main-grid">
@@ -102,20 +104,20 @@ const ProfilePage: React.FC = () => {
           <Card id="profile-info-card">
             <Card.Content>
               <div className="flex justify-between items-center mb-8">
-                <h4 className="font-bold text-[#001D45] uppercase text-xs tracking-wider">Account Information</h4>
+                <h4 className="font-bold text-[#001D45] uppercase text-xs tracking-wider">{t('profile.accountInfo')}</h4>
                 {!isEditing && (
                   <button
                     onClick={() => setIsEditing(true)}
                     className="text-sm text-primary font-bold hover:underline"
                   >
-                    Edit profile
+                    {t('profile.editProfile')}
                   </button>
                 )}
               </div>
 
               <form onSubmit={handleUpdate} className="space-y-6">
                 <InputField
-                  label="Full name"
+                  label={t('profile.fullNameLabel')}
                   inputComponent={
                     <Input
                       value={formData.name}
@@ -129,7 +131,7 @@ const ProfilePage: React.FC = () => {
                 />
 
                 <InputField
-                  label="Institutional email"
+                  label={t('profile.emailLabel')}
                   inputComponent={
                     <Input
                       type="email"
@@ -147,9 +149,9 @@ const ProfilePage: React.FC = () => {
                   <div className="flex gap-4 pt-4">
                     <Button type="submit" isDisabled={isLoading}>
                       {isLoading && <Spinner size="sm" />}
-                      Save changes
+                      {t('profile.saveChanges')}
                     </Button>
-                    <Button type="button" variant="outline" onClick={() => setIsEditing(false)}>Cancel</Button>
+                    <Button type="button" variant="outline" onClick={() => setIsEditing(false)}>{t('common.cancel')}</Button>
                   </div>
                 )}
 

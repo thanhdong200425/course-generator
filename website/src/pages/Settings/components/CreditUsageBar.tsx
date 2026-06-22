@@ -1,4 +1,5 @@
 import { Chip } from '@heroui/react';
+import { useTranslation } from 'react-i18next';
 import {
   getCreditStatus,
   nextCreditResetLabel,
@@ -9,11 +10,11 @@ import { cn } from '@/utils/cn';
 
 const STATUS_CONFIG: Record<
   CreditStatus,
-  { label: string; chipClass: string }
+  { labelKey: string; chipClass: string }
 > = {
-  ok: { label: 'Normal', chipClass: 'bg-green-50 text-success' },
-  warning: { label: 'Low', chipClass: 'bg-amber-50 text-amber-600' },
-  blocked: { label: 'Exhausted', chipClass: 'bg-red-50 text-error' },
+  ok: { labelKey: 'settings.credits.status.ok', chipClass: 'bg-green-50 text-success' },
+  warning: { labelKey: 'settings.credits.status.warning', chipClass: 'bg-amber-50 text-amber-600' },
+  blocked: { labelKey: 'settings.credits.status.blocked', chipClass: 'bg-red-50 text-error' },
 };
 
 interface CreditUsageBarProps {
@@ -21,6 +22,7 @@ interface CreditUsageBarProps {
 }
 
 export default function CreditUsageBar({ credit }: CreditUsageBarProps) {
+  const { t } = useTranslation();
   const { used, quota, alertThresholdPct } = credit;
   const pct = quota > 0 ? Math.min(100, Math.round((used / quota) * 100)) : 0;
   const status = getCreditStatus(used, quota, alertThresholdPct);
@@ -30,13 +32,13 @@ export default function CreditUsageBar({ credit }: CreditUsageBarProps) {
     <div className="rounded-xl border border-gray-100 bg-slate-50/80 p-4">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <p className="text-sm font-bold text-slate-900">AI credits this month</p>
+          <p className="text-sm font-bold text-slate-900">{t('settings.credits.usageHeading')}</p>
           <p className="font-mono text-xs text-slate-500">
-            {used} / {quota} credits · 1 credit = 1,000 tokens
+            {t('settings.credits.usageLine', { used, quota })}
           </p>
         </div>
         <Chip size="sm" className={cn('font-semibold', statusCfg.chipClass)}>
-          {statusCfg.label}
+          {t(statusCfg.labelKey)}
         </Chip>
       </div>
 
@@ -55,7 +57,10 @@ export default function CreditUsageBar({ credit }: CreditUsageBarProps) {
       </div>
 
       <p className="mt-2 text-[11px] text-slate-400">
-        Alert at {alertThresholdPct}% quota · Resets on {nextCreditResetLabel()}
+        {t('settings.credits.footer', {
+          threshold: alertThresholdPct,
+          resetDate: nextCreditResetLabel(),
+        })}
       </p>
     </div>
   );

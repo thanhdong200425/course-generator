@@ -1,5 +1,6 @@
 import { Button, Tabs } from "@heroui/react";
 import { type UseFormReturn } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import type { UploadHubFormValues } from "../upload-hub.schemas";
 import ExamSettings from "./ExamSettings";
 import SlideSettings from "./SlideSettings";
@@ -20,13 +21,14 @@ export default function GeneratorSettingsPanel({
   isGenerating,
   onGenerate,
 }: GeneratorSettingsPanelProps) {
+  const { t } = useTranslation();
   const { watch, setValue, formState } = form;
   const mode = watch("mode");
 
   return (
     <div className="settings-sidebar">
       <div className="settings-header">
-        <h3>Generator Settings</h3>
+        <h3>{t("uploadHub.generatorSettings")}</h3>
       </div>
       <Tabs
         selectedKey={mode}
@@ -35,15 +37,15 @@ export default function GeneratorSettingsPanel({
             shouldValidate: true,
           })
         }
-        aria-label="Creation mode"
+        aria-label={t("uploadHub.creationMode")}
         className="flex flex-col gap-6 w-full"
       >
         <Tabs.List className="flex w-full p-1 gap-1 rounded-[28px] bg-white border border-slate-200">
           <Tabs.Tab id="exam" className={TAB_CLASS}>
-            Creating exam
+            {t("uploadHub.tabExam")}
           </Tabs.Tab>
           <Tabs.Tab id="slide" className={TAB_CLASS}>
-            Creating slide
+            {t("uploadHub.tabSlide")}
           </Tabs.Tab>
         </Tabs.List>
 
@@ -61,12 +63,11 @@ export default function GeneratorSettingsPanel({
           isDisabled={isGenerating || !formState.isValid}
           onClick={onGenerate}
         >
-          <span>{isGenerating ? "Starting…" : "Generate"}</span>
+          <span>{isGenerating ? t("common.starting") : t("common.generate")}</span>
           <SparkleIcon />
         </Button>
         <p className="estimated-processing-text">
-          Estimated Processing:{" "}
-          <span className="estimated-time-value">45 seconds</span>
+          {t("uploadHub.estimatedProcessing", { seconds: 45 })}
         </p>
       </div>
     </div>

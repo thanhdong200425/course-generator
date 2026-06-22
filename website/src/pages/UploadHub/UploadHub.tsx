@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { toast } from "@heroui/react";
 import { AnimatePresence } from "framer-motion";
 import { useForm, type Resolver } from "react-hook-form";
@@ -19,6 +20,7 @@ import ImageZoomModal from "./components/ImageZoomModal";
 import "../../styles/pages/upload-hub.css";
 
 const UploadHub: React.FC = () => {
+  const { t } = useTranslation();
   const { isSettingsOpen } = useSettings();
   const navigate = useNavigate();
   const [activeStep] = useState(0);
@@ -39,6 +41,7 @@ const UploadHub: React.FC = () => {
       easyCount: 0,
       mediumCount: 0,
       hardCount: 0,
+      focus: "",
       numSlides: 8,
       density: "balanced",
       language: "en",
@@ -95,7 +98,7 @@ const UploadHub: React.FC = () => {
           },
         });
       } catch {
-        toast.danger("Failed to start slide generation. Please try again.");
+        toast.danger(t("uploadHub.toasts.slideStartFailed"));
         setIsGenerating(false);
       }
       return;
@@ -112,6 +115,8 @@ const UploadHub: React.FC = () => {
             medium: data.mediumCount,
             hard: data.hardCount,
           },
+          // Omit when blank so the backend uses its generic fallback query.
+          focus: data.focus?.trim() || undefined,
         },
       )) as unknown as { jobId: string };
 
@@ -124,7 +129,7 @@ const UploadHub: React.FC = () => {
         },
       });
     } catch {
-      toast.danger("Failed to start generation. Please try again.");
+      toast.danger(t("uploadHub.toasts.startFailed"));
       setIsGenerating(false);
     }
   };
@@ -146,7 +151,7 @@ const UploadHub: React.FC = () => {
                   className={`step-item ${index === activeStep ? "step-active" : "step-inactive"}`}
                 >
                   <div className="step-number">{step.id}</div>
-                  <div className="step-label">{step.label}</div>
+                  <div className="step-label">{t(step.key)}</div>
                 </div>
               ))}
             </div>
@@ -155,12 +160,12 @@ const UploadHub: React.FC = () => {
 
             <div className="uploaded-files-section">
               <h3 className="text-xl font-bold text-slate-800">
-                Uploaded files
+                {t("uploadHub.uploadedFiles")}
               </h3>
               <div className="uploaded-files-grid">
                 {isLoadingFiles && (
                   <p className="text-sm text-slate-400 col-span-full py-2">
-                    Loading previous uploads…
+                    {t("uploadHub.loadingUploads")}
                   </p>
                 )}
                 <AnimatePresence mode="popLayout">

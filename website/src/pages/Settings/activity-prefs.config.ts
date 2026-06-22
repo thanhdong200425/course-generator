@@ -2,58 +2,60 @@ import type { ActivityPrefKey } from '@/types/models/activity-prefs.model';
 
 export interface ActivityPrefConfigItem {
   key: ActivityPrefKey;
-  label: string;
-  description: string;
+  /** i18n key resolved with t() at the render site (PrefToggleRow). */
+  labelKey: string;
+  /** i18n key resolved with t() at the render site (PrefToggleRow). */
+  descriptionKey: string;
   group: 'feed' | 'attention';
 }
 
 export const ACTIVITY_PREF_ITEMS: ActivityPrefConfigItem[] = [
   {
     key: 'EXAM_GENERATED',
-    label: 'Exam generation complete',
-    description: 'When the question pipeline finishes successfully',
+    labelKey: 'settings.prefs.EXAM_GENERATED.label',
+    descriptionKey: 'settings.prefs.EXAM_GENERATED.description',
     group: 'feed',
   },
   {
     key: 'EXAM_FAILED',
-    label: 'Exam generation failed',
-    description: 'Failed jobs and validation errors',
+    labelKey: 'settings.prefs.EXAM_FAILED.label',
+    descriptionKey: 'settings.prefs.EXAM_FAILED.description',
     group: 'feed',
   },
   {
     key: 'EXAM_REVIEW_PENDING',
-    label: 'Questions pending review',
-    description: 'Draft questions that need your approval',
+    labelKey: 'settings.prefs.EXAM_REVIEW_PENDING.label',
+    descriptionKey: 'settings.prefs.EXAM_REVIEW_PENDING.description',
     group: 'feed',
   },
   {
     key: 'SESSION_SUBMISSION',
-    label: 'Student submissions',
-    description: 'When students submit an exam session',
+    labelKey: 'settings.prefs.SESSION_SUBMISSION.label',
+    descriptionKey: 'settings.prefs.SESSION_SUBMISSION.description',
     group: 'feed',
   },
   {
     key: 'PDF_UPLOAD',
-    label: 'Textbook uploads',
-    description: 'PDF indexed or processing failed in Upload Hub',
+    labelKey: 'settings.prefs.PDF_UPLOAD.label',
+    descriptionKey: 'settings.prefs.PDF_UPLOAD.description',
     group: 'feed',
   },
   {
     key: 'CREDIT_USAGE',
-    label: 'AI credit usage',
-    description: 'Per-run token usage after generation',
+    labelKey: 'settings.prefs.CREDIT_USAGE.label',
+    descriptionKey: 'settings.prefs.CREDIT_USAGE.description',
     group: 'feed',
   },
   {
     key: 'CREDIT_WARNING',
-    label: 'AI credit warning',
-    description: 'Shown in Needs attention when quota is running low',
+    labelKey: 'settings.prefs.CREDIT_WARNING.label',
+    descriptionKey: 'settings.prefs.CREDIT_WARNING.description',
     group: 'attention',
   },
   {
     key: 'CREDIT_BLOCKED',
-    label: 'AI credits exhausted',
-    description: 'Shown in Needs attention when monthly quota is reached',
+    labelKey: 'settings.prefs.CREDIT_BLOCKED.label',
+    descriptionKey: 'settings.prefs.CREDIT_BLOCKED.description',
     group: 'attention',
   },
 ];

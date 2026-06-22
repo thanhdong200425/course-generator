@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { useForm, useWatch } from "react-hook-form";
 import { toast, Modal, Button, Input } from "@heroui/react";
@@ -46,6 +47,7 @@ const SaveExamModal: React.FC<Props> = ({
   questions,
   locationState,
 }) => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [, setChapters] = useState<Chapter[]>([]);
@@ -82,9 +84,9 @@ const SaveExamModal: React.FC<Props> = ({
     queueMicrotask(() => setLoadingSubjects(true));
     getSubjects()
       .then(setSubjects)
-      .catch(() => setApiError("Failed to load subjects."))
+      .catch(() => setApiError(t("saveExamModal.subjectsLoadFailed")))
       .finally(() => setLoadingSubjects(false));
-  }, [isOpen, needSubjectChapter, reset]);
+  }, [isOpen, needSubjectChapter, reset, t]);
 
   useEffect(() => {
     if (!selectedSubjectId || !needSubjectChapter) return;
@@ -94,17 +96,17 @@ const SaveExamModal: React.FC<Props> = ({
     });
     getChaptersBySubject(selectedSubjectId)
       .then(setChapters)
-      .catch(() => setApiError("Failed to load chapters."))
+      .catch(() => setApiError(t("saveExamModal.chaptersLoadFailed")))
       .finally(() => setLoadingChapters(false));
-  }, [selectedSubjectId, needSubjectChapter]);
+  }, [selectedSubjectId, needSubjectChapter, t]);
 
   const saveExam = useSaveExamMutation({
     onSuccess: () => {
-      toast.success("Exam saved successfully!");
+      toast.success(t("saveExamModal.saveSuccess"));
       navigate("/dashboard");
     },
     onError: (err) => {
-      setApiError(err.message ?? "Failed to save exam. Please try again.");
+      setApiError(err.message ?? t("saveExamModal.saveFailed"));
     },
   });
 
@@ -145,7 +147,7 @@ const SaveExamModal: React.FC<Props> = ({
           <Modal.Dialog aria-labelledby="save-exam-heading" className="gap-2">
             <Modal.Header>
               <Modal.Heading id="save-exam-heading" className="text-xl">
-                Save Exam
+                {t("saveExamModal.heading")}
               </Modal.Heading>
               <Modal.CloseTrigger />
             </Modal.Header>
@@ -153,19 +155,23 @@ const SaveExamModal: React.FC<Props> = ({
             <form onSubmit={handleSubmit(onSubmit)}>
               <Modal.Body>
                 <InputField
-                  label="Exam title"
+                  label={t("saveExamModal.titleLabel")}
                   required
                   containerClassName="gap-1.5 px-1 py-2"
                   labelClassName="font-['Inter',system-ui,sans-serif] text-[13px] font-medium text-slate-700"
-                  errorMessage={errors.title?.message}
+                  errorMessage={
+                    errors.title?.message ? t(errors.title.message) : undefined
+                  }
                   inputComponent={
                     <Input
-                      {...register("title", { required: "Title is required" })}
+                      {...register("title", {
+                        required: "validation.titleRequired",
+                      })}
                       className={cn(
                         "w-full box-border font-['Inter',system-ui,sans-serif] text-[14px] px-3.5 py-2.5 rounded-[10px] border border-slate-200 bg-white text-slate-800 outline-none transition-colors shadow-none",
                         errors.title && "border-red-500",
                       )}
-                      placeholder="e.g. Chapter 3 Mid-term Quiz"
+                      placeholder={t("saveExamModal.titlePlaceholder")}
                     />
                   }
                 />
@@ -237,14 +243,16 @@ const SaveExamModal: React.FC<Props> = ({
                   onPress={onClose}
                   isDisabled={saveExam.isPending}
                 >
-                  Cancel
+                  {t("common.cancel")}
                 </Button>
                 <Button
                   type="submit"
                   variant="primary"
                   isDisabled={saveExam.isPending}
                 >
-                  {saveExam.isPending ? "Saving…" : "Save Exam"}
+                  {saveExam.isPending
+                    ? t("saveExamModal.saving")
+                    : t("saveExamModal.heading")}
                 </Button>
               </Modal.Footer>
             </form>

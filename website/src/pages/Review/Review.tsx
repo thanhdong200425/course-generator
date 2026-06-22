@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useForm, useFieldArray } from "react-hook-form";
 import {
@@ -43,6 +44,7 @@ export interface ReviewLocationState {
 }
 
 const Review: React.FC = () => {
+  const { t } = useTranslation();
   const location = useLocation();
   const navigate = useNavigate();
   const [modalOpen, setModalOpen] = useState(false);
@@ -105,7 +107,7 @@ const Review: React.FC = () => {
                 <div className="step-number">
                   {isCompleted ? <Check width={16} height={16} /> : step.id}
                 </div>
-                <div className="step-label">{step.label}</div>
+                <div className="step-label">{t(step.key)}</div>
               </div>
             );
           })}
@@ -115,7 +117,7 @@ const Review: React.FC = () => {
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-3">
             <h1 className="text-[#2B3437] font-['Work Sans',system-ui,sans-serif] text-[24px] font-bold leading-8 m-0">
-              Review your exam
+              {t("review.title")}
             </h1>
             <Chip className="bg-[#EEF3FF] text-[#0162DD] font-[Inter,system-ui,sans-serif] text-[12px] font-medium leading-4.5 h-6.5 px-2 rounded-[5px] border-0 inline-flex items-center justify-center">
               {fields.length}
@@ -139,19 +141,19 @@ const Review: React.FC = () => {
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                   <path d="m7 10 5 5 5-5" />
                 </svg>
-                Export
+                {t("review.export")}
                 <ChevronDown width={16} />
               </Dropdown.Trigger>
               <Dropdown.Popover className="min-w-40 p-1 bg-white border border-slate-200 rounded-xl shadow-xl z-100">
                 <Dropdown.Menu className="flex flex-col gap-0.5">
                   <Dropdown.Item className={dropdownItemCls}>
-                    PDF Document (.pdf)
+                    {t("review.exportPdf")}
                   </Dropdown.Item>
                   <Dropdown.Item className={dropdownItemCls}>
-                    Word Document (.docx)
+                    {t("review.exportDocx")}
                   </Dropdown.Item>
                   <Dropdown.Item className={dropdownItemCls}>
-                    Markdown (.md)
+                    {t("review.exportMarkdown")}
                   </Dropdown.Item>
                 </Dropdown.Menu>
               </Dropdown.Popover>
@@ -174,20 +176,28 @@ const Review: React.FC = () => {
                 <circle cx="12" cy="12" r="10" />
                 <path d="m9 12 2 2 4-4" />
               </svg>
-              <span>Save exam</span>
+              <span>{t("review.saveExam")}</span>
             </Button>
           </div>
         </div>
 
         {/* Stats — live-updated via watch */}
         <div className="flex items-center gap-4 mb-8">
-          <DifficultyChip count={easyCnt} label="Easy" color="bg-green-500" />
+          <DifficultyChip
+            count={easyCnt}
+            label={t("difficulty.easy")}
+            color="bg-green-500"
+          />
           <DifficultyChip
             count={mediumCnt}
-            label="Medium"
+            label={t("difficulty.medium")}
             color="bg-orange-500"
           />
-          <DifficultyChip count={hardCnt} label="Hard" color="bg-red-500" />
+          <DifficultyChip
+            count={hardCnt}
+            label={t("difficulty.hard")}
+            color="bg-red-500"
+          />
         </div>
 
         {/* Question list */}

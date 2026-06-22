@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Button, Card, Chip, TextArea, toast } from '@heroui/react';
 import { DashboardLayout } from '../../layouts/DashboardLayout';
 import { StepIndicator } from '../../components/StepIndicator';
@@ -28,6 +29,7 @@ const createExamSideCardClassName =
   'min-w-0 w-full overflow-hidden rounded-2xl border border-slate-200/80 bg-white/85 shadow-[0px_1px_3px_0px_rgba(15,23,42,0.05),0px_8px_24px_0px_rgba(15,23,42,0.04)]';
 
 const CreateExamPage = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [subjects, setSubjects] = useState<Array<{ id: string; name: string; grade: number }>>(
     [],
@@ -65,11 +67,11 @@ const CreateExamPage = () => {
         }
       } catch (err) {
         console.error('Failed to fetch subjects:', err);
-        toast.danger('Không thể tải danh sách môn học.');
+        toast.danger(t('createExam.toast.subjectsLoadFailed'));
       }
     };
     fetchSubjects();
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     if (!formData.subjectId) return;
@@ -80,11 +82,11 @@ const CreateExamPage = () => {
         setFormData((prev) => ({ ...prev, chapters: [], selectedChapterIds: [] }));
       } catch (err) {
         console.error('Failed to fetch chapters:', err);
-        toast.danger('Không thể tải danh sách chương.');
+        toast.danger(t('createExam.toast.chaptersLoadFailed'));
       }
     };
     fetchChapters();
-  }, [formData.subjectId]);
+  }, [formData.subjectId, t]);
 
   const totalAssigned = useMemo(
     () =>
@@ -174,9 +176,8 @@ const CreateExamPage = () => {
   };
   const handleStartGenerating = () => {
     if (formData.chapters.length === 0) {
-      toast.warning('Vui lòng chọn ít nhất một chương.', {
-        description:
-          'Hãy thêm ít nhất một chương hoặc chủ đề trước khi tạo đề.',
+      toast.warning(t('createExam.toast.noChapterTitle'), {
+        description: t('createExam.toast.noChapterDescription'),
       });
       return;
     }
@@ -228,9 +229,11 @@ const CreateExamPage = () => {
         onError: (err) => {
           console.error('❌ Lỗi tương tác Backend:', err);
           console.groupEnd();
-          toast.danger('Không thể tạo câu hỏi.', {
+          toast.danger(t('createExam.toast.generateFailed'), {
             description:
-              err instanceof Error ? err.message : 'Vui lòng thử lại sau.',
+              err instanceof Error
+                ? err.message
+                : t('createExam.toast.tryAgainLater'),
           });
         },
       },
@@ -240,7 +243,7 @@ const CreateExamPage = () => {
   return (
     <DashboardLayout>
       <div id="create-exam-wrapper">
-        <StepIndicator steps={getExamWizardSteps(1)} />
+        <StepIndicator steps={getExamWizardSteps(1, t)} />
 
         <div id="create-exam-main-grid" className="mt-4">
           <Card
@@ -251,22 +254,22 @@ const CreateExamPage = () => {
               <div className="mb-6 flex items-start justify-between border-b border-slate-100 pb-5">
                 <div>
                   <h2 className="text-[28px] font-bold leading-8 text-blue-600">
-                    Thông số đề thi
+                    {t('createExam.header.title')}
                   </h2>
                   <p className="mt-1 text-[13px] text-slate-500">
-                    Xác định phạm vi chuyên môn cho bài đánh giá do AI tạo ra.
+                    {t('createExam.header.subtitle')}
                   </p>
                 </div>
                 <Chip
                   className="bg-blue-50 text-blue-600 border border-blue-200"
                   variant="soft"
                 >
-                  AI sẵn sàng
+                  {t('createExam.header.aiReady')}
                 </Chip>
               </div>
 
               <div className="space-y-6">
-                <FieldLabel label="Môn học *" />
+                <FieldLabel label={t('createExam.fields.subject')} />
                 <select
                   value={formData.subjectId}
                   onChange={(e) => {
@@ -290,7 +293,7 @@ const CreateExamPage = () => {
                 </select>
 
                 <div className="space-y-2.5">
-                  <FieldLabel label="Chương / Chủ đề" />
+                  <FieldLabel label={t('createExam.fields.chapter')} />
                   <select
                     value=""
                     onChange={(e) => {
@@ -310,7 +313,7 @@ const CreateExamPage = () => {
                     className="h-11 w-full rounded-xl border border-slate-300/70 bg-slate-50/90 px-4 text-sm text-slate-700 shadow-[inset_0px_1px_2px_0px_rgba(15,23,42,0.04)] outline-none focus:border-blue-400"
                   >
                     <option value="" disabled>
-                      Chọn chương…
+                      {t('createExam.fields.chapterPlaceholder')}
                     </option>
                     {availableChapters
                       .filter((chapter) => !formData.chapters.includes(chapter.name))
@@ -335,7 +338,7 @@ const CreateExamPage = () => {
                 </div>
 
                 <div className="space-y-2.5">
-                  <FieldLabel label="Số lượng câu hỏi *" />
+                  <FieldLabel label={t('createExam.fields.questionCount')} />
                   <div className="h-14 w-full rounded-[14px] border border-slate-300/70 bg-slate-50/90 px-4 shadow-[inset_0px_1px_2px_0px_rgba(15,23,42,0.04)]">
                     <input
                       type="number"
@@ -348,11 +351,13 @@ const CreateExamPage = () => {
                       className="h-full w-full bg-transparent text-sm font-medium text-slate-800 outline-none"
                     />
                   </div>
-                  <p className="text-[11px] text-slate-400">Từ 5 đến 100 câu</p>
+                  <p className="text-[11px] text-slate-400">
+                    {t('createExam.fields.questionCountHint')}
+                  </p>
                 </div>
 
                 <div className="space-y-2.5">
-                  <FieldLabel label="Yêu cầu bổ sung" />
+                  <FieldLabel label={t('createExam.fields.additionalRequirements')} />
                   <TextArea
                     value={formData.additionalRequirements}
                     onChange={(e) =>
@@ -361,12 +366,14 @@ const CreateExamPage = () => {
                         additionalRequirements: e.target.value,
                       }))
                     }
-                    placeholder="Ví dụ: Tập trung vào phần bài tập tính toán, sử dụng thuật ngữ chuyên môn…"
+                    placeholder={t('createExam.fields.additionalRequirementsPlaceholder')}
                     className="w-full"
                     maxLength={300}
                   />
                   <p className="text-right text-[11px] text-slate-400">
-                    {formData.additionalRequirements.length}/300 ký tự
+                    {t('createExam.fields.charCount', {
+                      count: formData.additionalRequirements.length,
+                    })}
                   </p>
                 </div>
               </div>
@@ -384,10 +391,13 @@ const CreateExamPage = () => {
                 </div>
                 <div className="min-w-0 flex-1 space-y-0.5">
                   <Card.Title className="text-[14px] font-semibold leading-tight text-slate-800">
-                    Cấu trúc độ khó
+                    {t('createExam.difficulty.structureTitle')}
                   </Card.Title>
                   <Card.Description className="text-[11px] leading-snug text-slate-400">
-                    Tổng: {totalAssigned} / {formData.questionCount} câu
+                    {t('createExam.difficulty.total', {
+                      assigned: totalAssigned,
+                      total: formData.questionCount,
+                    })}
                   </Card.Description>
                 </div>
               </Card.Header>
@@ -397,7 +407,7 @@ const CreateExamPage = () => {
                   className="w-fit border border-emerald-300/80 bg-emerald-50 text-emerald-700"
                   variant="soft"
                 >
-                  Đúng số lượng
+                  {t('createExam.difficulty.exactCount')}
                 </Chip>
 
                 <DifficultyBar
@@ -410,8 +420,8 @@ const CreateExamPage = () => {
                 <div className="flex flex-col gap-4">
                   <DifficultyRow
                     tone="easy"
-                    label="Dễ"
-                    bloomLabel="Nhận biết"
+                    label={t('difficulty.easy')}
+                    bloomLabel={t('createExam.bloom.easy')}
                     value={formData.difficultyDistribution.easy}
                     max={availableForIncrease("easy")}
                     onDecrease={() => adjustDifficulty("easy", -1)}
@@ -419,8 +429,8 @@ const CreateExamPage = () => {
                   />
                   <DifficultyRow
                     tone="medium"
-                    label="Trung bình"
-                    bloomLabel="Thông hiểu"
+                    label={t('difficulty.medium')}
+                    bloomLabel={t('createExam.bloom.medium')}
                     value={formData.difficultyDistribution.medium}
                     max={availableForIncrease("medium")}
                     onDecrease={() => adjustDifficulty("medium", -1)}
@@ -428,8 +438,8 @@ const CreateExamPage = () => {
                   />
                   <DifficultyRow
                     tone="hard"
-                    label="Khó"
-                    bloomLabel="Vận dụng cao"
+                    label={t('difficulty.hard')}
+                    bloomLabel={t('createExam.bloom.hard')}
                     value={formData.difficultyDistribution.hard}
                     max={availableForIncrease("hard")}
                     onDecrease={() => adjustDifficulty("hard", -1)}
@@ -442,27 +452,28 @@ const CreateExamPage = () => {
             <Card className={createExamSideCardClassName}>
               <Card.Header className="border-0 p-5 pb-3">
                 <Card.Title className="text-xl font-bold leading-snug text-slate-800">
-                  Bạn đã sẵn sàng?
+                  {t('createExam.ready.title')}
                 </Card.Title>
               </Card.Header>
 
               <Card.Content className="flex flex-col gap-4 px-5 pb-2 pt-0">
                 <p className="text-[12.5px] leading-5 text-slate-500">
-                  Hệ thống AI sẽ tạo danh sách câu hỏi duy nhất dựa trên các
-                  thông số bạn cung cấp.
+                  {t('createExam.ready.description')}
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <Chip
                     className="border border-blue-200 bg-blue-50 text-blue-600"
                     variant="soft"
                   >
-                    {formData.questionCount} câu hỏi
+                    {t('createExam.ready.questionCountChip', {
+                      count: formData.questionCount,
+                    })}
                   </Chip>
                   <Chip
                     className="border border-green-200 bg-green-50 text-green-700"
                     variant="soft"
                   >
-                    {formData.subject || "Môn học"}
+                    {formData.subject || t('createExam.ready.subjectFallback')}
                   </Chip>
                 </div>
                 <Button
@@ -471,14 +482,14 @@ const CreateExamPage = () => {
                   isDisabled={generateQuestions.isPending || totalAssigned !== formData.questionCount}
                 >
                   {generateQuestions.isPending
-                    ? "Đang khởi tạo AI…"
-                    : "Bắt đầu tạo đề"}
+                    ? t('createExam.ready.generating')
+                    : t('createExam.ready.startButton')}
                 </Button>
               </Card.Content>
 
               <Card.Footer className="flex justify-center border-0 px-5 pb-5 pt-0">
                 <p className="text-center text-[11px] text-slate-400">
-                  Thời gian dự kiến: ~45 giây
+                  {t('createExam.ready.eta')}
                 </p>
               </Card.Footer>
             </Card>
