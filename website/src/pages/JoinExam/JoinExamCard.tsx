@@ -80,9 +80,11 @@ export const JoinExamCard: React.FC = () => {
             : "none",
           letterSpacing: "-0.1px",
         }}
-        endContent={<ArrowRightIcon />}
       >
-        Join Exam
+        <span className="inline-flex items-center justify-center gap-2">
+          Join Exam
+          <ArrowRightIcon />
+        </span>
       </Button>
 
       {/* Divider */}

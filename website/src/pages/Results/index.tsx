@@ -4,12 +4,12 @@ import { DashboardLayout } from "../../layouts/DashboardLayout";
 import { StepIndicator } from "../../components/StepIndicator";
 import { getExamWizardSteps } from "../../configs/examWizardSteps";
 import { Card } from "@heroui/react";
-import type { Exam, Question } from "../../types";
+import type { GeneratedExam, GeneratedExamQuestion } from "../../types";
 import { useSaveExamMutation } from "../../services/exam.service";
 import { toast } from "@heroui/react";
 
 export type ResultsLocationState = {
-  exam: Exam;
+  exam: GeneratedExam;
 };
 
 const ResultsPage: React.FC = () => {
@@ -17,9 +17,11 @@ const ResultsPage: React.FC = () => {
   const state = location.state as ResultsLocationState | null;
   const initialExam = state?.exam;
 
-  const [exam, setExam] = useState<Exam | undefined>(initialExam);
+  const [exam, setExam] = useState<GeneratedExam | undefined>(initialExam);
   const [isEditing, setIsEditing] = useState(false);
-  const [editableQuestions, setEditableQuestions] = useState<Question[]>([]);
+  const [editableQuestions, setEditableQuestions] = useState<
+    GeneratedExamQuestion[]
+  >([]);
 
   const saveExamMutation = useSaveExamMutation();
 
@@ -136,7 +138,7 @@ const ResultsPage: React.FC = () => {
 
   const handleQuestionChange = (
     index: number,
-    field: keyof Question,
+    field: keyof GeneratedExamQuestion,
     value: any,
   ) => {
     const updated = [...editableQuestions];

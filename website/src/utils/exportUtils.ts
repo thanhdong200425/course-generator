@@ -1,7 +1,7 @@
 import { Document, Packer, Paragraph, TextRun, AlignmentType, HeadingLevel } from 'docx';
 import { saveAs } from 'file-saver';
 import jsPDF from 'jspdf';
-import type { Exam, Question } from '../types';
+import type { Exam, GeneratedExam, Question } from '../types';
 
 /* -------------------------------------------------------------------------- */
 /* Exam-model exports (examItems[].question shape — used by ExamDetail screen) */
@@ -197,7 +197,7 @@ export const exportExamCardsToPdf = async (
 /**
  * Generate and download a DOCX file for the given exam.
  */
-export const exportToDocx = async (exam: Exam): Promise<void> => {
+export const exportToDocx = async (exam: GeneratedExam): Promise<void> => {
   if (!exam.questions || exam.questions.length === 0) return;
 
   const doc = new Document({
@@ -296,7 +296,7 @@ export const exportToDocx = async (exam: Exam): Promise<void> => {
 };
 
 
-export const exportToPdf = async (exam: Exam): Promise<void> => {
+export const exportToPdf = async (exam: GeneratedExam): Promise<void> => {
   if (!exam.questions || exam.questions.length === 0) return;
 
   const html2canvas = (await import('html2canvas-pro')).default;

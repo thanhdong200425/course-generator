@@ -11,26 +11,6 @@ import { useTeacherDashboardQuery } from "../../services/teacher-dashboard.servi
 import type { TeacherDashboardRecentExam } from "../../types/dtos/teacher-dashboard.dto";
 import { IconPlus } from "@heroui/react";
 
-const TemplateIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-    <rect
-      x="2"
-      y="2"
-      width="10"
-      height="10"
-      rx="1.5"
-      stroke="currentColor"
-      strokeWidth="1.4"
-    />
-    <path
-      d="M5 7h4M5 5h4M5 9h2.5"
-      stroke="currentColor"
-      strokeWidth="1.4"
-      strokeLinecap="round"
-    />
-  </svg>
-);
-
 const containerVariants: Variants = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.07 } },

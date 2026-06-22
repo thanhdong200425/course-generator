@@ -30,7 +30,7 @@ export const ShareExamModal = ({
   examTitle,
   subjectId,
 }: ShareExamModalProps) => {
-  const [subjectName, setSubjectName] = useState<string | null>(null);
+  const [, setSubjectName] = useState<string | null>(null);
   const [timeLimit, setTimeLimit] = useState<string>(""); // minutes as string for input
   const [generatedInviteCode, setGeneratedInviteCode] = useState<string>("");
 

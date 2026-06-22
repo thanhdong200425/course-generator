@@ -28,10 +28,10 @@ export const BackToTop: React.FC = () => {
   return (
     <Button
       isIconOnly
-      color="primary"
+      variant="primary"
       size="lg"
       className="fixed bottom-8 right-8 z-[100] rounded-full shadow-2xl bg-blue-600 hover:bg-blue-700 transition-all"
-      onClick={scrollToTop}
+      onPress={scrollToTop}
     >
       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
     </Button>

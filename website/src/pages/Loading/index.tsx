@@ -5,13 +5,13 @@ import { StepIndicator } from "../../components/StepIndicator";
 import { getExamWizardSteps } from "../../configs/examWizardSteps";
 import { Card } from "@heroui/react";
 import { Database, Sparkles, Shield, Trophy, CheckCircle } from "lucide-react";
-import type { Exam } from "../../types";
+import type { GeneratedExam } from "../../types";
 
 const LoadingPage: React.FC = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const examId = searchParams.get("id");
-  const [exam, setExam] = useState<Exam | null>(null);
+  const [exam, setExam] = useState<GeneratedExam | null>(null);
   const [logs, setLogs] = useState<
     { time: string; status: "SUCCESS" | "INFO"; message: string }[]
   >([]);

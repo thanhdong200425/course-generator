@@ -1,4 +1,4 @@
-import type { Exam, Question } from "../types";
+import type { GeneratedExam, GeneratedExamQuestion } from "../types";
 import type { GeneratedQuestionResponse } from "../types/dtos/generate-questions.dto";
 
 const difficultyToScore = (d: GeneratedQuestionResponse["difficulty"]): number => {
@@ -43,7 +43,7 @@ export function cleanChoiceLabel(choice: string): string {
 
 export function mapGeneratedToQuestions(
   generated: GeneratedQuestionResponse[],
-): Question[] {
+): GeneratedExamQuestion[] {
   return generated.map((g, i) => {
     // Normalize correct option text
     const normalizedCorrect = cleanChoiceLabel(g.correctOptions[0] ?? "").trim();
@@ -70,7 +70,7 @@ export function buildExamFromGenerated(
     grade: string;
     chapterNo: number;
   },
-): Exam {
+): GeneratedExam {
   const questions = mapGeneratedToQuestions(generated);
   const chapterNos = meta.chapters.map((c) => {
     const m = c.match(/Chương\s*(\d+)/i);

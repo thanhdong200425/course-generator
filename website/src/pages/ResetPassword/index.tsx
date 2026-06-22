@@ -206,10 +206,10 @@ export default function ResetPassword() {
 
           <Button
             type="submit"
-            isLoading={isSubmitting}
+            isDisabled={isSubmitting}
             className="w-full h-[44px] mt-1 rounded-[12px] text-[14px] font-semibold text-white bg-[#0485F7] shadow-[0_2px_10px_rgba(4,133,247,0.28)]"
           >
-            Reset Password
+            {isSubmitting ? "Resetting Password..." : "Reset Password"}
           </Button>
         </form>
       </div>

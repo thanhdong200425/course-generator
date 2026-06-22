@@ -2,11 +2,7 @@ import { useState } from "react";
 import { Skeleton } from "@heroui/react";
 import { motion } from "framer-motion";
 import { toQuestionType } from "@/helpers/question";
-import {
-  ChevronIcon,
-  EditIcon,
-  RegenerateIcon,
-} from "@/pages/ExamDetail/icons";
+import { ChevronIcon } from "@/pages/ExamDetail/icons";
 import type { DifficultyLevel, Question } from "@/types/models/exam.model";
 
 const DIFF_COLOR: Record<DifficultyLevel, { bg: string; text: string }> = {
