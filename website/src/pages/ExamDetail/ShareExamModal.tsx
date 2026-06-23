@@ -3,7 +3,11 @@ import { useTranslation } from "react-i18next";
 import { Copy } from "lucide-react";
 import { Button, Modal, toast } from "@heroui/react";
 import { getSubjects } from "../../services/exam.service";
-import { useCreateExamSessionMutation, useGenerateCodeQuery } from "../../services/exam-session.service";
+import {
+  useCreateExamSessionMutation,
+  useGenerateCodeQuery,
+} from "../../services/exam-session.service";
+import { configs } from "@/configs";
 
 interface ShareExamModalProps {
   isOpen: boolean;
@@ -15,7 +19,11 @@ interface ShareExamModalProps {
 
 const CopyIcon = () => <Copy className="size-3.5 shrink-0" strokeWidth={2} />;
 
-async function copyText(value: string, successMessage: string, errorMessage: string) {
+async function copyText(
+  value: string,
+  successMessage: string,
+  errorMessage: string,
+) {
   try {
     await navigator.clipboard.writeText(value);
     toast.success(successMessage);
@@ -36,8 +44,15 @@ export const ShareExamModal = ({
   const [timeLimit, setTimeLimit] = useState<string>(""); // minutes as string for input
   const [generatedInviteCode, setGeneratedInviteCode] = useState<string>("");
 
-  const { mutate: createSession, data: sessionData, isPending } = useCreateExamSessionMutation();
-  const { data: codeData } = useGenerateCodeQuery(isOpen && !sessionData && !generatedInviteCode);
+  const {
+    mutate: createSession,
+    data: sessionData,
+    isPending,
+  } = useCreateExamSessionMutation();
+  const { data: codeData } = useGenerateCodeQuery(
+    isOpen && !sessionData && !generatedInviteCode,
+  );
+  const baseUrl = configs.apiBaseUrl;
 
   useEffect(() => {
     if (!subjectId) return;
@@ -74,7 +89,8 @@ export const ShareExamModal = ({
   };
 
   const inviteCode = sessionData?.inviteCode || generatedInviteCode;
-  const joinUrl = sessionData?.publicLink || `http://localhost:5173/join/${generatedInviteCode}`;
+  const joinUrl =
+    sessionData?.publicLink || `${baseUrl}/join/${generatedInviteCode}`;
 
   return (
     <Modal
@@ -84,10 +100,7 @@ export const ShareExamModal = ({
       }}
     >
       <Modal.Backdrop variant="opaque" className="bg-black/40">
-        <Modal.Container
-          placement="center"
-          className="p-4 w-full"
-        >
+        <Modal.Container placement="center" className="p-4 w-full">
           <Modal.Dialog
             aria-labelledby="share-exam-heading"
             className="w-full max-w-lg mx-auto rounded-2xl border-0 shadow-lg gap-0 pb-6"
@@ -137,8 +150,12 @@ export const ShareExamModal = ({
                   <span className="text-xs font-medium text-gray-500">
                     {t("shareExamModal.inviteCodeLabel")}
                   </span>
-                  <span className={`inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${sessionData ? 'bg-emerald-50 text-emerald-600' : 'bg-gray-50 text-gray-600'}`}>
-                    <span className={`size-1.5 rounded-full ${sessionData ? 'bg-emerald-500' : 'bg-gray-400'}`} />
+                  <span
+                    className={`inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${sessionData ? "bg-emerald-50 text-emerald-600" : "bg-gray-50 text-gray-600"}`}
+                  >
+                    <span
+                      className={`size-1.5 rounded-full ${sessionData ? "bg-emerald-500" : "bg-gray-400"}`}
+                    />
                     {sessionData
                       ? t("shareExamModal.statusActive")
                       : t("status.draft")}
