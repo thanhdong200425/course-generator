@@ -52,7 +52,7 @@ export const ShareExamModal = ({
   const { data: codeData } = useGenerateCodeQuery(
     isOpen && !sessionData && !generatedInviteCode,
   );
-  const baseUrl = configs.apiBaseUrl;
+  const baseUrl = configs.frontendUrl;
 
   useEffect(() => {
     if (!subjectId) return;
