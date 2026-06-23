@@ -1,9 +1,11 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { adminAuthService, useAdminChangePasswordMutation } from '@/services/admin-auth.service';
 import { parseApiError } from '@/utils/auth.utils';
 import { AdminProfilePasswordField } from './profile-fields';
 
 export default function ProfileSecuritySection() {
+  const { t } = useTranslation();
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -19,7 +21,7 @@ export default function ProfileSecuritySection() {
       setNewPassword('');
       setConfirmPassword('');
       setIsSuccess(true);
-      setMessage('Password updated successfully.');
+      setMessage(t('adminProfile.security.updateSuccess'));
       setTimeout(() => setMessage(''), 3000);
     },
     onError: (error) => {
@@ -32,17 +34,17 @@ export default function ProfileSecuritySection() {
     setMessage('');
     if (!currentPassword) {
       setIsSuccess(false);
-      setMessage('Enter your current password.');
+      setMessage(t('adminProfile.security.errors.currentRequired'));
       return;
     }
     if (newPassword.length < 8) {
       setIsSuccess(false);
-      setMessage('New password must be at least 8 characters.');
+      setMessage(t('adminProfile.security.errors.minLength', { count: 8 }));
       return;
     }
     if (newPassword !== confirmPassword) {
       setIsSuccess(false);
-      setMessage('New passwords do not match.');
+      setMessage(t('adminProfile.security.errors.mismatch'));
       return;
     }
     passwordMutation.mutate({ currentPassword, newPassword });
@@ -50,43 +52,47 @@ export default function ProfileSecuritySection() {
 
   return (
     <div className="px-6 py-6">
-      <h3 className="font-['Work_Sans'] text-[15px] font-bold text-[#111218]">Security</h3>
+      <h3 className="font-['Work_Sans'] text-[15px] font-bold text-[#111218]">
+        {t('adminProfile.security.title')}
+      </h3>
       <p className="mt-0.5 text-[12.5px] text-[#8A8D96]">
-        Manage your password and active session.
+        {t('adminProfile.security.subtitle')}
       </p>
 
       <div className="mt-5 rounded-xl border border-[#ECEEF1] bg-[#FAFAFB] p-5">
-        <p className="text-[13px] font-semibold text-[#111218]">Change password</p>
+        <p className="text-[13px] font-semibold text-[#111218]">
+          {t('adminProfile.security.changePassword')}
+        </p>
         <p className="mt-0.5 text-[12px] text-[#8A8D96]">
-          Use at least 8 characters. Avoid reusing your current password.
+          {t('adminProfile.security.passwordHint', { count: 8 })}
         </p>
 
         <div className="mt-4 flex max-w-lg flex-col gap-3.5">
           <AdminProfilePasswordField
-            label="Current password"
+            label={t('adminProfile.fields.currentPassword')}
             value={currentPassword}
             onChange={setCurrentPassword}
             visible={showCurrent}
             onToggleVisible={() => setShowCurrent((v) => !v)}
-            placeholder="Your current password"
+            placeholder={t('adminProfile.fields.currentPasswordPlaceholder')}
             autoComplete="current-password"
           />
           <AdminProfilePasswordField
-            label="New password"
+            label={t('adminProfile.fields.newPassword')}
             value={newPassword}
             onChange={setNewPassword}
             visible={showNew}
             onToggleVisible={() => setShowNew((v) => !v)}
-            placeholder="At least 8 characters"
+            placeholder={t('adminProfile.fields.newPasswordPlaceholder', { count: 8 })}
             autoComplete="new-password"
           />
           <AdminProfilePasswordField
-            label="Confirm new password"
+            label={t('adminProfile.fields.confirmPassword')}
             value={confirmPassword}
             onChange={setConfirmPassword}
             visible={showConfirm}
             onToggleVisible={() => setShowConfirm((v) => !v)}
-            placeholder="Re-enter new password"
+            placeholder={t('adminProfile.fields.confirmPasswordPlaceholder')}
             autoComplete="new-password"
           />
         </div>
@@ -98,7 +104,9 @@ export default function ProfileSecuritySection() {
             disabled={passwordMutation.isPending}
             className="rounded-[10px] bg-[#0485F7] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_2px_8px_rgba(4,133,247,0.28)] transition-opacity disabled:opacity-60"
           >
-            {passwordMutation.isPending ? 'Updating…' : 'Update password'}
+            {passwordMutation.isPending
+              ? t('adminProfile.security.updating')
+              : t('adminProfile.security.updatePassword')}
           </button>
         </div>
 
@@ -113,9 +121,11 @@ export default function ProfileSecuritySection() {
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#ECEEF1] px-5 py-4">
         <div>
-          <p className="text-[13px] font-semibold text-[#111218]">Sign out</p>
+          <p className="text-[13px] font-semibold text-[#111218]">
+            {t('adminProfile.signOut.title')}
+          </p>
           <p className="mt-0.5 text-[12px] text-[#8A8D96]">
-            End your administrator session on this device.
+            {t('adminProfile.signOut.description')}
           </p>
         </div>
         <button
@@ -123,7 +133,7 @@ export default function ProfileSecuritySection() {
           onClick={() => adminAuthService.logout()}
           className="shrink-0 rounded-[10px] border border-[#FECACA] bg-white px-4 py-2 text-[13px] font-semibold text-[#EF4444] transition-colors hover:bg-[#FEF2F2]"
         >
-          Sign out
+          {t('adminProfile.signOut.title')}
         </button>
       </div>
     </div>

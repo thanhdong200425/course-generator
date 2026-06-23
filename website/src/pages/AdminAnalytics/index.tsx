@@ -7,8 +7,10 @@ import {
   useAdminDauChartQuery,
 } from "@/services/admin-analytics.service";
 import MonthPicker from "./components/MonthPicker";
+import { useTranslation } from "react-i18next";
 
 export default function AdminAnalytics() {
+  const { t } = useTranslation();
   const { data: overview, isLoading: overviewLoading } =
     useAdminAnalyticsOverviewQuery();
   const { data: dauChart, isLoading: dauLoading } =
@@ -36,10 +38,10 @@ export default function AdminAnalytics() {
           <div className="flex items-start justify-between">
             <div>
               <h1 className="font-['Work_Sans'] font-bold text-2xl tracking-[-0.5px] text-[#111218] mb-[3px]">
-                Platform Analytics
+                {t("adminAnalytics.title")}
               </h1>
               <p className="text-[13px] text-[#8A8D96]">
-                Bird's-eye view of how the platform is being used daily
+                {t("adminAnalytics.subtitle")}
               </p>
             </div>
             <MonthPicker />
@@ -51,7 +53,7 @@ export default function AdminAnalytics() {
           >
             {/* Total Registered */}
             <MetricCard
-              label="Total Registered"
+              label={t("adminAnalytics.metrics.totalRegistered")}
               value={totalUsers}
               iconBg="bg-[rgba(4,133,247,0.08)]"
               icon={
@@ -105,11 +107,15 @@ export default function AdminAnalytics() {
                   <div className="flex gap-3">
                     <div className="flex items-center gap-[5px] text-[11.5px] text-[#8A8D96]">
                       <span className="w-[7px] h-[7px] rounded-full bg-[#0485F7] shrink-0" />
-                      {students.toLocaleString()} students
+                      {t("adminAnalytics.metrics.studentsCount", {
+                        count: students,
+                      })}
                     </div>
                     <div className="flex items-center gap-[5px] text-[11.5px] text-[#8A8D96]">
                       <span className="w-[7px] h-[7px] rounded-full bg-[#8B5CF6] shrink-0" />
-                      {teachers} teachers
+                      {t("adminAnalytics.metrics.teachersCount", {
+                        count: teachers,
+                      })}
                     </div>
                   </div>
                 </div>
@@ -118,7 +124,7 @@ export default function AdminAnalytics() {
 
             {/* Teachers */}
             <MetricCard
-              label="Teachers"
+              label={t("adminAnalytics.metrics.teachers")}
               value={teachers}
               iconBg="bg-[rgba(139,92,246,0.08)]"
               icon={
@@ -140,12 +146,18 @@ export default function AdminAnalytics() {
                   />
                 </svg>
               }
-              footer={<>{teaPct}% of all users</>}
+              footer={
+                <>
+                  {t("adminAnalytics.metrics.percentOfAllUsers", {
+                    pct: teaPct,
+                  })}
+                </>
+              }
             />
 
             {/* Students */}
             <MetricCard
-              label="Students"
+              label={t("adminAnalytics.metrics.students")}
               value={students}
               iconBg="bg-[rgba(0,188,125,0.08)]"
               icon={
@@ -165,12 +177,18 @@ export default function AdminAnalytics() {
                   />
                 </svg>
               }
-              footer={<>{stuPct}% of all users</>}
+              footer={
+                <>
+                  {t("adminAnalytics.metrics.percentOfAllUsers", {
+                    pct: stuPct,
+                  })}
+                </>
+              }
             />
 
             {/* DAU */}
             <MetricCard
-              label="Active Today (DAU)"
+              label={t("adminAnalytics.metrics.activeToday")}
               value={dau}
               iconBg="bg-[rgba(245,158,11,0.08)]"
               icon={
@@ -191,7 +209,11 @@ export default function AdminAnalytics() {
                 </svg>
               }
               footer={
-                <>{((dau / totalUsers) * 100).toFixed(1)}% login rate today</>
+                <>
+                  {t("adminAnalytics.metrics.loginRateToday", {
+                    pct: ((dau / totalUsers) * 100).toFixed(1),
+                  })}
+                </>
               }
             />
           </div>
@@ -203,12 +225,12 @@ export default function AdminAnalytics() {
           <div>
             <div className="mb-[14px]">
               <span className="text-[11px] font-semibold tracking-[0.6px] uppercase text-[#8A8D96]">
-                Exams Generated
+                {t("adminAnalytics.examsGenerated.title")}
               </span>
             </div>
             <div className="grid grid-cols-3 gap-4">
               <ExamStatCard
-                period="Today"
+                period={t("adminAnalytics.examsGenerated.today")}
                 value={overview?.examToday ?? 0}
                 iconBg="bg-[rgba(4,133,247,0.08)]"
                 icon={
@@ -233,7 +255,7 @@ export default function AdminAnalytics() {
               />
 
               <ExamStatCard
-                period="This Week"
+                period={t("adminAnalytics.examsGenerated.thisWeek")}
                 value={overview?.examThisWeek ?? 0}
                 iconBg="bg-[rgba(139,92,246,0.08)]"
                 icon={
@@ -258,7 +280,7 @@ export default function AdminAnalytics() {
               />
 
               <ExamStatCard
-                period="This Month"
+                period={t("adminAnalytics.examsGenerated.thisMonth")}
                 value={overview?.examThisMonth ?? 0}
                 iconBg="bg-[rgba(0,188,125,0.08)]"
                 icon={

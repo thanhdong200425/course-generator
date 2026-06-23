@@ -1,8 +1,10 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@heroui/react";
+import { useTranslation } from "react-i18next";
 
 export default function SuccessState() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -41,10 +43,10 @@ export default function SuccessState() {
           letterSpacing: "-0.3px",
         }}
       >
-        Signed in successfully
+        {t("adminAuth.success.title")}
       </h2>
       <p style={{ fontSize: 13, color: "#8A8D96", lineHeight: 1.65 }}>
-        Redirecting you to the admin dashboard…
+        {t("adminAuth.success.subtitle")}
       </p>
       <Button
         className="w-full h-[46px] text-white font-semibold text-[14.5px] mt-2"
@@ -55,7 +57,7 @@ export default function SuccessState() {
         }}
         onPress={() => navigate("/admin/users")}
       >
-        Go to Dashboard
+        {t("adminAuth.success.goToDashboard")}
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
           <path
             d="M3 7h8M8 4l3 3-3 3"

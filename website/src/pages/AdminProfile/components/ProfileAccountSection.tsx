@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useQueryClient } from '@tanstack/react-query';
 import type { AdminUser } from '@/types';
 import {
@@ -18,6 +19,7 @@ export default function ProfileAccountSection({
   admin,
   onProfileUpdated,
 }: ProfileAccountSectionProps) {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const [isEditing, setIsEditing] = useState(false);
   const [name, setName] = useState(admin.name);
@@ -39,7 +41,7 @@ export default function ProfileAccountSection({
       onProfileUpdated(updated);
       setIsEditing(false);
       setIsSuccess(true);
-      setMessage('Profile updated successfully.');
+      setMessage(t('adminProfile.account.updateSuccess'));
       setTimeout(() => setMessage(''), 3000);
     },
     onError: (error) => {
@@ -59,12 +61,12 @@ export default function ProfileAccountSection({
     setMessage('');
     if (!name.trim()) {
       setIsSuccess(false);
-      setMessage('Full name is required.');
+      setMessage(t('adminProfile.account.errors.nameRequired'));
       return;
     }
     if (!email.trim()) {
       setIsSuccess(false);
-      setMessage('Email is required.');
+      setMessage(t('adminProfile.account.errors.emailRequired'));
       return;
     }
     updateMutation.mutate({ name: name.trim(), email: email.trim() });
@@ -74,8 +76,12 @@ export default function ProfileAccountSection({
     <div className="border-b border-[#F0F1F3] px-6 py-6">
       <div className="mb-5 flex items-center justify-between gap-3">
         <div>
-          <h3 className="font-['Work_Sans'] text-[15px] font-bold text-[#111218]">Account</h3>
-          <p className="mt-0.5 text-[12.5px] text-[#8A8D96]">Update your display name and email.</p>
+          <h3 className="font-['Work_Sans'] text-[15px] font-bold text-[#111218]">
+            {t('adminProfile.account.title')}
+          </h3>
+          <p className="mt-0.5 text-[12.5px] text-[#8A8D96]">
+            {t('adminProfile.account.subtitle')}
+          </p>
         </div>
         {!isEditing && (
           <button
@@ -86,7 +92,7 @@ export default function ProfileAccountSection({
             }}
             className="rounded-[10px] border border-[#E4E5E9] bg-white px-4 py-2 text-[13px] font-semibold text-[#111218] transition-colors hover:bg-[#FAFAFB]"
           >
-            Edit
+            {t('adminProfile.actions.edit')}
           </button>
         )}
       </div>
@@ -95,13 +101,13 @@ export default function ProfileAccountSection({
         <dl className="grid gap-4 sm:grid-cols-2">
           <div className="rounded-xl border border-[#ECEEF1] bg-[#FAFAFB] px-4 py-3">
             <dt className="text-[11px] font-semibold uppercase tracking-[0.4px] text-[#8A8D96]">
-              Full name
+              {t('adminProfile.fields.fullName')}
             </dt>
             <dd className="mt-1 text-[14px] font-semibold text-[#111218]">{admin.name}</dd>
           </div>
           <div className="rounded-xl border border-[#ECEEF1] bg-[#FAFAFB] px-4 py-3">
             <dt className="text-[11px] font-semibold uppercase tracking-[0.4px] text-[#8A8D96]">
-              Email
+              {t('adminProfile.fields.email')}
             </dt>
             <dd className="mt-1 text-[14px] font-semibold text-[#111218]">{admin.email}</dd>
           </div>
@@ -110,18 +116,18 @@ export default function ProfileAccountSection({
         <div className="max-w-lg rounded-xl border border-[#ECEEF1] bg-[#FAFAFB] p-5">
           <div className="flex flex-col gap-3.5">
             <AdminProfileTextField
-              label="Full name"
+              label={t('adminProfile.fields.fullName')}
               value={name}
               onChange={setName}
-              placeholder="Your full name"
+              placeholder={t('adminProfile.fields.fullNamePlaceholder')}
               icon="user"
             />
             <AdminProfileTextField
-              label="Email"
+              label={t('adminProfile.fields.email')}
               type="email"
               value={email}
               onChange={setEmail}
-              placeholder="admin@school.edu"
+              placeholder={t('adminProfile.fields.emailPlaceholder')}
               icon="mail"
             />
           </div>
@@ -132,7 +138,9 @@ export default function ProfileAccountSection({
               disabled={updateMutation.isPending}
               className="rounded-[10px] bg-[#0485F7] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_2px_8px_rgba(4,133,247,0.28)] transition-opacity disabled:opacity-60"
             >
-              {updateMutation.isPending ? 'Saving…' : 'Save changes'}
+              {updateMutation.isPending
+                ? t('adminProfile.actions.saving')
+                : t('adminProfile.actions.saveChanges')}
             </button>
             <button
               type="button"
@@ -140,7 +148,7 @@ export default function ProfileAccountSection({
               disabled={updateMutation.isPending}
               className="rounded-[10px] border border-[#E4E5E9] bg-white px-4 py-2 text-[13px] font-semibold text-[#5C5E64]"
             >
-              Cancel
+              {t('adminProfile.actions.cancel')}
             </button>
           </div>
         </div>

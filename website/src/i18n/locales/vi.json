@@ -943,5 +943,393 @@
         "unanswered": "Chưa trả lời"
       }
     }
+  },
+  "adminNav": {
+    "adminTag": "Quản trị",
+    "sectionOverview": "Tổng quan",
+    "sectionManage": "Quản lý",
+    "sectionAI": "AI",
+    "sectionSystem": "Hệ thống",
+    "analytics": "Phân tích",
+    "users": "Người dùng",
+    "exams": "Đề thi",
+    "credits": "Tín dụng AI",
+    "settings": "Cài đặt",
+    "role": "Quản trị viên",
+    "expand": "Mở rộng thanh bên",
+    "collapse": "Thu gọn thanh bên"
+  },
+  "adminAuth": {
+    "badge": "Chỉ dành cho quản trị viên",
+    "emailLabel": "Địa chỉ email",
+    "emailPlaceholder": "admin@school.edu",
+    "backToSignIn": "Quay lại đăng nhập",
+    "signIn": {
+      "title": "Chào mừng trở lại",
+      "subtitle": "Đăng nhập vào tài khoản quản trị viên của bạn để quản lý nền tảng.",
+      "passwordLabel": "Mật khẩu",
+      "passwordPlaceholder": "Nhập mật khẩu của bạn",
+      "forgotPassword": "Quên mật khẩu?",
+      "showPassword": "Hiện mật khẩu",
+      "hidePassword": "Ẩn mật khẩu",
+      "submit": "Đăng nhập",
+      "notAdmin": "Không phải là quản trị viên?",
+      "errors": {
+        "emailRequired": "Vui lòng nhập email của bạn",
+        "passwordRequired": "Mật khẩu là bắt buộc"
+      }
+    },
+    "forgot": {
+      "back": "Quay lại đăng nhập",
+      "title": "Đặt lại mật khẩu",
+      "subtitle": "Nhập email quản trị viên của bạn và chúng tôi sẽ gửi cho bạn liên kết đặt lại.",
+      "submit": "Gửi liên kết đặt lại",
+      "successTitle": "Kiểm tra email của bạn",
+      "successBody": "Nếu <0>{{email}}</0> được liên kết với một tài khoản quản trị viên, bạn sẽ sớm nhận được liên kết đặt lại.",
+      "errors": {
+        "emailInvalid": "Vui lòng nhập địa chỉ email hợp lệ"
+      }
+    },
+    "success": {
+      "title": "Đăng nhập thành công",
+      "subtitle": "Đang chuyển hướng bạn đến bảng điều khiển quản trị…",
+      "goToDashboard": "Đến bảng điều khiển"
+    },
+    "leftPanel": {
+      "adminTag": "Quản trị",
+      "headingLine1": "Kiểm soát nền tảng,",
+      "headingLine2": "trong tầm tay bạn.",
+      "tagline": "Quản lý người dùng, theo dõi hoạt động và giữ cho nền tảng TestMaker vận hành trơn tru.",
+      "featureManageUsers": "Quản lý người dùng và quyền hạn",
+      "featureMonitorActivity": "Theo dõi hoạt động nền tảng",
+      "featureRestrictedAccess": "Chỉ dành cho quản trị viên được cấp quyền"
+    },
+    "cards": {
+      "overviewTitle": "Tổng quan nền tảng",
+      "statUsers": "Người dùng",
+      "statActive": "Hoạt động",
+      "statExams": "Đề thi",
+      "statusStudent": "Sinh viên",
+      "suspendedAccounts_other": "{{count}} tài khoản bị tạm khóa",
+      "requireReview": "Cần xem xét",
+      "systemHealthy": "Hệ thống ổn định",
+      "allServicesOnline": "Tất cả dịch vụ đang hoạt động"
+    }
+  },
+  "adminUsers": {
+    "title": "Người dùng",
+    "subtitle": "Quản lý tất cả tài khoản trên nền tảng",
+    "loadError": "Không thể tải danh sách người dùng. Vui lòng làm mới trang.",
+    "stats": {
+      "totalUsers": "Tổng số người dùng",
+      "suspendedCount_other": "{{count}} đã khóa",
+      "active": "Đang hoạt động",
+      "percentOfTotal": "{{percent}}% trên tổng số",
+      "students": "Học viên",
+      "teachersCount_other": "{{count}} giáo viên",
+      "suspended": "Đã khóa",
+      "allClear": "Không có vấn đề",
+      "requireAttention": "Cần chú ý"
+    },
+    "actions": {
+      "invite": "Mời người dùng",
+      "view": "Xem",
+      "delete": "Xóa",
+      "suspend": "Khóa",
+      "clearSelection": "Bỏ chọn"
+    },
+    "toolbar": {
+      "searchPlaceholder": "Tìm kiếm theo tên hoặc email…"
+    },
+    "filters": {
+      "allRoles": "Tất cả vai trò",
+      "allStatuses": "Tất cả trạng thái"
+    },
+    "role": {
+      "student": "Học viên",
+      "teacher": "Giáo viên",
+      "admin": "Quản trị viên"
+    },
+    "status": {
+      "active": "Đang hoạt động",
+      "suspended": "Đã khóa"
+    },
+    "selection": {
+      "selectAll": "Chọn tất cả",
+      "selectUser": "Chọn {{name}}",
+      "selectedCount_other": "Đã chọn {{count}}"
+    },
+    "table": {
+      "colUser": "Người dùng",
+      "colRole": "Vai trò",
+      "colStatus": "Trạng thái",
+      "colJoined": "Ngày tham gia",
+      "colLastActive": "Hoạt động gần nhất",
+      "empty": "Không có người dùng nào khớp với bộ lọc của bạn."
+    },
+    "confirm": {
+      "targetUsers_other": "{{count}} người dùng",
+      "resetPassword": {
+        "title": "Đặt lại mật khẩu",
+        "description": "Liên kết đặt lại mật khẩu sẽ được gửi đến {{email}}.",
+        "confirmLabel": "Gửi liên kết đặt lại"
+      },
+      "suspend": {
+        "title": "Khóa {{label}}",
+        "descriptionOne": "Người dùng này sẽ không thể đăng nhập.",
+        "descriptionMany": "Những người dùng này sẽ không thể đăng nhập.",
+        "confirmLabel": "Khóa"
+      },
+      "activate": {
+        "title": "Kích hoạt {{label}}",
+        "descriptionOne": "Người dùng này sẽ được khôi phục quyền truy cập vào tài khoản.",
+        "descriptionMany": "Những người dùng này sẽ được khôi phục quyền truy cập vào tài khoản.",
+        "confirmLabel": "Kích hoạt"
+      },
+      "delete": {
+        "title": "Xóa {{label}}",
+        "descriptionOne": "Thao tác này sẽ xóa vĩnh viễn tài khoản này. Không thể hoàn tác.",
+        "descriptionMany": "Thao tác này sẽ xóa vĩnh viễn các tài khoản này. Không thể hoàn tác.",
+        "confirmLabelOne": "Xóa tài khoản",
+        "confirmLabelMany": "Xóa các tài khoản"
+      },
+      "cancel": "Hủy",
+      "done": "Xong"
+    },
+    "toast": {
+      "resetLinkSent": "Đã gửi liên kết đặt lại đến {{email}}",
+      "resetLinkFallback": "người dùng"
+    },
+    "invite": {
+      "title": "Mời người dùng",
+      "subtitle": "Một liên kết mời sẽ được gửi đến địa chỉ email của họ.",
+      "emailLabel": "Địa chỉ email",
+      "emailPlaceholder": "nguoidung@truong.edu.vn",
+      "roleLabel": "Vai trò",
+      "cancel": "Hủy",
+      "send": "Gửi lời mời",
+      "sentTitle": "Đã gửi lời mời!",
+      "sentMessage": "Một liên kết mời đã được gửi đến <0>{{email}}</0>. Họ sẽ tham gia với vai trò <1>{{role}}</1> sau khi đăng ký.",
+      "done": "Xong"
+    },
+    "panel": {
+      "close": "Đóng",
+      "accountInfo": "Thông tin tài khoản",
+      "dateJoined": "Ngày tham gia",
+      "lastActive": "Hoạt động gần nhất",
+      "status": "Trạng thái",
+      "activity": "Hoạt động",
+      "testsTaken": "Số bài kiểm tra đã làm",
+      "actionsTitle": "Hành động",
+      "resetPassword": "Đặt lại mật khẩu",
+      "activateAccount": "Kích hoạt tài khoản",
+      "suspendAccount": "Khóa tài khoản",
+      "deleteAccount": "Xóa tài khoản"
+    }
+  },
+  "adminAnalytics": {
+    "title": "Phân tích nền tảng",
+    "subtitle": "Cái nhìn tổng quan về cách nền tảng được sử dụng hằng ngày",
+    "metrics": {
+      "totalRegistered": "Tổng số đã đăng ký",
+      "teachers": "Giáo viên",
+      "students": "Học viên",
+      "activeToday": "Đang hoạt động hôm nay (DAU)",
+      "studentsCount_other": "{{count}} học viên",
+      "teachersCount_other": "{{count}} giáo viên",
+      "percentOfAllUsers": "{{pct}}% trên tổng số người dùng",
+      "loginRateToday": "Tỷ lệ đăng nhập hôm nay {{pct}}%"
+    },
+    "dau": {
+      "title": "Người dùng hoạt động hàng ngày",
+      "subtitle": "Số người dùng duy nhất đã đăng nhập mỗi ngày",
+      "activeUsers": "người dùng hoạt động"
+    },
+    "examsGenerated": {
+      "title": "Đề thi đã tạo",
+      "subtitle": "đề thi đã tạo",
+      "today": "Hôm nay",
+      "thisWeek": "Tuần này",
+      "thisMonth": "Tháng này"
+    },
+    "monthPicker": {
+      "previousYear": "Năm trước",
+      "nextYear": "Năm sau",
+      "months": [
+        "Thg 1",
+        "Thg 2",
+        "Thg 3",
+        "Thg 4",
+        "Thg 5",
+        "Thg 6",
+        "Thg 7",
+        "Thg 8",
+        "Thg 9",
+        "Thg 10",
+        "Thg 11",
+        "Thg 12"
+      ]
+    }
+  },
+  "adminCredits": {
+    "title": "Tín dụng AI",
+    "subtitle": "Kiểm soát hạn mức API Gemini & theo dõi chi phí · theo từng giáo viên",
+    "monthTotal": "Tổng {{month}}: {{amount}}",
+    "errors": {
+      "loadSettings": "Không thể tải cài đặt tín dụng. Vui lòng làm mới trang.",
+      "loadTeachers": "Không thể tải danh sách giáo viên. Vui lòng làm mới trang.",
+      "updateQuota": "Không thể cập nhật hạn mức",
+      "updateSettings": "Không thể cập nhật cài đặt"
+    },
+    "loading": {
+      "settings": "Đang tải cài đặt…",
+      "teachers": "Đang tải danh sách giáo viên…",
+      "calls": "Đang tải lượt gọi…"
+    },
+    "teacherList": {
+      "heading": "Giáo viên",
+      "empty": "Không tìm thấy giáo viên nào."
+    },
+    "status": {
+      "ok": "Đang hoạt động",
+      "warning": "Cảnh báo",
+      "blocked": "Đã chặn"
+    },
+    "emptyState": {
+      "title": "Chọn một giáo viên",
+      "description": "Chọn một giáo viên từ danh sách để xem hạn mức, mức sử dụng token và nhật ký gọi Gemini của họ."
+    },
+    "globalSettings": {
+      "defaultQuota": "Hạn mức mặc định",
+      "defaultQuotaSuffix": " tín dụng/tháng",
+      "alertThreshold": "Ngưỡng cảnh báo",
+      "alertThresholdSuffix": "% hạn mức",
+      "input": "Đầu vào",
+      "output": "Đầu ra",
+      "creditEquivalence": "1 tín dụng = 1.000 token",
+      "resets": "Đặt lại",
+      "resetsValue": "Ngày 1 hàng tháng"
+    },
+    "detail": {
+      "monthlyQuota": "Hạn mức hàng tháng",
+      "monthlyQuotaSuffix": " tín dụng",
+      "alertAt": "Cảnh báo tại",
+      "ofQuota": "hạn mức",
+      "resets": "Đặt lại"
+    },
+    "summary": {
+      "creditsUsed": "Tín dụng đã dùng",
+      "creditsUsedSub": "{{used}} trên {{quota}} · đã dùng {{pct}}%",
+      "promptTokens": "Token nhắc lệnh",
+      "promptTokensSub": "Token đầu vào đã gửi",
+      "completionTokens": "Token hoàn thành",
+      "completionTokensSub": "Token đầu ra đã nhận",
+      "estCost": "Chi phí ước tính — {{month}}",
+      "estCostSub": "Theo đơn giá Gemini 2.0 Flash"
+    },
+    "callLog": {
+      "heading": "Nhật ký gọi quy trình",
+      "callsThisMonth_other": "{{count}} lượt gọi trong tháng này",
+      "colNumber": "#",
+      "colDateTime": "Ngày & Giờ",
+      "colPromptTokens": "Token nhắc lệnh",
+      "colCompletionTokens": "Token hoàn thành",
+      "colCost": "Chi phí",
+      "emptyMonth": "Chưa có lượt gọi quy trình nào trong tháng này.",
+      "showAll_other": "Hiển thị tất cả {{count}} lượt gọi"
+    }
+  },
+  "adminSettings": {
+    "title": "Cài đặt",
+    "description": "Cảnh báo quản trị và tình trạng nền tảng",
+    "alerts": {
+      "title": "Cảnh báo quản trị",
+      "description": "Chọn những sự kiện cần hiển thị trong bảng quản trị. Được lưu trên thiết bị này cho đến khi có đồng bộ với máy chủ.",
+      "items": {
+        "TEACHER_QUOTA_EXHAUSTED": {
+          "label": "Giảng viên đã dùng hết hạn mức",
+          "description": "Cảnh báo khi một giảng viên đạt đến giới hạn tín dụng AI hằng tháng."
+        },
+        "GENERATION_JOB_FAILED": {
+          "label": "Tác vụ tạo nội dung thất bại",
+          "description": "Cảnh báo khi quá trình tạo câu hỏi bằng AI thất bại đối với một giảng viên."
+        }
+      },
+      "saveChanges": "Lưu thay đổi",
+      "resetToDefaults": "Đặt lại về mặc định",
+      "savedAt": "Đã lưu lúc {{time}}"
+    },
+    "system": {
+      "title": "Tình trạng hệ thống",
+      "description": "Ảnh chụp chỉ đọc của các dịch vụ cốt lõi. Tự động làm mới mỗi phút.",
+      "checking": "Đang kiểm tra dịch vụ…",
+      "loadError": "Không thể tải tình trạng hệ thống.",
+      "retry": "Thử lại",
+      "services": {
+        "postgresql": "PostgreSQL",
+        "qdrant": "Qdrant",
+        "pipeline": "Quy trình AI (FastAPI)"
+      },
+      "lastChecked": "Kiểm tra lần cuối: {{time}}",
+      "refreshing": "Đang làm mới…",
+      "refreshNow": "Làm mới ngay"
+    },
+    "health": {
+      "ok": "OK",
+      "down": "Ngừng hoạt động"
+    }
+  },
+  "adminProfile": {
+    "title": "Hồ sơ của tôi",
+    "description": "Quản lý tài khoản quản trị viên và bảo mật của bạn",
+    "loadError": "Không thể tải hồ sơ của bạn. Vui lòng đăng nhập lại.",
+    "noData": "Không có dữ liệu hồ sơ.",
+    "administrator": "Quản trị viên",
+    "memberSince": "Thành viên từ",
+    "actions": {
+      "edit": "Chỉnh sửa",
+      "saveChanges": "Lưu thay đổi",
+      "saving": "Đang lưu…",
+      "cancel": "Hủy"
+    },
+    "fields": {
+      "fullName": "Họ và tên",
+      "fullNamePlaceholder": "Họ và tên của bạn",
+      "email": "Email",
+      "emailPlaceholder": "admin@school.edu",
+      "currentPassword": "Mật khẩu hiện tại",
+      "currentPasswordPlaceholder": "Mật khẩu hiện tại của bạn",
+      "newPassword": "Mật khẩu mới",
+      "newPasswordPlaceholder_other": "Ít nhất {{count}} ký tự",
+      "confirmPassword": "Xác nhận mật khẩu mới",
+      "confirmPasswordPlaceholder": "Nhập lại mật khẩu mới"
+    },
+    "account": {
+      "title": "Tài khoản",
+      "subtitle": "Cập nhật tên hiển thị và email của bạn.",
+      "updateSuccess": "Đã cập nhật hồ sơ thành công.",
+      "errors": {
+        "nameRequired": "Họ và tên là bắt buộc.",
+        "emailRequired": "Email là bắt buộc."
+      }
+    },
+    "security": {
+      "title": "Bảo mật",
+      "subtitle": "Quản lý mật khẩu và phiên đang hoạt động của bạn.",
+      "changePassword": "Đổi mật khẩu",
+      "passwordHint_other": "Sử dụng ít nhất {{count}} ký tự. Tránh dùng lại mật khẩu hiện tại của bạn.",
+      "updatePassword": "Cập nhật mật khẩu",
+      "updating": "Đang cập nhật…",
+      "updateSuccess": "Đã cập nhật mật khẩu thành công.",
+      "errors": {
+        "currentRequired": "Vui lòng nhập mật khẩu hiện tại của bạn.",
+        "minLength_other": "Mật khẩu mới phải có ít nhất {{count}} ký tự.",
+        "mismatch": "Mật khẩu mới không khớp."
+      }
+    },
+    "signOut": {
+      "title": "Đăng xuất",
+      "description": "Kết thúc phiên quản trị viên của bạn trên thiết bị này."
+    }
   }
 }

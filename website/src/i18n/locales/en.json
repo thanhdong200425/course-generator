@@ -960,5 +960,405 @@
         "unanswered": "Unanswered"
       }
     }
+  },
+  "adminNav": {
+    "adminTag": "Admin",
+    "sectionOverview": "Overview",
+    "sectionManage": "Manage",
+    "sectionAI": "AI",
+    "sectionSystem": "System",
+    "analytics": "Analytics",
+    "users": "Users",
+    "exams": "Exams",
+    "credits": "AI Credits",
+    "settings": "Settings",
+    "role": "Administrator",
+    "expand": "Expand sidebar",
+    "collapse": "Collapse sidebar"
+  },
+  "adminAuth": {
+    "badge": "Admin access only",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "admin@school.edu",
+    "backToSignIn": "Back to sign in",
+    "signIn": {
+      "title": "Welcome back",
+      "subtitle": "Sign in to your administrator account to manage the platform.",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "forgotPassword": "Forgot password?",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "submit": "Sign In",
+      "notAdmin": "Not an administrator?",
+      "errors": {
+        "emailRequired": "Enter your email",
+        "passwordRequired": "Password is required"
+      }
+    },
+    "forgot": {
+      "back": "Back to Sign In",
+      "title": "Reset password",
+      "subtitle": "Enter your admin email and we'll send you a reset link.",
+      "submit": "Send Reset Link",
+      "successTitle": "Check your inbox",
+      "successBody": "If <0>{{email}}</0> is linked to an admin account, you'll receive a reset link shortly.",
+      "errors": {
+        "emailInvalid": "Enter a valid email address"
+      }
+    },
+    "success": {
+      "title": "Signed in successfully",
+      "subtitle": "Redirecting you to the admin dashboard…",
+      "goToDashboard": "Go to Dashboard"
+    },
+    "leftPanel": {
+      "adminTag": "Admin",
+      "headingLine1": "Platform control,",
+      "headingLine2": "in your hands.",
+      "tagline": "Manage users, monitor activity, and keep the TestMaker platform running smoothly.",
+      "featureManageUsers": "Manage users and permissions",
+      "featureMonitorActivity": "Monitor platform activity",
+      "featureRestrictedAccess": "Restricted admin access only"
+    },
+    "cards": {
+      "overviewTitle": "Platform Overview",
+      "statUsers": "Users",
+      "statActive": "Active",
+      "statExams": "Exams",
+      "statusStudent": "Student",
+      "suspendedAccounts_one": "{{count}} suspended account",
+      "suspendedAccounts_other": "{{count}} suspended accounts",
+      "requireReview": "Require review",
+      "systemHealthy": "System healthy",
+      "allServicesOnline": "All services online"
+    }
+  },
+  "adminUsers": {
+    "title": "Users",
+    "subtitle": "Manage all accounts across the platform",
+    "loadError": "Failed to load users. Please refresh the page.",
+    "stats": {
+      "totalUsers": "Total Users",
+      "suspendedCount_one": "{{count}} suspended",
+      "suspendedCount_other": "{{count}} suspended",
+      "active": "Active",
+      "percentOfTotal": "{{percent}}% of total",
+      "students": "Students",
+      "teachersCount_one": "{{count}} teacher",
+      "teachersCount_other": "{{count}} teachers",
+      "suspended": "Suspended",
+      "allClear": "All clear",
+      "requireAttention": "Require attention"
+    },
+    "actions": {
+      "invite": "Invite User",
+      "view": "View",
+      "delete": "Delete",
+      "suspend": "Suspend",
+      "clearSelection": "Clear selection"
+    },
+    "toolbar": {
+      "searchPlaceholder": "Search by name or email…"
+    },
+    "filters": {
+      "allRoles": "All Roles",
+      "allStatuses": "All Statuses"
+    },
+    "role": {
+      "student": "Student",
+      "teacher": "Teacher",
+      "admin": "Admin"
+    },
+    "status": {
+      "active": "Active",
+      "suspended": "Suspended"
+    },
+    "selection": {
+      "selectAll": "Select all",
+      "selectUser": "Select {{name}}",
+      "selectedCount_one": "{{count}} selected",
+      "selectedCount_other": "{{count}} selected"
+    },
+    "table": {
+      "colUser": "User",
+      "colRole": "Role",
+      "colStatus": "Status",
+      "colJoined": "Joined",
+      "colLastActive": "Last Active",
+      "empty": "No users match your filters."
+    },
+    "confirm": {
+      "targetUsers_one": "{{count}} user",
+      "targetUsers_other": "{{count}} users",
+      "resetPassword": {
+        "title": "Reset Password",
+        "description": "A password reset link will be sent to {{email}}.",
+        "confirmLabel": "Send Reset Link"
+      },
+      "suspend": {
+        "title": "Suspend {{label}}",
+        "descriptionOne": "This user will be unable to log in.",
+        "descriptionMany": "These users will be unable to log in.",
+        "confirmLabel": "Suspend"
+      },
+      "activate": {
+        "title": "Activate {{label}}",
+        "descriptionOne": "This user will regain access to their account.",
+        "descriptionMany": "These users will regain access to their account.",
+        "confirmLabel": "Activate"
+      },
+      "delete": {
+        "title": "Delete {{label}}",
+        "descriptionOne": "This will permanently delete this account. This cannot be undone.",
+        "descriptionMany": "This will permanently delete these accounts. This cannot be undone.",
+        "confirmLabelOne": "Delete Account",
+        "confirmLabelMany": "Delete Accounts"
+      },
+      "cancel": "Cancel",
+      "done": "Done"
+    },
+    "toast": {
+      "resetLinkSent": "Reset link sent to {{email}}",
+      "resetLinkFallback": "user"
+    },
+    "invite": {
+      "title": "Invite User",
+      "subtitle": "An invite link will be sent to their email address.",
+      "emailLabel": "Email address",
+      "emailPlaceholder": "user@school.edu",
+      "roleLabel": "Role",
+      "cancel": "Cancel",
+      "send": "Send Invite",
+      "sentTitle": "Invite sent!",
+      "sentMessage": "An invite link was sent to <0>{{email}}</0>. They'll join as a <1>{{role}}</1> once they sign up.",
+      "done": "Done"
+    },
+    "panel": {
+      "close": "Close",
+      "accountInfo": "Account Info",
+      "dateJoined": "Date joined",
+      "lastActive": "Last active",
+      "status": "Status",
+      "activity": "Activity",
+      "testsTaken": "Tests taken",
+      "actionsTitle": "Actions",
+      "resetPassword": "Reset Password",
+      "activateAccount": "Activate Account",
+      "suspendAccount": "Suspend Account",
+      "deleteAccount": "Delete Account"
+    }
+  },
+  "adminAnalytics": {
+    "title": "Platform Analytics",
+    "subtitle": "Bird's-eye view of how the platform is being used daily",
+    "metrics": {
+      "totalRegistered": "Total Registered",
+      "teachers": "Teachers",
+      "students": "Students",
+      "activeToday": "Active Today (DAU)",
+      "studentsCount_one": "{{count}} student",
+      "studentsCount_other": "{{count}} students",
+      "teachersCount_one": "{{count}} teacher",
+      "teachersCount_other": "{{count}} teachers",
+      "percentOfAllUsers": "{{pct}}% of all users",
+      "loginRateToday": "{{pct}}% login rate today"
+    },
+    "dau": {
+      "title": "Daily Active Users",
+      "subtitle": "Unique users who logged in each day",
+      "activeUsers": "active users"
+    },
+    "examsGenerated": {
+      "title": "Exams Generated",
+      "subtitle": "exams generated",
+      "today": "Today",
+      "thisWeek": "This Week",
+      "thisMonth": "This Month"
+    },
+    "monthPicker": {
+      "previousYear": "Previous year",
+      "nextYear": "Next year",
+      "months": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ]
+    }
+  },
+  "adminCredits": {
+    "title": "AI Credits",
+    "subtitle": "Gemini API quota control & cost tracking · per teacher",
+    "monthTotal": "{{month}} total: {{amount}}",
+    "errors": {
+      "loadSettings": "Failed to load credit settings. Please refresh the page.",
+      "loadTeachers": "Failed to load teachers. Please refresh the page.",
+      "updateQuota": "Failed to update quota",
+      "updateSettings": "Failed to update settings"
+    },
+    "loading": {
+      "settings": "Loading settings…",
+      "teachers": "Loading teachers…",
+      "calls": "Loading calls…"
+    },
+    "teacherList": {
+      "heading": "Teachers",
+      "empty": "No teachers found."
+    },
+    "status": {
+      "ok": "Active",
+      "warning": "Warning",
+      "blocked": "Blocked"
+    },
+    "emptyState": {
+      "title": "Select a teacher",
+      "description": "Choose a teacher from the list to view their quota, token usage, and Gemini call log."
+    },
+    "globalSettings": {
+      "defaultQuota": "Default quota",
+      "defaultQuotaSuffix": " credits/mo",
+      "alertThreshold": "Alert threshold",
+      "alertThresholdSuffix": "% of quota",
+      "input": "Input",
+      "output": "Output",
+      "creditEquivalence": "1 credit = 1,000 tokens",
+      "resets": "Resets",
+      "resetsValue": "1st of each month"
+    },
+    "detail": {
+      "monthlyQuota": "Monthly quota",
+      "monthlyQuotaSuffix": " credits",
+      "alertAt": "Alert at",
+      "ofQuota": "of quota",
+      "resets": "Resets"
+    },
+    "summary": {
+      "creditsUsed": "Credits Used",
+      "creditsUsedSub": "{{used}} of {{quota}} · {{pct}}% used",
+      "promptTokens": "Prompt Tokens",
+      "promptTokensSub": "Input tokens sent",
+      "completionTokens": "Completion Tokens",
+      "completionTokensSub": "Output tokens received",
+      "estCost": "Est. Cost — {{month}}",
+      "estCostSub": "Gemini 2.0 Flash rates"
+    },
+    "callLog": {
+      "heading": "Pipeline Call Log",
+      "callsThisMonth_one": "{{count}} call this month",
+      "callsThisMonth_other": "{{count}} calls this month",
+      "colNumber": "#",
+      "colDateTime": "Date & Time",
+      "colPromptTokens": "Prompt Tokens",
+      "colCompletionTokens": "Completion Tokens",
+      "colCost": "Cost",
+      "emptyMonth": "No pipeline calls this month yet.",
+      "showAll_one": "Show all {{count}} call",
+      "showAll_other": "Show all {{count}} calls"
+    }
+  },
+  "adminSettings": {
+    "title": "Settings",
+    "description": "Admin alerts and platform health",
+    "alerts": {
+      "title": "Admin alerts",
+      "description": "Choose which events should surface in the admin panel. Stored on this device until server sync is available.",
+      "items": {
+        "TEACHER_QUOTA_EXHAUSTED": {
+          "label": "Teacher quota exhausted",
+          "description": "Alert when a teacher reaches their monthly AI credit limit."
+        },
+        "GENERATION_JOB_FAILED": {
+          "label": "Generation job failed",
+          "description": "Alert when AI question generation fails for a teacher."
+        }
+      },
+      "saveChanges": "Save changes",
+      "resetToDefaults": "Reset to defaults",
+      "savedAt": "Saved at {{time}}"
+    },
+    "system": {
+      "title": "System status",
+      "description": "Read-only snapshot of core services. Refreshes automatically every minute.",
+      "checking": "Checking services…",
+      "loadError": "Could not load system status.",
+      "retry": "Retry",
+      "services": {
+        "postgresql": "PostgreSQL",
+        "qdrant": "Qdrant",
+        "pipeline": "AI pipeline (FastAPI)"
+      },
+      "lastChecked": "Last checked: {{time}}",
+      "refreshing": "Refreshing…",
+      "refreshNow": "Refresh now"
+    },
+    "health": {
+      "ok": "OK",
+      "down": "Down"
+    }
+  },
+  "adminProfile": {
+    "title": "My Profile",
+    "description": "Manage your administrator account and security",
+    "loadError": "Could not load your profile. Please sign in again.",
+    "noData": "No profile data available.",
+    "administrator": "Administrator",
+    "memberSince": "Member since",
+    "actions": {
+      "edit": "Edit",
+      "saveChanges": "Save changes",
+      "saving": "Saving…",
+      "cancel": "Cancel"
+    },
+    "fields": {
+      "fullName": "Full name",
+      "fullNamePlaceholder": "Your full name",
+      "email": "Email",
+      "emailPlaceholder": "admin@school.edu",
+      "currentPassword": "Current password",
+      "currentPasswordPlaceholder": "Your current password",
+      "newPassword": "New password",
+      "newPasswordPlaceholder_one": "At least {{count}} character",
+      "newPasswordPlaceholder_other": "At least {{count}} characters",
+      "confirmPassword": "Confirm new password",
+      "confirmPasswordPlaceholder": "Re-enter new password"
+    },
+    "account": {
+      "title": "Account",
+      "subtitle": "Update your display name and email.",
+      "updateSuccess": "Profile updated successfully.",
+      "errors": {
+        "nameRequired": "Full name is required.",
+        "emailRequired": "Email is required."
+      }
+    },
+    "security": {
+      "title": "Security",
+      "subtitle": "Manage your password and active session.",
+      "changePassword": "Change password",
+      "passwordHint_one": "Use at least {{count}} character. Avoid reusing your current password.",
+      "passwordHint_other": "Use at least {{count}} characters. Avoid reusing your current password.",
+      "updatePassword": "Update password",
+      "updating": "Updating…",
+      "updateSuccess": "Password updated successfully.",
+      "errors": {
+        "currentRequired": "Enter your current password.",
+        "minLength_one": "New password must be at least {{count}} character.",
+        "minLength_other": "New password must be at least {{count}} characters.",
+        "mismatch": "New passwords do not match."
+      }
+    },
+    "signOut": {
+      "title": "Sign out",
+      "description": "End your administrator session on this device."
+    }
   }
 }

@@ -1,4 +1,5 @@
 import { Modal, Button } from "@heroui/react";
+import { useTranslation } from "react-i18next";
 
 interface ConfirmModalProps {
   open: boolean;
@@ -23,6 +24,7 @@ export default function ConfirmModal({
   isLoading = false,
   isSuccess = false,
 }: ConfirmModalProps) {
+  const { t } = useTranslation();
   const canDismiss = !isLoading;
 
   return (
@@ -74,7 +76,7 @@ export default function ConfirmModal({
                   onPress={onClose}
                   className="h-[38px] px-[18px] rounded-[10px] text-[13.5px] font-medium text-[#5C5E64] border-[1.5px] border-[#E4E5E9] bg-transparent transition-all duration-[140ms] disabled:opacity-40"
                 >
-                  Cancel
+                  {t("adminUsers.confirm.cancel")}
                 </Button>
               )}
 
@@ -93,7 +95,7 @@ export default function ConfirmModal({
                       strokeLinejoin="round"
                     />
                   </svg>
-                  Done
+                  {t("adminUsers.confirm.done")}
                 </Button>
               ) : (
                 <Button

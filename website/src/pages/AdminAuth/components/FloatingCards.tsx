@@ -1,4 +1,7 @@
+import { useTranslation } from "react-i18next";
+
 export default function FloatingCards() {
+  const { t } = useTranslation();
   return (
     <div className="relative" style={{ width: 300, height: 290 }}>
       {/* Metrics card */}
@@ -24,7 +27,7 @@ export default function FloatingCards() {
             marginBottom: 12,
           }}
         >
-          Platform Overview
+          {t("adminAuth.cards.overviewTitle")}
         </div>
         <div
           style={{
@@ -34,12 +37,16 @@ export default function FloatingCards() {
           }}
         >
           {[
-            { val: "12", label: "Users", color: "#fff" },
-            { val: "10", label: "Active", color: "#4ADE80" },
-            { val: "48", label: "Exams", color: "#F59E0B" },
+            { val: "12", label: t("adminAuth.cards.statUsers"), color: "#fff" },
+            {
+              val: "10",
+              label: t("adminAuth.cards.statActive"),
+              color: "#4ADE80",
+            },
+            { val: "48", label: t("adminAuth.cards.statExams"), color: "#F59E0B" },
           ].map(({ val, label, color }) => (
             <div
-              key={label}
+              key={val}
               style={{
                 background: "rgba(255,255,255,0.05)",
                 borderRadius: 8,
@@ -115,18 +122,18 @@ export default function FloatingCards() {
           <div style={{ display: "flex", gap: 4, marginTop: 3 }}>
             {[
               {
-                label: "Active",
+                label: t("adminAuth.cards.statActive"),
                 bg: "rgba(0,188,125,0.18)",
                 color: "#4ADE80",
               },
               {
-                label: "Student",
+                label: t("adminAuth.cards.statusStudent"),
                 bg: "rgba(4,133,247,0.18)",
                 color: "#60A5FA",
               },
             ].map(({ label, bg, color }) => (
               <span
-                key={label}
+                key={color}
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -161,18 +168,20 @@ export default function FloatingCards() {
       >
         {[
           {
+            id: "suspended",
             dot: "#F59E0B",
-            text: "2 suspended accounts",
-            sub: "Require review",
+            text: t("adminAuth.cards.suspendedAccounts", { count: 2 }),
+            sub: t("adminAuth.cards.requireReview"),
           },
           {
+            id: "healthy",
             dot: "#4ADE80",
-            text: "System healthy",
-            sub: "All services online",
+            text: t("adminAuth.cards.systemHealthy"),
+            sub: t("adminAuth.cards.allServicesOnline"),
           },
-        ].map(({ dot, text, sub }, i) => (
+        ].map(({ id, dot, text, sub }, i) => (
           <div
-            key={text}
+            key={id}
             style={{
               display: "flex",
               alignItems: "center",

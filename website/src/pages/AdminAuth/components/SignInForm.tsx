@@ -6,18 +6,21 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { AnimatePresence, motion } from "framer-motion";
 import { Mail, Lock, Eye, EyeOff } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
 import { useAdminLoginMutation } from "@/services/admin-auth.service";
 import { parseApiError } from "@/utils/auth.utils";
 const inputBase =
   "h-[38px] bg-[#F2F3F5] text-[14px] text-[#111218] placeholder:text-[#8A8D96] placeholder:text-[13px] outline-none border-none w-full";
 const labelBase = "text-[12px] font-semibold text-[#5C5E64]";
 
-const signInSchema = z.object({
-  email: z.string().min(1, "Enter your email"),
-  password: z.string().min(1, "Password is required"),
-});
+const buildSignInSchema = (t: TFunction) =>
+  z.object({
+    email: z.string().min(1, t("adminAuth.signIn.errors.emailRequired")),
+    password: z.string().min(1, t("adminAuth.signIn.errors.passwordRequired")),
+  });
 
-type SignInValues = z.infer<typeof signInSchema>;
+type SignInValues = z.infer<ReturnType<typeof buildSignInSchema>>;
 
 export default function SignInForm({
   onForgot,
@@ -26,6 +29,7 @@ export default function SignInForm({
   onForgot: () => void;
   onSuccess: () => void;
 }) {
+  const { t } = useTranslation();
   const [showPw, setShowPw] = useState(false);
 
   const {
@@ -33,7 +37,7 @@ export default function SignInForm({
     handleSubmit,
     formState: { errors },
   } = useForm<SignInValues>({
-    resolver: zodResolver(signInSchema),
+    resolver: zodResolver(buildSignInSchema(t)),
     defaultValues: { email: "", password: "" },
   });
 
@@ -76,7 +80,7 @@ export default function SignInForm({
             strokeLinejoin="round"
           />
         </svg>
-        Admin access only
+        {t("adminAuth.badge")}
       </div>
 
       {/* Heading */}
@@ -91,10 +95,10 @@ export default function SignInForm({
             marginBottom: 5,
           }}
         >
-          Welcome back
+          {t("adminAuth.signIn.title")}
         </h1>
         <p style={{ fontSize: 13, color: "#8A8D96", lineHeight: "20px" }}>
-          Sign in to your administrator account to manage the platform.
+          {t("adminAuth.signIn.subtitle")}
         </p>
       </div>
 
@@ -148,7 +152,7 @@ export default function SignInForm({
 
         {/* Email */}
         <div className="flex flex-col gap-1.5">
-          <label className={labelBase}>Email address</label>
+          <label className={labelBase}>{t("adminAuth.emailLabel")}</label>
           <div
             className={`auth-input-group-wrap ${errors.email ? "is-error" : ""}`}
           >
@@ -163,7 +167,7 @@ export default function SignInForm({
                   <InputGroup.Input
                     {...field}
                     className={inputBase}
-                    placeholder="admin@school.edu"
+                    placeholder={t("adminAuth.emailPlaceholder")}
                     type="email"
                     autoComplete="email"
                   />
@@ -179,7 +183,9 @@ export default function SignInForm({
         {/* Password */}
         <div className="flex flex-col gap-1.5">
           <div className="flex items-center justify-between">
-            <label className={labelBase}>Password</label>
+            <label className={labelBase}>
+              {t("adminAuth.signIn.passwordLabel")}
+            </label>
             <button
               type="button"
               onClick={onForgot}
@@ -193,7 +199,7 @@ export default function SignInForm({
                 padding: 0,
               }}
             >
-              Forgot password?
+              {t("adminAuth.signIn.forgotPassword")}
             </button>
           </div>
           <div
@@ -210,7 +216,7 @@ export default function SignInForm({
                   <InputGroup.Input
                     {...field}
                     className={inputBase}
-                    placeholder="Enter your password"
+                    placeholder={t("adminAuth.signIn.passwordPlaceholder")}
                     type={showPw ? "text" : "password"}
                     autoComplete="current-password"
                   />
@@ -219,7 +225,11 @@ export default function SignInForm({
                       type="button"
                       className="w-[22px] h-[22px] rounded-[5px] flex items-center justify-center text-[#8A8D96] hover:text-[#111218] hover:bg-[#F4F5F7] transition-colors"
                       onClick={() => setShowPw((v) => !v)}
-                      aria-label={showPw ? "Hide password" : "Show password"}
+                      aria-label={
+                        showPw
+                          ? t("adminAuth.signIn.hidePassword")
+                          : t("adminAuth.signIn.showPassword")
+                      }
                     >
                       {showPw ? <Eye size={14} /> : <EyeOff size={14} />}
                     </button>
@@ -247,7 +257,7 @@ export default function SignInForm({
           }}
           isPending={loginMutation.isPending}
         >
-          Sign In
+          {t("adminAuth.signIn.submit")}
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
             <path
               d="M3 7h8M8 4l3 3-3 3"
@@ -264,12 +274,12 @@ export default function SignInForm({
         className="text-center mt-5"
         style={{ fontSize: 12.5, color: "#8A8D96" }}
       >
-        Not an administrator?{" "}
+        {t("adminAuth.signIn.notAdmin")}{" "}
         <Link
           to="/login"
           style={{ color: "#5C5E64", fontWeight: 500, textDecoration: "none" }}
         >
-          Back to sign in
+          {t("adminAuth.backToSignIn")}
         </Link>
       </p>
     </>

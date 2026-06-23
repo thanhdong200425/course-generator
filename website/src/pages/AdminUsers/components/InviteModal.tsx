@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Modal, Button } from "@heroui/react";
+import { useTranslation, Trans } from "react-i18next";
 
 const SELECT_BG_IMG =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238A8D96' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E\")";
@@ -10,9 +11,16 @@ interface InviteModalProps {
 }
 
 export default function InviteModal({ open, onClose }: InviteModalProps) {
+  const { t } = useTranslation();
   const [email, setEmail] = useState("");
   const [role, setRole] = useState("Student");
   const [sent, setSent] = useState(false);
+
+  const ROLE_LABEL_KEY: Record<string, string> = {
+    Student: "adminUsers.role.student",
+    Teacher: "adminUsers.role.teacher",
+    Admin: "adminUsers.role.admin",
+  };
 
   function handleClose() {
     setEmail("");
@@ -44,11 +52,11 @@ export default function InviteModal({ open, onClose }: InviteModalProps) {
                   className="font-bold text-[18px] tracking-[-0.3px] text-[#111218]"
                   style={{ fontFamily: "'Work Sans', sans-serif" }}
                 >
-                  Invite User
+                  {t("adminUsers.invite.title")}
                 </div>
                 {!sent && (
                   <div className="text-[13px] text-[#8A8D96] mt-1 leading-[1.55]">
-                    An invite link will be sent to their email address.
+                    {t("adminUsers.invite.subtitle")}
                   </div>
                 )}
               </div>
@@ -79,17 +87,24 @@ export default function InviteModal({ open, onClose }: InviteModalProps) {
                       className="font-bold text-[16px] text-[#111218]"
                       style={{ fontFamily: "'Work Sans', sans-serif" }}
                     >
-                      Invite sent!
+                      {t("adminUsers.invite.sentTitle")}
                     </h3>
                     <p className="text-[13px] text-[#8A8D96] max-w-[290px] leading-[1.65]">
-                      An invite link was sent to <strong>{email}</strong>.
-                      They'll join as a <strong>{role}</strong> once they sign
-                      up.
+                      <Trans
+                        i18nKey="adminUsers.invite.sentMessage"
+                        values={{
+                          email,
+                          role: t(ROLE_LABEL_KEY[role] ?? ROLE_LABEL_KEY.Student),
+                        }}
+                        components={[<strong />, <strong />]}
+                      />
                     </p>
                   </div>
                 </div>
                 <div className="pb-6 px-6 flex justify-end">
-                  <PrimaryBtn onClick={handleClose}>Done</PrimaryBtn>
+                  <PrimaryBtn onClick={handleClose}>
+                    {t("adminUsers.invite.done")}
+                  </PrimaryBtn>
                 </div>
               </>
             ) : (
@@ -97,11 +112,11 @@ export default function InviteModal({ open, onClose }: InviteModalProps) {
                 <div className="py-5 px-6 flex flex-col gap-[15px]">
                   <div>
                     <label className="text-[12px] font-semibold text-[#5C5E64] block mb-[6px]">
-                      Email address
+                      {t("adminUsers.invite.emailLabel")}
                     </label>
                     <input
                       type="email"
-                      placeholder="user@school.edu"
+                      placeholder={t("adminUsers.invite.emailPlaceholder")}
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       required
@@ -111,7 +126,7 @@ export default function InviteModal({ open, onClose }: InviteModalProps) {
                   </div>
                   <div>
                     <label className="text-[12px] font-semibold text-[#5C5E64] block mb-[6px]">
-                      Role
+                      {t("adminUsers.invite.roleLabel")}
                     </label>
                     <select
                       value={role}
@@ -119,14 +134,16 @@ export default function InviteModal({ open, onClose }: InviteModalProps) {
                       className="w-full h-10 pl-[13px] pr-9 border-[1.5px] border-[#E4E5E9] rounded-[10px] text-[13.5px] text-[#111218] outline-none focus:border-[#0485F7] appearance-none cursor-pointer bg-white bg-no-repeat bg-[right_12px_center] transition-[border-color] duration-150"
                       style={{ backgroundImage: SELECT_BG_IMG }}
                     >
-                      <option>Student</option>
-                      <option>Teacher</option>
-                      <option>Admin</option>
+                      <option value="Student">{t("adminUsers.role.student")}</option>
+                      <option value="Teacher">{t("adminUsers.role.teacher")}</option>
+                      <option value="Admin">{t("adminUsers.role.admin")}</option>
                     </select>
                   </div>
                 </div>
                 <div className="pb-6 px-6 flex gap-[10px] justify-end">
-                  <GhostBtn onClick={handleClose}>Cancel</GhostBtn>
+                  <GhostBtn onClick={handleClose}>
+                    {t("adminUsers.invite.cancel")}
+                  </GhostBtn>
                   <PrimaryBtn type="submit">
                     <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                       <path
@@ -137,7 +154,7 @@ export default function InviteModal({ open, onClose }: InviteModalProps) {
                         strokeLinejoin="round"
                       />
                     </svg>
-                    Send Invite
+                    {t("adminUsers.invite.send")}
                   </PrimaryBtn>
                 </div>
               </form>

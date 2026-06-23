@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import InlineEdit from './InlineEdit';
 import CreditStatusBadge from './CreditStatusBadge';
 import CreditSummaryCard from './CreditSummaryCard';
@@ -27,6 +28,7 @@ export default function TeacherDetailPanel({
   logs,
   logsLoading,
 }: TeacherDetailPanelProps) {
+  const { t } = useTranslation();
   const status = getStatus(teacher.used, teacher.quota, alertPct);
   const pct = Math.min((teacher.used / teacher.quota) * 100, 100);
   const barClr = status === 'blocked' ? '#EF4444' : status === 'warning' ? '#F59E0B' : '#00BC7D';
@@ -56,24 +58,24 @@ export default function TeacherDetailPanel({
 
           <div className="flex items-center gap-2 flex-wrap">
             <div className="flex items-center gap-[6px] bg-[#F2F3F5] px-3 py-[6px] rounded-[9px]">
-              <span className="text-[11.5px] font-medium text-[#8A8D96] whitespace-nowrap">Monthly quota</span>
-              <InlineEdit value={teacher.quota} onChange={onQuotaChange} suffix=" credits" min={1} max={9999} />
+              <span className="text-[11.5px] font-medium text-[#8A8D96] whitespace-nowrap">{t('adminCredits.detail.monthlyQuota')}</span>
+              <InlineEdit value={teacher.quota} onChange={onQuotaChange} suffix={t('adminCredits.detail.monthlyQuotaSuffix')} min={1} max={9999} />
             </div>
             <div className="flex items-center gap-[6px] bg-[#F2F3F5] px-3 py-[6px] rounded-[9px]">
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
                 <path d="M6 1.5L1 10.5h10L6 1.5z" stroke="#F59E0B" strokeWidth="1.2" strokeLinejoin="round" />
                 <path d="M6 6.5V4.5M6 8.5v.3" stroke="#F59E0B" strokeWidth="1.2" strokeLinecap="round" />
               </svg>
-              <span className="text-[11.5px] font-medium text-[#8A8D96] whitespace-nowrap">Alert at</span>
+              <span className="text-[11.5px] font-medium text-[#8A8D96] whitespace-nowrap">{t('adminCredits.detail.alertAt')}</span>
               <span className="text-[12.5px] font-semibold text-[#5C5E64]">{alertPct}%</span>
-              <span className="text-[11.5px] font-medium text-[#8A8D96] whitespace-nowrap">of quota</span>
+              <span className="text-[11.5px] font-medium text-[#8A8D96] whitespace-nowrap">{t('adminCredits.detail.ofQuota')}</span>
             </div>
             <div className="flex items-center gap-[6px] bg-[#F2F3F5] px-3 py-[6px] rounded-[9px]">
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
                 <rect x="1" y="1.5" width="10" height="9" rx="1.5" stroke="#8A8D96" strokeWidth="1.2" />
                 <path d="M3.5 1v1.5M8.5 1v1.5M1 5h10" stroke="#8A8D96" strokeWidth="1.2" strokeLinecap="round" />
               </svg>
-              <span className="text-[11.5px] font-medium text-[#8A8D96] whitespace-nowrap">Resets</span>
+              <span className="text-[11.5px] font-medium text-[#8A8D96] whitespace-nowrap">{t('adminCredits.detail.resets')}</span>
               <span className="text-[12.5px] font-semibold text-[#5C5E64]">{nextResetLabel()}</span>
             </div>
           </div>
@@ -82,20 +84,32 @@ export default function TeacherDetailPanel({
         {/* Summary cards */}
         <div className="grid grid-cols-4 gap-[14px]">
           <CreditSummaryCard
-            label="Credits Used"
+            label={t('adminCredits.summary.creditsUsed')}
             value={teacher.used}
             valueColor={barClr}
             progressPct={pct}
             progressColor={barClr}
-            sub={`${teacher.used} of ${teacher.quota} · ${pct.toFixed(0)}% used`}
+            sub={t('adminCredits.summary.creditsUsedSub', {
+              used: teacher.used,
+              quota: teacher.quota,
+              pct: pct.toFixed(0),
+            })}
           />
-          <CreditSummaryCard label="Prompt Tokens" value={fmtK(teacher.promptTokens)} sub="Input tokens sent" />
-          <CreditSummaryCard label="Completion Tokens" value={fmtK(teacher.completionTokens)} sub="Output tokens received" />
           <CreditSummaryCard
-            label={`Est. Cost — ${currentMonthLabel()}`}
+            label={t('adminCredits.summary.promptTokens')}
+            value={fmtK(teacher.promptTokens)}
+            sub={t('adminCredits.summary.promptTokensSub')}
+          />
+          <CreditSummaryCard
+            label={t('adminCredits.summary.completionTokens')}
+            value={fmtK(teacher.completionTokens)}
+            sub={t('adminCredits.summary.completionTokensSub')}
+          />
+          <CreditSummaryCard
+            label={t('adminCredits.summary.estCost', { month: currentMonthLabel() })}
             value={fmtUSD(teacher.cost)}
             valueClassName="!text-[24px]"
-            sub="Gemini 2.0 Flash rates"
+            sub={t('adminCredits.summary.estCostSub')}
           />
         </div>
 
