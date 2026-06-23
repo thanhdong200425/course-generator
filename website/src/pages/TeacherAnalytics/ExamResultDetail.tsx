@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Avatar, Button, Card, Chip, Skeleton } from "@heroui/react";
 import { useSessionAnalyticsQuery } from "../../services/exam-analytics.service";
 import { thumbColorFromName } from "../../helpers/thumb";
@@ -31,6 +32,7 @@ function scoreChipColor(score: number): ScoreColor {
 }
 
 export const ExamResultDetail: React.FC<Props> = ({ sessionId, onBack }) => {
+  const { t } = useTranslation();
   const { data: session, isLoading, isError, error } =
     useSessionAnalyticsQuery(sessionId);
   const [selectedSubmission, setSelectedSubmission] =
@@ -95,19 +97,21 @@ export const ExamResultDetail: React.FC<Props> = ({ sessionId, onBack }) => {
     return (
       <div className="flex flex-col gap-4">
         <Button variant="ghost" size="sm" onPress={onBack} className="w-fit">
-          ← Results
+          ← {t("teacherAnalytics.detail.breadcrumb")}
         </Button>
         <p className="text-sm text-gray-500 text-center py-12">
           {isError
-            ? `Failed to load session: ${error?.message ?? "Unknown error"}`
-            : "Session not found."}
+            ? t("teacherAnalytics.detail.loadError", {
+                message: error?.message ?? t("teacherAnalytics.unknownError"),
+              })
+            : t("teacherAnalytics.detail.notFound")}
         </p>
       </div>
     );
   }
 
   const thumbColor = thumbColorFromName(session.subjectName);
-  const label = subjectLabel(session.subjectName, session.grade);
+  const label = subjectLabel(session.subjectName, session.grade, t);
   const completionPct =
     session.startedCount > 0
       ? Math.round((session.submittedCount / session.startedCount) * 100)
@@ -131,7 +135,7 @@ export const ExamResultDetail: React.FC<Props> = ({ sessionId, onBack }) => {
               strokeLinejoin="round"
             />
           </svg>
-          Results
+          {t("teacherAnalytics.detail.breadcrumb")}
         </Button>
         <span>/</span>
         <span className="text-gray-600 truncate max-w-xs">{session.title}</span>
@@ -152,35 +156,43 @@ export const ExamResultDetail: React.FC<Props> = ({ sessionId, onBack }) => {
             {session.title}
           </h1>
           <p className="text-sm text-gray-400 mt-1.5">
-            {session.submittedCount} of {session.startedCount} submitted ·{" "}
-            {session.questionCount} questions · {session.inviteCode}
+            {t("teacherAnalytics.detail.summary", {
+              submitted: session.submittedCount,
+              started: session.startedCount,
+              questions: session.questionCount,
+              code: session.inviteCode,
+            })}
           </p>
         </Card.Content>
       </Card>
 
       <div className="grid grid-cols-4 gap-4">
         <StatCard
-          label="Submissions"
+          label={t("teacherAnalytics.detail.stats.submissions")}
           value={`${session.submittedCount}/${session.startedCount}`}
-          sub={`${completionPct}% completion`}
+          sub={t("teacherAnalytics.detail.stats.completion", { pct: completionPct })}
           color="#0056D2"
         />
         <StatCard
-          label="Average score"
+          label={t("teacherAnalytics.stats.avgScore")}
           value={submitted.length ? formatScore(avg) : "—"}
-          sub={avg >= 7 ? "Good performance" : "Needs attention"}
+          sub={
+            avg >= 7
+              ? t("teacherAnalytics.detail.stats.goodPerformance")
+              : t("teacherAnalytics.detail.stats.needsAttention")
+          }
           color={submitted.length ? scoreColor(avg) : "#1e293b"}
         />
         <StatCard
-          label="Avg. time"
+          label={t("teacherAnalytics.detail.stats.avgTime")}
           value={submitted.length ? fmtTime(avgT) : "—"}
-          sub="per submitted attempt"
+          sub={t("teacherAnalytics.detail.stats.perAttempt")}
           color="#7c3aed"
         />
         <StatCard
-          label="Pass rate"
+          label={t("teacherAnalytics.detail.stats.passRate")}
           value={submitted.length ? `${passRate}%` : "—"}
-          sub="scored ≥ 6/10"
+          sub={t("teacherAnalytics.detail.stats.passRateSub")}
           color={passRate >= 70 ? "#16a34a" : "#f59e0b"}
         />
       </div>
@@ -195,32 +207,32 @@ export const ExamResultDetail: React.FC<Props> = ({ sessionId, onBack }) => {
           <Card.Header className="px-5 py-4 border-b border-gray-100">
             <div>
               <p className="font-semibold text-gray-800 text-sm">
-                Student Submissions
+                {t("teacherAnalytics.detail.submissions.title")}
               </p>
               <p className="text-xs text-gray-400 mt-0.5">
-                Click a submitted row to see full answer breakdown
+                {t("teacherAnalytics.detail.submissions.subtitle")}
               </p>
             </div>
           </Card.Header>
           {sorted.length === 0 ? (
             <Card.Content className="px-5 py-12 text-center text-sm text-gray-400">
-              No students have started this session yet.
+              {t("teacherAnalytics.detail.submissions.empty")}
             </Card.Content>
           ) : (
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-gray-100 bg-gray-50/50">
                   <th className="text-left px-5 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wide">
-                    Student
+                    {t("teacherAnalytics.detail.submissions.colStudent")}
                   </th>
                   <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wide">
-                    Score
+                    {t("teacherAnalytics.detail.submissions.colScore")}
                   </th>
                   <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wide">
-                    Time
+                    {t("teacherAnalytics.detail.submissions.colTime")}
                   </th>
                   <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wide">
-                    Submitted
+                    {t("teacherAnalytics.detail.submissions.colSubmitted")}
                   </th>
                 </tr>
               </thead>
@@ -278,7 +290,9 @@ export const ExamResultDetail: React.FC<Props> = ({ sessionId, onBack }) => {
                             </Chip>
                           </div>
                         ) : (
-                          <span className="text-xs text-gray-400">In progress</span>
+                          <span className="text-xs text-gray-400">
+                            {t("teacherAnalytics.detail.submissions.inProgress")}
+                          </span>
                         )}
                       </td>
                       <td className="px-4 py-3.5 text-xs text-gray-400">

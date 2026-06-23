@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { Card, ProgressBar } from "@heroui/react";
 import type { QuestionAccuracy } from "../../../types/dtos/exam-analytics.dto";
 import { scoreColor } from "../utils/score.utils";
@@ -17,6 +18,7 @@ function progressColor(pct: number): ProgressColor {
 }
 
 export const HardestQuestions: React.FC<Props> = ({ questionAccuracy }) => {
+  const { t } = useTranslation();
   if (!questionAccuracy.length) return null;
 
   const sorted = [...questionAccuracy].sort((a, b) => {
@@ -30,9 +32,11 @@ export const HardestQuestions: React.FC<Props> = ({ questionAccuracy }) => {
     <Card>
       <Card.Content className="p-5">
         <div className="mb-1">
-          <div className="font-semibold text-gray-800 text-sm">Hardest Questions</div>
+          <div className="font-semibold text-gray-800 text-sm">
+            {t("teacherAnalytics.hardest.title")}
+          </div>
           <div className="text-xs text-gray-400 mt-0.5">
-            Lowest % correct across submitted attempts
+            {t("teacherAnalytics.hardest.subtitle")}
           </div>
         </div>
         <div className="flex flex-col gap-3 mt-4">
@@ -42,7 +46,10 @@ export const HardestQuestions: React.FC<Props> = ({ questionAccuracy }) => {
             return (
               <ProgressBar
                 key={orderIndex}
-                aria-label={`Question ${orderIndex}, ${pct}% correct`}
+                aria-label={t("teacherAnalytics.hardest.aria", {
+                  n: orderIndex,
+                  pct,
+                })}
                 value={pct}
                 color={progressColor(pct)}
                 size="sm"
@@ -50,7 +57,7 @@ export const HardestQuestions: React.FC<Props> = ({ questionAccuracy }) => {
               >
                 <div className="flex justify-between">
                   <span className="text-xs font-medium text-gray-700">
-                    Q{orderIndex}
+                    {t("teacherAnalytics.questionShort", { n: orderIndex })}
                   </span>
                   <span className="text-xs font-semibold" style={{ color: col }}>
                     {pct}%

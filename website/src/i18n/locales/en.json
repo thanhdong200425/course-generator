@@ -631,5 +631,83 @@
         "description": "Shown in Needs attention when monthly quota is reached"
       }
     }
+  },
+  "teacherAnalytics": {
+    "title": "Results",
+    "subtitle": "Submission stats across all your published exam sessions",
+    "loadError": "Failed to load results: {{message}}",
+    "unknownError": "Unknown error",
+    "noData": "No data",
+    "questionShort": "Q{{n}}",
+    "subject": {
+      "general": "General",
+      "withGrade": "{{subject}} · Grade {{grade}}"
+    },
+    "stats": {
+      "totalSubmissions": "Total submissions",
+      "started": "{{count}} started",
+      "avgScore": "Average score",
+      "avgScoreSub": "submitted only · /10 scale",
+      "sessionsWithResults": "Sessions with results",
+      "publishedSessions": "published sessions"
+    },
+    "table": {
+      "ariaLabel": "Published exam sessions",
+      "title": "Published Sessions",
+      "subtitle": "Click any session to view detailed results",
+      "empty": "No published exam sessions yet. Share an exam from Exam Detail to collect submissions.",
+      "colExam": "Exam",
+      "colSubmissions": "Submissions",
+      "colAvgScore": "Avg. score",
+      "colRange": "Range",
+      "questionCount": "{{count}} questions",
+      "view": "View →"
+    },
+    "detail": {
+      "breadcrumb": "Results",
+      "loadError": "Failed to load session: {{message}}",
+      "notFound": "Session not found.",
+      "summary": "{{submitted}} of {{started}} submitted · {{questions}} questions · {{code}}",
+      "stats": {
+        "submissions": "Submissions",
+        "completion": "{{pct}}% completion",
+        "goodPerformance": "Good performance",
+        "needsAttention": "Needs attention",
+        "avgTime": "Avg. time",
+        "perAttempt": "per submitted attempt",
+        "passRate": "Pass rate",
+        "passRateSub": "scored ≥ 6/10"
+      },
+      "submissions": {
+        "title": "Student Submissions",
+        "subtitle": "Click a submitted row to see full answer breakdown",
+        "empty": "No students have started this session yet.",
+        "colStudent": "Student",
+        "colScore": "Score",
+        "colTime": "Time",
+        "colSubmitted": "Submitted",
+        "inProgress": "In progress"
+      }
+    },
+    "histogram": {
+      "title": "Score Distribution",
+      "subtitle": "Submitted attempts (0–10)",
+      "empty": "No submitted scores yet",
+      "studentsCount_one": "{{count}} student",
+      "studentsCount_other": "{{count}} students"
+    },
+    "hardest": {
+      "title": "Hardest Questions",
+      "subtitle": "Lowest % correct across submitted attempts",
+      "aria": "Question {{n}}, {{pct}}% correct"
+    },
+    "breakdown": {
+      "correctCount": "{{correct}}/{{total}} correct",
+      "notSubmitted": "Student has not submitted yet.",
+      "noDetails": "No answer details.",
+      "correct": "Correct",
+      "incorrect": "Incorrect",
+      "close": "Close breakdown"
+    }
   }
 }

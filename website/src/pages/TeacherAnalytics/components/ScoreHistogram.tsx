@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { Card } from "@heroui/react";
 import type { SessionSubmissionAnalytics } from "../../../types/dtos/exam-analytics.dto";
 import { scoreColor } from "../utils/score.utils";
@@ -8,6 +9,7 @@ interface Props {
 }
 
 export const ScoreHistogram: React.FC<Props> = ({ submissions }) => {
+  const { t } = useTranslation();
   const scored = submissions.filter((s) => s.score != null);
   const buckets = Array.from({ length: 11 }, (_, lo) => ({
     lo,
@@ -23,11 +25,17 @@ export const ScoreHistogram: React.FC<Props> = ({ submissions }) => {
     <Card>
       <Card.Content className="p-5">
         <div className="mb-4">
-          <div className="font-semibold text-gray-800 text-sm">Score Distribution</div>
-          <p className="text-xs text-gray-400 mt-0.5">Submitted attempts (0–10)</p>
+          <div className="font-semibold text-gray-800 text-sm">
+            {t("teacherAnalytics.histogram.title")}
+          </div>
+          <p className="text-xs text-gray-400 mt-0.5">
+            {t("teacherAnalytics.histogram.subtitle")}
+          </p>
         </div>
         {scored.length === 0 ? (
-          <p className="text-xs text-gray-400 py-6 text-center">No submitted scores yet</p>
+          <p className="text-xs text-gray-400 py-6 text-center">
+            {t("teacherAnalytics.histogram.empty")}
+          </p>
         ) : (
           <div className="flex items-end gap-1" style={{ height: 88 }}>
             {buckets.map((b) => {
@@ -36,7 +44,9 @@ export const ScoreHistogram: React.FC<Props> = ({ submissions }) => {
               return (
                 <div key={b.lo} className="flex flex-col items-center gap-1 flex-1">
                   <div
-                    title={`${b.count} student${b.count !== 1 ? "s" : ""}`}
+                    title={t("teacherAnalytics.histogram.studentsCount", {
+                      count: b.count,
+                    })}
                     style={{
                       width: "100%",
                       height: h,

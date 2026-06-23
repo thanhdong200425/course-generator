@@ -335,13 +335,7 @@ const GeneratedExams = () => {
                       >
                         {t("generatedExams.open")}
                       </Button>
-                      <button
-                        className="w-7 h-7 flex items-center justify-center rounded-md hover:bg-gray-100 transition-colors"
-                        aria-label={t("generatedExams.moreOptions")}
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        <MoreIcon />
-                      </button>
+                     
                     </div>
                   </motion.div>
                 );

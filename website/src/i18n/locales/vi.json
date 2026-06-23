@@ -168,14 +168,14 @@
     "remaining": "Còn lại {{count}}",
     "allAllocated": "Đã phân bổ đủ {{count}} câu hỏi",
     "numSlides": "Số lượng slide",
-    "slideDensity": "Mật độ slide",
+    "slideDensity": "Độ chi tiết",
     "outputLanguage": "Ngôn ngữ đầu ra",
-    "dropzoneTitle": "Kiến tạo chương trình học của bạn",
-    "dropzoneDesc": "Thả bài giảng, giáo trình hoặc tài liệu nghiên cứu vào đây để bắt đầu tổng hợp.",
+    "dropzoneTitle": "Tạo đề thi của riêng bạn",
+    "dropzoneDesc": "Kéo và thả bài giảng, giáo trình hoặc tài liệu nghiên cứu vào đây để bắt đầu tổng hợp.",
     "density": {
-      "concise": "Ngắn gọn",
-      "balanced": "Cân bằng",
-      "detailed": "Chi tiết"
+      "concise": "Thấp",
+      "balanced": "Vừa",
+      "detailed": "Cao"
     },
     "language": {
       "en": "Tiếng Anh",
@@ -620,6 +620,83 @@
         "label": "Đã dùng hết tín dụng AI",
         "description": "Hiển thị trong mục Cần chú ý khi đã đạt hạn mức hằng tháng"
       }
+    }
+  },
+  "teacherAnalytics": {
+    "title": "Kết quả",
+    "subtitle": "Thống kê bài nộp trên tất cả các phiên thi đã xuất bản của bạn",
+    "loadError": "Không thể tải kết quả: {{message}}",
+    "unknownError": "Lỗi không xác định",
+    "noData": "Không có dữ liệu",
+    "questionShort": "Câu {{n}}",
+    "subject": {
+      "general": "Tổng quát",
+      "withGrade": "{{subject}} · Khối {{grade}}"
+    },
+    "stats": {
+      "totalSubmissions": "Tổng số bài nộp",
+      "started": "{{count}} đã bắt đầu",
+      "avgScore": "Điểm trung bình",
+      "avgScoreSub": "chỉ tính bài đã nộp · thang điểm 10",
+      "sessionsWithResults": "Phiên thi có kết quả",
+      "publishedSessions": "phiên đã xuất bản"
+    },
+    "table": {
+      "ariaLabel": "Các phiên thi đã xuất bản",
+      "title": "Phiên thi đã xuất bản",
+      "subtitle": "Nhấp vào bất kỳ phiên nào để xem kết quả chi tiết",
+      "empty": "Chưa có phiên thi nào được xuất bản. Hãy chia sẻ một đề thi từ Chi tiết đề thi để thu thập bài nộp.",
+      "colExam": "Đề thi",
+      "colSubmissions": "Bài nộp",
+      "colAvgScore": "Điểm TB",
+      "colRange": "Khoảng điểm",
+      "questionCount": "{{count}} câu hỏi",
+      "view": "Xem →"
+    },
+    "detail": {
+      "breadcrumb": "Kết quả",
+      "loadError": "Không thể tải phiên thi: {{message}}",
+      "notFound": "Không tìm thấy phiên thi.",
+      "summary": "{{submitted}}/{{started}} đã nộp · {{questions}} câu hỏi · {{code}}",
+      "stats": {
+        "submissions": "Bài nộp",
+        "completion": "{{pct}}% hoàn thành",
+        "goodPerformance": "Kết quả tốt",
+        "needsAttention": "Cần chú ý",
+        "avgTime": "Thời gian TB",
+        "perAttempt": "mỗi lượt đã nộp",
+        "passRate": "Tỷ lệ đạt",
+        "passRateSub": "đạt ≥ 6/10"
+      },
+      "submissions": {
+        "title": "Bài nộp của học viên",
+        "subtitle": "Nhấp vào một dòng đã nộp để xem chi tiết câu trả lời",
+        "empty": "Chưa có học viên nào bắt đầu phiên này.",
+        "colStudent": "Học viên",
+        "colScore": "Điểm",
+        "colTime": "Thời gian",
+        "colSubmitted": "Đã nộp",
+        "inProgress": "Đang làm"
+      }
+    },
+    "histogram": {
+      "title": "Phân bố điểm",
+      "subtitle": "Các lượt đã nộp (0–10)",
+      "empty": "Chưa có điểm nào được nộp",
+      "studentsCount_other": "{{count}} học viên"
+    },
+    "hardest": {
+      "title": "Câu hỏi khó nhất",
+      "subtitle": "Tỷ lệ đúng thấp nhất trong các lượt đã nộp",
+      "aria": "Câu {{n}}, {{pct}}% đúng"
+    },
+    "breakdown": {
+      "correctCount": "{{correct}}/{{total}} đúng",
+      "notSubmitted": "Học viên chưa nộp bài.",
+      "noDetails": "Không có chi tiết câu trả lời.",
+      "correct": "Đúng",
+      "incorrect": "Sai",
+      "close": "Đóng bảng chi tiết"
     }
   }
 }

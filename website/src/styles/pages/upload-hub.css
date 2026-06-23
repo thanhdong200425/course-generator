@@ -414,7 +414,7 @@
 .diff-label {
   font-size: 13px;
   font-weight: 600;
-  width: 52px;
+  /* width: 52px; */
 }
 
 .diff-easy   { color: #10b981; }
