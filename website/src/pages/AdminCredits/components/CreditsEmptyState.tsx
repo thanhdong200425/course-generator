@@ -1,4 +1,7 @@
+import { useTranslation } from 'react-i18next';
+
 export default function CreditsEmptyState() {
+  const { t } = useTranslation();
   return (
     <div className="flex-1 flex items-center justify-center bg-[#F2F3F5]">
       <div className="flex flex-col items-center justify-center gap-2.5 text-[#8A8D96] p-10 text-center">
@@ -12,9 +15,9 @@ export default function CreditsEmptyState() {
             strokeLinecap="round"
           />
         </svg>
-        <div className="text-[14px] font-medium text-[#5C5E64] mt-1">Select a teacher</div>
+        <div className="text-[14px] font-medium text-[#5C5E64] mt-1">{t('adminCredits.emptyState.title')}</div>
         <div className="text-[12.5px] max-w-[260px]">
-          Choose a teacher from the list to view their quota, token usage, and Gemini call log.
+          {t('adminCredits.emptyState.description')}
         </div>
       </div>
     </div>

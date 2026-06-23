@@ -631,5 +631,734 @@
         "description": "Shown in Needs attention when monthly quota is reached"
       }
     }
+  },
+  "teacherAnalytics": {
+    "title": "Results",
+    "subtitle": "Submission stats across all your published exam sessions",
+    "loadError": "Failed to load results: {{message}}",
+    "unknownError": "Unknown error",
+    "noData": "No data",
+    "questionShort": "Q{{n}}",
+    "subject": {
+      "general": "General",
+      "withGrade": "{{subject}} · Grade {{grade}}"
+    },
+    "stats": {
+      "totalSubmissions": "Total submissions",
+      "started": "{{count}} started",
+      "avgScore": "Average score",
+      "avgScoreSub": "submitted only · /10 scale",
+      "sessionsWithResults": "Sessions with results",
+      "publishedSessions": "published sessions"
+    },
+    "table": {
+      "ariaLabel": "Published exam sessions",
+      "title": "Published Sessions",
+      "subtitle": "Click any session to view detailed results",
+      "empty": "No published exam sessions yet. Share an exam from Exam Detail to collect submissions.",
+      "colExam": "Exam",
+      "colSubmissions": "Submissions",
+      "colAvgScore": "Avg. score",
+      "colRange": "Range",
+      "questionCount": "{{count}} questions",
+      "view": "View →"
+    },
+    "detail": {
+      "breadcrumb": "Results",
+      "loadError": "Failed to load session: {{message}}",
+      "notFound": "Session not found.",
+      "summary": "{{submitted}} of {{started}} submitted · {{questions}} questions · {{code}}",
+      "stats": {
+        "submissions": "Submissions",
+        "completion": "{{pct}}% completion",
+        "goodPerformance": "Good performance",
+        "needsAttention": "Needs attention",
+        "avgTime": "Avg. time",
+        "perAttempt": "per submitted attempt",
+        "passRate": "Pass rate",
+        "passRateSub": "scored ≥ 6/10"
+      },
+      "submissions": {
+        "title": "Student Submissions",
+        "subtitle": "Click a submitted row to see full answer breakdown",
+        "empty": "No students have started this session yet.",
+        "colStudent": "Student",
+        "colScore": "Score",
+        "colTime": "Time",
+        "colSubmitted": "Submitted",
+        "inProgress": "In progress"
+      }
+    },
+    "histogram": {
+      "title": "Score Distribution",
+      "subtitle": "Submitted attempts (0–10)",
+      "empty": "No submitted scores yet",
+      "studentsCount_one": "{{count}} student",
+      "studentsCount_other": "{{count}} students"
+    },
+    "hardest": {
+      "title": "Hardest Questions",
+      "subtitle": "Lowest % correct across submitted attempts",
+      "aria": "Question {{n}}, {{pct}}% correct"
+    },
+    "breakdown": {
+      "correctCount": "{{correct}}/{{total}} correct",
+      "notSubmitted": "Student has not submitted yet.",
+      "noDetails": "No answer details.",
+      "correct": "Correct",
+      "incorrect": "Incorrect",
+      "close": "Close breakdown"
+    }
+  },
+  "studentDashboard": {
+    "layout": {
+      "expandSidebar": "Expand sidebar",
+      "collapseSidebar": "Collapse sidebar"
+    },
+    "analytics": {
+      "title": "Learning Analytics",
+      "subtitle": "Hi {{name}} — here's your performance summary.",
+      "defaultName": "there",
+      "loadError": "Could not load analytics. Please try again later.",
+      "empty": {
+        "title": "No test data yet",
+        "description": "Take your first test to start tracking your scores, completion times, and improvement over time.",
+        "cta": "Join an exam"
+      },
+      "scoreHistory": {
+        "title": "Score History",
+        "subtitle": "Your performance over time",
+        "loadError": "Could not load score history.",
+        "empty": "No scores in this period yet."
+      }
+    },
+    "ranges": {
+      "7d": "7 days",
+      "30d": "30 days",
+      "3m": "3 months",
+      "all": "All time"
+    },
+    "metrics": {
+      "averageScore": "Average Score",
+      "highestScore": "Highest Score",
+      "avgCompletion": "Avg Completion",
+      "accuracyRate": "Accuracy Rate",
+      "vsLastPeriod": "vs last period",
+      "vsClassAvg": "vs class avg",
+      "bestAttempt": "Best attempt"
+    },
+    "units": {
+      "outOfTen": "/10",
+      "pts": " pts",
+      "min": " min"
+    },
+    "myTests": {
+      "title": "My Tests",
+      "loading": "Loading tests…",
+      "summary_one": "{{count}} test total · {{inProgress}} in progress",
+      "summary_other": "{{count}} tests total · {{inProgress}} in progress",
+      "filters": {
+        "allStatuses": "All statuses",
+        "allSubjects": "All subjects"
+      },
+      "results_one": "{{count}} result",
+      "results_other": "{{count}} results",
+      "view": {
+        "table": "Table",
+        "cards": "Cards"
+      },
+      "table": {
+        "test": "Test",
+        "subject": "Subject",
+        "status": "Status",
+        "due": "Due",
+        "difficulty": "Difficulty",
+        "attempts": "Attempts",
+        "bestScore": "Best Score"
+      },
+      "status": {
+        "completed": "Completed",
+        "inProgress": "In Progress"
+      },
+      "difficulty": {
+        "Easy": "Easy",
+        "Medium": "Medium",
+        "Hard": "Hard"
+      },
+      "untimed": "Untimed",
+      "timeLimit": "{{count}} min",
+      "questionsShort": "{{count}} q",
+      "questions": "{{count}} questions",
+      "attemptsCount_one": "{{count}} attempt",
+      "attemptsCount_other": "{{count}} attempts",
+      "by": "by {{name}}",
+      "bestScoreLabel": "best score",
+      "notScored": "Not scored",
+      "viewResults": "View Results",
+      "loadError": "Could not load your tests. Please try again later.",
+      "emptyNone": "No tests yet. Join an exam to see it here.",
+      "emptyFiltered": "No tests match your filters."
+    },
+    "results": {
+      "back": "My Tests",
+      "loadError": "Could not load test results. Please try again later.",
+      "by": "by {{name}}",
+      "meta": "{{questions}} questions · {{timeLimit}} · {{duration}}",
+      "correctOf": "{{correct}}/{{total}} correct",
+      "passed": "Passed",
+      "belowPassing": "Below passing",
+      "notSubmitted": "In progress — not submitted yet",
+      "teacherFeedback": {
+        "title": "Teacher Feedback",
+        "from": "from {{name}}"
+      },
+      "questions": {
+        "title": "Questions",
+        "breakdown": "{{correct}} correct · {{incorrect}} incorrect",
+        "submitPrompt": "Submit the test to see question breakdown",
+        "noAnswers": "No answers to review yet.",
+        "noMatch": "No questions match this filter."
+      },
+      "filter": {
+        "all": "All",
+        "correct": "Correct",
+        "incorrect": "Incorrect"
+      },
+      "questionNum": "Q{{n}}",
+      "yourAnswer": "Your answer",
+      "correctAnswer": "Correct answer"
+    },
+    "comparison": {
+      "title": "Test Comparison",
+      "subtitle": "Your performance across attempts on the same test",
+      "loadError": "Could not load test comparison.",
+      "attemptsCount_one": "{{count}} attempt",
+      "attemptsCount_other": "{{count}} attempts",
+      "oneAttemptTitle": "Only 1 attempt so far",
+      "oneAttemptSubtitle": "Retake this test to compare your improvement",
+      "attemptLabel": "Attempt {{n}}"
+    },
+    "attemptCard": {
+      "header": "Attempt {{n}} · {{date}}",
+      "best": "Best",
+      "deltaVsPrev": "{{points}} pts vs prev attempt",
+      "timeTaken": "Time taken",
+      "minutes": "{{count}} min",
+      "accuracy": "Accuracy"
+    }
+  },
+  "joinExam": {
+    "eyebrow": "Student Portal",
+    "title": "Join an Exam Session",
+    "subtitle": "Enter the invite code your teacher shared with you to get started.",
+    "codeLabel": "Invite code",
+    "codeHint": "e.g. MATH-4821 — shared by your teacher",
+    "submit": "Join Exam",
+    "directLinkHint": "Got a direct link? Just open it in your browser — no code needed."
+  },
+  "examLobby": {
+    "loading": "Loading session details...",
+    "notFound": {
+      "title": "Session Not Found",
+      "descriptionBefore": "We couldn't find an active exam session with the code ",
+      "descriptionAfter": ". Please check the code and try again.",
+      "backToJoin": "← Back to Join"
+    },
+    "backToCodeEntry": "← Back to code entry",
+    "status": {
+      "OPEN": "OPEN",
+      "CLOSED": "CLOSED",
+      "SCHEDULED": "SCHEDULED"
+    },
+    "info": {
+      "questionsLabel": "Questions",
+      "questionsUnit": "qs",
+      "timeLimitLabel": "Time Limit",
+      "minutesUnit": "min",
+      "noLimit": "No limit"
+    },
+    "begin": {
+      "heading": "Ready to begin?",
+      "subheading": "Enter your full name — it will appear on your results sheet.",
+      "nameLabel": "Your full name",
+      "namePlaceholder": "e.g. Nguyễn Thị Mai",
+      "cta": "Begin Exam",
+      "starting": "Starting...",
+      "timerNote": "Timer begins immediately on entry and cannot be paused."
+    },
+    "rules": {
+      "questions_one": "{{count}} question · multiple choice",
+      "questions_other": "{{count}} questions · multiple choice",
+      "timer_one": "{{count}} minute · timer starts on entry",
+      "timer_other": "{{count}} minutes · timer starts on entry",
+      "oneAttempt": "One attempt — cannot be retaken"
+    },
+    "toast": {
+      "started": "Exam started!",
+      "startFailed": "Failed to start exam",
+      "sessionIdMissing": "Session ID is missing!",
+      "studentsOnly": "Only student accounts can join exams."
+    }
+  },
+  "takeExam": {
+    "title": "Exam in progress",
+    "invalidAccess": {
+      "title": "Invalid Access",
+      "message": "You need to enter the exam room from the lobby to start the test.",
+      "backToJoin": "← Back to join page"
+    },
+    "questionProgress": "of {{total}}",
+    "flag": "Flag",
+    "previous": "Previous",
+    "next": "Next",
+    "submit": "Submit Exam",
+    "submitting": "Submitting...",
+    "submitSuccess": "Exam submitted successfully!",
+    "submitError": "Submission failed",
+    "sessionIdMissing": "Session ID is missing!",
+    "confirmSubmit": {
+      "message": "Submit exam?\n\nAnswered: {{answered}} / {{total}}"
+    },
+    "navigator": {
+      "title": "Questions",
+      "answered": "Answered",
+      "flagged": "Flagged"
+    }
+  },
+  "examResult": {
+    "examComplete": "Exam Complete",
+    "backToHome": "Back to Home",
+    "titleFallback": "Exam Completed",
+    "subjectFallback": "General",
+    "gradeFallback": "Grade 6",
+    "noExplanation": "No detailed explanation available.",
+    "empty": {
+      "title": "No Result Data",
+      "description": "You need to complete an exam to view the results. If you just reloaded the page, your result data was cleared.",
+      "backToHome": "← Back to Home"
+    },
+    "duration": {
+      "seconds": "{{seconds}}s",
+      "minutesSeconds": "{{minutes}}m {{seconds}}s",
+      "notAvailable": "N/A"
+    },
+    "summary": {
+      "correct": "Correct",
+      "incorrect": "Incorrect",
+      "unanswered": "Unanswered",
+      "timeTaken": "Time Taken"
+    },
+    "breakdown": {
+      "title": "Question Breakdown",
+      "explanations": "Explanations"
+    },
+    "question": {
+      "aiExplanation": "AI Explanation",
+      "status": {
+        "correct": "Correct",
+        "incorrect": "Incorrect",
+        "unanswered": "Unanswered"
+      }
+    }
+  },
+  "adminNav": {
+    "adminTag": "Admin",
+    "sectionOverview": "Overview",
+    "sectionManage": "Manage",
+    "sectionAI": "AI",
+    "sectionSystem": "System",
+    "analytics": "Analytics",
+    "users": "Users",
+    "exams": "Exams",
+    "credits": "AI Credits",
+    "settings": "Settings",
+    "role": "Administrator",
+    "expand": "Expand sidebar",
+    "collapse": "Collapse sidebar"
+  },
+  "adminAuth": {
+    "badge": "Admin access only",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "admin@school.edu",
+    "backToSignIn": "Back to sign in",
+    "signIn": {
+      "title": "Welcome back",
+      "subtitle": "Sign in to your administrator account to manage the platform.",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "forgotPassword": "Forgot password?",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "submit": "Sign In",
+      "notAdmin": "Not an administrator?",
+      "errors": {
+        "emailRequired": "Enter your email",
+        "passwordRequired": "Password is required"
+      }
+    },
+    "forgot": {
+      "back": "Back to Sign In",
+      "title": "Reset password",
+      "subtitle": "Enter your admin email and we'll send you a reset link.",
+      "submit": "Send Reset Link",
+      "successTitle": "Check your inbox",
+      "successBody": "If <0>{{email}}</0> is linked to an admin account, you'll receive a reset link shortly.",
+      "errors": {
+        "emailInvalid": "Enter a valid email address"
+      }
+    },
+    "success": {
+      "title": "Signed in successfully",
+      "subtitle": "Redirecting you to the admin dashboard…",
+      "goToDashboard": "Go to Dashboard"
+    },
+    "leftPanel": {
+      "adminTag": "Admin",
+      "headingLine1": "Platform control,",
+      "headingLine2": "in your hands.",
+      "tagline": "Manage users, monitor activity, and keep the TestMaker platform running smoothly.",
+      "featureManageUsers": "Manage users and permissions",
+      "featureMonitorActivity": "Monitor platform activity",
+      "featureRestrictedAccess": "Restricted admin access only"
+    },
+    "cards": {
+      "overviewTitle": "Platform Overview",
+      "statUsers": "Users",
+      "statActive": "Active",
+      "statExams": "Exams",
+      "statusStudent": "Student",
+      "suspendedAccounts_one": "{{count}} suspended account",
+      "suspendedAccounts_other": "{{count}} suspended accounts",
+      "requireReview": "Require review",
+      "systemHealthy": "System healthy",
+      "allServicesOnline": "All services online"
+    }
+  },
+  "adminUsers": {
+    "title": "Users",
+    "subtitle": "Manage all accounts across the platform",
+    "loadError": "Failed to load users. Please refresh the page.",
+    "stats": {
+      "totalUsers": "Total Users",
+      "suspendedCount_one": "{{count}} suspended",
+      "suspendedCount_other": "{{count}} suspended",
+      "active": "Active",
+      "percentOfTotal": "{{percent}}% of total",
+      "students": "Students",
+      "teachersCount_one": "{{count}} teacher",
+      "teachersCount_other": "{{count}} teachers",
+      "suspended": "Suspended",
+      "allClear": "All clear",
+      "requireAttention": "Require attention"
+    },
+    "actions": {
+      "invite": "Invite User",
+      "view": "View",
+      "delete": "Delete",
+      "suspend": "Suspend",
+      "clearSelection": "Clear selection"
+    },
+    "toolbar": {
+      "searchPlaceholder": "Search by name or email…"
+    },
+    "filters": {
+      "allRoles": "All Roles",
+      "allStatuses": "All Statuses"
+    },
+    "role": {
+      "student": "Student",
+      "teacher": "Teacher",
+      "admin": "Admin"
+    },
+    "status": {
+      "active": "Active",
+      "suspended": "Suspended"
+    },
+    "selection": {
+      "selectAll": "Select all",
+      "selectUser": "Select {{name}}",
+      "selectedCount_one": "{{count}} selected",
+      "selectedCount_other": "{{count}} selected"
+    },
+    "table": {
+      "colUser": "User",
+      "colRole": "Role",
+      "colStatus": "Status",
+      "colJoined": "Joined",
+      "colLastActive": "Last Active",
+      "empty": "No users match your filters."
+    },
+    "confirm": {
+      "targetUsers_one": "{{count}} user",
+      "targetUsers_other": "{{count}} users",
+      "resetPassword": {
+        "title": "Reset Password",
+        "description": "A password reset link will be sent to {{email}}.",
+        "confirmLabel": "Send Reset Link"
+      },
+      "suspend": {
+        "title": "Suspend {{label}}",
+        "descriptionOne": "This user will be unable to log in.",
+        "descriptionMany": "These users will be unable to log in.",
+        "confirmLabel": "Suspend"
+      },
+      "activate": {
+        "title": "Activate {{label}}",
+        "descriptionOne": "This user will regain access to their account.",
+        "descriptionMany": "These users will regain access to their account.",
+        "confirmLabel": "Activate"
+      },
+      "delete": {
+        "title": "Delete {{label}}",
+        "descriptionOne": "This will permanently delete this account. This cannot be undone.",
+        "descriptionMany": "This will permanently delete these accounts. This cannot be undone.",
+        "confirmLabelOne": "Delete Account",
+        "confirmLabelMany": "Delete Accounts"
+      },
+      "cancel": "Cancel",
+      "done": "Done"
+    },
+    "toast": {
+      "resetLinkSent": "Reset link sent to {{email}}",
+      "resetLinkFallback": "user"
+    },
+    "invite": {
+      "title": "Invite User",
+      "subtitle": "An invite link will be sent to their email address.",
+      "emailLabel": "Email address",
+      "emailPlaceholder": "user@school.edu",
+      "roleLabel": "Role",
+      "cancel": "Cancel",
+      "send": "Send Invite",
+      "sentTitle": "Invite sent!",
+      "sentMessage": "An invite link was sent to <0>{{email}}</0>. They'll join as a <1>{{role}}</1> once they sign up.",
+      "done": "Done"
+    },
+    "panel": {
+      "close": "Close",
+      "accountInfo": "Account Info",
+      "dateJoined": "Date joined",
+      "lastActive": "Last active",
+      "status": "Status",
+      "activity": "Activity",
+      "testsTaken": "Tests taken",
+      "actionsTitle": "Actions",
+      "resetPassword": "Reset Password",
+      "activateAccount": "Activate Account",
+      "suspendAccount": "Suspend Account",
+      "deleteAccount": "Delete Account"
+    }
+  },
+  "adminAnalytics": {
+    "title": "Platform Analytics",
+    "subtitle": "Bird's-eye view of how the platform is being used daily",
+    "metrics": {
+      "totalRegistered": "Total Registered",
+      "teachers": "Teachers",
+      "students": "Students",
+      "activeToday": "Active Today (DAU)",
+      "studentsCount_one": "{{count}} student",
+      "studentsCount_other": "{{count}} students",
+      "teachersCount_one": "{{count}} teacher",
+      "teachersCount_other": "{{count}} teachers",
+      "percentOfAllUsers": "{{pct}}% of all users",
+      "loginRateToday": "{{pct}}% login rate today"
+    },
+    "dau": {
+      "title": "Daily Active Users",
+      "subtitle": "Unique users who logged in each day",
+      "activeUsers": "active users"
+    },
+    "examsGenerated": {
+      "title": "Exams Generated",
+      "subtitle": "exams generated",
+      "today": "Today",
+      "thisWeek": "This Week",
+      "thisMonth": "This Month"
+    },
+    "monthPicker": {
+      "previousYear": "Previous year",
+      "nextYear": "Next year",
+      "months": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ]
+    }
+  },
+  "adminCredits": {
+    "title": "AI Credits",
+    "subtitle": "Gemini API quota control & cost tracking · per teacher",
+    "monthTotal": "{{month}} total: {{amount}}",
+    "errors": {
+      "loadSettings": "Failed to load credit settings. Please refresh the page.",
+      "loadTeachers": "Failed to load teachers. Please refresh the page.",
+      "updateQuota": "Failed to update quota",
+      "updateSettings": "Failed to update settings"
+    },
+    "loading": {
+      "settings": "Loading settings…",
+      "teachers": "Loading teachers…",
+      "calls": "Loading calls…"
+    },
+    "teacherList": {
+      "heading": "Teachers",
+      "empty": "No teachers found."
+    },
+    "status": {
+      "ok": "Active",
+      "warning": "Warning",
+      "blocked": "Blocked"
+    },
+    "emptyState": {
+      "title": "Select a teacher",
+      "description": "Choose a teacher from the list to view their quota, token usage, and Gemini call log."
+    },
+    "globalSettings": {
+      "defaultQuota": "Default quota",
+      "defaultQuotaSuffix": " credits/mo",
+      "alertThreshold": "Alert threshold",
+      "alertThresholdSuffix": "% of quota",
+      "input": "Input",
+      "output": "Output",
+      "creditEquivalence": "1 credit = 1,000 tokens",
+      "resets": "Resets",
+      "resetsValue": "1st of each month"
+    },
+    "detail": {
+      "monthlyQuota": "Monthly quota",
+      "monthlyQuotaSuffix": " credits",
+      "alertAt": "Alert at",
+      "ofQuota": "of quota",
+      "resets": "Resets"
+    },
+    "summary": {
+      "creditsUsed": "Credits Used",
+      "creditsUsedSub": "{{used}} of {{quota}} · {{pct}}% used",
+      "promptTokens": "Prompt Tokens",
+      "promptTokensSub": "Input tokens sent",
+      "completionTokens": "Completion Tokens",
+      "completionTokensSub": "Output tokens received",
+      "estCost": "Est. Cost — {{month}}",
+      "estCostSub": "Gemini 2.0 Flash rates"
+    },
+    "callLog": {
+      "heading": "Pipeline Call Log",
+      "callsThisMonth_one": "{{count}} call this month",
+      "callsThisMonth_other": "{{count}} calls this month",
+      "colNumber": "#",
+      "colDateTime": "Date & Time",
+      "colPromptTokens": "Prompt Tokens",
+      "colCompletionTokens": "Completion Tokens",
+      "colCost": "Cost",
+      "emptyMonth": "No pipeline calls this month yet.",
+      "showAll_one": "Show all {{count}} call",
+      "showAll_other": "Show all {{count}} calls"
+    }
+  },
+  "adminSettings": {
+    "title": "Settings",
+    "description": "Admin alerts and platform health",
+    "alerts": {
+      "title": "Admin alerts",
+      "description": "Choose which events should surface in the admin panel. Stored on this device until server sync is available.",
+      "items": {
+        "TEACHER_QUOTA_EXHAUSTED": {
+          "label": "Teacher quota exhausted",
+          "description": "Alert when a teacher reaches their monthly AI credit limit."
+        },
+        "GENERATION_JOB_FAILED": {
+          "label": "Generation job failed",
+          "description": "Alert when AI question generation fails for a teacher."
+        }
+      },
+      "saveChanges": "Save changes",
+      "resetToDefaults": "Reset to defaults",
+      "savedAt": "Saved at {{time}}"
+    },
+    "system": {
+      "title": "System status",
+      "description": "Read-only snapshot of core services. Refreshes automatically every minute.",
+      "checking": "Checking services…",
+      "loadError": "Could not load system status.",
+      "retry": "Retry",
+      "services": {
+        "postgresql": "PostgreSQL",
+        "qdrant": "Qdrant",
+        "pipeline": "AI pipeline (FastAPI)"
+      },
+      "lastChecked": "Last checked: {{time}}",
+      "refreshing": "Refreshing…",
+      "refreshNow": "Refresh now"
+    },
+    "health": {
+      "ok": "OK",
+      "down": "Down"
+    }
+  },
+  "adminProfile": {
+    "title": "My Profile",
+    "description": "Manage your administrator account and security",
+    "loadError": "Could not load your profile. Please sign in again.",
+    "noData": "No profile data available.",
+    "administrator": "Administrator",
+    "memberSince": "Member since",
+    "actions": {
+      "edit": "Edit",
+      "saveChanges": "Save changes",
+      "saving": "Saving…",
+      "cancel": "Cancel"
+    },
+    "fields": {
+      "fullName": "Full name",
+      "fullNamePlaceholder": "Your full name",
+      "email": "Email",
+      "emailPlaceholder": "admin@school.edu",
+      "currentPassword": "Current password",
+      "currentPasswordPlaceholder": "Your current password",
+      "newPassword": "New password",
+      "newPasswordPlaceholder_one": "At least {{count}} character",
+      "newPasswordPlaceholder_other": "At least {{count}} characters",
+      "confirmPassword": "Confirm new password",
+      "confirmPasswordPlaceholder": "Re-enter new password"
+    },
+    "account": {
+      "title": "Account",
+      "subtitle": "Update your display name and email.",
+      "updateSuccess": "Profile updated successfully.",
+      "errors": {
+        "nameRequired": "Full name is required.",
+        "emailRequired": "Email is required."
+      }
+    },
+    "security": {
+      "title": "Security",
+      "subtitle": "Manage your password and active session.",
+      "changePassword": "Change password",
+      "passwordHint_one": "Use at least {{count}} character. Avoid reusing your current password.",
+      "passwordHint_other": "Use at least {{count}} characters. Avoid reusing your current password.",
+      "updatePassword": "Update password",
+      "updating": "Updating…",
+      "updateSuccess": "Password updated successfully.",
+      "errors": {
+        "currentRequired": "Enter your current password.",
+        "minLength_one": "New password must be at least {{count}} character.",
+        "minLength_other": "New password must be at least {{count}} characters.",
+        "mismatch": "New passwords do not match."
+      }
+    },
+    "signOut": {
+      "title": "Sign out",
+      "description": "End your administrator session on this device."
+    }
   }
 }

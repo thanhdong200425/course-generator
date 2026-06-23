@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { QuestionResultCard } from "./QuestionResultCard";
 import type { QuestionResult } from "./examResult.types";
 
@@ -13,6 +14,8 @@ export const QuestionBreakdown: React.FC<QuestionBreakdownProps> = ({
   showExplanations,
   onToggleExplanations,
 }) => {
+  const { t } = useTranslation();
+
   return (
     <section className="w-full">
       <div className="flex items-center justify-between mb-4">
@@ -20,11 +23,11 @@ export const QuestionBreakdown: React.FC<QuestionBreakdownProps> = ({
           className="font-bold text-[#1A1D23]"
           style={{ fontSize: 18, letterSpacing: "-0.3px" }}
         >
-          Question Breakdown
+          {t("examResult.breakdown.title")}
         </h2>
 
         <label className="flex items-center gap-2.5 cursor-pointer select-none">
-          <span className="text-[13px] font-medium text-[#6B7180]">Explanations</span>
+          <span className="text-[13px] font-medium text-[#6B7180]">{t("examResult.breakdown.explanations")}</span>
           <button
             type="button"
             role="switch"

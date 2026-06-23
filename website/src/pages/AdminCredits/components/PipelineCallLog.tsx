@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { dtFmt, fmtUSD } from '../utils';
 import type { CallLog } from '../types';
 
@@ -9,6 +10,7 @@ export default function PipelineCallLog({
   logs: CallLog[];
   loading?: boolean;
 }) {
+  const { t } = useTranslation();
   const [showAll, setShowAll] = useState(false);
   const visibleLogs = showAll ? logs : logs.slice(0, 12);
 
@@ -16,28 +18,28 @@ export default function PipelineCallLog({
     <div className="bg-white rounded-2xl shadow-[0_1px_3px_rgba(0,0,0,0.04),0_4px_18px_rgba(0,0,0,0.06)] overflow-hidden">
       <div className="px-[22px] py-4 border-b border-[#E4E5E9] flex items-center justify-between">
         <div className="font-['Work_Sans'] text-[15px] font-bold tracking-[-0.2px] text-[#111218]">
-          Pipeline Call Log
+          {t('adminCredits.callLog.heading')}
         </div>
-        <div className="text-[12px] text-[#8A8D96]">{logs.length} calls this month</div>
+        <div className="text-[12px] text-[#8A8D96]">{t('adminCredits.callLog.callsThisMonth', { count: logs.length })}</div>
       </div>
 
       <table className="w-full border-collapse">
         <thead>
           <tr>
             <th className="w-9 text-left text-[10.5px] font-semibold tracking-[0.5px] uppercase text-[#8A8D96] px-[22px] py-[10px] border-b border-[#E4E5E9] bg-[#FAFBFC] whitespace-nowrap">
-              #
+              {t('adminCredits.callLog.colNumber')}
             </th>
             <th className="text-left text-[10.5px] font-semibold tracking-[0.5px] uppercase text-[#8A8D96] px-[22px] py-[10px] border-b border-[#E4E5E9] bg-[#FAFBFC] whitespace-nowrap">
-              Date &amp; Time
+              {t('adminCredits.callLog.colDateTime')}
             </th>
             <th className="text-right text-[10.5px] font-semibold tracking-[0.5px] uppercase text-[#8A8D96] px-[22px] py-[10px] border-b border-[#E4E5E9] bg-[#FAFBFC] whitespace-nowrap">
-              Prompt Tokens
+              {t('adminCredits.callLog.colPromptTokens')}
             </th>
             <th className="text-right text-[10.5px] font-semibold tracking-[0.5px] uppercase text-[#8A8D96] px-[22px] py-[10px] border-b border-[#E4E5E9] bg-[#FAFBFC] whitespace-nowrap">
-              Completion Tokens
+              {t('adminCredits.callLog.colCompletionTokens')}
             </th>
             <th className="text-right text-[10.5px] font-semibold tracking-[0.5px] uppercase text-[#8A8D96] px-[22px] py-[10px] border-b border-[#E4E5E9] bg-[#FAFBFC] whitespace-nowrap">
-              Cost
+              {t('adminCredits.callLog.colCost')}
             </th>
           </tr>
         </thead>
@@ -48,7 +50,7 @@ export default function PipelineCallLog({
                 colSpan={5}
                 className="px-[22px] py-8 text-center text-[12.5px] text-[#8A8D96]"
               >
-                {loading ? 'Loading calls…' : 'No pipeline calls this month yet.'}
+                {loading ? t('adminCredits.loading.calls') : t('adminCredits.callLog.emptyMonth')}
               </td>
             </tr>
           )}
@@ -87,7 +89,7 @@ export default function PipelineCallLog({
             onClick={() => setShowAll(true)}
             className="text-[12.5px] font-medium text-[#0485F7] px-5 py-[7px] rounded-lg border border-[rgba(4,133,247,0.22)] transition-colors duration-100 hover:bg-[rgba(4,133,247,0.06)]"
           >
-            Show all {logs.length} calls
+            {t('adminCredits.callLog.showAll', { count: logs.length })}
           </button>
         </div>
       )}

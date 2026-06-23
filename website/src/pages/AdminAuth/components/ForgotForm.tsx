@@ -4,17 +4,21 @@ import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Mail, ArrowLeft } from "lucide-react";
+import { Trans, useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
 const inputBase =
   "h-[38px] bg-[#F2F3F5] text-[14px] text-[#111218] placeholder:text-[#8A8D96] placeholder:text-[13px] outline-none border-none w-full";
 const labelBase = "text-[12px] font-semibold text-[#5C5E64]";
 
-const forgotSchema = z.object({
-  email: z.string().email("Enter a valid email address"),
-});
+const buildForgotSchema = (t: TFunction) =>
+  z.object({
+    email: z.string().email(t("adminAuth.forgot.errors.emailInvalid")),
+  });
 
-type ForgotValues = z.infer<typeof forgotSchema>;
+type ForgotValues = z.infer<ReturnType<typeof buildForgotSchema>>;
 
 export default function ForgotForm({ onBack }: { onBack: () => void }) {
+  const { t } = useTranslation();
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
   const [sentEmail, setSentEmail] = useState("");
@@ -24,7 +28,7 @@ export default function ForgotForm({ onBack }: { onBack: () => void }) {
     handleSubmit,
     formState: { errors },
   } = useForm<ForgotValues>({
-    resolver: zodResolver(forgotSchema),
+    resolver: zodResolver(buildForgotSchema(t)),
     defaultValues: { email: "" },
   });
 
@@ -68,7 +72,7 @@ export default function ForgotForm({ onBack }: { onBack: () => void }) {
             letterSpacing: "-0.3px",
           }}
         >
-          Check your inbox
+          {t("adminAuth.forgot.successTitle")}
         </h2>
         <p
           style={{
@@ -78,8 +82,11 @@ export default function ForgotForm({ onBack }: { onBack: () => void }) {
             lineHeight: 1.65,
           }}
         >
-          If <strong style={{ color: "#5C5E64" }}>{sentEmail}</strong> is
-          linked to an admin account, you'll receive a reset link shortly.
+          <Trans
+            i18nKey="adminAuth.forgot.successBody"
+            values={{ email: sentEmail }}
+            components={[<strong style={{ color: "#5C5E64" }} />]}
+          />
         </p>
         <Button
           className="w-full h-[46px] text-white font-semibold text-[14.5px] mt-2"
@@ -90,7 +97,7 @@ export default function ForgotForm({ onBack }: { onBack: () => void }) {
           }}
           onPress={onBack}
         >
-          Back to Sign In
+          {t("adminAuth.forgot.back")}
         </Button>
       </div>
     );
@@ -113,7 +120,7 @@ export default function ForgotForm({ onBack }: { onBack: () => void }) {
         }}
       >
         <ArrowLeft size={14} />
-        Back to Sign In
+        {t("adminAuth.forgot.back")}
       </button>
 
       <div className="mb-7">
@@ -127,10 +134,10 @@ export default function ForgotForm({ onBack }: { onBack: () => void }) {
             marginBottom: 5,
           }}
         >
-          Reset password
+          {t("adminAuth.forgot.title")}
         </h1>
         <p style={{ fontSize: 13, color: "#8A8D96", lineHeight: "20px" }}>
-          Enter your admin email and we'll send you a reset link.
+          {t("adminAuth.forgot.subtitle")}
         </p>
       </div>
 
@@ -139,7 +146,7 @@ export default function ForgotForm({ onBack }: { onBack: () => void }) {
         onSubmit={handleSubmit(onSubmit)}
       >
         <div className="flex flex-col gap-1.5">
-          <label className={labelBase}>Email address</label>
+          <label className={labelBase}>{t("adminAuth.emailLabel")}</label>
           <div
             className={`auth-input-group-wrap ${errors.email ? "is-error" : ""}`}
           >
@@ -154,7 +161,7 @@ export default function ForgotForm({ onBack }: { onBack: () => void }) {
                   <InputGroup.Input
                     {...field}
                     className={inputBase}
-                    placeholder="admin@school.edu"
+                    placeholder={t("adminAuth.emailPlaceholder")}
                     type="email"
                     autoComplete="email"
                   />
@@ -177,7 +184,7 @@ export default function ForgotForm({ onBack }: { onBack: () => void }) {
           }}
           isPending={submitting}
         >
-          Send Reset Link
+          {t("adminAuth.forgot.submit")}
         </Button>
       </form>
     </>

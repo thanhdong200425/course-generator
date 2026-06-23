@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { Button } from "@heroui/react";
 import { useNavigate, useParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { InviteCodeInput } from "./InviteCodeInput";
+import { authService } from "../../services/auth.service";
 
 const ArrowRightIcon = () => (
   <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -17,6 +19,7 @@ const LinkIcon = () => (
 );
 
 export const JoinExamCard: React.FC = () => {
+  const { t } = useTranslation();
   const [code, setCode] = useState("");
   const navigate = useNavigate();
   const { code: urlCode } = useParams();
@@ -31,6 +34,15 @@ export const JoinExamCard: React.FC = () => {
 
   const handleJoin = () => {
     if (!isFilled) return;
+
+    // Only authenticated students can join. Send unauthenticated visitors to
+    // sign in first, then bounce them back to the lobby for this code.
+    if (!authService.isAuthenticated()) {
+      const target = `/exam-lobby?code=${encodeURIComponent(code)}`;
+      navigate(`/login?role=student&redirect=${encodeURIComponent(target)}`);
+      return;
+    }
+
     navigate("/exam-lobby", { state: { code } });
   };
 
@@ -48,16 +60,16 @@ export const JoinExamCard: React.FC = () => {
           className="text-[12px] font-semibold tracking-widest uppercase mb-2.5"
           style={{ color: "#0056D2", letterSpacing: "0.1em" }}
         >
-          Student Portal
+          {t("joinExam.eyebrow")}
         </p>
         <h1
           className="font-bold text-[#1A1D23] mb-2.5"
           style={{ fontSize: 30, letterSpacing: "-0.5px", lineHeight: "1.25" }}
         >
-          Join an Exam Session
+          {t("joinExam.title")}
         </h1>
         <p className="text-[15px] text-[#6B7180] leading-[1.55]">
-          Enter the invite code your teacher shared with you to get started.
+          {t("joinExam.subtitle")}
         </p>
       </div>
 
@@ -82,7 +94,7 @@ export const JoinExamCard: React.FC = () => {
         }}
       >
         <span className="inline-flex items-center justify-center gap-2">
-          Join Exam
+          {t("joinExam.submit")}
           <ArrowRightIcon />
         </span>
       </Button>
@@ -97,7 +109,7 @@ export const JoinExamCard: React.FC = () => {
             <LinkIcon />
           </span>
           <p className="text-[13.5px] text-[#9295A0] leading-[1.5]">
-            Got a direct link? Just open it in your browser — no code needed.
+            {t("joinExam.directLinkHint")}
           </p>
         </div>
       </div>

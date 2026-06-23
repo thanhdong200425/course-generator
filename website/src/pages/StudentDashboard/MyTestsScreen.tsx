@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { Skeleton } from '@heroui/react';
 import { useStudentMyTestsQuery } from '../../services/student-analytics.service';
 import type {
@@ -35,9 +37,9 @@ function formatDuration(secs: number | null): string {
   return `${m}:${s.toString().padStart(2, '0')}`;
 }
 
-function formatTimeLimit(mins: number | null): string {
-  if (mins == null) return 'Untimed';
-  return `${mins} min`;
+function formatTimeLimit(mins: number | null, t: TFunction): string {
+  if (mins == null) return t('studentDashboard.myTests.untimed');
+  return t('studentDashboard.myTests.timeLimit', { count: mins });
 }
 
 /* ── Subject tag ── */
@@ -52,19 +54,21 @@ function SubjectTag({ subject }: { subject: string }) {
 
 /* ── Status badge ── */
 function StatusBadge({ status }: { status: StudentMyTestStatus }) {
+  const { t } = useTranslation();
   const done = status === 'completed';
   return (
     <span className={`sd-status-badge ${done ? 'sd-badge-completed' : 'sd-badge-in-progress'}`}>
       <span className="sd-badge-dot" style={{ background: done ? '#00BC7D' : '#F59E0B' }} />
-      {done ? 'Completed' : 'In Progress'}
+      {done ? t('studentDashboard.myTests.status.completed') : t('studentDashboard.myTests.status.inProgress')}
     </span>
   );
 }
 
 /* ── Difficulty badge ── */
 function DiffBadge({ difficulty }: { difficulty: StudentMyTestDifficulty }) {
+  const { t } = useTranslation();
   const cls = { Easy: 'sd-diff-easy', Medium: 'sd-diff-medium', Hard: 'sd-diff-hard' }[difficulty];
-  return <span className={`sd-diff-badge ${cls}`}>{difficulty}</span>;
+  return <span className={`sd-diff-badge ${cls}`}>{t(`studentDashboard.myTests.difficulty.${difficulty}`)}</span>;
 }
 
 /* ── Sortable TH ── */
@@ -99,44 +103,45 @@ function TableView({ tests, sortBy, sortDir, onSort, onViewResults }: {
   onSort: (col: SortKey) => void;
   onViewResults: (id: string) => void;
 }) {
+  const { t } = useTranslation();
   return (
     <table className="sd-tests-table">
       <thead>
         <tr>
-          <SortTh label="Test"       col="title"     sortBy={sortBy} sortDir={sortDir} onSort={onSort} />
-          <SortTh label="Subject"    col="subject"   sortBy={sortBy} sortDir={sortDir} onSort={onSort} />
-          <th>Status</th>
-          <SortTh label="Due"        col="durationSecs" sortBy={sortBy} sortDir={sortDir} onSort={onSort} />
-          <th>Difficulty</th>
-          <SortTh label="Attempts"   col="attempts"  sortBy={sortBy} sortDir={sortDir} onSort={onSort} />
-          <SortTh label="Best Score" col="bestScore" sortBy={sortBy} sortDir={sortDir} onSort={onSort} />
+          <SortTh label={t('studentDashboard.myTests.table.test')}       col="title"     sortBy={sortBy} sortDir={sortDir} onSort={onSort} />
+          <SortTh label={t('studentDashboard.myTests.table.subject')}    col="subject"   sortBy={sortBy} sortDir={sortDir} onSort={onSort} />
+          <th>{t('studentDashboard.myTests.table.status')}</th>
+          <SortTh label={t('studentDashboard.myTests.table.due')}        col="durationSecs" sortBy={sortBy} sortDir={sortDir} onSort={onSort} />
+          <th>{t('studentDashboard.myTests.table.difficulty')}</th>
+          <SortTh label={t('studentDashboard.myTests.table.attempts')}   col="attempts"  sortBy={sortBy} sortDir={sortDir} onSort={onSort} />
+          <SortTh label={t('studentDashboard.myTests.table.bestScore')} col="bestScore" sortBy={sortBy} sortDir={sortDir} onSort={onSort} />
           <th />
         </tr>
       </thead>
       <tbody>
-        {tests.map(t => (
-          <tr key={t.sessionId}>
+        {tests.map(item => (
+          <tr key={item.sessionId}>
             <td style={{ minWidth: 190 }}>
-              <div className="sd-td-title-main">{t.title}</div>
+              <div className="sd-td-title-main">{item.title}</div>
               <div className="sd-td-title-sub">
-                {t.questions} q · {formatTimeLimit(t.timeLimit)} · {t.assignedBy}
+                {t('studentDashboard.myTests.questionsShort', { count: item.questions })} · {formatTimeLimit(item.timeLimit, t)} · {item.assignedBy}
               </div>
             </td>
-            <td><SubjectTag subject={t.subject} /></td>
-            <td><StatusBadge status={t.status} /></td>
+            <td><SubjectTag subject={item.subject} /></td>
+            <td><StatusBadge status={item.status} /></td>
             <td style={{ fontSize: 12.5, color: '#5C5E64', whiteSpace: 'nowrap' }}>
-              {formatDuration(t.durationSecs)}
+              {formatDuration(item.durationSecs)}
             </td>
-            <td><DiffBadge difficulty={t.difficulty} /></td>
-            <td style={{ fontSize: 13, color: '#5C5E64', fontWeight: 500, textAlign: 'center' }}>{t.attempts}</td>
+            <td><DiffBadge difficulty={item.difficulty} /></td>
+            <td style={{ fontSize: 13, color: '#5C5E64', fontWeight: 500, textAlign: 'center' }}>{item.attempts}</td>
             <td>
-              {t.bestScore != null
-                ? <span className="sd-score-num" style={{ color: scoreColor(t.bestScore) }}>{t.bestScore}<em>/10</em></span>
+              {item.bestScore != null
+                ? <span className="sd-score-num" style={{ color: scoreColor(item.bestScore) }}>{item.bestScore}<em>{t('studentDashboard.units.outOfTen')}</em></span>
                 : <span style={{ fontSize: 12, color: '#8A8D96' }}>—</span>}
             </td>
             <td>
-              <button className="sd-action-btn" onClick={() => onViewResults(t.sessionId)}>
-                View Results
+              <button className="sd-action-btn" onClick={() => onViewResults(item.sessionId)}>
+                {t('studentDashboard.myTests.viewResults')}
               </button>
             </td>
           </tr>
@@ -148,19 +153,20 @@ function TableView({ tests, sortBy, sortDir, onSort, onViewResults }: {
 
 /* ── Card list view ── */
 function CardListView({ tests, onViewResults }: { tests: StudentMyTestItem[]; onViewResults: (id: string) => void }) {
+  const { t } = useTranslation();
   return (
     <div className="sd-test-card-list">
-      {tests.map(t => {
-        const sc = SUBJECT_COLORS[t.subject] ?? { dot: '#8A8D96', bg: '#F0F1F4', color: '#8A8D96' };
+      {tests.map(item => {
+        const sc = SUBJECT_COLORS[item.subject] ?? { dot: '#8A8D96', bg: '#F0F1F4', color: '#8A8D96' };
         return (
-          <div className="sd-test-card-row" key={t.sessionId}>
+          <div className="sd-test-card-row" key={item.sessionId}>
             <div className="sd-tcr-subj-dot" style={{ background: sc.dot }} />
             <div className="sd-tcr-body">
               <div className="sd-tcr-top">
-                <span className="sd-tcr-title">{t.title}</span>
-                <SubjectTag subject={t.subject} />
-                <StatusBadge status={t.status} />
-                <DiffBadge difficulty={t.difficulty} />
+                <span className="sd-tcr-title">{item.title}</span>
+                <SubjectTag subject={item.subject} />
+                <StatusBadge status={item.status} />
+                <DiffBadge difficulty={item.difficulty} />
               </div>
               <div className="sd-tcr-meta">
                 <span className="sd-tcr-meta-item">
@@ -168,34 +174,34 @@ function CardListView({ tests, onViewResults }: { tests: StudentMyTestItem[]; on
                     <circle cx="5.5" cy="5.5" r="4" stroke="currentColor" strokeWidth="1.2"/>
                     <path d="M5.5 3.5v2.5l1.5 1" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/>
                   </svg>
-                  {formatTimeLimit(t.timeLimit)}
+                  {formatTimeLimit(item.timeLimit, t)}
                 </span>
                 <span className="sd-tcr-meta-item">
                   <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
                     <rect x="1" y="1.5" width="9" height="8" rx="1.5" stroke="currentColor" strokeWidth="1.2"/>
                     <path d="M3.5 4.5h4M3.5 6.5h2.5" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round"/>
                   </svg>
-                  {t.questions} questions
+                  {t('studentDashboard.myTests.questions', { count: item.questions })}
                 </span>
-                <span className="sd-tcr-meta-item">{t.attempts} attempt{t.attempts !== 1 ? 's' : ''}</span>
-                <span className="sd-tcr-meta-item">{formatDuration(t.durationSecs)}</span>
-                <span className="sd-tcr-meta-item">by {t.assignedBy}</span>
+                <span className="sd-tcr-meta-item">{t('studentDashboard.myTests.attemptsCount', { count: item.attempts })}</span>
+                <span className="sd-tcr-meta-item">{formatDuration(item.durationSecs)}</span>
+                <span className="sd-tcr-meta-item">{t('studentDashboard.myTests.by', { name: item.assignedBy })}</span>
               </div>
             </div>
             <div className="sd-tcr-score-block">
-              {t.bestScore != null ? (
+              {item.bestScore != null ? (
                 <>
-                  <div className="sd-tcr-score-val" style={{ color: scoreColor(t.bestScore) }}>
-                    {t.bestScore}<em>/10</em>
+                  <div className="sd-tcr-score-val" style={{ color: scoreColor(item.bestScore) }}>
+                    {item.bestScore}<em>{t('studentDashboard.units.outOfTen')}</em>
                   </div>
-                  <div className="sd-tcr-score-label">best score</div>
+                  <div className="sd-tcr-score-label">{t('studentDashboard.myTests.bestScoreLabel')}</div>
                 </>
               ) : (
-                <div style={{ fontSize: 12, color: '#8A8D96', fontStyle: 'italic' }}>Not scored</div>
+                <div style={{ fontSize: 12, color: '#8A8D96', fontStyle: 'italic' }}>{t('studentDashboard.myTests.notScored')}</div>
               )}
             </div>
-            <button className="sd-action-btn" onClick={() => onViewResults(t.sessionId)}>
-              View Results
+            <button className="sd-action-btn" onClick={() => onViewResults(item.sessionId)}>
+              {t('studentDashboard.myTests.viewResults')}
             </button>
           </div>
         );
@@ -216,6 +222,7 @@ function TableSkeleton() {
 
 /* ── Main screen ── */
 export const MyTestsScreen: React.FC<Props> = ({ onViewResults }) => {
+  const { t } = useTranslation();
   const { data, isLoading, isError } = useStudentMyTestsQuery();
   const tests = data?.tests ?? [];
 
@@ -268,11 +275,11 @@ export const MyTestsScreen: React.FC<Props> = ({ onViewResults }) => {
     <>
       <div className="sd-page-header">
         <div>
-          <div className="sd-page-title">My Tests</div>
+          <div className="sd-page-title">{t('studentDashboard.myTests.title')}</div>
           <div className="sd-page-subtitle">
             {isLoading
-              ? 'Loading tests…'
-              : `${totalCount} test${totalCount !== 1 ? 's' : ''} total · ${inProgress} in progress`}
+              ? t('studentDashboard.myTests.loading')
+              : t('studentDashboard.myTests.summary', { count: totalCount, inProgress })}
           </div>
         </div>
       </div>
@@ -285,9 +292,9 @@ export const MyTestsScreen: React.FC<Props> = ({ onViewResults }) => {
             onChange={e => setStatusFilter(e.target.value)}
             disabled={isLoading}
           >
-            <option value="all">All statuses</option>
-            <option value="completed">Completed</option>
-            <option value="in-progress">In Progress</option>
+            <option value="all">{t('studentDashboard.myTests.filters.allStatuses')}</option>
+            <option value="completed">{t('studentDashboard.myTests.status.completed')}</option>
+            <option value="in-progress">{t('studentDashboard.myTests.status.inProgress')}</option>
           </select>
 
           <select
@@ -296,12 +303,12 @@ export const MyTestsScreen: React.FC<Props> = ({ onViewResults }) => {
             onChange={e => setSubjectFilter(e.target.value)}
             disabled={isLoading}
           >
-            <option value="all">All subjects</option>
+            <option value="all">{t('studentDashboard.myTests.filters.allSubjects')}</option>
             {subjects.map(s => <option key={s} value={s}>{s}</option>)}
           </select>
 
           <span style={{ fontSize: 12, color: '#8A8D96' }}>
-            {filtered.length} result{filtered.length !== 1 ? 's' : ''}
+            {t('studentDashboard.myTests.results', { count: filtered.length })}
           </span>
 
           <div className="sd-view-toggle">
@@ -314,7 +321,7 @@ export const MyTestsScreen: React.FC<Props> = ({ onViewResults }) => {
                 <rect y="4" width="12" height="2" rx="1" fill="currentColor"/>
                 <rect y="8" width="12" height="2" rx="1" fill="currentColor"/>
               </svg>
-              Table
+              {t('studentDashboard.myTests.view.table')}
             </button>
             <button
               className={`sd-view-btn${view === 'cards' ? ' sd-view-btn-act' : ''}`}
@@ -324,7 +331,7 @@ export const MyTestsScreen: React.FC<Props> = ({ onViewResults }) => {
                 <rect y="0" width="12" height="4" rx="1.5" fill="currentColor" opacity="0.7"/>
                 <rect y="6" width="12" height="4" rx="1.5" fill="currentColor" opacity="0.7"/>
               </svg>
-              Cards
+              {t('studentDashboard.myTests.view.cards')}
             </button>
           </div>
         </div>
@@ -333,13 +340,13 @@ export const MyTestsScreen: React.FC<Props> = ({ onViewResults }) => {
           <TableSkeleton />
         ) : isError ? (
           <div style={{ textAlign: 'center', padding: '40px 0', color: '#EF4444', fontSize: 13 }}>
-            Could not load your tests. Please try again later.
+            {t('studentDashboard.myTests.loadError')}
           </div>
         ) : filtered.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '40px 0', color: '#8A8D96', fontSize: 13 }}>
             {tests.length === 0
-              ? 'No tests yet. Join an exam to see it here.'
-              : 'No tests match your filters.'}
+              ? t('studentDashboard.myTests.emptyNone')
+              : t('studentDashboard.myTests.emptyFiltered')}
           </div>
         ) : view === 'table' ? (
           <TableView

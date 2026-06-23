@@ -1,5 +1,6 @@
 import React from "react";
 import { Button } from "@heroui/react";
+import { useTranslation } from "react-i18next";
 import { AnswerOption } from "./AnswerOption";
 import type { AnswerKey, TakeExamQuestion } from "./takeExam.types";
 
@@ -63,6 +64,7 @@ export const QuestionPanel: React.FC<QuestionPanelProps> = ({
   onPrev,
   onNext,
 }) => {
+  const { t } = useTranslation();
   return (
     <div className="flex flex-col h-full overflow-y-auto">
       <div className="flex-1 px-10 py-8 max-w-[820px] w-full mx-auto">
@@ -76,7 +78,7 @@ export const QuestionPanel: React.FC<QuestionPanelProps> = ({
               {questionNumber}
             </div>
             <span className="text-[14px] font-medium text-[#9295A0] uppercase tracking-wide">
-              of {total}
+              {t("takeExam.questionProgress", { total })}
             </span>
           </div>
 
@@ -93,7 +95,7 @@ export const QuestionPanel: React.FC<QuestionPanelProps> = ({
             }}
           >
             <FlagIcon filled={isFlagged} />
-            Flag
+            {t("takeExam.flag")}
           </Button>
         </div>
 
@@ -136,7 +138,7 @@ export const QuestionPanel: React.FC<QuestionPanelProps> = ({
           }}
         >
           <ChevronLeftIcon />
-          Previous
+          {t("takeExam.previous")}
         </Button>
 
         <Button
@@ -151,7 +153,7 @@ export const QuestionPanel: React.FC<QuestionPanelProps> = ({
             letterSpacing: "-0.1px",
           }}
         >
-          Next
+          {t("takeExam.next")}
           <ChevronRightIcon />
         </Button>
       </div>

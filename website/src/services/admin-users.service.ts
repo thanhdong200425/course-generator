@@ -11,28 +11,6 @@ import { API_ENDPOINTS } from "../api/endpoints";
 import type { AdminUserApiItem } from "../types/models/user.model";
 import type { AdminUserItem } from "../pages/AdminUsers/mock";
 
-function formatJoined(iso: string): string {
-  return new Date(iso).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
-}
-
-function formatLastActive(iso: string): string {
-  const diff = Date.now() - new Date(iso).getTime();
-  const minutes = Math.floor(diff / 60_000);
-  if (minutes < 1) return "Just now";
-  if (minutes < 60) return `${minutes} min ago`;
-  const hours = Math.floor(minutes / 60);
-  if (hours < 24) return `${hours} hour${hours > 1 ? "s" : ""} ago`;
-  const days = Math.floor(hours / 24);
-  if (days === 1) return "Yesterday";
-  if (days < 30) return `${days} days ago`;
-  const months = Math.floor(days / 30);
-  return `${months} month${months > 1 ? "s" : ""} ago`;
-}
-
 export function mapToAdminUserItem(item: AdminUserApiItem): AdminUserItem {
   return {
     id: item.id,
@@ -40,8 +18,9 @@ export function mapToAdminUserItem(item: AdminUserApiItem): AdminUserItem {
     email: item.email,
     role: item.role === "TEACHER" ? "Teacher" : "Student",
     status: item.status === "ACTIVE" ? "Active" : "Suspended",
-    joined: formatJoined(item.createdAt),
-    lastActive: formatLastActive(item.updatedAt),
+    // Raw ISO timestamps; formatted (and localized) at render — see AdminUsers table / UserPanel.
+    joined: item.createdAt,
+    lastActive: item.updatedAt,
     tests: item._count.studentSubmissions,
   };
 }

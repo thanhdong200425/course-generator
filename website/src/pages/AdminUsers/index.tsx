@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { Button, InputGroup, Checkbox, toast } from "@heroui/react";
 import { useQueryClient } from "@tanstack/react-query";
 import { cn } from "@/utils/cn";
@@ -8,6 +9,7 @@ import InviteModal from "./components/InviteModal";
 import ConfirmModal from "./components/ConfirmModal";
 import { ROLE_STYLE, getInitials } from "./mock";
 import type { AdminUserItem, ActionType } from "./mock";
+import { formatRelativeDate, formatShortDate } from "@/helpers/date";
 import {
   useAdminUsersQuery,
   useSuspendUserMutation,
@@ -29,6 +31,7 @@ interface ConfirmState {
 }
 
 export default function AdminUsers() {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const { data: fetchedUsers = [], isLoading, isError } = useAdminUsersQuery();
   const [users, setUsers] = useState<AdminUserItem[]>([]);
@@ -58,7 +61,11 @@ export default function AdminUsers() {
     onSuccess: (_data, userId) => {
       setResetSuccess(true);
       const email = users.find((u) => u.id === userId)?.email;
-      toast.success(`Reset link sent to ${email ?? "user"}`);
+      toast.success(
+        t("adminUsers.toast.resetLinkSent", {
+          email: email ?? t("adminUsers.toast.resetLinkFallback"),
+        }),
+      );
     },
   });
 
@@ -111,33 +118,45 @@ export default function AdminUsers() {
   /* ── Actions ── */
   function openConfirm(type: ActionType, targets: AdminUserItem[]) {
     const isPlural = targets.length > 1;
-    const label = isPlural ? `${targets.length} users` : targets[0]?.name;
+    const label = isPlural
+      ? t("adminUsers.confirm.targetUsers", { count: targets.length })
+      : (targets[0]?.name ?? "");
     const configs: Record<
       ActionType,
       Omit<ConfirmState, "type" | "targets">
     > = {
       "reset-password": {
-        title: "Reset Password",
-        description: `A password reset link will be sent to ${targets[0]?.email}.`,
-        confirmLabel: "Send Reset Link",
+        title: t("adminUsers.confirm.resetPassword.title"),
+        description: t("adminUsers.confirm.resetPassword.description", {
+          email: targets[0]?.email,
+        }),
+        confirmLabel: t("adminUsers.confirm.resetPassword.confirmLabel"),
         danger: false,
       },
       suspend: {
-        title: `Suspend ${label}`,
-        description: `${isPlural ? "These users" : "This user"} will be unable to log in.`,
-        confirmLabel: "Suspend",
+        title: t("adminUsers.confirm.suspend.title", { label }),
+        description: isPlural
+          ? t("adminUsers.confirm.suspend.descriptionMany")
+          : t("adminUsers.confirm.suspend.descriptionOne"),
+        confirmLabel: t("adminUsers.confirm.suspend.confirmLabel"),
         danger: true,
       },
       activate: {
-        title: `Activate ${label}`,
-        description: `${isPlural ? "These users" : "This user"} will regain access to their account.`,
-        confirmLabel: "Activate",
+        title: t("adminUsers.confirm.activate.title", { label }),
+        description: isPlural
+          ? t("adminUsers.confirm.activate.descriptionMany")
+          : t("adminUsers.confirm.activate.descriptionOne"),
+        confirmLabel: t("adminUsers.confirm.activate.confirmLabel"),
         danger: false,
       },
       delete: {
-        title: `Delete ${label}`,
-        description: `This will permanently delete ${isPlural ? "these accounts" : "this account"}. This cannot be undone.`,
-        confirmLabel: isPlural ? "Delete Accounts" : "Delete Account",
+        title: t("adminUsers.confirm.delete.title", { label }),
+        description: isPlural
+          ? t("adminUsers.confirm.delete.descriptionMany")
+          : t("adminUsers.confirm.delete.descriptionOne"),
+        confirmLabel: isPlural
+          ? t("adminUsers.confirm.delete.confirmLabelMany")
+          : t("adminUsers.confirm.delete.confirmLabelOne"),
         danger: true,
       },
     };
@@ -196,7 +215,7 @@ export default function AdminUsers() {
         <div className="h-full overflow-hidden p-9 flex flex-col gap-6">
           {isError && (
             <div className="px-4 py-3 rounded-xl text-[13px] text-[#EF4444] bg-[rgba(239,68,68,0.07)] border border-[rgba(239,68,68,0.2)]">
-              Failed to load users. Please refresh the page.
+              {t("adminUsers.loadError")}
             </div>
           )}
           {/* Page header */}
@@ -206,10 +225,10 @@ export default function AdminUsers() {
                 className="font-bold text-[24px] tracking-[-0.5px] text-[#111218] mb-[3px]"
                 style={{ fontFamily: "'Work Sans', sans-serif" }}
               >
-                Users
+                {t("adminUsers.title")}
               </h1>
               <p className="text-[13px] text-[#8A8D96]">
-                Manage all accounts across the platform
+                {t("adminUsers.subtitle")}
               </p>
             </div>
             <Button
@@ -224,16 +243,16 @@ export default function AdminUsers() {
                   strokeLinecap="round"
                 />
               </svg>
-              Invite User
+              {t("adminUsers.actions.invite")}
             </Button>
           </div>
 
           {/* Metrics */}
           <div className="grid grid-cols-4 gap-4">
             <MetricCard
-              label="Total Users"
+              label={t("adminUsers.stats.totalUsers")}
               value={total}
-              footer={`${suspended} suspended`}
+              footer={t("adminUsers.stats.suspendedCount", { count: suspended })}
               iconBg="rgba(4,133,247,0.08)"
               icon={
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -267,9 +286,11 @@ export default function AdminUsers() {
               }
             />
             <MetricCard
-              label="Active"
+              label={t("adminUsers.stats.active")}
               value={active}
-              footer={`${Math.round((active / total) * 100)}% of total`}
+              footer={t("adminUsers.stats.percentOfTotal", {
+                percent: Math.round((active / total) * 100),
+              })}
               iconBg="rgba(0,188,125,0.08)"
               icon={
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -291,9 +312,9 @@ export default function AdminUsers() {
               }
             />
             <MetricCard
-              label="Students"
+              label={t("adminUsers.stats.students")}
               value={students}
-              footer={`${teachers} teachers`}
+              footer={t("adminUsers.stats.teachersCount", { count: teachers })}
               iconBg="rgba(139,92,246,0.08)"
               icon={
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -314,9 +335,13 @@ export default function AdminUsers() {
               }
             />
             <MetricCard
-              label="Suspended"
+              label={t("adminUsers.stats.suspended")}
               value={suspended}
-              footer={suspended === 0 ? "All clear" : "Require attention"}
+              footer={
+                suspended === 0
+                  ? t("adminUsers.stats.allClear")
+                  : t("adminUsers.stats.requireAttention")
+              }
               iconBg="rgba(239,68,68,0.07)"
               icon={
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -362,7 +387,7 @@ export default function AdminUsers() {
                 </span>
                 <InputGroup className="w-full">
                   <InputGroup.Input
-                    placeholder="Search by name or email…"
+                    placeholder={t("adminUsers.toolbar.searchPlaceholder")}
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     className="h-[34px] pl-[32px] pr-3 border-[1.5px] border-[#E4E5E9] rounded-[9px] text-[13px] text-[#111218] placeholder:text-[#8A8D96] bg-[#F2F3F5] outline-none focus:border-[#0485F7] focus:bg-white transition-colors"
@@ -376,10 +401,10 @@ export default function AdminUsers() {
                 className="h-[34px] pr-[28px] pl-[11px] rounded-[9px] border-[1.5px] border-[#E4E5E9] bg-[#F2F3F5] text-[12.5px] font-medium text-[#5C5E64] cursor-pointer appearance-none outline-none bg-no-repeat bg-[right_9px_center] transition-[border-color] duration-150 focus:border-[#0485F7]"
                 style={{ backgroundImage: SELECT_BG_IMG }}
               >
-                <option>All Roles</option>
-                <option>Student</option>
-                <option>Teacher</option>
-                <option>Admin</option>
+                <option value="All Roles">{t("adminUsers.filters.allRoles")}</option>
+                <option value="Student">{t("adminUsers.role.student")}</option>
+                <option value="Teacher">{t("adminUsers.role.teacher")}</option>
+                <option value="Admin">{t("adminUsers.role.admin")}</option>
               </select>
 
               <select
@@ -388,9 +413,9 @@ export default function AdminUsers() {
                 className="h-[34px] pr-[28px] pl-[11px] rounded-[9px] border-[1.5px] border-[#E4E5E9] bg-[#F2F3F5] text-[12.5px] font-medium text-[#5C5E64] cursor-pointer appearance-none outline-none bg-no-repeat bg-[right_9px_center] transition-[border-color] duration-150 focus:border-[#0485F7]"
                 style={{ backgroundImage: SELECT_BG_IMG }}
               >
-                <option>All Statuses</option>
-                <option>Active</option>
-                <option>Suspended</option>
+                <option value="All Statuses">{t("adminUsers.filters.allStatuses")}</option>
+                <option value="Active">{t("adminUsers.status.active")}</option>
+                <option value="Suspended">{t("adminUsers.status.suspended")}</option>
               </select>
             </div>
 
@@ -398,7 +423,9 @@ export default function AdminUsers() {
             {visibleSelected.length > 0 && (
               <div className="flex items-center gap-[10px] py-[11px] px-[22px] border-b border-[rgba(4,133,247,0.14)] bg-[rgba(4,133,247,0.045)]">
                 <span className="text-[13px] font-semibold text-[#0485F7]">
-                  {visibleSelected.length} selected
+                  {t("adminUsers.selection.selectedCount", {
+                    count: visibleSelected.length,
+                  })}
                 </span>
                 <button
                   onClick={() =>
@@ -409,7 +436,7 @@ export default function AdminUsers() {
                   }
                   className="h-7 px-[13px] rounded-[7px] text-[12px] font-medium cursor-pointer text-[#D97706] border-[1.5px] border-[rgba(245,158,11,0.28)] bg-[rgba(245,158,11,0.06)] transition-all duration-[140ms] hover:bg-[rgba(245,158,11,0.12)] hover:border-[rgba(245,158,11,0.5)]"
                 >
-                  Suspend
+                  {t("adminUsers.actions.suspend")}
                 </button>
                 <button
                   onClick={() =>
@@ -420,13 +447,13 @@ export default function AdminUsers() {
                   }
                   className="h-7 px-[13px] rounded-[7px] text-[12px] font-medium cursor-pointer text-[#EF4444] border-[1.5px] border-[rgba(239,68,68,0.26)] bg-[rgba(239,68,68,0.05)] transition-all duration-[140ms] hover:bg-[rgba(239,68,68,0.10)] hover:border-[rgba(239,68,68,0.45)]"
                 >
-                  Delete
+                  {t("adminUsers.actions.delete")}
                 </button>
                 <button
                   onClick={() => setSelected(new Set())}
                   className="ml-auto text-[12px] text-[#8A8D96] cursor-pointer border-none bg-transparent transition-[color] duration-[140ms] hover:text-[#5C5E64]"
                 >
-                  Clear selection
+                  {t("adminUsers.actions.clearSelection")}
                 </button>
               </div>
             )}
@@ -435,7 +462,7 @@ export default function AdminUsers() {
             <div className="overflow-auto scrollbar-none flex-1 min-h-0">
               {filtered.length === 0 ? (
                 <div className="py-[60px] px-6 text-center text-[13px] text-[#8A8D96]">
-                  No users match your filters.
+                  {t("adminUsers.table.empty")}
                 </div>
               ) : (
                 <table className="w-full border-collapse min-w-[680px]">
@@ -447,7 +474,7 @@ export default function AdminUsers() {
                             isSelected={allOn}
                             isIndeterminate={someOn}
                             onChange={toggleAll}
-                            aria-label="Select all"
+                            aria-label={t("adminUsers.selection.selectAll")}
                           >
                             <Checkbox.Control className="w-4 h-4 rounded-[5px] border-[1.5px] border-[#E4E5E9] bg-white grid place-items-center cursor-pointer shrink-0 transition-[border-color,background] duration-[140ms] data-[selected=true]:bg-[#0485F7] data-[selected=true]:border-[#0485F7]">
                               <Checkbox.Indicator>
@@ -484,18 +511,21 @@ export default function AdminUsers() {
                         </div>
                       </th>
                       {[
-                        "User",
-                        "Role",
-                        "Status",
-                        "Joined",
-                        "Last Active",
-                        "",
-                      ].map((h) => (
+                        { key: "user", label: t("adminUsers.table.colUser") },
+                        { key: "role", label: t("adminUsers.table.colRole") },
+                        { key: "status", label: t("adminUsers.table.colStatus") },
+                        { key: "joined", label: t("adminUsers.table.colJoined") },
+                        {
+                          key: "lastActive",
+                          label: t("adminUsers.table.colLastActive"),
+                        },
+                        { key: "actions", label: "" },
+                      ].map((col) => (
                         <th
-                          key={h}
+                          key={col.key}
                           className="text-left text-[11px] font-semibold text-[#8A8D96] tracking-[0.5px] uppercase py-[11px] px-4 border-b-[1.5px] border-[#E4E5E9] whitespace-nowrap"
                         >
-                          {h}
+                          {col.label}
                         </th>
                       ))}
                     </tr>
@@ -519,7 +549,9 @@ export default function AdminUsers() {
                             <Checkbox.Root
                               isSelected={selected.has(u.id)}
                               onChange={() => toggleOne(u.id)}
-                              aria-label={`Select ${u.name}`}
+                              aria-label={t("adminUsers.selection.selectUser", {
+                                name: u.name,
+                              })}
                             >
                               <Checkbox.Control className="w-4 h-4 rounded-[5px] border-[1.5px] border-[#E4E5E9] bg-white grid place-items-center cursor-pointer shrink-0 transition-[border-color,background] duration-[140ms] data-[selected=true]:bg-[#0485F7] data-[selected=true]:border-[#0485F7]">
                                 <Checkbox.Indicator>
@@ -581,12 +613,12 @@ export default function AdminUsers() {
 
                         {/* Joined */}
                         <td className="py-3 px-4 border-b border-[#E4E5E9] align-middle text-[12.5px] text-[#5C5E64] whitespace-nowrap">
-                          {u.joined}
+                          {formatShortDate(u.joined)}
                         </td>
 
                         {/* Last Active */}
                         <td className="py-3 px-4 border-b border-[#E4E5E9] align-middle text-[12.5px] text-[#5C5E64] whitespace-nowrap">
-                          {u.lastActive}
+                          {formatRelativeDate(u.lastActive)}
                         </td>
 
                         {/* Row actions */}
@@ -599,13 +631,13 @@ export default function AdminUsers() {
                               onClick={() => setPanelUser(u)}
                               className="h-[26px] px-[11px] rounded-md text-[11.5px] font-medium border border-[#E4E5E9] bg-white text-[#5C5E64] cursor-pointer transition-all duration-[130ms] hover:bg-[#F2F3F5] hover:border-[#C4C5C9] hover:text-[#111218]"
                             >
-                              View
+                              {t("adminUsers.actions.view")}
                             </button>
                             <button
                               onClick={() => openConfirm("delete", [u])}
                               className="h-[26px] px-[11px] rounded-md text-[11.5px] font-medium border border-[rgba(239,68,68,0.28)] bg-white text-[#EF4444] cursor-pointer transition-all duration-[130ms] hover:bg-[rgba(239,68,68,0.05)] hover:border-[rgba(239,68,68,0.5)]"
                             >
-                              Delete
+                              {t("adminUsers.actions.delete")}
                             </button>
                           </div>
                         </td>

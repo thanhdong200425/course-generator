@@ -5,8 +5,10 @@ import { QuestionPanel } from "./QuestionPanel";
 import { useTakeExamSession } from "./useTakeExamSession";
 import { toast } from "@heroui/react";
 import { useSubmitExamSessionMutation } from "../../services/exam-session.service";
+import { useTranslation } from "react-i18next";
 
 const TakeExam = () => {
+  const { t } = useTranslation();
   const location = useLocation();
   const navigate = useNavigate();
   const state = location.state as { 
@@ -34,13 +36,13 @@ const TakeExam = () => {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
             </svg>
           </div>
-          <h2 className="text-xl font-bold text-gray-900 mb-2">Invalid Access</h2>
-          <p className="text-gray-500 text-sm mb-6">You need to enter the exam room from the lobby to start the test.</p>
+          <h2 className="text-xl font-bold text-gray-900 mb-2">{t("takeExam.invalidAccess.title")}</h2>
+          <p className="text-gray-500 text-sm mb-6">{t("takeExam.invalidAccess.message")}</p>
           <button
             onClick={() => navigate("/join")}
             className="w-full inline-flex items-center justify-center px-5 py-2.5 bg-blue-600 text-white text-sm font-semibold rounded-xl hover:bg-blue-700 transition-colors"
           >
-            ← Back to join page
+            {t("takeExam.invalidAccess.backToJoin")}
           </button>
         </div>
       </div>
@@ -50,7 +52,7 @@ const TakeExam = () => {
   // Map the questions to the format expected by the UI
   const session = {
     code: state.code || "EXAM",
-    title: "Exam in progress", 
+    title: t("takeExam.title"),
     timeLimitSeconds: (state.timeLimitMins || 45) * 60,
     questions: state.questions.map((q) => ({
       id: q.questionId,
@@ -81,28 +83,31 @@ const TakeExam = () => {
 
   const { mutate: submitExam, isPending: isSubmitting } = useSubmitExamSessionMutation({
     onSuccess: (data) => {
-      toast.success("Exam submitted successfully!");
+      toast.success(t("takeExam.submitSuccess"));
       // Chuyển sang trang kết quả mang theo dữ liệu thật
-      navigate("/exam-result", { 
-        state: { 
+      navigate("/exam-result", {
+        state: {
           code,
-          result: data 
-        } 
+          result: data
+        }
       });
     },
     onError: (error: any) => {
-      const message = error.response?.data?.message || "Submission failed";
+      const message = error.response?.data?.message || t("takeExam.submitError");
       toast.danger(message);
     }
   });
 
   const handleSubmit = () => {
     const confirmed = window.confirm(
-      `Submit exam?\n\nAnswered: ${answeredCount} / ${session.questions.length}`
+      t("takeExam.confirmSubmit.message", {
+        answered: answeredCount,
+        total: session.questions.length,
+      })
     );
     if (confirmed) {
       if (!state.sessionId) {
-        toast.danger("Session ID is missing!");
+        toast.danger(t("takeExam.sessionIdMissing"));
         return;
       }
 

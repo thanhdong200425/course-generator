@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Skeleton } from '@heroui/react';
 import { useStudentTestComparisonQuery } from '@/services/student-analytics.service';
 import type { TestComparisonAttempt } from '@/types/dtos/student-analytics.dto';
 import { AttemptCard } from './AttemptCard';
 
 function MiniAttemptChart({ attempts }: { attempts: TestComparisonAttempt[] }) {
+  const { t } = useTranslation();
   if (attempts.length < 2) return null;
 
   const W = 480,
@@ -72,7 +74,7 @@ function MiniAttemptChart({ attempts }: { attempts: TestComparisonAttempt[] }) {
                 fontWeight="700"
                 fontFamily="Inter,sans-serif"
               >
-                {p.score}/10
+                {p.score}{t('studentDashboard.units.outOfTen')}
               </text>
               <text
                 x={p.x}
@@ -82,7 +84,7 @@ function MiniAttemptChart({ attempts }: { attempts: TestComparisonAttempt[] }) {
                 fontSize="9.5"
                 fontFamily="Inter,sans-serif"
               >
-                Attempt {p.n}
+                {t('studentDashboard.comparison.attemptLabel', { n: p.n })}
               </text>
             </g>
           );
@@ -99,6 +101,7 @@ interface TestComparisonProps {
 export const TestComparison: React.FC<TestComparisonProps> = ({
   enabled = true,
 }) => {
+  const { t } = useTranslation();
   const { data, isLoading, isError } = useStudentTestComparisonQuery({
     enabled,
   });
@@ -127,9 +130,9 @@ export const TestComparison: React.FC<TestComparisonProps> = ({
   if (isError) {
     return (
       <div className="sd-section-card">
-        <div className="sd-sc-title">Test Comparison</div>
+        <div className="sd-sc-title">{t('studentDashboard.comparison.title')}</div>
         <p className="sd-chart-empty" style={{ marginTop: 12 }}>
-          Could not load test comparison.
+          {t('studentDashboard.comparison.loadError')}
         </p>
       </div>
     );
@@ -146,24 +149,24 @@ export const TestComparison: React.FC<TestComparisonProps> = ({
     <div className="sd-section-card">
       <div className="sd-sc-header">
         <div>
-          <div className="sd-sc-title">Test Comparison</div>
+          <div className="sd-sc-title">{t('studentDashboard.comparison.title')}</div>
           <div className="sd-sc-sub">
-            Your performance across attempts on the same test
+            {t('studentDashboard.comparison.subtitle')}
           </div>
         </div>
       </div>
 
       <div className="sd-test-chips">
-        {tests.map((t) => (
+        {tests.map((entry) => (
           <button
-            key={t.examId}
+            key={entry.examId}
             type="button"
-            className={`sd-test-chip${test.examId === t.examId ? ' sd-test-chip-act' : ''}`}
-            onClick={() => setExamId(t.examId)}
+            className={`sd-test-chip${test.examId === entry.examId ? ' sd-test-chip-act' : ''}`}
+            onClick={() => setExamId(entry.examId)}
           >
-            {t.name}
+            {entry.name}
             <small>
-              ({t.attemptCount} attempt{t.attemptCount !== 1 ? 's' : ''})
+              ({t('studentDashboard.comparison.attemptsCount', { count: entry.attemptCount })})
             </small>
           </button>
         ))}
@@ -181,8 +184,8 @@ export const TestComparison: React.FC<TestComparisonProps> = ({
             />
           </svg>
           <div>
-            <strong>Only 1 attempt so far</strong>
-            <span>Retake this test to compare your improvement</span>
+            <strong>{t('studentDashboard.comparison.oneAttemptTitle')}</strong>
+            <span>{t('studentDashboard.comparison.oneAttemptSubtitle')}</span>
           </div>
         </div>
       ) : (

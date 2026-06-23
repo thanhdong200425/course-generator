@@ -5,6 +5,18 @@ export function getHomePathForRole(role?: UserRole): string {
   return role === 'STUDENT' ? '/student-dashboard' : '/dashboard';
 }
 
+/**
+ * Validates a post-login `redirect` target. Only same-origin absolute paths are
+ * allowed so an attacker can't craft a `?redirect=https://evil.com` link that
+ * sends a freshly-authenticated user off-site.
+ */
+export function sanitizeRedirect(value: string | null): string | null {
+  if (!value) return null;
+  // Must be an internal path; reject absolute URLs and protocol-relative "//".
+  if (!value.startsWith('/') || value.startsWith('//')) return null;
+  return value;
+}
+
 /** Returns an error message when the account role does not match the auth portal. */
 export function getRoleMismatchMessage(
   actual: UserRole | undefined,

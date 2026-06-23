@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { Button, Card, Skeleton, Table } from "@heroui/react";
 import { useAnalyticsOverviewQuery } from "../../services/exam-analytics.service";
 import { thumbColorFromName } from "../../helpers/thumb";
@@ -10,6 +11,7 @@ interface Props {
 }
 
 export const ResultsOverview: React.FC<Props> = ({ onSelectSession }) => {
+  const { t } = useTranslation();
   const { data, isLoading, isError, error } = useAnalyticsOverviewQuery();
 
   if (isLoading) {
@@ -33,7 +35,11 @@ export const ResultsOverview: React.FC<Props> = ({ onSelectSession }) => {
     return (
       <div className="flex flex-col gap-4 py-12 text-center">
         <p className="text-sm text-gray-500">
-          {isError ? `Failed to load results: ${error?.message ?? "Unknown error"}` : "No data"}
+          {isError
+            ? t("teacherAnalytics.loadError", {
+                message: error?.message ?? t("teacherAnalytics.unknownError"),
+              })
+            : t("teacherAnalytics.noData")}
         </p>
       </div>
     );
@@ -46,29 +52,31 @@ export const ResultsOverview: React.FC<Props> = ({ onSelectSession }) => {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Results</h1>
+        <h1 className="text-2xl font-bold text-gray-900 tracking-tight">
+          {t("teacherAnalytics.title")}
+        </h1>
         <p className="text-sm text-gray-500 mt-1">
-          Submission stats across all your published exam sessions
+          {t("teacherAnalytics.subtitle")}
         </p>
       </div>
 
       <div className="grid grid-cols-3 gap-4">
         <StatCard
-          label="Total submissions"
+          label={t("teacherAnalytics.stats.totalSubmissions")}
           value={totals.submittedCount}
-          sub={`${totals.startedCount} started`}
+          sub={t("teacherAnalytics.stats.started", { count: totals.startedCount })}
           color="#0056D2"
         />
         <StatCard
-          label="Average score"
+          label={t("teacherAnalytics.stats.avgScore")}
           value={avgDisplay}
-          sub="submitted only · /10 scale"
+          sub={t("teacherAnalytics.stats.avgScoreSub")}
           color={totals.avgScore != null ? scoreColor(totals.avgScore) : "#1e293b"}
         />
         <StatCard
-          label="Sessions with results"
+          label={t("teacherAnalytics.stats.sessionsWithResults")}
           value={totals.sessionCount}
-          sub="published sessions"
+          sub={t("teacherAnalytics.stats.publishedSessions")}
           color="#7c3aed"
         />
       </div>
@@ -76,34 +84,44 @@ export const ResultsOverview: React.FC<Props> = ({ onSelectSession }) => {
       <Card className="overflow-hidden">
         <Card.Header className="px-6 py-4 border-b border-gray-100">
           <div>
-            <p className="font-semibold text-gray-800">Published Sessions</p>
+            <p className="font-semibold text-gray-800">
+              {t("teacherAnalytics.table.title")}
+            </p>
             <p className="text-xs text-gray-400 mt-0.5">
-              Click any session to view detailed results
+              {t("teacherAnalytics.table.subtitle")}
             </p>
           </div>
         </Card.Header>
         {sessions.length === 0 ? (
           <Card.Content className="px-6 py-12 text-center text-sm text-gray-400">
-            No published exam sessions yet. Share an exam from Exam Detail to collect
-            submissions.
+            {t("teacherAnalytics.table.empty")}
           </Card.Content>
         ) : (
           <Table>
             <Table.ScrollContainer>
-              <Table.Content aria-label="Published exam sessions" className="text-sm">
+              <Table.Content
+                aria-label={t("teacherAnalytics.table.ariaLabel")}
+                className="text-sm"
+              >
                 <Table.Header>
                   <Table.Column isRowHeader className="px-6">
-                    Exam
+                    {t("teacherAnalytics.table.colExam")}
                   </Table.Column>
-                  <Table.Column className="px-4">Submissions</Table.Column>
-                  <Table.Column className="px-4">Avg. score</Table.Column>
-                  <Table.Column className="px-4">Range</Table.Column>
+                  <Table.Column className="px-4">
+                    {t("teacherAnalytics.table.colSubmissions")}
+                  </Table.Column>
+                  <Table.Column className="px-4">
+                    {t("teacherAnalytics.table.colAvgScore")}
+                  </Table.Column>
+                  <Table.Column className="px-4">
+                    {t("teacherAnalytics.table.colRange")}
+                  </Table.Column>
                   <Table.Column className="px-4 w-20" />
                 </Table.Header>
                 <Table.Body>
                   {sessions.map((session) => {
                     const thumbColor = thumbColorFromName(session.subjectName);
-                    const label = subjectLabel(session.subjectName, session.grade);
+                    const label = subjectLabel(session.subjectName, session.grade, t);
                     const avg = session.avgScore;
                     const range =
                       session.minScore != null && session.maxScore != null
@@ -131,7 +149,10 @@ export const ResultsOverview: React.FC<Props> = ({ onSelectSession }) => {
                                 {session.title}
                               </div>
                               <div className="text-xs text-gray-400 mt-0.5">
-                                {label} · {session.questionCount} questions
+                                {label} ·{" "}
+                                {t("teacherAnalytics.table.questionCount", {
+                                  count: session.questionCount,
+                                })}
                               </div>
                             </div>
                           </div>
@@ -164,7 +185,7 @@ export const ResultsOverview: React.FC<Props> = ({ onSelectSession }) => {
                             className="text-xs font-semibold text-primary px-0 h-auto min-w-0 hover:bg-transparent hover:underline"
                             onPress={() => onSelectSession(session.sessionId)}
                           >
-                            View →
+                            {t("teacherAnalytics.table.view")}
                           </Button>
                         </Table.Cell>
                       </Table.Row>

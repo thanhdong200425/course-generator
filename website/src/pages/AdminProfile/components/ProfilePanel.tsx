@@ -1,4 +1,5 @@
 import { Skeleton } from '@heroui/react';
+import { useTranslation } from 'react-i18next';
 import type { AdminUser } from '@/types';
 import { getInitials, ROLE_STYLE } from '@/pages/AdminUsers/mock';
 import ProfileAccountSection from './ProfileAccountSection';
@@ -10,8 +11,8 @@ interface ProfilePanelProps {
   onProfileUpdated: (admin: AdminUser) => void;
 }
 
-function formatMemberSince(iso: string): string {
-  return new Date(iso).toLocaleDateString('en-US', {
+function formatMemberSince(iso: string, locale: string): string {
+  return new Date(iso).toLocaleDateString(locale, {
     month: 'long',
     day: 'numeric',
     year: 'numeric',
@@ -23,6 +24,7 @@ export default function ProfilePanel({
   isLoading,
   onProfileUpdated,
 }: ProfilePanelProps) {
+  const { t, i18n } = useTranslation();
   const initials = admin ? getInitials(admin.name) : '—';
 
   return (
@@ -39,7 +41,7 @@ export default function ProfilePanel({
         )}
 
         {!isLoading && !admin && (
-          <p className="text-[13px] text-[#8A8D96]">No profile data available.</p>
+          <p className="text-[13px] text-[#8A8D96]">{t('adminProfile.noData')}</p>
         )}
 
         {!isLoading && admin && (
@@ -56,16 +58,16 @@ export default function ProfilePanel({
               </h2>
               <p className="mt-1 text-[13px] text-[#8A8D96]">{admin.email}</p>
               <span className="mt-2 inline-flex rounded-[20px] bg-[rgba(245,158,11,0.12)] px-2.5 py-0.5 text-[11px] font-semibold text-[#F59E0B]">
-                Administrator
+                {t('adminProfile.administrator')}
               </span>
             </div>
             {admin.createdAt && (
               <div className="text-right">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.5px] text-[#8A8D96]">
-                  Member since
+                  {t('adminProfile.memberSince')}
                 </p>
                 <p className="mt-0.5 text-[13px] font-semibold text-[#111218]">
-                  {formatMemberSince(admin.createdAt)}
+                  {formatMemberSince(admin.createdAt, i18n.language)}
                 </p>
               </div>
             )}

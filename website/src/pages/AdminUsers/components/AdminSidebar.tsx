@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Button } from '@heroui/react';
 import { cn } from '@/utils/cn';
@@ -7,11 +8,13 @@ import {
   saveAdminSidebarCollapsed,
 } from '@/utils/admin-sidebar.storage';
 import { adminAuthService } from '@/services/admin-auth.service';
+import { LanguageSwitcher } from '@/components/common/LanguageSwitcher';
 import { getInitials, ROLE_STYLE } from '../mock';
 
 export default function AdminSidebar() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const { t } = useTranslation();
 
   const adminUser = adminAuthService.getAdminUser();
   const footerName = adminUser?.name ?? 'System Admin';
@@ -56,7 +59,7 @@ export default function AdminSidebar() {
           <div className="flex flex-col gap-0.5 flex-1 min-w-0">
             <span className="font-semibold text-[13.5px] text-white tracking-[-0.3px] leading-none">TestMaker</span>
             <span className="text-[9px] font-bold tracking-[0.8px] uppercase bg-[rgba(245,158,11,0.20)] text-[#F59E0B] px-[6px] py-[2px] rounded leading-none w-fit">
-              Admin
+              {t('adminNav.adminTag')}
             </span>
           </div>
         )}
@@ -65,7 +68,7 @@ export default function AdminSidebar() {
           isIconOnly
           variant="ghost"
           onPress={toggleCollapsed}
-          aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          aria-label={collapsed ? t('adminNav.expand') : t('adminNav.collapse')}
           className={cn(
             'min-w-7 w-7 h-7 rounded-lg text-white/50 shrink-0',
             'hover:bg-white/[0.08] hover:text-white/90',
@@ -90,11 +93,11 @@ export default function AdminSidebar() {
         </Button>
       </div>
 
-      {!collapsed && <SectionLabel>Overview</SectionLabel>}
+      {!collapsed && <SectionLabel>{t('adminNav.sectionOverview')}</SectionLabel>}
 
       <NavItem
         collapsed={collapsed}
-        label="Analytics"
+        label={t('adminNav.analytics')}
         active={pathname === '/admin/analytics'}
         onClick={() => navigate('/admin/analytics')}
         icon={
@@ -106,11 +109,11 @@ export default function AdminSidebar() {
         }
       />
 
-      {!collapsed && <SectionLabel>Manage</SectionLabel>}
+      {!collapsed && <SectionLabel>{t('adminNav.sectionManage')}</SectionLabel>}
 
       <NavItem
         collapsed={collapsed}
-        label="Users"
+        label={t('adminNav.users')}
         active={pathname === '/admin/users'}
         onClick={() => navigate('/admin/users')}
         icon={
@@ -125,7 +128,7 @@ export default function AdminSidebar() {
 
       <NavItem
         collapsed={collapsed}
-        label="Exams"
+        label={t('adminNav.exams')}
         disabled
         icon={
           <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
@@ -137,11 +140,11 @@ export default function AdminSidebar() {
 
       <div className={cn('h-px bg-white/[0.07] relative z-[1]', collapsed ? 'my-2 mx-1' : 'my-3')} />
 
-      {!collapsed && <SectionLabel>AI</SectionLabel>}
+      {!collapsed && <SectionLabel>{t('adminNav.sectionAI')}</SectionLabel>}
 
       <NavItem
         collapsed={collapsed}
-        label="AI Credits"
+        label={t('adminNav.credits')}
         active={pathname === '/admin/credits'}
         onClick={() => navigate('/admin/credits')}
         icon={
@@ -160,11 +163,11 @@ export default function AdminSidebar() {
 
       <div className={cn('h-px bg-white/[0.07] relative z-[1]', collapsed ? 'my-2 mx-1' : 'my-3')} />
 
-      {!collapsed && <SectionLabel>System</SectionLabel>}
+      {!collapsed && <SectionLabel>{t('adminNav.sectionSystem')}</SectionLabel>}
 
       <NavItem
         collapsed={collapsed}
-        label="Settings"
+        label={t('adminNav.settings')}
         active={pathname === '/admin/settings'}
         onClick={() => navigate('/admin/settings')}
         icon={
@@ -182,6 +185,11 @@ export default function AdminSidebar() {
 
       {/* Footer */}
       <div className="mt-auto relative z-[1]">
+        {!collapsed && (
+          <div className="mb-1">
+            <LanguageSwitcher tone="dark" />
+          </div>
+        )}
         <div className={cn('h-px bg-white/[0.07]', collapsed ? 'mb-2 mx-1' : 'mb-2')} />
         <button
           type="button"
@@ -203,7 +211,7 @@ export default function AdminSidebar() {
               <div className="text-[12.5px] font-semibold text-white/[0.88] tracking-[-0.2px] truncate">
                 {footerName}
               </div>
-              <div className="text-[11px] text-white/40 mt-px">Administrator</div>
+              <div className="text-[11px] text-white/40 mt-px">{t('adminNav.role')}</div>
             </div>
           )}
         </button>

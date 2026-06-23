@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Button } from "@heroui/react";
+import { useTranslation } from "react-i18next";
 import TestMakerLogo from "@/components/common/TestMakerLogo";
 
 interface TakeExamHeaderProps {
@@ -34,6 +35,7 @@ export const TakeExamHeader: React.FC<TakeExamHeaderProps> = ({
   onSubmit,
   isSubmitting = false,
 }) => {
+  const { t } = useTranslation();
   const [remaining, setRemaining] = useState(timeLimitSeconds);
   const isLow = remaining <= 300; // last 5 minutes
 
@@ -87,7 +89,7 @@ export const TakeExamHeader: React.FC<TakeExamHeaderProps> = ({
           }}
         >
           <span className="inline-flex items-center justify-center gap-1.5">
-            {isSubmitting ? "Submitting..." : "Submit Exam"}
+            {isSubmitting ? t("takeExam.submitting") : t("takeExam.submit")}
             {!isSubmitting && <ArrowRightIcon />}
           </span>
         </Button>

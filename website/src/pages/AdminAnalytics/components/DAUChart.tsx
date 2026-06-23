@@ -1,5 +1,6 @@
 import { useState, useMemo, useRef, useCallback } from 'react';
 import { cn } from '@/utils/cn';
+import { useTranslation } from 'react-i18next';
 
 interface DAUChartProps {
   data: { date: Date; value: number }[];
@@ -37,6 +38,7 @@ function fmtFull(date: Date) {
 }
 
 export default function DAUChart({ data: allData, isLoading }: DAUChartProps) {
+  const { t } = useTranslation();
   const [range, setRange] = useState(30);
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
   const [hoverPos, setHoverPos] = useState({ x: 0, y: 0 });
@@ -122,9 +124,9 @@ export default function DAUChart({ data: allData, isLoading }: DAUChartProps) {
       <div className="flex items-start justify-between px-6 pt-[22px]">
         <div>
           <div className="font-['Work_Sans'] text-base font-bold tracking-[-0.3px] text-[#111218] mb-0.5">
-            Daily Active Users
+            {t('adminAnalytics.dau.title')}
           </div>
-          <div className="text-xs text-[#8A8D96]">Unique users who logged in each day</div>
+          <div className="text-xs text-[#8A8D96]">{t('adminAnalytics.dau.subtitle')}</div>
         </div>
         <div className="flex bg-[#F2F3F5] rounded-[9px] p-[3px] gap-0.5">
           {([7, 30, 90] as const).map((r) => (
@@ -243,7 +245,7 @@ export default function DAUChart({ data: allData, isLoading }: DAUChartProps) {
             <div className="text-[11px] text-[#8A8D96] mb-[3px]">{fmtFull(hovered.date)}</div>
             <div className="font-['Work_Sans'] text-xl font-bold tracking-[-0.5px] text-[#111218] flex items-baseline gap-[5px]">
               {hovered.value.toLocaleString()}
-              <span className="font-['Inter'] text-[11.5px] font-normal text-[#8A8D96]">active users</span>
+              <span className="font-['Inter'] text-[11.5px] font-normal text-[#8A8D96]">{t('adminAnalytics.dau.activeUsers')}</span>
             </div>
           </div>
         )}

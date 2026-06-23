@@ -1,6 +1,8 @@
+import { useTranslation } from "react-i18next";
 import FloatingCards from "./FloatingCards";
 
 export default function LeftPanel() {
+  const { t } = useTranslation();
   return (
     <div
       className="admin-left-panel hidden lg:flex flex-col"
@@ -61,7 +63,7 @@ export default function LeftPanel() {
               width: "fit-content",
             }}
           >
-            Admin
+            {t("adminAuth.leftPanel.adminTag")}
           </span>
         </div>
       </div>
@@ -84,9 +86,11 @@ export default function LeftPanel() {
             marginBottom: 10,
           }}
         >
-          Platform control,
+          {t("adminAuth.leftPanel.headingLine1")}
           <br />
-          <span className="admin-amber-gradient">in your hands.</span>
+          <span className="admin-amber-gradient">
+            {t("adminAuth.leftPanel.headingLine2")}
+          </span>
         </h2>
         <p
           style={{
@@ -96,14 +100,14 @@ export default function LeftPanel() {
             maxWidth: 340,
           }}
         >
-          Manage users, monitor activity, and keep the TestMaker platform
-          running smoothly.
+          {t("adminAuth.leftPanel.tagline")}
         </p>
 
         <div className="flex flex-col gap-3 mt-5">
           {[
             {
-              text: "Manage users and permissions",
+              id: "manageUsers",
+              text: t("adminAuth.leftPanel.featureManageUsers"),
               icon: (
                 <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
                   <circle
@@ -136,7 +140,8 @@ export default function LeftPanel() {
               ),
             },
             {
-              text: "Monitor platform activity",
+              id: "monitorActivity",
+              text: t("adminAuth.leftPanel.featureMonitorActivity"),
               icon: (
                 <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
                   <rect
@@ -159,7 +164,8 @@ export default function LeftPanel() {
               ),
             },
             {
-              text: "Restricted admin access only",
+              id: "restrictedAccess",
+              text: t("adminAuth.leftPanel.featureRestrictedAccess"),
               icon: (
                 <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
                   <path
@@ -178,9 +184,9 @@ export default function LeftPanel() {
                 </svg>
               ),
             },
-          ].map(({ text, icon }) => (
+          ].map(({ id, text, icon }) => (
             <div
-              key={text}
+              key={id}
               className="flex items-center gap-2.5"
               style={{ fontSize: 13, color: "rgba(255,255,255,0.88)" }}
             >

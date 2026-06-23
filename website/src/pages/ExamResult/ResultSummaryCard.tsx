@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import type { ExamResultData } from "./examResult.types";
 
 interface ResultSummaryCardProps {
@@ -23,6 +24,8 @@ const StatCell: React.FC<StatCellProps> = ({ label, value, valueColor = "#1A1D23
 );
 
 export const ResultSummaryCard: React.FC<ResultSummaryCardProps> = ({ result }) => {
+  const { t } = useTranslation();
+
   return (
     <div
       className="w-full bg-white rounded-2xl px-8 py-8 text-center"
@@ -35,7 +38,7 @@ export const ResultSummaryCard: React.FC<ResultSummaryCardProps> = ({ result }) 
         className="text-[11px] font-semibold tracking-widest uppercase mb-3"
         style={{ color: "#0056D2", letterSpacing: "0.1em" }}
       >
-        Exam Complete
+        {t("examResult.examComplete")}
       </p>
 
       <h1
@@ -70,13 +73,13 @@ export const ResultSummaryCard: React.FC<ResultSummaryCardProps> = ({ result }) 
         className="flex items-stretch rounded-xl py-4"
         style={{ background: "#F8F9FC", border: "1px solid #ECEDEF" }}
       >
-        <StatCell label="Correct" value={result.correctCount} valueColor="#28A745" />
+        <StatCell label={t("examResult.summary.correct")} value={result.correctCount} valueColor="#28A745" />
         <div className="w-px bg-[#E4E5E9] self-stretch my-1" />
-        <StatCell label="Incorrect" value={result.incorrectCount} valueColor="#DC3545" />
+        <StatCell label={t("examResult.summary.incorrect")} value={result.incorrectCount} valueColor="#DC3545" />
         <div className="w-px bg-[#E4E5E9] self-stretch my-1" />
-        <StatCell label="Unanswered" value={result.unansweredCount} />
+        <StatCell label={t("examResult.summary.unanswered")} value={result.unansweredCount} />
         <div className="w-px bg-[#E4E5E9] self-stretch my-1" />
-        <StatCell label="Time Taken" value={result.timeTaken} />
+        <StatCell label={t("examResult.summary.timeTaken")} value={result.timeTaken} />
       </div>
     </div>
   );

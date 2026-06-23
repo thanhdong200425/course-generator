@@ -93,6 +93,10 @@ export const authService = {
     }
   },
   
+  getToken: (): string | null => storage.get<string>(TOKEN_KEY) ?? null,
+
+  isAuthenticated: (): boolean => Boolean(storage.get<string>(TOKEN_KEY)),
+
   clearSession: () => {
     storage.remove(CURRENT_USER_KEY);
     storage.remove(TOKEN_KEY);

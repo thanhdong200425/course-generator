@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Button, toast } from "@heroui/react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import type { ExamLobbyData } from "./examLobby.types";
 import { storage } from "../../utils/storage.utils";
 import { useStartExamSessionMutation } from "../../services/exam-session.service";
@@ -49,12 +50,13 @@ const RuleRow: React.FC<RuleRowProps> = ({ icon, text }) => (
 );
 
 export const BeginPanel: React.FC<BeginPanelProps> = ({ exam }) => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [name, setName] = useState("");
 
   const { mutate: startExam, isPending } = useStartExamSessionMutation({
     onSuccess: (data) => {
-      toast.success("Exam started!");
+      toast.success(t("examLobby.toast.started"));
       navigate("/take-exam", {
         state: {
           code: exam.code,
@@ -67,7 +69,12 @@ export const BeginPanel: React.FC<BeginPanelProps> = ({ exam }) => {
       });
     },
     onError: (error: any) => {
-      const message = error.response?.data?.message || "Failed to start exam";
+      // Backend rejects non-student accounts with a 403 (RolesGuard).
+      if (error.response?.status === 403) {
+        toast.danger(t("examLobby.toast.studentsOnly"));
+        return;
+      }
+      const message = error.response?.data?.message || t("examLobby.toast.startFailed");
       toast.danger(message);
     }
   });
@@ -86,7 +93,7 @@ export const BeginPanel: React.FC<BeginPanelProps> = ({ exam }) => {
     if (!canBegin) return;
 
     if (!exam.id) {
-      toast.danger("Session ID is missing!");
+      toast.danger(t("examLobby.toast.sessionIdMissing"));
       return;
     }
 
@@ -101,10 +108,10 @@ export const BeginPanel: React.FC<BeginPanelProps> = ({ exam }) => {
           className="font-bold text-[#1A1D23] mb-1.5"
           style={{ fontSize: 22, letterSpacing: "-0.4px" }}
         >
-          Ready to begin?
+          {t("examLobby.begin.heading")}
         </h2>
         <p className="text-[13.5px] text-[#6B7180] leading-[1.5]">
-          Enter your full name — it will appear on your results sheet.
+          {t("examLobby.begin.subheading")}
         </p>
       </div>
 
@@ -115,28 +122,28 @@ export const BeginPanel: React.FC<BeginPanelProps> = ({ exam }) => {
       >
         <RuleRow
           icon={<CheckIcon />}
-          text={`${exam.questionCount} questions · multiple choice`}
+          text={t("examLobby.rules.questions", { count: exam.questionCount })}
         />
         <RuleRow
           icon={<CheckIcon />}
-          text={`${exam.timeLimitMinutes} minutes · timer starts on entry`}
+          text={t("examLobby.rules.timer", { count: exam.timeLimitMinutes })}
         />
         <RuleRow
           icon={<WarnIcon />}
-          text="One attempt — cannot be retaken"
+          text={t("examLobby.rules.oneAttempt")}
         />
       </div>
 
       {/* Name input */}
       <div className="mb-5">
         <label className="block text-[13px] font-medium text-[#3D4150] mb-2">
-          Your full name
+          {t("examLobby.begin.nameLabel")}
         </label>
         <input
           type="text"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="e.g. Nguyễn Thị Mai"
+          placeholder={t("examLobby.begin.namePlaceholder")}
           className="w-full h-[44px] rounded-xl px-4 text-[14px] text-[#1A1D23] placeholder:text-[#C4C7CF] outline-none transition-all duration-150"
           style={{
             boxShadow: name.trim()
@@ -173,7 +180,7 @@ export const BeginPanel: React.FC<BeginPanelProps> = ({ exam }) => {
         }}
       >
         <span className="inline-flex items-center justify-center gap-2">
-          {isPending ? "Starting..." : "Begin Exam"}
+          {isPending ? t("examLobby.begin.starting") : t("examLobby.begin.cta")}
           <ArrowRightIcon />
         </span>
       </Button>
@@ -182,7 +189,7 @@ export const BeginPanel: React.FC<BeginPanelProps> = ({ exam }) => {
       <div className="flex items-center justify-center gap-1.5 mt-4">
         <TimerIcon />
         <p className="text-[12px] text-[#9295A0] text-center leading-[1.5]">
-          Timer begins immediately on entry and cannot be paused.
+          {t("examLobby.begin.timerNote")}
         </p>
       </div>
     </div>

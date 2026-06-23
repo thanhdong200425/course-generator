@@ -15,6 +15,7 @@ import {
   authPath,
   parseApiError,
   calcStrength,
+  sanitizeRedirect,
 } from "../../utils/auth.utils";
 import type { AuthPortalRole, AuthProps } from "./auth.types";
 import {
@@ -49,6 +50,13 @@ const Auth: React.FC<AuthProps> = ({
     roleFromUrl ?? defaultRole,
   );
   const requestRole = portalToUserRole(activeRole);
+
+  // Captured once on mount: switching tabs/role rewrites the URL and would
+  // otherwise strip `?redirect=`. Sent here from the join flow so we can return
+  // the student to the exam lobby after they authenticate.
+  const [redirectTo] = useState(() =>
+    sanitizeRedirect(searchParams.get("redirect")),
+  );
 
   useEffect(() => {
     const fromUrl = parsePortalRole(searchParams.get("role"));
@@ -155,7 +163,7 @@ const Auth: React.FC<AuthProps> = ({
         setError(mismatch);
         return;
       }
-      navigate(getHomePathForRole(user.role));
+      navigate(redirectTo ?? getHomePathForRole(user.role));
     } catch (err: any) {
       if (err?.response?.status === 403) {
         setSuspendedModal(true);
@@ -178,7 +186,7 @@ const Auth: React.FC<AuthProps> = ({
         password: data.password,
         role: requestRole,
       });
-      navigate(getHomePathForRole(user.role));
+      navigate(redirectTo ?? getHomePathForRole(user.role));
     } catch (err) {
       setError(parseApiError(err));
     }

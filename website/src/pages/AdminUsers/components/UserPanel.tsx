@@ -1,6 +1,8 @@
 import { Drawer, Avatar, Button, Chip } from '@heroui/react';
+import { useTranslation } from 'react-i18next';
 import type { AdminUserItem, ActionType } from '../mock';
 import { ROLE_STYLE, getInitials } from '../mock';
+import { formatRelativeDate, formatShortDate } from '@/helpers/date';
 
 interface UserPanelProps {
   user: AdminUserItem | null;
@@ -10,6 +12,7 @@ interface UserPanelProps {
 }
 
 export default function UserPanel({ user, open, onClose, onAction }: UserPanelProps) {
+  const { t } = useTranslation();
   if (!user) return null;
   const roleStyle = ROLE_STYLE[user.role];
   const isSuspended = user.status === 'Suspended';
@@ -45,6 +48,7 @@ export default function UserPanel({ user, open, onClose, onAction }: UserPanelPr
 
             <button
               onClick={onClose}
+              aria-label={t('adminUsers.panel.close')}
               className="w-[30px] h-[30px] rounded-lg grid place-items-center text-[#8A8D96] shrink-0 cursor-pointer border-none bg-transparent transition-[background,color] duration-[140ms] hover:bg-[#F2F3F5] hover:text-[#111218]"
             >
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -55,11 +59,11 @@ export default function UserPanel({ user, open, onClose, onAction }: UserPanelPr
 
           {/* Account Info */}
           <div className="py-[18px] px-[22px] border-b border-[#E4E5E9]">
-            <SectionTitle>Account Info</SectionTitle>
-            <PanelRow label="Date joined" value={user.joined} />
-            <PanelRow label="Last active" value={user.lastActive} />
+            <SectionTitle>{t('adminUsers.panel.accountInfo')}</SectionTitle>
+            <PanelRow label={t('adminUsers.panel.dateJoined')} value={formatShortDate(user.joined)} />
+            <PanelRow label={t('adminUsers.panel.lastActive')} value={formatRelativeDate(user.lastActive)} />
             <div className="flex items-center justify-between">
-              <span className="text-[12.5px] text-[#8A8D96]">Status</span>
+              <span className="text-[12.5px] text-[#8A8D96]">{t('adminUsers.panel.status')}</span>
               <StatusBadge status={user.status} />
             </div>
           </div>
@@ -67,21 +71,21 @@ export default function UserPanel({ user, open, onClose, onAction }: UserPanelPr
           {/* Activity (students only) */}
           {user.role === 'Student' && (
             <div className="py-[18px] px-[22px] border-b border-[#E4E5E9]">
-              <SectionTitle>Activity</SectionTitle>
-              <PanelRow label="Tests taken" value={String(user.tests)} />
+              <SectionTitle>{t('adminUsers.panel.activity')}</SectionTitle>
+              <PanelRow label={t('adminUsers.panel.testsTaken')} value={String(user.tests)} />
             </div>
           )}
 
           {/* Actions */}
           <div className="py-[18px] px-[22px] flex flex-col gap-2">
-            <div className="text-[10.5px] font-semibold tracking-[0.6px] uppercase text-[#8A8D96] mb-1">Actions</div>
+            <div className="text-[10.5px] font-semibold tracking-[0.6px] uppercase text-[#8A8D96] mb-1">{t('adminUsers.panel.actionsTitle')}</div>
 
             <PanelButton onClick={() => onAction('reset-password', user)}>
               <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
                 <path d="M7.5 2a5.5 5.5 0 1 0 5.5 5.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
                 <path d="M10 2.5V5h2.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
-              Reset Password
+              {t('adminUsers.panel.resetPassword')}
             </PanelButton>
 
             {isSuspended ? (
@@ -90,7 +94,7 @@ export default function UserPanel({ user, open, onClose, onAction }: UserPanelPr
                   <circle cx="7.5" cy="7.5" r="5.5" stroke="currentColor" strokeWidth="1.3" />
                   <path d="M5 7.5l1.8 1.8L10.5 5.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
-                Activate Account
+                {t('adminUsers.panel.activateAccount')}
               </PanelButton>
             ) : (
               <PanelButton variant="warn" onClick={() => onAction('suspend', user)}>
@@ -98,7 +102,7 @@ export default function UserPanel({ user, open, onClose, onAction }: UserPanelPr
                   <circle cx="7.5" cy="7.5" r="5.5" stroke="currentColor" strokeWidth="1.3" />
                   <path d="M5.5 5.5l4 4M9.5 5.5l-4 4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
                 </svg>
-                Suspend Account
+                {t('adminUsers.panel.suspendAccount')}
               </PanelButton>
             )}
 
@@ -106,7 +110,7 @@ export default function UserPanel({ user, open, onClose, onAction }: UserPanelPr
               <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
                 <path d="M2.5 4.5h10M5.5 4.5V3h4v1.5M6 7v4.5M9 7v4.5M3.5 4.5l.7 8a1 1 0 0 0 1 .9h4.6a1 1 0 0 0 1-.9l.7-8" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
-              Delete Account
+              {t('adminUsers.panel.deleteAccount')}
             </PanelButton>
           </div>
         </Drawer.Dialog>
@@ -168,22 +172,35 @@ const STATUS_DOT: Record<string, string> = {
   Suspended: 'bg-[#EF4444]',
 };
 
+const ROLE_LABEL_KEY: Record<string, string> = {
+  Student: 'adminUsers.role.student',
+  Teacher: 'adminUsers.role.teacher',
+  Admin:   'adminUsers.role.admin',
+};
+
+const STATUS_LABEL_KEY: Record<string, string> = {
+  Active:    'adminUsers.status.active',
+  Suspended: 'adminUsers.status.suspended',
+};
+
 export function RoleBadge({ role }: { role: string }) {
+  const { t } = useTranslation();
   const cls = ROLE_CHIP[role] ?? ROLE_CHIP.Student;
   return (
     <Chip size="sm" className={`rounded-[20px] border-none h-[22px] px-[9px] text-[11px] font-semibold ${cls}`}>
-      {role}
+      {t(ROLE_LABEL_KEY[role] ?? ROLE_LABEL_KEY.Student)}
     </Chip>
   );
 }
 
 export function StatusBadge({ status }: { status: string }) {
+  const { t } = useTranslation();
   const chipCls = STATUS_CHIP[status] ?? STATUS_CHIP.Active;
   const dotCls  = STATUS_DOT[status]  ?? STATUS_DOT.Active;
   return (
     <Chip size="sm" className={`rounded-[20px] border-none h-[22px] px-[9px] text-[11px] font-semibold gap-[5px] ${chipCls}`}>
       <span className={`w-[5px] h-[5px] rounded-full shrink-0 ${dotCls}`} />
-      {status}
+      {t(STATUS_LABEL_KEY[status] ?? STATUS_LABEL_KEY.Active)}
     </Chip>
   );
 }

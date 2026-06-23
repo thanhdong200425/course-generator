@@ -1,13 +1,21 @@
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { JoinExamNavbar } from "../JoinExam/JoinExamNavbar";
 import { ExamInfoPanel } from "./ExamInfoPanel";
 import { BeginPanel } from "./BeginPanel";
 import { useExamSessionByCodeQuery } from "../../services/exam-session.service";
 
 const ExamLobby = () => {
+  const { t } = useTranslation();
   const location = useLocation();
   const navigate = useNavigate();
-  const code: string = (location.state as { code?: string })?.code ?? "EXAM-1568";
+  const [searchParams] = useSearchParams();
+  // Code comes via router state on the direct path, or via a query param when
+  // we returned here through the sign-in redirect (which can't carry state).
+  const code: string =
+    (location.state as { code?: string })?.code ??
+    searchParams.get("code") ??
+    "EXAM-1568";
   
   const { data: session, isLoading, isError } = useExamSessionByCodeQuery(code);
 
@@ -16,7 +24,7 @@ const ExamLobby = () => {
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-          <p className="mt-4 text-gray-600 font-medium">Loading session details...</p>
+          <p className="mt-4 text-gray-600 font-medium">{t("examLobby.loading")}</p>
         </div>
       </div>
     );
@@ -31,13 +39,13 @@ const ExamLobby = () => {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
           </div>
-          <h2 className="text-xl font-bold text-gray-900 mb-2">Session Not Found</h2>
-          <p className="text-gray-500 text-sm mb-6">We couldn't find an active exam session with the code <span className="font-semibold text-gray-700">{code}</span>. Please check the code and try again.</p>
+          <h2 className="text-xl font-bold text-gray-900 mb-2">{t("examLobby.notFound.title")}</h2>
+          <p className="text-gray-500 text-sm mb-6">{t("examLobby.notFound.descriptionBefore")}<span className="font-semibold text-gray-700">{code}</span>{t("examLobby.notFound.descriptionAfter")}</p>
           <button
             onClick={() => navigate("/join")}
             className="inline-flex items-center justify-center px-5 py-2.5 bg-blue-600 text-white text-sm font-semibold rounded-xl hover:bg-blue-700 transition-colors"
           >
-            ← Back to Join
+            {t("examLobby.notFound.backToJoin")}
           </button>
         </div>
       </div>
@@ -103,7 +111,7 @@ const ExamLobby = () => {
           onClick={() => navigate("/join")}
           className="absolute bottom-6 left-1/2 -translate-x-1/2 text-[12.5px] text-[#9295A0] hover:text-[#5C6070] transition-colors"
         >
-          ← Back to code entry
+          {t("examLobby.backToCodeEntry")}
         </button>
       </main>
     </div>

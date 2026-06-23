@@ -1,3 +1,5 @@
+import type { TFunction } from "i18next";
+
 /** Score helpers for 0–10 scale */
 
 export function avgScore(scores: (number | null)[]): number {
@@ -40,7 +42,10 @@ export function formatScore(score: number | null): string {
 export function subjectLabel(
   subjectName: string | null,
   grade: number | null,
+  t: TFunction,
 ): string {
-  if (!subjectName) return "General";
-  return grade != null ? `${subjectName} · Grade ${grade}` : subjectName;
+  if (!subjectName) return t("teacherAnalytics.subject.general");
+  return grade != null
+    ? t("teacherAnalytics.subject.withGrade", { subject: subjectName, grade })
+    : subjectName;
 }

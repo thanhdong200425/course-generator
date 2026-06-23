@@ -1,21 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { cn } from "@/utils/cn";
 import { motion } from "motion/react";
-
-const MONTHS = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec",
-];
+import { useTranslation } from "react-i18next";
 
 export interface MonthValue {
   year: number;
@@ -33,6 +19,10 @@ export default function MonthPicker({
   onChange,
   className,
 }: MonthPickerProps) {
+  const { t } = useTranslation();
+  const months = t("adminAnalytics.monthPicker.months", {
+    returnObjects: true,
+  }) as string[];
   const now = new Date();
   const defaultValue: MonthValue = {
     year: now.getFullYear(),
@@ -73,7 +63,7 @@ export default function MonthPicker({
     setOpen(false);
   }
 
-  const label = `${MONTHS[selected.month - 1]} ${selected.year}`;
+  const label = `${months[selected.month - 1]} ${selected.year}`;
 
   return (
     <div className={cn("relative inline-block", className)}>
@@ -152,6 +142,7 @@ export default function MonthPicker({
           <div className="flex items-center justify-between mb-3">
             <button
               onClick={() => setViewYear((y) => y - 1)}
+              aria-label={t("adminAnalytics.monthPicker.previousYear")}
               className="w-7 h-7 flex items-center justify-center rounded-[7px] text-[#8A8D96] hover:bg-[#F2F3F5] hover:text-[#111218] transition-colors"
             >
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -169,6 +160,7 @@ export default function MonthPicker({
             </span>
             <button
               onClick={() => setViewYear((y) => y + 1)}
+              aria-label={t("adminAnalytics.monthPicker.nextYear")}
               className="w-7 h-7 flex items-center justify-center rounded-[7px] text-[#8A8D96] hover:bg-[#F2F3F5] hover:text-[#111218] transition-colors"
             >
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -185,7 +177,7 @@ export default function MonthPicker({
 
           {/* Month grid */}
           <div className="grid grid-cols-4 gap-1">
-            {MONTHS.map((name, i) => {
+            {months.map((name, i) => {
               const month = i + 1;
               const isSelected =
                 selected.year === viewYear && selected.month === month;

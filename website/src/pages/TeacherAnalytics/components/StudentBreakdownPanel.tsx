@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { Button, Card } from "@heroui/react";
 import type { SessionSubmissionAnalytics } from "../../../types/dtos/exam-analytics.dto";
 import { fmtTime, formatScore } from "../utils/score.utils";
@@ -11,15 +12,20 @@ interface Props {
 export const StudentBreakdownPanel: React.FC<Props> = ({
   submission,
   onClose,
-}) => (
+}) => {
+  const { t } = useTranslation();
+  return (
   <Card className="overflow-hidden sticky top-20">
     <Card.Header className="px-5 py-4 border-b border-gray-100 flex flex-row items-start justify-between gap-3">
       <div>
         <p className="font-semibold text-gray-800 text-sm">{submission.studentName}</p>
         <p className="text-xs text-gray-400 mt-0.5">
           {submission.totalCorrect != null
-            ? `${submission.totalCorrect}/${submission.totalQuestions} correct`
-            : "In progress"}
+            ? t("teacherAnalytics.breakdown.correctCount", {
+                correct: submission.totalCorrect,
+                total: submission.totalQuestions,
+              })
+            : t("teacherAnalytics.detail.submissions.inProgress")}
           {" · "}
           {formatScore(submission.score)}
           {" · "}
@@ -30,7 +36,7 @@ export const StudentBreakdownPanel: React.FC<Props> = ({
         variant="ghost"
         size="sm"
         isIconOnly
-        aria-label="Close breakdown"
+        aria-label={t("teacherAnalytics.breakdown.close")}
         onPress={onClose}
         className="shrink-0 min-w-7 w-7 h-7 text-gray-400"
       >
@@ -48,10 +54,12 @@ export const StudentBreakdownPanel: React.FC<Props> = ({
     <Card.Content className="p-4 flex flex-col gap-2 max-h-[460px] overflow-y-auto">
       {!submission.submittedAt ? (
         <p className="text-xs text-gray-400 text-center py-6">
-          Student has not submitted yet.
+          {t("teacherAnalytics.breakdown.notSubmitted")}
         </p>
       ) : submission.answers.length === 0 ? (
-        <p className="text-xs text-gray-400 text-center py-6">No answer details.</p>
+        <p className="text-xs text-gray-400 text-center py-6">
+          {t("teacherAnalytics.breakdown.noDetails")}
+        </p>
       ) : (
         submission.answers.map((answer) => {
           const ok = answer.isCorrect;
@@ -90,12 +98,19 @@ export const StudentBreakdownPanel: React.FC<Props> = ({
                   </svg>
                 )}
               </div>
-              <span>Q{answer.orderIndex}</span>
-              <span className="ml-auto opacity-70">{ok ? "Correct" : "Incorrect"}</span>
+              <span>
+                {t("teacherAnalytics.questionShort", { n: answer.orderIndex })}
+              </span>
+              <span className="ml-auto opacity-70">
+                {ok
+                  ? t("teacherAnalytics.breakdown.correct")
+                  : t("teacherAnalytics.breakdown.incorrect")}
+              </span>
             </div>
           );
         })
       )}
     </Card.Content>
   </Card>
-);
+  );
+};

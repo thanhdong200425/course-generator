@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import TestMakerLogo from "@/components/common/TestMakerLogo";
 import { ResultSummaryCard } from "./ResultSummaryCard";
 import { QuestionBreakdown } from "./QuestionBreakdown";
@@ -10,6 +11,7 @@ import { Button } from "@heroui/react";
 const ExamResult = () => {
   const location = useLocation();
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const state = location.state as {
     code?: string;
     result?: SubmitExamResponse;
@@ -29,13 +31,13 @@ const ExamResult = () => {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
             </svg>
           </div>
-          <h2 className="text-xl font-bold text-gray-900 mb-2">No Result Data</h2>
-          <p className="text-gray-500 text-sm mb-6">You need to complete an exam to view the results. If you just reloaded the page, your result data was cleared.</p>
+          <h2 className="text-xl font-bold text-gray-900 mb-2">{t("examResult.empty.title")}</h2>
+          <p className="text-gray-500 text-sm mb-6">{t("examResult.empty.description")}</p>
           <button
-            onClick={() => navigate("/join")}
+            onClick={() => navigate("/student-dashboard")}
             className="w-full inline-flex items-center justify-center px-5 py-2.5 bg-blue-600 text-white text-sm font-semibold rounded-xl hover:bg-blue-700 transition-colors"
           >
-            ← Back to Home
+            {t("examResult.empty.backToHome")}
           </button>
         </div>
       </div>
@@ -49,19 +51,22 @@ const ExamResult = () => {
 
   const result: ExamResultData = {
     code: state.code || "EXAM",
-    title: state.examTitle || "Exam Completed",
-    subject: state.subjectName || "General",
-    grade: state.grade || "Grade 6",
+    title: state.examTitle || t("examResult.titleFallback"),
+    subject: state.subjectName || t("examResult.subjectFallback"),
+    grade: state.grade || t("examResult.gradeFallback"),
     correctCount: state.result.totalCorrect,
     incorrectCount: incorrectCount,
     unansweredCount: unansweredCount,
     totalQuestions: state.result.totalQuestions,
     scorePercent: Math.floor((state.result.totalCorrect / state.result.totalQuestions) * 100),
-    timeTaken: state.result.timeTakenSeconds 
+    timeTaken: state.result.timeTakenSeconds
       ? state.result.timeTakenSeconds < 60
-        ? `${state.result.timeTakenSeconds}s`
-        : `${Math.floor(state.result.timeTakenSeconds / 60)}m ${state.result.timeTakenSeconds % 60}s`
-      : "N/A",
+        ? t("examResult.duration.seconds", { seconds: state.result.timeTakenSeconds })
+        : t("examResult.duration.minutesSeconds", {
+            minutes: Math.floor(state.result.timeTakenSeconds / 60),
+            seconds: state.result.timeTakenSeconds % 60,
+          })
+      : t("examResult.duration.notAvailable"),
     questions: questions.map((q, index) => ({
       id: q.questionId,
       number: index + 1,
@@ -73,7 +78,7 @@ const ExamResult = () => {
       optionB: q.options[1] || "B",
       optionC: q.options[2] || "C",
       optionD: q.options[3] || "D",
-      explanation: q.explanation || "No detailed explanation available.",
+      explanation: q.explanation || t("examResult.noExplanation"),
     })),
   };
 
@@ -83,12 +88,12 @@ const ExamResult = () => {
         <div className="flex items-center justify-between">
           <TestMakerLogo />
           <Button
-            onPress={() => navigate("/join")}
+            onPress={() => navigate("/student-dashboard")}
             size="sm"
             variant="secondary"
             className="rounded-full font-semibold"
           >
-            Back to Home
+            {t("examResult.backToHome")}
           </Button>
         </div>
       </header>
