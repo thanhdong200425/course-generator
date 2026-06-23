@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import type { ExamLobbyData } from "./examLobby.types";
 
 interface ExamInfoPanelProps {
@@ -6,6 +7,7 @@ interface ExamInfoPanelProps {
 }
 
 const StatusBadge = ({ status }: { status: ExamLobbyData["status"] }) => {
+  const { t } = useTranslation();
   const isOpen = status === "OPEN";
   return (
     <span
@@ -19,7 +21,7 @@ const StatusBadge = ({ status }: { status: ExamLobbyData["status"] }) => {
         className="w-[6px] h-[6px] rounded-full"
         style={{ background: isOpen ? "#28A745" : "#DC3545" }}
       />
-      {status}
+      {t(`examLobby.status.${status}`)}
     </span>
   );
 };
@@ -35,6 +37,7 @@ const CodeBadge = ({ code }: { code: string }) => (
 );
 
 export const ExamInfoPanel: React.FC<ExamInfoPanelProps> = ({ exam }) => {
+  const { t } = useTranslation();
   return (
     <div className="flex flex-col h-full p-8">
       {/* Top badges */}
@@ -77,13 +80,13 @@ export const ExamInfoPanel: React.FC<ExamInfoPanelProps> = ({ exam }) => {
       >
         <div className="flex flex-col gap-1">
           <span className="text-[10px] font-semibold tracking-widest uppercase text-[#9295A0]">
-            Questions
+            {t("examLobby.info.questionsLabel")}
           </span>
           <div className="flex items-baseline gap-1">
             <span className="text-[26px] font-bold text-[#1A1D23]" style={{ letterSpacing: "-0.5px" }}>
               {exam.questionCount}
             </span>
-            <span className="text-[13px] text-[#9295A0] font-medium">qs</span>
+            <span className="text-[13px] text-[#9295A0] font-medium">{t("examLobby.info.questionsUnit")}</span>
           </div>
         </div>
 
@@ -91,7 +94,7 @@ export const ExamInfoPanel: React.FC<ExamInfoPanelProps> = ({ exam }) => {
 
         <div className="flex flex-col gap-1">
           <span className="text-[10px] font-semibold tracking-widest uppercase text-[#9295A0]">
-            Time Limit
+            {t("examLobby.info.timeLimitLabel")}
           </span>
           <div className="flex items-baseline gap-1">
             {exam.timeLimitMinutes ? (
@@ -99,10 +102,10 @@ export const ExamInfoPanel: React.FC<ExamInfoPanelProps> = ({ exam }) => {
                 <span className="text-[26px] font-bold text-[#1A1D23]" style={{ letterSpacing: "-0.5px" }}>
                   {exam.timeLimitMinutes}
                 </span>
-                <span className="text-[13px] text-[#9295A0] font-medium">min</span>
+                <span className="text-[13px] text-[#9295A0] font-medium">{t("examLobby.info.minutesUnit")}</span>
               </>
             ) : (
-              <span className="text-[18px] font-bold text-[#1A1D23] mt-1">No limit</span>
+              <span className="text-[18px] font-bold text-[#1A1D23] mt-1">{t("examLobby.info.noLimit")}</span>
             )}
           </div>
         </div>

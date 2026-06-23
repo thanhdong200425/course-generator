@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 interface DataPoint {
   date: string;
@@ -27,6 +28,7 @@ function smoothPath(pts: { x: number; y: number }[]): string {
 }
 
 export const ScoreChart: React.FC<ScoreChartProps> = ({ data, rangeKey }) => {
+  const { t } = useTranslation();
   const [hovered, setHovered] = useState<HoveredPoint | null>(null);
 
   const W = 800, H = 200;
@@ -85,7 +87,7 @@ export const ScoreChart: React.FC<ScoreChartProps> = ({ data, rangeKey }) => {
             textAnchor="end" dominantBaseline="middle"
             fill="#8A8D96" fontSize="10" fontFamily="Inter,sans-serif"
           >
-            {v}/10
+            {v}{t('studentDashboard.units.outOfTen')}
           </text>
         </g>
       ))}
@@ -129,7 +131,7 @@ export const ScoreChart: React.FC<ScoreChartProps> = ({ data, rangeKey }) => {
             x={tx} y={hovered.y - 30} textAnchor="middle"
             fill="white" fontSize="13" fontWeight="700" fontFamily="Inter,sans-serif"
           >
-            {hovered.score}/10
+            {hovered.score}{t('studentDashboard.units.outOfTen')}
           </text>
           <text
             x={tx} y={hovered.y - 18} textAnchor="middle"

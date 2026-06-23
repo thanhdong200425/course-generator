@@ -1,4 +1,5 @@
 import React, { useRef } from "react";
+import { useTranslation } from "react-i18next";
 
 interface InviteCodeInputProps {
   value: string;
@@ -8,6 +9,7 @@ interface InviteCodeInputProps {
 const CODE_PATTERN = /^[A-Z0-9]{0,4}-?[A-Z0-9]{0,4}$/;
 
 export const InviteCodeInput: React.FC<InviteCodeInputProps> = ({ value, onChange }) => {
+  const { t } = useTranslation();
   const inputRef = useRef<HTMLInputElement>(null);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -36,7 +38,7 @@ export const InviteCodeInput: React.FC<InviteCodeInputProps> = ({ value, onChang
 
   return (
     <div className="flex flex-col gap-2">
-      <span className="text-[14px] font-medium text-[#3D4150]">Invite code</span>
+      <span className="text-[14px] font-medium text-[#3D4150]">{t("joinExam.codeLabel")}</span>
       <div
         className="relative rounded-xl overflow-hidden transition-all duration-150"
         style={{
@@ -61,7 +63,7 @@ export const InviteCodeInput: React.FC<InviteCodeInputProps> = ({ value, onChang
         />
       </div>
       <p className="text-center text-[13px] text-[#9295A0]">
-        e.g. MATH-4821 — shared by your teacher
+        {t("joinExam.codeHint")}
       </p>
     </div>
   );

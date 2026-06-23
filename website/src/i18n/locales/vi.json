@@ -698,5 +698,250 @@
       "incorrect": "Sai",
       "close": "Đóng bảng chi tiết"
     }
+  },
+  "studentDashboard": {
+    "layout": {
+      "expandSidebar": "Mở rộng thanh bên",
+      "collapseSidebar": "Thu gọn thanh bên"
+    },
+    "analytics": {
+      "title": "Phân tích học tập",
+      "subtitle": "Chào {{name}} — đây là tổng quan kết quả của bạn.",
+      "defaultName": "bạn",
+      "loadError": "Không thể tải dữ liệu phân tích. Vui lòng thử lại sau.",
+      "empty": {
+        "title": "Chưa có dữ liệu bài kiểm tra",
+        "description": "Hãy làm bài kiểm tra đầu tiên để bắt đầu theo dõi điểm, thời gian hoàn thành và sự tiến bộ theo thời gian.",
+        "cta": "Tham gia bài thi"
+      },
+      "scoreHistory": {
+        "title": "Lịch sử điểm",
+        "subtitle": "Kết quả của bạn theo thời gian",
+        "loadError": "Không thể tải lịch sử điểm.",
+        "empty": "Chưa có điểm nào trong khoảng thời gian này."
+      }
+    },
+    "ranges": {
+      "7d": "7 ngày",
+      "30d": "30 ngày",
+      "3m": "3 tháng",
+      "all": "Toàn thời gian"
+    },
+    "metrics": {
+      "averageScore": "Điểm trung bình",
+      "highestScore": "Điểm cao nhất",
+      "avgCompletion": "Thời gian hoàn thành TB",
+      "accuracyRate": "Tỷ lệ chính xác",
+      "vsLastPeriod": "so với kỳ trước",
+      "vsClassAvg": "so với TB lớp",
+      "bestAttempt": "Lượt làm tốt nhất"
+    },
+    "units": {
+      "outOfTen": "/10",
+      "pts": " điểm",
+      "min": " phút"
+    },
+    "myTests": {
+      "title": "Bài kiểm tra của tôi",
+      "loading": "Đang tải bài kiểm tra…",
+      "summary_other": "Tổng {{count}} bài kiểm tra · {{inProgress}} đang làm",
+      "filters": {
+        "allStatuses": "Tất cả trạng thái",
+        "allSubjects": "Tất cả môn học"
+      },
+      "results_other": "{{count}} kết quả",
+      "view": {
+        "table": "Bảng",
+        "cards": "Thẻ"
+      },
+      "table": {
+        "test": "Bài kiểm tra",
+        "subject": "Môn học",
+        "status": "Trạng thái",
+        "due": "Hạn nộp",
+        "difficulty": "Độ khó",
+        "attempts": "Lượt làm",
+        "bestScore": "Điểm cao nhất"
+      },
+      "status": {
+        "completed": "Đã hoàn thành",
+        "inProgress": "Đang làm"
+      },
+      "difficulty": {
+        "Easy": "Dễ",
+        "Medium": "Trung bình",
+        "Hard": "Khó"
+      },
+      "untimed": "Không giới hạn thời gian",
+      "timeLimit": "{{count}} phút",
+      "questionsShort": "{{count}} câu",
+      "questions": "{{count}} câu hỏi",
+      "attemptsCount_other": "{{count}} lượt làm",
+      "by": "bởi {{name}}",
+      "bestScoreLabel": "điểm cao nhất",
+      "notScored": "Chưa chấm điểm",
+      "viewResults": "Xem kết quả",
+      "loadError": "Không thể tải bài kiểm tra của bạn. Vui lòng thử lại sau.",
+      "emptyNone": "Chưa có bài kiểm tra nào. Tham gia một bài thi để hiển thị tại đây.",
+      "emptyFiltered": "Không có bài kiểm tra nào khớp với bộ lọc của bạn."
+    },
+    "results": {
+      "back": "Bài kiểm tra của tôi",
+      "loadError": "Không thể tải kết quả bài kiểm tra. Vui lòng thử lại sau.",
+      "by": "bởi {{name}}",
+      "meta": "{{questions}} câu hỏi · {{timeLimit}} · {{duration}}",
+      "correctOf": "{{correct}}/{{total}} đúng",
+      "passed": "Đạt",
+      "belowPassing": "Chưa đạt",
+      "notSubmitted": "Đang làm — chưa nộp bài",
+      "teacherFeedback": {
+        "title": "Nhận xét của giáo viên",
+        "from": "từ {{name}}"
+      },
+      "questions": {
+        "title": "Câu hỏi",
+        "breakdown": "{{correct}} đúng · {{incorrect}} sai",
+        "submitPrompt": "Nộp bài để xem chi tiết từng câu hỏi",
+        "noAnswers": "Chưa có câu trả lời nào để xem lại.",
+        "noMatch": "Không có câu hỏi nào khớp với bộ lọc này."
+      },
+      "filter": {
+        "all": "Tất cả",
+        "correct": "Đúng",
+        "incorrect": "Sai"
+      },
+      "questionNum": "Câu {{n}}",
+      "yourAnswer": "Câu trả lời của bạn",
+      "correctAnswer": "Đáp án đúng"
+    },
+    "comparison": {
+      "title": "So sánh bài kiểm tra",
+      "subtitle": "Kết quả của bạn qua các lượt làm trên cùng một bài kiểm tra",
+      "loadError": "Không thể tải so sánh bài kiểm tra.",
+      "attemptsCount_other": "{{count}} lượt làm",
+      "oneAttemptTitle": "Mới chỉ có 1 lượt làm",
+      "oneAttemptSubtitle": "Làm lại bài kiểm tra này để so sánh sự tiến bộ của bạn",
+      "attemptLabel": "Lượt {{n}}"
+    },
+    "attemptCard": {
+      "header": "Lượt {{n}} · {{date}}",
+      "best": "Tốt nhất",
+      "deltaVsPrev": "{{points}} điểm so với lượt trước",
+      "timeTaken": "Thời gian làm",
+      "minutes": "{{count}} phút",
+      "accuracy": "Độ chính xác"
+    }
+  },
+  "joinExam": {
+    "eyebrow": "Cổng học viên",
+    "title": "Tham gia phiên thi",
+    "subtitle": "Nhập mã mời mà giáo viên đã chia sẻ với bạn để bắt đầu.",
+    "codeLabel": "Mã mời",
+    "codeHint": "ví dụ: MATH-4821 — do giáo viên của bạn chia sẻ",
+    "submit": "Tham gia bài thi",
+    "directLinkHint": "Bạn có liên kết trực tiếp? Chỉ cần mở liên kết đó trong trình duyệt — không cần nhập mã."
+  },
+  "examLobby": {
+    "loading": "Đang tải thông tin phiên thi...",
+    "notFound": {
+      "title": "Không tìm thấy phiên thi",
+      "descriptionBefore": "Chúng tôi không tìm thấy phiên thi đang hoạt động với mã ",
+      "descriptionAfter": ". Vui lòng kiểm tra lại mã và thử lại.",
+      "backToJoin": "← Quay lại Tham gia"
+    },
+    "backToCodeEntry": "← Quay lại nhập mã",
+    "status": {
+      "OPEN": "ĐANG MỞ",
+      "CLOSED": "ĐÃ ĐÓNG",
+      "SCHEDULED": "ĐÃ LÊN LỊCH"
+    },
+    "info": {
+      "questionsLabel": "Câu hỏi",
+      "questionsUnit": "câu",
+      "timeLimitLabel": "Giới hạn thời gian",
+      "minutesUnit": "phút",
+      "noLimit": "Không giới hạn"
+    },
+    "begin": {
+      "heading": "Sẵn sàng bắt đầu?",
+      "subheading": "Nhập họ và tên đầy đủ của bạn — tên này sẽ hiển thị trên phiếu kết quả.",
+      "nameLabel": "Họ và tên đầy đủ của bạn",
+      "namePlaceholder": "ví dụ: Nguyễn Thị Mai",
+      "cta": "Bắt đầu làm bài",
+      "starting": "Đang bắt đầu...",
+      "timerNote": "Bộ đếm thời gian bắt đầu ngay khi vào và không thể tạm dừng."
+    },
+    "rules": {
+      "questions_other": "{{count}} câu hỏi · trắc nghiệm",
+      "timer_other": "{{count}} phút · bộ đếm thời gian bắt đầu khi vào",
+      "oneAttempt": "Một lượt làm — không thể làm lại"
+    },
+    "toast": {
+      "started": "Đã bắt đầu bài thi!",
+      "startFailed": "Không thể bắt đầu bài thi",
+      "sessionIdMissing": "Thiếu mã phiên thi!",
+      "studentsOnly": "Chỉ tài khoản học sinh mới có thể vào thi."
+    }
+  },
+  "takeExam": {
+    "title": "Bài thi đang diễn ra",
+    "invalidAccess": {
+      "title": "Truy cập không hợp lệ",
+      "message": "Bạn cần vào phòng thi từ sảnh chờ để bắt đầu làm bài.",
+      "backToJoin": "← Quay lại trang tham gia"
+    },
+    "questionProgress": "/ {{total}}",
+    "flag": "Đánh dấu",
+    "previous": "Câu trước",
+    "next": "Câu tiếp",
+    "submit": "Nộp bài thi",
+    "submitting": "Đang nộp bài...",
+    "submitSuccess": "Nộp bài thi thành công!",
+    "submitError": "Nộp bài thất bại",
+    "sessionIdMissing": "Thiếu mã phiên làm bài!",
+    "confirmSubmit": {
+      "message": "Nộp bài thi?\n\nĐã trả lời: {{answered}} / {{total}}"
+    },
+    "navigator": {
+      "title": "Câu hỏi",
+      "answered": "Đã trả lời",
+      "flagged": "Đã đánh dấu"
+    }
+  },
+  "examResult": {
+    "examComplete": "Hoàn thành bài thi",
+    "backToHome": "Về trang chủ",
+    "titleFallback": "Đã hoàn thành bài thi",
+    "subjectFallback": "Tổng quát",
+    "gradeFallback": "Khối 6",
+    "noExplanation": "Không có giải thích chi tiết.",
+    "empty": {
+      "title": "Không có dữ liệu kết quả",
+      "description": "Bạn cần hoàn thành một bài thi để xem kết quả. Nếu bạn vừa tải lại trang, dữ liệu kết quả đã bị xóa.",
+      "backToHome": "← Về trang chủ"
+    },
+    "duration": {
+      "seconds": "{{seconds}} giây",
+      "minutesSeconds": "{{minutes}} phút {{seconds}} giây",
+      "notAvailable": "Không có"
+    },
+    "summary": {
+      "correct": "Đúng",
+      "incorrect": "Sai",
+      "unanswered": "Chưa trả lời",
+      "timeTaken": "Thời gian làm bài"
+    },
+    "breakdown": {
+      "title": "Chi tiết câu hỏi",
+      "explanations": "Giải thích"
+    },
+    "question": {
+      "aiExplanation": "Giải thích từ AI",
+      "status": {
+        "correct": "Đúng",
+        "incorrect": "Sai",
+        "unanswered": "Chưa trả lời"
+      }
+    }
   }
 }

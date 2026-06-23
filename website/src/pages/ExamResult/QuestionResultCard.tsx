@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { AnswerResultRow } from "./AnswerResultRow";
 import type { QuestionResult } from "./examResult.types";
 import type { AnswerKey } from "../TakeExam/takeExam.types";
@@ -17,21 +18,18 @@ const OPTION_KEYS: Record<AnswerKey, keyof QuestionResult> = {
 
 const STATUS_CONFIG = {
   correct: {
-    label: "CORRECT",
     badgeBg: "rgba(40,167,69,0.1)",
     badgeColor: "#1E8A3B",
     numberBg: "rgba(40,167,69,0.12)",
     numberColor: "#28A745",
   },
   incorrect: {
-    label: "INCORRECT",
     badgeBg: "rgba(220,53,69,0.1)",
     badgeColor: "#B91C1C",
     numberBg: "rgba(220,53,69,0.1)",
     numberColor: "#DC3545",
   },
   unanswered: {
-    label: "UNANSWERED",
     badgeBg: "rgba(107,113,128,0.1)",
     badgeColor: "#5C6070",
     numberBg: "rgba(107,113,128,0.12)",
@@ -54,6 +52,7 @@ export const QuestionResultCard: React.FC<QuestionResultCardProps> = ({
   question,
   showExplanation,
 }) => {
+  const { t } = useTranslation();
   const status = STATUS_CONFIG[question.status];
 
   return (
@@ -82,7 +81,7 @@ export const QuestionResultCard: React.FC<QuestionResultCardProps> = ({
           className="flex-shrink-0 text-[10px] font-bold tracking-wider px-2.5 py-1 rounded-md uppercase"
           style={{ background: status.badgeBg, color: status.badgeColor }}
         >
-          {status.label}
+          {t(`examResult.question.status.${question.status}`)}
         </span>
       </div>
 
@@ -126,7 +125,7 @@ export const QuestionResultCard: React.FC<QuestionResultCardProps> = ({
               className="text-[10px] font-bold tracking-widest uppercase"
               style={{ color: "#0056D2", letterSpacing: "0.08em" }}
             >
-              AI Explanation
+              {t("examResult.question.aiExplanation")}
             </span>
           </div>
           <p className="text-[13px] text-[#3D4150] leading-[1.55]">{question.explanation}</p>

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Skeleton } from '@heroui/react';
 import { MetricCard } from './components/MetricCard';
 import { ScoreChart } from './components/ScoreChart';
@@ -11,12 +12,13 @@ import {
 import type { StudentAnalyticsRange } from '../../types/dtos/student-analytics.dto';
 
 type RangeKey = '7d' | '30d' | '3m' | 'All';
-const RANGES: [RangeKey, string][] = [
-  ['7d', '7 days'],
-  ['30d', '30 days'],
-  ['3m', '3 months'],
-  ['All', 'All time'],
-];
+const RANGE_KEYS: RangeKey[] = ['7d', '30d', '3m', 'All'];
+const RANGE_I18N: Record<RangeKey, string> = {
+  '7d': 'studentDashboard.ranges.7d',
+  '30d': 'studentDashboard.ranges.30d',
+  '3m': 'studentDashboard.ranges.3m',
+  'All': 'studentDashboard.ranges.all',
+};
 
 function toApiRange(range: RangeKey): StudentAnalyticsRange {
   return range === 'All' ? 'all' : range;
@@ -39,6 +41,7 @@ function MetricsSkeleton() {
 
 function EmptyState() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   return (
     <div className="sd-empty-state">
@@ -52,18 +55,15 @@ function EmptyState() {
         <path d="M62 50v11M62 64v3" stroke="#0485F7" strokeWidth="2.2" strokeLinecap="round" />
       </svg>
       <div>
-        <h2>No test data yet</h2>
-        <p>
-          Take your first test to start tracking your scores,<br />
-          completion times, and improvement over time.
-        </p>
+        <h2>{t('studentDashboard.analytics.empty.title')}</h2>
+        <p>{t('studentDashboard.analytics.empty.description')}</p>
       </div>
       <button
         type="button"
         className="sd-empty-cta"
         onClick={() => navigate('/join')}
       >
-        Join an exam
+        {t('studentDashboard.analytics.empty.cta')}
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
           <path d="M3 7h8M8 4l3 3-3 3" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
@@ -76,6 +76,7 @@ function EmptyState() {
 const METRICS_RANGE: StudentAnalyticsRange = '30d';
 
 export const AnalyticsScreen: React.FC = () => {
+  const { t } = useTranslation();
   const [chartRange, setChartRange] = useState<RangeKey>('30d');
   const chartApiRange = toApiRange(chartRange);
 
@@ -91,16 +92,18 @@ export const AnalyticsScreen: React.FC = () => {
 
   const chartPoints = scoreHistoryData?.scoreHistory[chartApiRange] ?? [];
 
-  const firstName = metrics?.studentName?.split(/\s+/)[0] ?? 'there';
+  const firstName =
+    metrics?.studentName?.split(/\s+/)[0] ??
+    t('studentDashboard.analytics.defaultName');
   const showEmpty = !isLoading && !isError && metrics && !metrics.hasData;
 
   return (
     <>
       <div className="sd-page-header">
         <div>
-          <div className="sd-page-title">Learning Analytics</div>
+          <div className="sd-page-title">{t('studentDashboard.analytics.title')}</div>
           <div className="sd-page-subtitle">
-            Hi {firstName} — here&apos;s your performance summary.
+            {t('studentDashboard.analytics.subtitle', { name: firstName })}
           </div>
         </div>
       </div>
@@ -109,7 +112,7 @@ export const AnalyticsScreen: React.FC = () => {
         <MetricsSkeleton />
       ) : isError ? (
         <div className="sd-section-card sd-error-banner">
-          Could not load analytics. Please try again later.
+          {t('studentDashboard.analytics.loadError')}
         </div>
       ) : showEmpty ? (
         <EmptyState />
@@ -117,9 +120,9 @@ export const AnalyticsScreen: React.FC = () => {
         <>
           <div className="sd-metrics-row">
             <MetricCard
-              label="Average Score"
+              label={t('studentDashboard.metrics.averageScore')}
               value={formatScore(metrics.averageScore)}
-              unit="/10"
+              unit={t('studentDashboard.units.outOfTen')}
               iconBg="rgba(4,133,247,0.10)"
               icon={
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -128,13 +131,13 @@ export const AnalyticsScreen: React.FC = () => {
                 </svg>
               }
               delta={metrics.averageScoreDelta}
-              deltaUnit=" pts"
-              deltaLabel="vs last period"
+              deltaUnit={t('studentDashboard.units.pts')}
+              deltaLabel={t('studentDashboard.metrics.vsLastPeriod')}
             />
             <MetricCard
-              label="Highest Score"
+              label={t('studentDashboard.metrics.highestScore')}
               value={formatScore(metrics.highestScore)}
-              unit="/10"
+              unit={t('studentDashboard.units.outOfTen')}
               iconBg="rgba(245,158,11,0.10)"
               icon={
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -143,12 +146,12 @@ export const AnalyticsScreen: React.FC = () => {
               }
               delta={null}
               deltaUnit=""
-              deltaLabel={metrics.highestScoreExamTitle ?? 'Best attempt'}
+              deltaLabel={metrics.highestScoreExamTitle ?? t('studentDashboard.metrics.bestAttempt')}
             />
             <MetricCard
-              label="Avg Completion"
+              label={t('studentDashboard.metrics.avgCompletion')}
               value={formatScore(metrics.avgCompletionMinutes)}
-              unit=" min"
+              unit={t('studentDashboard.units.min')}
               iconBg="rgba(0,188,125,0.10)"
               icon={
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -157,13 +160,13 @@ export const AnalyticsScreen: React.FC = () => {
                 </svg>
               }
               delta={metrics.avgCompletionDeltaMinutes}
-              deltaUnit=" min"
-              deltaLabel="vs class avg"
+              deltaUnit={t('studentDashboard.units.min')}
+              deltaLabel={t('studentDashboard.metrics.vsClassAvg')}
             />
             <MetricCard
-              label="Accuracy Rate"
+              label={t('studentDashboard.metrics.accuracyRate')}
               value={formatScore(metrics.accuracyRate)}
-              unit="/10"
+              unit={t('studentDashboard.units.outOfTen')}
               iconBg="rgba(139,92,246,0.10)"
               icon={
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -172,26 +175,26 @@ export const AnalyticsScreen: React.FC = () => {
                 </svg>
               }
               delta={metrics.accuracyRateDelta}
-              deltaUnit=" pts"
-              deltaLabel="vs last period"
+              deltaUnit={t('studentDashboard.units.pts')}
+              deltaLabel={t('studentDashboard.metrics.vsLastPeriod')}
             />
           </div>
 
           <div className="sd-section-card">
             <div className="sd-sc-header">
               <div>
-                <div className="sd-sc-title">Score History</div>
-                <div className="sd-sc-sub">Your performance over time</div>
+                <div className="sd-sc-title">{t('studentDashboard.analytics.scoreHistory.title')}</div>
+                <div className="sd-sc-sub">{t('studentDashboard.analytics.scoreHistory.subtitle')}</div>
               </div>
               <div className="sd-range-tabs">
-                {RANGES.map(([k, l]) => (
+                {RANGE_KEYS.map((k) => (
                   <button
                     key={k}
                     type="button"
                     className={`sd-range-tab${chartRange === k ? ' sd-range-tab-act' : ''}`}
                     onClick={() => setChartRange(k)}
                   >
-                    {l}
+                    {t(RANGE_I18N[k])}
                   </button>
                 ))}
               </div>
@@ -200,11 +203,11 @@ export const AnalyticsScreen: React.FC = () => {
               {isChartLoading ? (
                 <Skeleton className="h-[200px] w-full rounded-xl" />
               ) : isChartError ? (
-                <p className="sd-chart-empty">Could not load score history.</p>
+                <p className="sd-chart-empty">{t('studentDashboard.analytics.scoreHistory.loadError')}</p>
               ) : chartPoints.length > 0 ? (
                 <ScoreChart data={chartPoints} rangeKey={chartRange} />
               ) : (
-                <p className="sd-chart-empty">No scores in this period yet.</p>
+                <p className="sd-chart-empty">{t('studentDashboard.analytics.scoreHistory.empty')}</p>
               )}
             </div>
           </div>

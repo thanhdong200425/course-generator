@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { Skeleton } from '@heroui/react';
 import { useStudentTestResultsQuery } from '../../services/student-analytics.service';
 import type { StudentMyTestDifficulty } from '../../types/dtos/student-analytics.dto';
@@ -29,9 +31,9 @@ function formatDuration(secs: number | null): string {
   return `${m}:${s.toString().padStart(2, '0')}`;
 }
 
-function formatTimeLimit(mins: number | null): string {
-  if (mins == null) return 'Untimed';
-  return `${mins} min`;
+function formatTimeLimit(mins: number | null, t: TFunction): string {
+  if (mins == null) return t('studentDashboard.myTests.untimed');
+  return t('studentDashboard.myTests.timeLimit', { count: mins });
 }
 
 function ResultsSkeleton() {
@@ -45,6 +47,7 @@ function ResultsSkeleton() {
 }
 
 export const TestResultsScreen: React.FC<Props> = ({ sessionId, onBack }) => {
+  const { t } = useTranslation();
   const { data, isLoading, isError } = useStudentTestResultsQuery(sessionId);
   const [qFilter, setQFilter] = useState<'all' | 'correct' | 'wrong'>('all');
 
@@ -59,10 +62,10 @@ export const TestResultsScreen: React.FC<Props> = ({ sessionId, onBack }) => {
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
             <path d="M9 11L5 7l4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
-          My Tests
+          {t('studentDashboard.results.back')}
         </button>
         <div className="sd-section-card" style={{ textAlign: 'center', padding: 40, color: '#EF4444', fontSize: 13 }}>
-          Could not load test results. Please try again later.
+          {t('studentDashboard.results.loadError')}
         </div>
       </>
     );
@@ -88,7 +91,7 @@ export const TestResultsScreen: React.FC<Props> = ({ sessionId, onBack }) => {
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
           <path d="M9 11L5 7l4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
-        My Tests
+        {t('studentDashboard.results.back')}
       </button>
 
       <div className="sd-section-card">
@@ -96,12 +99,16 @@ export const TestResultsScreen: React.FC<Props> = ({ sessionId, onBack }) => {
           <div>
             <div className="sd-result-tags">
               <span className="sd-subject-tag" style={{ background: sc.bg, color: sc.color }}>{data.subject}</span>
-              <span className={`sd-diff-badge ${diffCls}`}>{data.difficulty}</span>
-              <span style={{ fontSize: 12, color: '#8A8D96' }}>by {data.assignedBy}</span>
+              <span className={`sd-diff-badge ${diffCls}`}>{t(`studentDashboard.myTests.difficulty.${data.difficulty as StudentMyTestDifficulty}`)}</span>
+              <span style={{ fontSize: 12, color: '#8A8D96' }}>{t('studentDashboard.results.by', { name: data.assignedBy })}</span>
             </div>
             <div className="sd-result-title">{data.title}</div>
             <div style={{ fontSize: 12.5, color: '#8A8D96' }}>
-              {data.questionCount} questions · {formatTimeLimit(data.timeLimitMins)} · {formatDuration(data.durationSecs)}
+              {t('studentDashboard.results.meta', {
+                questions: data.questionCount,
+                timeLimit: formatTimeLimit(data.timeLimitMins, t),
+                duration: formatDuration(data.durationSecs),
+              })}
             </div>
           </div>
 
@@ -110,21 +117,21 @@ export const TestResultsScreen: React.FC<Props> = ({ sessionId, onBack }) => {
               <>
                 <div className="sd-result-score" style={{ color: scoreColor(displayScore) }}>
                   {displayScore}
-                  <span className="sd-result-score-denom">/10</span>
+                  <span className="sd-result-score-denom">{t('studentDashboard.units.outOfTen')}</span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, justifyContent: 'flex-end', marginTop: 8 }}>
                   <span style={{ fontSize: 12, color: '#8A8D96' }}>
-                    {correctCount}/{data.totalQuestions} correct
+                    {t('studentDashboard.results.correctOf', { correct: correctCount, total: data.totalQuestions })}
                   </span>
                   <span className={`sd-status-badge ${data.passed ? 'sd-badge-completed' : 'sd-badge-in-progress'}`}>
                     <span className="sd-badge-dot" style={{ background: data.passed ? '#00BC7D' : '#F59E0B' }} />
-                    {data.passed ? 'Passed' : 'Below passing'}
+                    {data.passed ? t('studentDashboard.results.passed') : t('studentDashboard.results.belowPassing')}
                   </span>
                 </div>
               </>
             ) : (
               <div style={{ fontSize: 13, color: '#8A8D96', fontStyle: 'italic' }}>
-                In progress — not submitted yet
+                {t('studentDashboard.results.notSubmitted')}
               </div>
             )}
           </div>
@@ -135,8 +142,8 @@ export const TestResultsScreen: React.FC<Props> = ({ sessionId, onBack }) => {
         <div className="sd-section-card">
           <div className="sd-sc-header" style={{ marginBottom: 14 }}>
             <div>
-              <div className="sd-sc-title">Teacher Feedback</div>
-              <div className="sd-sc-sub">from {data.assignedBy}</div>
+              <div className="sd-sc-title">{t('studentDashboard.results.teacherFeedback.title')}</div>
+              <div className="sd-sc-sub">{t('studentDashboard.results.teacherFeedback.from', { name: data.assignedBy })}</div>
             </div>
           </div>
           <div className="sd-feedback-block">
@@ -148,16 +155,16 @@ export const TestResultsScreen: React.FC<Props> = ({ sessionId, onBack }) => {
       <div className="sd-section-card">
         <div className="sd-sc-header">
           <div>
-            <div className="sd-sc-title">Questions</div>
+            <div className="sd-sc-title">{t('studentDashboard.results.questions.title')}</div>
             <div className="sd-sc-sub">
               {data.submitted
-                ? `${correctCount} correct · ${data.totalQuestions - correctCount} incorrect`
-                : 'Submit the test to see question breakdown'}
+                ? t('studentDashboard.results.questions.breakdown', { correct: correctCount, incorrect: data.totalQuestions - correctCount })
+                : t('studentDashboard.results.questions.submitPrompt')}
             </div>
           </div>
           {data.submitted && questions.length > 0 && (
             <div className="sd-range-tabs">
-              {([['all', 'All'], ['correct', 'Correct'], ['wrong', 'Incorrect']] as const).map(([k, l]) => (
+              {([['all', t('studentDashboard.results.filter.all')], ['correct', t('studentDashboard.results.filter.correct')], ['wrong', t('studentDashboard.results.filter.incorrect')]] as const).map(([k, l]) => (
                 <button
                   key={k}
                   type="button"
@@ -178,11 +185,11 @@ export const TestResultsScreen: React.FC<Props> = ({ sessionId, onBack }) => {
 
         {!data.submitted ? (
           <div style={{ textAlign: 'center', padding: '24px 0', color: '#8A8D96', fontSize: 13 }}>
-            No answers to review yet.
+            {t('studentDashboard.results.questions.noAnswers')}
           </div>
         ) : filteredQ.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '24px 0', color: '#8A8D96', fontSize: 13 }}>
-            No questions match this filter.
+            {t('studentDashboard.results.questions.noMatch')}
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -213,11 +220,11 @@ export const TestResultsScreen: React.FC<Props> = ({ sessionId, onBack }) => {
                 </div>
 
                 <div style={{ flex: 1 }}>
-                  <div className="sd-question-num">Q{q.n}</div>
+                  <div className="sd-question-num">{t('studentDashboard.results.questionNum', { n: q.n })}</div>
                   <div className="sd-question-text">{q.text}</div>
                   <div className="sd-question-answers">
                     <div className="sd-answer-pair">
-                      <span className="sd-answer-label">Your answer</span>
+                      <span className="sd-answer-label">{t('studentDashboard.results.yourAnswer')}</span>
                       <span
                         className="sd-answer-val"
                         style={{
@@ -230,7 +237,7 @@ export const TestResultsScreen: React.FC<Props> = ({ sessionId, onBack }) => {
                     </div>
                     {!q.correct && (
                       <div className="sd-answer-pair">
-                        <span className="sd-answer-label">Correct answer</span>
+                        <span className="sd-answer-label">{t('studentDashboard.results.correctAnswer')}</span>
                         <span className="sd-answer-val" style={{ background: 'rgba(0,188,125,0.10)', color: '#00BC7D' }}>
                           {q.correctAnswer}
                         </span>

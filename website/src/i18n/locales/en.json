@@ -709,5 +709,256 @@
       "incorrect": "Incorrect",
       "close": "Close breakdown"
     }
+  },
+  "studentDashboard": {
+    "layout": {
+      "expandSidebar": "Expand sidebar",
+      "collapseSidebar": "Collapse sidebar"
+    },
+    "analytics": {
+      "title": "Learning Analytics",
+      "subtitle": "Hi {{name}} — here's your performance summary.",
+      "defaultName": "there",
+      "loadError": "Could not load analytics. Please try again later.",
+      "empty": {
+        "title": "No test data yet",
+        "description": "Take your first test to start tracking your scores, completion times, and improvement over time.",
+        "cta": "Join an exam"
+      },
+      "scoreHistory": {
+        "title": "Score History",
+        "subtitle": "Your performance over time",
+        "loadError": "Could not load score history.",
+        "empty": "No scores in this period yet."
+      }
+    },
+    "ranges": {
+      "7d": "7 days",
+      "30d": "30 days",
+      "3m": "3 months",
+      "all": "All time"
+    },
+    "metrics": {
+      "averageScore": "Average Score",
+      "highestScore": "Highest Score",
+      "avgCompletion": "Avg Completion",
+      "accuracyRate": "Accuracy Rate",
+      "vsLastPeriod": "vs last period",
+      "vsClassAvg": "vs class avg",
+      "bestAttempt": "Best attempt"
+    },
+    "units": {
+      "outOfTen": "/10",
+      "pts": " pts",
+      "min": " min"
+    },
+    "myTests": {
+      "title": "My Tests",
+      "loading": "Loading tests…",
+      "summary_one": "{{count}} test total · {{inProgress}} in progress",
+      "summary_other": "{{count}} tests total · {{inProgress}} in progress",
+      "filters": {
+        "allStatuses": "All statuses",
+        "allSubjects": "All subjects"
+      },
+      "results_one": "{{count}} result",
+      "results_other": "{{count}} results",
+      "view": {
+        "table": "Table",
+        "cards": "Cards"
+      },
+      "table": {
+        "test": "Test",
+        "subject": "Subject",
+        "status": "Status",
+        "due": "Due",
+        "difficulty": "Difficulty",
+        "attempts": "Attempts",
+        "bestScore": "Best Score"
+      },
+      "status": {
+        "completed": "Completed",
+        "inProgress": "In Progress"
+      },
+      "difficulty": {
+        "Easy": "Easy",
+        "Medium": "Medium",
+        "Hard": "Hard"
+      },
+      "untimed": "Untimed",
+      "timeLimit": "{{count}} min",
+      "questionsShort": "{{count}} q",
+      "questions": "{{count}} questions",
+      "attemptsCount_one": "{{count}} attempt",
+      "attemptsCount_other": "{{count}} attempts",
+      "by": "by {{name}}",
+      "bestScoreLabel": "best score",
+      "notScored": "Not scored",
+      "viewResults": "View Results",
+      "loadError": "Could not load your tests. Please try again later.",
+      "emptyNone": "No tests yet. Join an exam to see it here.",
+      "emptyFiltered": "No tests match your filters."
+    },
+    "results": {
+      "back": "My Tests",
+      "loadError": "Could not load test results. Please try again later.",
+      "by": "by {{name}}",
+      "meta": "{{questions}} questions · {{timeLimit}} · {{duration}}",
+      "correctOf": "{{correct}}/{{total}} correct",
+      "passed": "Passed",
+      "belowPassing": "Below passing",
+      "notSubmitted": "In progress — not submitted yet",
+      "teacherFeedback": {
+        "title": "Teacher Feedback",
+        "from": "from {{name}}"
+      },
+      "questions": {
+        "title": "Questions",
+        "breakdown": "{{correct}} correct · {{incorrect}} incorrect",
+        "submitPrompt": "Submit the test to see question breakdown",
+        "noAnswers": "No answers to review yet.",
+        "noMatch": "No questions match this filter."
+      },
+      "filter": {
+        "all": "All",
+        "correct": "Correct",
+        "incorrect": "Incorrect"
+      },
+      "questionNum": "Q{{n}}",
+      "yourAnswer": "Your answer",
+      "correctAnswer": "Correct answer"
+    },
+    "comparison": {
+      "title": "Test Comparison",
+      "subtitle": "Your performance across attempts on the same test",
+      "loadError": "Could not load test comparison.",
+      "attemptsCount_one": "{{count}} attempt",
+      "attemptsCount_other": "{{count}} attempts",
+      "oneAttemptTitle": "Only 1 attempt so far",
+      "oneAttemptSubtitle": "Retake this test to compare your improvement",
+      "attemptLabel": "Attempt {{n}}"
+    },
+    "attemptCard": {
+      "header": "Attempt {{n}} · {{date}}",
+      "best": "Best",
+      "deltaVsPrev": "{{points}} pts vs prev attempt",
+      "timeTaken": "Time taken",
+      "minutes": "{{count}} min",
+      "accuracy": "Accuracy"
+    }
+  },
+  "joinExam": {
+    "eyebrow": "Student Portal",
+    "title": "Join an Exam Session",
+    "subtitle": "Enter the invite code your teacher shared with you to get started.",
+    "codeLabel": "Invite code",
+    "codeHint": "e.g. MATH-4821 — shared by your teacher",
+    "submit": "Join Exam",
+    "directLinkHint": "Got a direct link? Just open it in your browser — no code needed."
+  },
+  "examLobby": {
+    "loading": "Loading session details...",
+    "notFound": {
+      "title": "Session Not Found",
+      "descriptionBefore": "We couldn't find an active exam session with the code ",
+      "descriptionAfter": ". Please check the code and try again.",
+      "backToJoin": "← Back to Join"
+    },
+    "backToCodeEntry": "← Back to code entry",
+    "status": {
+      "OPEN": "OPEN",
+      "CLOSED": "CLOSED",
+      "SCHEDULED": "SCHEDULED"
+    },
+    "info": {
+      "questionsLabel": "Questions",
+      "questionsUnit": "qs",
+      "timeLimitLabel": "Time Limit",
+      "minutesUnit": "min",
+      "noLimit": "No limit"
+    },
+    "begin": {
+      "heading": "Ready to begin?",
+      "subheading": "Enter your full name — it will appear on your results sheet.",
+      "nameLabel": "Your full name",
+      "namePlaceholder": "e.g. Nguyễn Thị Mai",
+      "cta": "Begin Exam",
+      "starting": "Starting...",
+      "timerNote": "Timer begins immediately on entry and cannot be paused."
+    },
+    "rules": {
+      "questions_one": "{{count}} question · multiple choice",
+      "questions_other": "{{count}} questions · multiple choice",
+      "timer_one": "{{count}} minute · timer starts on entry",
+      "timer_other": "{{count}} minutes · timer starts on entry",
+      "oneAttempt": "One attempt — cannot be retaken"
+    },
+    "toast": {
+      "started": "Exam started!",
+      "startFailed": "Failed to start exam",
+      "sessionIdMissing": "Session ID is missing!",
+      "studentsOnly": "Only student accounts can join exams."
+    }
+  },
+  "takeExam": {
+    "title": "Exam in progress",
+    "invalidAccess": {
+      "title": "Invalid Access",
+      "message": "You need to enter the exam room from the lobby to start the test.",
+      "backToJoin": "← Back to join page"
+    },
+    "questionProgress": "of {{total}}",
+    "flag": "Flag",
+    "previous": "Previous",
+    "next": "Next",
+    "submit": "Submit Exam",
+    "submitting": "Submitting...",
+    "submitSuccess": "Exam submitted successfully!",
+    "submitError": "Submission failed",
+    "sessionIdMissing": "Session ID is missing!",
+    "confirmSubmit": {
+      "message": "Submit exam?\n\nAnswered: {{answered}} / {{total}}"
+    },
+    "navigator": {
+      "title": "Questions",
+      "answered": "Answered",
+      "flagged": "Flagged"
+    }
+  },
+  "examResult": {
+    "examComplete": "Exam Complete",
+    "backToHome": "Back to Home",
+    "titleFallback": "Exam Completed",
+    "subjectFallback": "General",
+    "gradeFallback": "Grade 6",
+    "noExplanation": "No detailed explanation available.",
+    "empty": {
+      "title": "No Result Data",
+      "description": "You need to complete an exam to view the results. If you just reloaded the page, your result data was cleared.",
+      "backToHome": "← Back to Home"
+    },
+    "duration": {
+      "seconds": "{{seconds}}s",
+      "minutesSeconds": "{{minutes}}m {{seconds}}s",
+      "notAvailable": "N/A"
+    },
+    "summary": {
+      "correct": "Correct",
+      "incorrect": "Incorrect",
+      "unanswered": "Unanswered",
+      "timeTaken": "Time Taken"
+    },
+    "breakdown": {
+      "title": "Question Breakdown",
+      "explanations": "Explanations"
+    },
+    "question": {
+      "aiExplanation": "AI Explanation",
+      "status": {
+        "correct": "Correct",
+        "incorrect": "Incorrect",
+        "unanswered": "Unanswered"
+      }
+    }
   }
 }
