@@ -281,9 +281,18 @@
   "review": {
     "title": "Xem lại đề thi",
     "export": "Xuất",
+    "exporting": "Đang xuất…",
     "exportPdf": "Tài liệu PDF (.pdf)",
     "exportDocx": "Tài liệu Word (.docx)",
-    "exportMarkdown": "Markdown (.md)",
+    "exportModalHeading": "Xuất đề thi",
+    "exportTitleLabel": "Tên tệp",
+    "exportTitlePlaceholder": "Nhập tên cho tệp xuất ra",
+    "exportDefaultTitle": "Đề thi",
+    "exportConfirm": "Xuất",
+    "exportValidationRequired": "Vui lòng nhập tên tệp",
+    "exportSheetCount": "{{count}} câu hỏi",
+    "exportFailed": "Xuất tệp thất bại",
+    "exportTryAgain": "Vui lòng thử lại sau.",
     "saveExam": "Lưu đề thi"
   },
   "generatedExams": {

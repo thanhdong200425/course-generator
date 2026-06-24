@@ -285,9 +285,18 @@
   "review": {
     "title": "Review your exam",
     "export": "Export",
+    "exporting": "Exporting…",
     "exportPdf": "PDF Document (.pdf)",
     "exportDocx": "Word Document (.docx)",
-    "exportMarkdown": "Markdown (.md)",
+    "exportModalHeading": "Export exam",
+    "exportTitleLabel": "File name",
+    "exportTitlePlaceholder": "Enter a name for the exported file",
+    "exportDefaultTitle": "Exam",
+    "exportConfirm": "Export",
+    "exportValidationRequired": "Please enter a file name",
+    "exportSheetCount": "{{count}} questions",
+    "exportFailed": "Failed to export file",
+    "exportTryAgain": "Please try again later.",
     "saveExam": "Save exam"
   },
   "generatedExams": {
