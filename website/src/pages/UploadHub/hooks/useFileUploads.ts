@@ -7,6 +7,7 @@ import { API_ENDPOINTS } from "../../../api/endpoints";
 import type {
   PdfUploadResponse,
   SelectPagesModal,
+  UploadQuota,
   UploadStatusResponse,
   UploadedFile,
 } from "../upload-hub.types";
@@ -20,6 +21,9 @@ export function useFileUploads() {
   const { t } = useTranslation();
   const [files, setFiles] = useState<UploadedFile[]>([]);
   const [isLoadingFiles, setIsLoadingFiles] = useState(true);
+  // Per-user upload limit; null until fetched (or if the request fails, in which
+  // case the backend still enforces the cap as the source of truth).
+  const [quotaLimit, setQuotaLimit] = useState<number | null>(null);
   const [selectModal, setSelectModal] = useState<SelectPagesModal>({
     isOpen: false,
     cardId: "",
@@ -150,6 +154,21 @@ export function useFileUploads() {
       .finally(() => setIsLoadingFiles(false));
   }, [startPolling]);
 
+  // Fetch the per-user upload limit once on mount. "Used" is derived locally
+  // from the file list so the count stays live as the user adds/removes files.
+  useEffect(() => {
+    axiosInstance
+      .get(API_ENDPOINTS.PDF_MANIPULATION.QUOTA)
+      .then((data) => setQuotaLimit((data as unknown as UploadQuota).limit))
+      .catch(() => {
+        // ignore — backend still enforces the cap
+      });
+  }, []);
+
+  // Slots consumed locally: everything except failed uploads (which the backend
+  // also excludes). Drives both the dropzone display and the add-file guard.
+  const usedSlots = files.filter((f) => f.status !== "error").length;
+
   const uploadFile = useCallback(async (cardId: string, file: File) => {
     const formData = new FormData();
     formData.append("file", file);
@@ -201,9 +220,21 @@ export function useFileUploads() {
         ),
       });
     } catch (error: unknown) {
-      if (axios.isAxiosError(error) && error.response?.status === 409) {
+      const status = axios.isAxiosError(error)
+        ? error.response?.status
+        : undefined;
+      const data = axios.isAxiosError(error)
+        ? (error.response?.data as { code?: string; limit?: number } | undefined)
+        : undefined;
+
+      if (status === 409) {
         setFiles((prev) => prev.filter((f) => f.id !== cardId));
         toast.danger(t("uploadHub.toasts.alreadyUploaded"));
+      } else if (status === 403 && data?.code === "UPLOAD_QUOTA_EXCEEDED") {
+        setFiles((prev) => prev.filter((f) => f.id !== cardId));
+        toast.danger(
+          t("uploadHub.toasts.quotaReached", { limit: data.limit ?? "" }),
+        );
       } else {
         setFiles((prev) =>
           prev.map((f) => (f.id === cardId ? { ...f, status: "error" } : f)),
@@ -328,7 +359,7 @@ export function useFileUploads() {
       ];
 
       const unsupportedFiles: string[] = [];
-      const validFiles: File[] = [];
+      let validFiles: File[] = [];
 
       Array.from(newFiles).forEach((file) => {
         if (!allowedTypes.includes(file.type) && !file.name.endsWith(".md")) {
@@ -352,6 +383,24 @@ export function useFileUploads() {
         }
       }
 
+      // Enforce the per-user upload limit client-side: drop anything beyond the
+      // remaining slots and tell the user. The backend is the source of truth.
+      if (quotaLimit != null) {
+        const remaining = Math.max(0, quotaLimit - usedSlots);
+        if (validFiles.length > remaining) {
+          validFiles = validFiles.slice(0, remaining);
+          if (remaining === 0) {
+            toast.danger(
+              t("uploadHub.toasts.quotaReached", { limit: quotaLimit }),
+            );
+          } else {
+            toast.warning(
+              t("uploadHub.toasts.quotaPartial", { limit: quotaLimit }),
+            );
+          }
+        }
+      }
+
       validFiles.forEach((file) => {
         const id = Math.random().toString(36).substring(2, 11);
         const newFile: UploadedFile = {
@@ -371,7 +420,7 @@ export function useFileUploads() {
         uploadFile(id, file);
       });
     },
-    [uploadFile, t],
+    [uploadFile, t, quotaLimit, usedSlots],
   );
 
   // At least one file finished processing and none are still in flight.
@@ -384,6 +433,8 @@ export function useFileUploads() {
   return {
     files,
     isLoadingFiles,
+    quotaLimit,
+    usedSlots,
     filesReady,
     selectModal,
     setSelectModal,

@@ -51,6 +51,8 @@ const UploadHub: React.FC = () => {
   const {
     files,
     isLoadingFiles,
+    quotaLimit,
+    usedSlots,
     filesReady,
     selectModal,
     setSelectModal,
@@ -156,7 +158,11 @@ const UploadHub: React.FC = () => {
               ))}
             </div>
 
-            <UploadDropzone onFiles={handleFiles} />
+            <UploadDropzone
+              onFiles={handleFiles}
+              quotaLimit={quotaLimit}
+              usedCount={usedSlots}
+            />
 
             <div className="uploaded-files-section">
               <h3 className="text-xl font-bold text-slate-800">

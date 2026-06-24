@@ -6,19 +6,30 @@ import { UploadIcon } from "./icons";
 
 interface UploadDropzoneProps {
   onFiles: (files: FileList | null) => void;
+  /** Per-user upload limit; null until loaded (no limit shown). */
+  quotaLimit?: number | null;
+  /** Slots currently consumed (non-failed uploads). */
+  usedCount: number;
 }
 
 /** Drag-and-drop / click-to-browse zone that forwards selected files upward. */
-export default function UploadDropzone({ onFiles }: UploadDropzoneProps) {
+export default function UploadDropzone({
+  onFiles,
+  quotaLimit,
+  usedCount,
+}: UploadDropzoneProps) {
   const { t } = useTranslation();
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const isFull = quotaLimit != null && usedCount >= quotaLimit;
 
   const onDrop = useCallback(
     (e: DragEvent) => {
       e.preventDefault();
+      if (isFull) return;
       onFiles(e.dataTransfer.files);
     },
-    [onFiles],
+    [onFiles, isFull],
   );
 
   const onDragOver = useCallback((e: DragEvent) => {
@@ -28,10 +39,14 @@ export default function UploadDropzone({ onFiles }: UploadDropzoneProps) {
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
       <div
-        className="upload-dropzone group"
+        className={`upload-dropzone group ${isFull ? "opacity-60 pointer-events-none cursor-not-allowed" : ""}`}
+        aria-disabled={isFull}
         onDrop={onDrop}
         onDragOver={onDragOver}
-        onClick={() => fileInputRef.current?.click()}
+        onClick={() => {
+          if (isFull) return;
+          fileInputRef.current?.click();
+        }}
       >
         <input
           type="file"
@@ -40,6 +55,7 @@ export default function UploadDropzone({ onFiles }: UploadDropzoneProps) {
           className="hidden"
           multiple
           accept=".pdf,.docx,.md"
+          disabled={isFull}
         />
         <div className="upload-icon-wrapper group-hover:scale-110 transition-transform duration-300">
           <UploadIcon />
@@ -57,6 +73,15 @@ export default function UploadDropzone({ onFiles }: UploadDropzoneProps) {
             MD
           </Chip>
         </div>
+        {quotaLimit != null && (
+          <p
+            className={`mt-3 text-sm font-medium ${isFull ? "text-rose-500" : "text-slate-400"}`}
+          >
+            {isFull
+              ? t("uploadHub.quotaFull", { limit: quotaLimit })
+              : t("uploadHub.quotaUsage", { used: usedCount, limit: quotaLimit })}
+          </p>
+        )}
       </div>
     </motion.div>
   );

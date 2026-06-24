@@ -175,6 +175,8 @@
     "outputLanguage": "Output language",
     "dropzoneTitle": "Architect Your Curriculum",
     "dropzoneDesc": "Drop your lecture notes, textbooks, or research papers here to begin the synthesis.",
+    "quotaUsage": "{{used}} / {{limit}} files used",
+    "quotaFull": "Upload limit reached ({{limit}} files). Delete a file to upload more.",
     "density": {
       "concise": "Concise",
       "balanced": "Balanced",
@@ -214,7 +216,9 @@
       "unsupportedOne": "{{name}} is not a supported file type.",
       "unsupportedMany": "{{count}} files are not supported file types.",
       "startFailed": "Failed to start generation. Please try again.",
-      "slideStartFailed": "Failed to start slide generation. Please try again."
+      "slideStartFailed": "Failed to start slide generation. Please try again.",
+      "quotaReached": "Upload limit reached. You can have at most {{limit}} files. Delete one to upload more.",
+      "quotaPartial": "Only some files were added — you can have at most {{limit}} files."
     }
   },
   "validation": {

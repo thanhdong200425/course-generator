@@ -98,6 +98,7 @@ export const API_ENDPOINTS = {
   },
   PDF_MANIPULATION: {
     LIST: "/pdf-upload",
+    QUOTA: "/pdf-upload/quota",
     UPLOAD: () => "/pdf-upload",
     STATUS: (id: string) => `/pdf-upload/${id}/status`,
     PROCESS_TEXT: (id: string) => `/pdf-upload/${id}/process-text`,

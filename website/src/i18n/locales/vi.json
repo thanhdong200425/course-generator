@@ -172,6 +172,8 @@
     "outputLanguage": "Ngôn ngữ đầu ra",
     "dropzoneTitle": "Tạo đề thi của riêng bạn",
     "dropzoneDesc": "Kéo và thả bài giảng, giáo trình hoặc tài liệu nghiên cứu vào đây để bắt đầu tổng hợp.",
+    "quotaUsage": "Đã dùng {{used}} / {{limit}} tệp",
+    "quotaFull": "Đã đạt giới hạn tải lên ({{limit}} tệp). Xóa bớt tệp để tải thêm.",
     "density": {
       "concise": "Thấp",
       "balanced": "Vừa",
@@ -211,7 +213,9 @@
       "unsupportedOne": "{{name}} không phải là định dạng tệp được hỗ trợ.",
       "unsupportedMany": "{{count}} tệp không phải là định dạng được hỗ trợ.",
       "startFailed": "Không thể bắt đầu tạo. Vui lòng thử lại.",
-      "slideStartFailed": "Không thể bắt đầu tạo slide. Vui lòng thử lại."
+      "slideStartFailed": "Không thể bắt đầu tạo slide. Vui lòng thử lại.",
+      "quotaReached": "Đã đạt giới hạn tải lên. Bạn chỉ có thể có tối đa {{limit}} tệp. Hãy xóa bớt để tải thêm.",
+      "quotaPartial": "Chỉ một số tệp được thêm — bạn chỉ có thể có tối đa {{limit}} tệp."
     }
   },
   "validation": {
