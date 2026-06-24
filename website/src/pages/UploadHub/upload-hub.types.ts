@@ -8,6 +8,12 @@ export interface PdfUploadResponse {
   previews?: Array<{ page: number; thumbnail: string }>;
 }
 
+export interface UploadQuota {
+  limit: number;
+  used: number;
+  remaining: number;
+}
+
 export interface UploadStatusResponse {
   id: string;
   status: "PENDING" | "INDEXED" | "FAILED";
