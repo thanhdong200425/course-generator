@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useForm, useFieldArray } from "react-hook-form";
@@ -14,18 +14,20 @@ import {
   SortableContext,
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
-import { Button, Chip, Dropdown } from "@heroui/react";
+import { Button, Chip, Dropdown, toast } from "@heroui/react";
 import { Check, ChevronDown } from "lucide-react";
 import { DashboardLayout } from "../../layouts/DashboardLayout";
 import type { GeneratedQuestionResponse } from "../../types/dtos/generate-questions.dto";
 import SaveExamModal from "../../components/modals/SaveExamModal";
+import ExportExamModal from "../../components/modals/ExportExamModal";
+import ExamExportSheet from "@/components/ExamExportSheet";
 import SortableQuestionCard from "@/components/SortableQuestionCard";
 import type {
   ReviewFormValues,
   QuestionFormField,
   OptionField,
 } from "@/components/SortableOptionRow";
-import { transformQuestions } from "@/helpers/question";
+import { transformQuestions, formQuestionsToExam } from "@/helpers/question";
 import { EXAM_STEPS } from "@/constants/steps";
 import DifficultyChip from "@/components/common/DifficultyChip";
 
@@ -48,6 +50,12 @@ const Review: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const [modalOpen, setModalOpen] = useState(false);
+  const [exportFormat, setExportFormat] = useState<"pdf" | "docx" | null>(null);
+  const [exportJob, setExportJob] = useState<{
+    format: "pdf" | "docx";
+    title: string;
+  } | null>(null);
+  const [isExporting, setIsExporting] = useState(false);
 
   const locationState = (location.state ?? {}) as ReviewLocationState;
   const rawQuestions = locationState.questions ?? null;
@@ -69,6 +77,11 @@ const Review: React.FC = () => {
   });
 
   const watchedQuestions = watch("questions");
+
+  // Latest questions snapshot for the export effect (avoids re-running per keystroke).
+  const questionsRef = useRef(watchedQuestions);
+  questionsRef.current = watchedQuestions;
+
   const easyCnt = watchedQuestions.filter(
     (q) => q.difficulty === "Easy",
   ).length;
@@ -90,6 +103,48 @@ const Review: React.FC = () => {
     const toIndex = fields.findIndex((f) => f.rhfId === over.id);
     if (fromIndex !== -1 && toIndex !== -1) move(fromIndex, toIndex);
   };
+
+  // Run the export once a title is confirmed. For PDF, the off-screen
+  // ExamExportSheet provides the read-only DOM that html2canvas captures.
+  useEffect(() => {
+    if (!exportJob) return;
+    let cancelled = false;
+    (async () => {
+      setIsExporting(true);
+      try {
+        const exam = formQuestionsToExam(exportJob.title, questionsRef.current);
+        if (exportJob.format === "docx") {
+          const { exportExamModelToDocx } = await import(
+            "../../utils/exportUtils"
+          );
+          await exportExamModelToDocx(exam);
+        } else {
+          const { exportExamCardsToPdf } = await import(
+            "../../utils/exportUtils"
+          );
+          const header = document.getElementById("exam-export-header");
+          const cards = Array.from(
+            document.querySelectorAll<HTMLElement>(".exam-export-card"),
+          );
+          await exportExamCardsToPdf(exam, header, cards);
+        }
+      } catch (err) {
+        console.error(`Export to ${exportJob.format} failed:`, err);
+        toast.danger(t("review.exportFailed"), {
+          description: t("review.exportTryAgain"),
+        });
+      } finally {
+        if (!cancelled) {
+          setIsExporting(false);
+          setExportJob(null);
+          setExportFormat(null);
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [exportJob, t]);
 
   return (
     <DashboardLayout backgroundColor="#F8F9FA">
@@ -125,7 +180,10 @@ const Review: React.FC = () => {
           </div>
           <div className="flex items-center gap-3">
             <Dropdown>
-              <Dropdown.Trigger className="border border-slate-200 font-[Inter,system-ui,sans-serif] text-[13px] font-medium leading-[19.5px] tracking-[-0.076px] text-slate-600 bg-white h-10 px-4 rounded-xl inline-flex items-center gap-2 transition cursor-pointer hover:bg-slate-50">
+              <Dropdown.Trigger
+                isDisabled={isExporting}
+                className="border border-slate-200 font-[Inter,system-ui,sans-serif] text-[13px] font-medium leading-[19.5px] tracking-[-0.076px] text-slate-600 bg-white h-10 px-4 rounded-xl inline-flex items-center gap-2 transition cursor-pointer hover:bg-slate-50 data-disabled:opacity-50 data-disabled:cursor-not-allowed"
+              >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   width="16"
@@ -141,19 +199,26 @@ const Review: React.FC = () => {
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                   <path d="m7 10 5 5 5-5" />
                 </svg>
-                {t("review.export")}
+                {isExporting ? t("review.exporting") : t("review.export")}
                 <ChevronDown width={16} />
               </Dropdown.Trigger>
               <Dropdown.Popover className="min-w-40 p-1 bg-white border border-slate-200 rounded-xl shadow-xl z-100">
                 <Dropdown.Menu className="flex flex-col gap-0.5">
-                  <Dropdown.Item className={dropdownItemCls}>
+                  <Dropdown.Item
+                    key="pdf"
+                    textValue={t("review.exportPdf")}
+                    className={dropdownItemCls}
+                    onPress={() => setExportFormat("pdf")}
+                  >
                     {t("review.exportPdf")}
                   </Dropdown.Item>
-                  <Dropdown.Item className={dropdownItemCls}>
+                  <Dropdown.Item
+                    key="docx"
+                    textValue={t("review.exportDocx")}
+                    className={dropdownItemCls}
+                    onPress={() => setExportFormat("docx")}
+                  >
                     {t("review.exportDocx")}
-                  </Dropdown.Item>
-                  <Dropdown.Item className={dropdownItemCls}>
-                    {t("review.exportMarkdown")}
                   </Dropdown.Item>
                 </Dropdown.Menu>
               </Dropdown.Popover>
@@ -234,6 +299,24 @@ const Review: React.FC = () => {
         onClose={() => setModalOpen(false)}
         questions={watchedQuestions}
         locationState={locationState}
+      />
+
+      <ExportExamModal
+        isOpen={!!exportFormat}
+        isExporting={isExporting}
+        defaultTitle={t("review.exportDefaultTitle")}
+        onClose={() => {
+          if (!isExporting) setExportFormat(null);
+        }}
+        onConfirm={(title) =>
+          setExportJob({ format: exportFormat ?? "pdf", title })
+        }
+      />
+
+      {/* Off-screen capture source for PDF export. */}
+      <ExamExportSheet
+        title={exportJob?.title ?? ""}
+        questions={watchedQuestions}
       />
     </DashboardLayout>
   );
