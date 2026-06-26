@@ -325,6 +325,22 @@
     "open": "Mở",
     "moreOptions": "Tùy chọn khác"
   },
+  "generatedSlides": {
+    "title": "Slide đã tạo",
+    "deckCount_other": "Tổng cộng {{count}} bộ slide",
+    "createNew": "Tạo slide mới",
+    "searchPlaceholder": "Tìm kiếm slide…",
+    "sortBy": "Sắp xếp theo",
+    "sort": {
+      "updated": "Cập nhật gần đây",
+      "created": "Ngày tạo",
+      "title": "Tên A–Z"
+    }
+  },
+  "slideDeckDetail": {
+    "backToDecks": "Quay lại",
+    "export": "Xuất file"
+  },
   "examDetail": {
     "breadcrumb": "Đề thi đã tạo",
     "backToExams": "Quay lại Đề thi đã tạo",

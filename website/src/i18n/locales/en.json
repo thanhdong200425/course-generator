@@ -331,6 +331,23 @@
     "open": "Open",
     "moreOptions": "More options"
   },
+  "generatedSlides": {
+    "title": "Generated Slides",
+    "deckCount_one": "{{count}} deck total",
+    "deckCount_other": "{{count}} decks total",
+    "createNew": "Create new slide",
+    "searchPlaceholder": "Search decks…",
+    "sortBy": "Sort by",
+    "sort": {
+      "updated": "Last updated",
+      "created": "Date created",
+      "title": "Title (A–Z)"
+    }
+  },
+  "slideDeckDetail": {
+    "backToDecks": "Back to decks",
+    "export": "Export"
+  },
   "examDetail": {
     "breadcrumb": "Generated Exams",
     "backToExams": "Back to Generated Exams",
