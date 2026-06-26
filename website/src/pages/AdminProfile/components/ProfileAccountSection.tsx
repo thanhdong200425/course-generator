@@ -23,16 +23,17 @@ export default function ProfileAccountSection({
   const queryClient = useQueryClient();
   const [isEditing, setIsEditing] = useState(false);
   const [name, setName] = useState(admin.name);
-  const [email, setEmail] = useState(admin.email);
   const [message, setMessage] = useState('');
   const [isSuccess, setIsSuccess] = useState(false);
 
   useEffect(() => {
     if (!isEditing) {
       setName(admin.name);
-      setEmail(admin.email);
     }
   }, [admin, isEditing]);
+
+  const trimmedName = name.trim();
+  const hasChanges = trimmedName !== admin.name.trim();
 
   const updateMutation = useAdminUpdateProfileMutation({
     onSuccess: (updated) => {
@@ -52,24 +53,21 @@ export default function ProfileAccountSection({
 
   const handleCancel = () => {
     setName(admin.name);
-    setEmail(admin.email);
     setIsEditing(false);
     setMessage('');
   };
 
   const handleSave = () => {
     setMessage('');
-    if (!name.trim()) {
+    if (!trimmedName) {
       setIsSuccess(false);
       setMessage(t('adminProfile.account.errors.nameRequired'));
       return;
     }
-    if (!email.trim()) {
-      setIsSuccess(false);
-      setMessage(t('adminProfile.account.errors.emailRequired'));
+    if (!hasChanges) {
       return;
     }
-    updateMutation.mutate({ name: name.trim(), email: email.trim() });
+    updateMutation.mutate({ name: trimmedName, email: admin.email });
   };
 
   return (
@@ -125,9 +123,9 @@ export default function ProfileAccountSection({
             <AdminProfileTextField
               label={t('adminProfile.fields.email')}
               type="email"
-              value={email}
-              onChange={setEmail}
-              placeholder={t('adminProfile.fields.emailPlaceholder')}
+              value={admin.email}
+              disabled
+              lockedTooltip={t('adminProfile.fields.emailLockedTooltip')}
               icon="mail"
             />
           </div>
@@ -135,8 +133,8 @@ export default function ProfileAccountSection({
             <button
               type="button"
               onClick={handleSave}
-              disabled={updateMutation.isPending}
-              className="rounded-[10px] bg-[#0485F7] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_2px_8px_rgba(4,133,247,0.28)] transition-opacity disabled:opacity-60"
+              disabled={updateMutation.isPending || !hasChanges || !trimmedName}
+              className="rounded-[10px] bg-[#0485F7] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_2px_8px_rgba(4,133,247,0.28)] transition-opacity disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {updateMutation.isPending
                 ? t('adminProfile.actions.saving')

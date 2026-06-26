@@ -1230,16 +1230,16 @@
     "title": "Platform Analytics",
     "subtitle": "Bird's-eye view of how the platform is being used daily",
     "metrics": {
-      "totalRegistered": "Total Registered",
+      "totalRegistered": "Registered This Month",
       "teachers": "Teachers",
       "students": "Students",
-      "activeToday": "Active Today (DAU)",
+      "avgDailyActive": "Avg. Daily Active (DAU)",
       "studentsCount_one": "{{count}} student",
       "studentsCount_other": "{{count}} students",
       "teachersCount_one": "{{count}} teacher",
       "teachersCount_other": "{{count}} teachers",
-      "percentOfAllUsers": "{{pct}}% of all users",
-      "loginRateToday": "{{pct}}% login rate today"
+      "percentOfAllUsers": "{{pct}}% of new registrations",
+      "avgLoginRate": "{{pct}}% avg. login rate"
     },
     "dau": {
       "title": "Daily Active Users",
@@ -1249,9 +1249,12 @@
     "examsGenerated": {
       "title": "Exams Generated",
       "subtitle": "exams generated",
-      "today": "Today",
-      "thisWeek": "This Week",
-      "thisMonth": "This Month"
+      "inMonth": "Exams in {{month}}",
+      "examsCreated": "exams created",
+      "sessionsHosted": "Sessions hosted",
+      "sessionsHostedSubtitle": "exam sessions opened",
+      "submissions": "Student submissions",
+      "submissionsSubtitle": "completed attempts"
     },
     "monthPicker": {
       "previousYear": "Previous year",
@@ -1369,7 +1372,6 @@
       "loadError": "Could not load system status.",
       "retry": "Retry",
       "services": {
-        "postgresql": "PostgreSQL",
         "qdrant": "Qdrant",
         "pipeline": "AI pipeline (FastAPI)"
       },
@@ -1400,6 +1402,7 @@
       "fullNamePlaceholder": "Your full name",
       "email": "Email",
       "emailPlaceholder": "admin@school.edu",
+      "emailLockedTooltip": "Your email is linked to your sign-in and cannot be changed here.",
       "currentPassword": "Current password",
       "currentPasswordPlaceholder": "Your current password",
       "newPassword": "New password",
@@ -1410,7 +1413,7 @@
     },
     "account": {
       "title": "Account",
-      "subtitle": "Update your display name and email.",
+      "subtitle": "Update your display name.",
       "updateSuccess": "Profile updated successfully.",
       "errors": {
         "nameRequired": "Full name is required.",

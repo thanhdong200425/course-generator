@@ -1207,14 +1207,14 @@
     "title": "Phân tích nền tảng",
     "subtitle": "Cái nhìn tổng quan về cách nền tảng được sử dụng hằng ngày",
     "metrics": {
-      "totalRegistered": "Tổng số đã đăng ký",
+      "totalRegistered": "Đăng ký trong tháng",
       "teachers": "Giáo viên",
       "students": "Học viên",
-      "activeToday": "Đang hoạt động hôm nay (DAU)",
+      "avgDailyActive": "DAU trung bình hàng ngày",
       "studentsCount_other": "{{count}} học viên",
       "teachersCount_other": "{{count}} giáo viên",
-      "percentOfAllUsers": "{{pct}}% trên tổng số người dùng",
-      "loginRateToday": "Tỷ lệ đăng nhập hôm nay {{pct}}%"
+      "percentOfAllUsers": "{{pct}}% trên tổng đăng ký mới",
+      "avgLoginRate": "Tỷ lệ đăng nhập trung bình {{pct}}%"
     },
     "dau": {
       "title": "Người dùng hoạt động hàng ngày",
@@ -1224,9 +1224,12 @@
     "examsGenerated": {
       "title": "Đề thi đã tạo",
       "subtitle": "đề thi đã tạo",
-      "today": "Hôm nay",
-      "thisWeek": "Tuần này",
-      "thisMonth": "Tháng này"
+      "inMonth": "Đề thi trong {{month}}",
+      "examsCreated": "đề thi đã tạo",
+      "sessionsHosted": "Phiên thi đã mở",
+      "sessionsHostedSubtitle": "phiên thi được tạo",
+      "submissions": "Bài nộp của học viên",
+      "submissionsSubtitle": "lượt làm bài hoàn thành"
     },
     "monthPicker": {
       "previousYear": "Năm trước",
@@ -1342,7 +1345,6 @@
       "loadError": "Không thể tải tình trạng hệ thống.",
       "retry": "Thử lại",
       "services": {
-        "postgresql": "PostgreSQL",
         "qdrant": "Qdrant",
         "pipeline": "Quy trình AI (FastAPI)"
       },
@@ -1373,6 +1375,7 @@
       "fullNamePlaceholder": "Họ và tên của bạn",
       "email": "Email",
       "emailPlaceholder": "admin@school.edu",
+      "emailLockedTooltip": "Email được dùng để đăng nhập và không thể thay đổi tại đây.",
       "currentPassword": "Mật khẩu hiện tại",
       "currentPasswordPlaceholder": "Mật khẩu hiện tại của bạn",
       "newPassword": "Mật khẩu mới",
@@ -1382,7 +1385,7 @@
     },
     "account": {
       "title": "Tài khoản",
-      "subtitle": "Cập nhật tên hiển thị và email của bạn.",
+      "subtitle": "Cập nhật tên hiển thị của bạn.",
       "updateSuccess": "Đã cập nhật hồ sơ thành công.",
       "errors": {
         "nameRequired": "Họ và tên là bắt buộc.",

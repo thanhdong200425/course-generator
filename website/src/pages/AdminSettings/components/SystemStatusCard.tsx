@@ -42,10 +42,6 @@ export default function SystemStatusCard() {
       {data && (
         <dl className="divide-y divide-[#F0F1F3]">
           <SettingsRow
-            label={t('adminSettings.system.services.postgresql')}
-            value={<HealthStatusBadge status={data.services.postgresql} />}
-          />
-          <SettingsRow
             label={t('adminSettings.system.services.qdrant')}
             value={<HealthStatusBadge status={data.services.qdrant} />}
           />

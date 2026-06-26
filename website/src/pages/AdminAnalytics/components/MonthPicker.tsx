@@ -57,11 +57,18 @@ export default function MonthPicker({
   }, [open]);
 
   function selectMonth(month: number) {
+    if (isFutureMonth(viewYear, month)) return;
     const next = { year: viewYear, month };
     setInternalSelected(next);
     onChange?.(next);
     setOpen(false);
   }
+
+  function isFutureMonth(year: number, month: number) {
+    return year > currentYear || (year === currentYear && month > currentMonth);
+  }
+
+  const canGoNextYear = viewYear < currentYear;
 
   const label = `${months[selected.month - 1]} ${selected.year}`;
 
@@ -159,9 +166,15 @@ export default function MonthPicker({
               {viewYear}
             </span>
             <button
-              onClick={() => setViewYear((y) => y + 1)}
+              onClick={() => canGoNextYear && setViewYear((y) => y + 1)}
+              disabled={!canGoNextYear}
               aria-label={t("adminAnalytics.monthPicker.nextYear")}
-              className="w-7 h-7 flex items-center justify-center rounded-[7px] text-[#8A8D96] hover:bg-[#F2F3F5] hover:text-[#111218] transition-colors"
+              className={cn(
+                "w-7 h-7 flex items-center justify-center rounded-[7px] transition-colors",
+                canGoNextYear
+                  ? "text-[#8A8D96] hover:bg-[#F2F3F5] hover:text-[#111218]"
+                  : "text-[#C8CAD0] cursor-not-allowed",
+              )}
             >
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                 <path
@@ -183,18 +196,22 @@ export default function MonthPicker({
                 selected.year === viewYear && selected.month === month;
               const isCurrent =
                 currentYear === viewYear && currentMonth === month;
+              const isFuture = isFutureMonth(viewYear, month);
 
               return (
                 <button
                   key={name}
                   onClick={() => selectMonth(month)}
+                  disabled={isFuture}
                   className={cn(
                     "h-9 rounded-[8px] text-[12.5px] font-medium transition-all",
-                    isSelected
-                      ? "bg-[#0485F7] text-white shadow-[0_2px_8px_rgba(4,133,247,0.28)]"
-                      : isCurrent
-                        ? "text-[#0485F7] hover:bg-[rgba(4,133,247,0.07)]"
-                        : "text-[#5C5E64] hover:bg-[#F2F3F5]",
+                    isFuture
+                      ? "text-[#C8CAD0] cursor-not-allowed"
+                      : isSelected
+                        ? "bg-[#0485F7] text-white shadow-[0_2px_8px_rgba(4,133,247,0.28)]"
+                        : isCurrent
+                          ? "text-[#0485F7] hover:bg-[rgba(4,133,247,0.07)]"
+                          : "text-[#5C5E64] hover:bg-[#F2F3F5]",
                   )}
                 >
                   {name}

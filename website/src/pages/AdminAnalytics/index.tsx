@@ -1,3 +1,4 @@
+import { useMemo, useState } from "react";
 import AdminSidebar from "@/pages/AdminUsers/components/AdminSidebar";
 import MetricCard from "./components/MetricCard";
 import DAUChart from "./components/DAUChart";
@@ -6,15 +7,28 @@ import {
   useAdminAnalyticsOverviewQuery,
   useAdminDauChartQuery,
 } from "@/services/admin-analytics.service";
-import MonthPicker from "./components/MonthPicker";
+import MonthPicker, { type MonthValue } from "./components/MonthPicker";
 import { useTranslation } from "react-i18next";
+
+function currentMonthValue(): MonthValue {
+  const now = new Date();
+  return { year: now.getFullYear(), month: now.getMonth() + 1 };
+}
 
 export default function AdminAnalytics() {
   const { t } = useTranslation();
+  const [selectedMonth, setSelectedMonth] =
+    useState<MonthValue>(currentMonthValue);
+
   const { data: overview, isLoading: overviewLoading } =
-    useAdminAnalyticsOverviewQuery();
+    useAdminAnalyticsOverviewQuery(selectedMonth);
   const { data: dauChart, isLoading: dauLoading } =
-    useAdminDauChartQuery("90d");
+    useAdminDauChartQuery(selectedMonth);
+
+  const monthNames = t("adminAnalytics.monthPicker.months", {
+    returnObjects: true,
+  }) as string[];
+  const selectedMonthLabel = monthNames[selectedMonth.month - 1];
 
   const totalUsers = overview?.totalUsers ?? 0;
   const teachers = overview?.teachers ?? 0;
@@ -23,10 +37,14 @@ export default function AdminAnalytics() {
   const stuPct = totalUsers > 0 ? Math.round((students / totalUsers) * 100) : 0;
   const teaPct = 100 - stuPct;
 
-  const chartData = (dauChart?.data ?? []).map((p) => {
-    const [y, m, d] = p.date.split("-").map(Number);
-    return { date: new Date(y, m - 1, d), value: p.value };
-  });
+  const chartData = useMemo(
+    () =>
+      (dauChart?.data ?? []).map((p) => {
+        const [y, m, d] = p.date.split("-").map(Number);
+        return { date: new Date(y, m - 1, d), value: p.value };
+      }),
+    [dauChart?.data],
+  );
 
   return (
     <div className="flex h-screen overflow-hidden bg-[#F2F3F5]">
@@ -44,7 +62,7 @@ export default function AdminAnalytics() {
                 {t("adminAnalytics.subtitle")}
               </p>
             </div>
-            <MonthPicker />
+            <MonthPicker value={selectedMonth} onChange={setSelectedMonth} />
           </div>
 
           {/* Metric cards */}
@@ -186,9 +204,9 @@ export default function AdminAnalytics() {
               }
             />
 
-            {/* DAU */}
+            {/* Average DAU */}
             <MetricCard
-              label={t("adminAnalytics.metrics.activeToday")}
+              label={t("adminAnalytics.metrics.avgDailyActive")}
               value={dau}
               iconBg="bg-[rgba(245,158,11,0.08)]"
               icon={
@@ -210,8 +228,11 @@ export default function AdminAnalytics() {
               }
               footer={
                 <>
-                  {t("adminAnalytics.metrics.loginRateToday", {
-                    pct: ((dau / totalUsers) * 100).toFixed(1),
+                  {t("adminAnalytics.metrics.avgLoginRate", {
+                    pct:
+                      totalUsers > 0
+                        ? ((dau / totalUsers) * 100).toFixed(1)
+                        : "0.0",
                   })}
                 </>
               }
@@ -228,10 +249,15 @@ export default function AdminAnalytics() {
                 {t("adminAnalytics.examsGenerated.title")}
               </span>
             </div>
-            <div className="grid grid-cols-3 gap-4">
+            <div
+              className={`grid grid-cols-3 gap-4 transition-opacity${overviewLoading ? " opacity-60 pointer-events-none" : ""}`}
+            >
               <ExamStatCard
-                period={t("adminAnalytics.examsGenerated.today")}
-                value={overview?.examToday ?? 0}
+                period={t("adminAnalytics.examsGenerated.inMonth", {
+                  month: selectedMonthLabel,
+                })}
+                subtitle={t("adminAnalytics.examsGenerated.examsCreated")}
+                value={overview?.examCount ?? 0}
                 iconBg="bg-[rgba(4,133,247,0.08)]"
                 icon={
                   <svg width="19" height="19" viewBox="0 0 19 19" fill="none">
@@ -255,8 +281,9 @@ export default function AdminAnalytics() {
               />
 
               <ExamStatCard
-                period={t("adminAnalytics.examsGenerated.thisWeek")}
-                value={overview?.examThisWeek ?? 0}
+                period={t("adminAnalytics.examsGenerated.sessionsHosted")}
+                subtitle={t("adminAnalytics.examsGenerated.sessionsHostedSubtitle")}
+                value={overview?.sessionCount ?? 0}
                 iconBg="bg-[rgba(139,92,246,0.08)]"
                 icon={
                   <svg width="19" height="19" viewBox="0 0 19 19" fill="none">
@@ -280,26 +307,24 @@ export default function AdminAnalytics() {
               />
 
               <ExamStatCard
-                period={t("adminAnalytics.examsGenerated.thisMonth")}
-                value={overview?.examThisMonth ?? 0}
+                period={t("adminAnalytics.examsGenerated.submissions")}
+                subtitle={t("adminAnalytics.examsGenerated.submissionsSubtitle")}
+                value={overview?.submissionCount ?? 0}
                 iconBg="bg-[rgba(0,188,125,0.08)]"
                 icon={
                   <svg width="19" height="19" viewBox="0 0 19 19" fill="none">
-                    <path
-                      d="M3 15l4-5.5 3.5 3.5 3-4.5 3.5 3"
-                      stroke="#00BC7D"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                    <rect
-                      x="2"
-                      y="2"
-                      width="15"
-                      height="15"
-                      rx="3"
+                    <circle
+                      cx="9.5"
+                      cy="6"
+                      r="2.8"
                       stroke="#00BC7D"
                       strokeWidth="1.4"
+                    />
+                    <path
+                      d="M4 16c0-2.8 2.5-5 5.5-5s5.5 2.2 5.5 5"
+                      stroke="#00BC7D"
+                      strokeWidth="1.4"
+                      strokeLinecap="round"
                     />
                   </svg>
                 }
