@@ -497,16 +497,30 @@
     "timeLimitPlaceholder": "e.g. 45 (leave empty for untimed)",
     "inviteCodeLabel": "Invite code",
     "statusActive": "Active",
+    "statusClosed": "Closed",
+    "subtitleClosed": "This session is closed. Republish to accept submissions again.",
     "generatingCode": "Generating...",
     "publicLinkLabel": "Public link",
     "generatingLink": "Generating link...",
     "copy": "Copy",
     "done": "Done",
     "publishing": "Publishing...",
+    "republishing": "Republishing...",
+    "republish": "Republish exam",
     "acceptSubmissions": "Accept submissions",
     "toastInviteCodeCopied": "Invite code copied to clipboard",
     "toastLinkCopied": "Link copied to clipboard",
-    "toastCopyFailed": "Could not copy to clipboard"
+    "toastCopyFailed": "Could not copy to clipboard",
+    "closeSession": "Close session",
+    "closingSession": "Closing...",
+    "toastSessionClosed": "Exam session closed. Students can no longer join or submit.",
+    "toastSessionCloseFailed": "Could not close the exam session. Please try again.",
+    "closeConfirm": {
+      "title": "Close this session?",
+      "description": "Students will no longer be able to join or submit. You can republish later to reopen submissions.",
+      "confirm": "Close session",
+      "cancel": "Cancel"
+    }
   },
   "questionEditor": {
     "collapse": "Collapse",

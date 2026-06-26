@@ -78,6 +78,8 @@ export const API_ENDPOINTS = {
     BY_ID: (id: string) => `/exam-sessions/${id}`,
     JOIN: (code: string) => `/exam-sessions/join/${code}`,
     BY_CODE: (code: string) => `/exam-sessions/code/${code}`,
+    BY_EXAM: (examId: string) => `/exam-sessions/by-exam/${examId}`,
+    CLOSE: (id: string) => `/exam-sessions/${id}/close`,
     START: (id: string) => `/exam-sessions/${id}/start`,
     SUBMIT: (id: string) => `/exam-sessions/${id}/submit`,
     ANALYTICS_OVERVIEW: "/exam-sessions/analytics/overview",

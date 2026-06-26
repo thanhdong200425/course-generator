@@ -486,16 +486,30 @@
     "timeLimitPlaceholder": "VD: 45 (để trống nếu không giới hạn thời gian)",
     "inviteCodeLabel": "Mã mời",
     "statusActive": "Đang hoạt động",
+    "statusClosed": "Đã đóng",
+    "subtitleClosed": "Phiên thi đã đóng. Xuất bản lại để tiếp tục nhận bài làm.",
     "generatingCode": "Đang tạo...",
     "publicLinkLabel": "Liên kết công khai",
     "generatingLink": "Đang tạo liên kết...",
     "copy": "Sao chép",
     "done": "Hoàn tất",
     "publishing": "Đang xuất bản...",
+    "republishing": "Đang xuất bản lại...",
+    "republish": "Xuất bản lại đề thi",
     "acceptSubmissions": "Nhận bài làm",
     "toastInviteCodeCopied": "Đã sao chép mã mời vào bộ nhớ tạm",
     "toastLinkCopied": "Đã sao chép liên kết vào bộ nhớ tạm",
-    "toastCopyFailed": "Không thể sao chép vào bộ nhớ tạm"
+    "toastCopyFailed": "Không thể sao chép vào bộ nhớ tạm",
+    "closeSession": "Đóng phiên thi",
+    "closingSession": "Đang đóng...",
+    "toastSessionClosed": "Đã đóng phiên thi. Học viên không thể tham gia hoặc nộp bài nữa.",
+    "toastSessionCloseFailed": "Không thể đóng phiên thi. Vui lòng thử lại.",
+    "closeConfirm": {
+      "title": "Đóng phiên thi này?",
+      "description": "Học viên sẽ không thể tham gia hoặc nộp bài. Bạn có thể xuất bản lại sau để mở lại.",
+      "confirm": "Đóng phiên thi",
+      "cancel": "Hủy"
+    }
   },
   "questionEditor": {
     "collapse": "Thu gọn",

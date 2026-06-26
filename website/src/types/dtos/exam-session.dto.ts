@@ -16,6 +16,8 @@ export interface CreateExamSessionResponse {
   showAnswers: boolean;
 }
 
+export type ExamSessionByExamResponse = CreateExamSessionResponse;
+
 export interface GetExamSessionByCodeResponse {
   id: string;
   inviteCode: string;
