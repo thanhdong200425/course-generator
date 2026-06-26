@@ -16,7 +16,7 @@ function getInitials(name: string): string {
   );
 }
 
-type NavId = 'analytics' | 'tests' | 'grades' | 'settings';
+type NavId = 'analytics' | 'tests' | 'settings';
 
 interface NavItem {
   id: NavId;
@@ -40,14 +40,6 @@ const NAV: NavItem[] = [
       <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
         <rect x="2" y="1.5" width="10" height="11" rx="2" stroke="currentColor" strokeWidth="1.3" />
         <path d="M5 5h4M5 7.5h4M5 10h2.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
-      </svg>
-    ),
-  },
-  {
-    id: 'grades', labelKey: 'studentNav.grades',
-    icon: (
-      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-        <path d="M7 1l1.5 4H13l-3.5 2.5 1.4 4.3L7 9.1 3.1 11.8 4.5 7.5 1 5h4.5L7 1Z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
       </svg>
     ),
   },

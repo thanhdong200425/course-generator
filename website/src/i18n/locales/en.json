@@ -752,6 +752,7 @@
       "subtitle": "Hi {{name}} — here's your performance summary.",
       "defaultName": "there",
       "loadError": "Could not load analytics. Please try again later.",
+      "joinExam": "Join an exam",
       "empty": {
         "title": "No test data yet",
         "description": "Take your first test to start tracking your scores, completion times, and improvement over time.",

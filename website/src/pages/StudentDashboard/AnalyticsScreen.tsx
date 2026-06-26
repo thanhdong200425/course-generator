@@ -77,6 +77,7 @@ const METRICS_RANGE: StudentAnalyticsRange = '30d';
 
 export const AnalyticsScreen: React.FC = () => {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const [chartRange, setChartRange] = useState<RangeKey>('30d');
   const chartApiRange = toApiRange(chartRange);
 
@@ -106,6 +107,22 @@ export const AnalyticsScreen: React.FC = () => {
             {t('studentDashboard.analytics.subtitle', { name: firstName })}
           </div>
         </div>
+        <button
+          type="button"
+          className="sd-header-cta"
+          onClick={() => navigate('/join')}
+        >
+          {t('studentDashboard.analytics.joinExam')}
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden>
+            <path
+              d="M3 7h8M8 4l3 3-3 3"
+              stroke="white"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
       </div>
 
       {isLoading ? (

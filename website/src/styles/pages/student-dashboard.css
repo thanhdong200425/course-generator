@@ -298,6 +298,32 @@
   color: #8A8D96;
 }
 
+.sd-header-cta {
+  height: 36px;
+  padding: 0 16px;
+  background: #0485F7;
+  color: #fff;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 13px;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 10px rgba(4, 133, 247, 0.3);
+  transition: background 0.15s, box-shadow 0.15s, transform 0.08s;
+  cursor: pointer;
+  font-family: inherit;
+  flex-shrink: 0;
+}
+.sd-header-cta:hover {
+  background: #0162DD;
+  box-shadow: 0 4px 16px rgba(4, 133, 247, 0.38);
+}
+.sd-header-cta:active {
+  transform: translateY(1px);
+}
+
 /* Demo toggle pill */
 .sd-demo-pill {
   display: flex;

@@ -740,6 +740,7 @@
       "subtitle": "Chào {{name}} — đây là tổng quan kết quả của bạn.",
       "defaultName": "bạn",
       "loadError": "Không thể tải dữ liệu phân tích. Vui lòng thử lại sau.",
+      "joinExam": "Tham gia bài thi",
       "empty": {
         "title": "Chưa có dữ liệu bài kiểm tra",
         "description": "Hãy làm bài kiểm tra đầu tiên để bắt đầu theo dõi điểm, thời gian hoàn thành và sự tiến bộ theo thời gian.",

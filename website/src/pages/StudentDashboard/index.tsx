@@ -4,7 +4,7 @@ import { AnalyticsScreen } from './AnalyticsScreen';
 import { MyTestsScreen } from './MyTestsScreen';
 import { TestResultsScreen } from './TestResultsScreen';
 
-type NavId = 'analytics' | 'tests' | 'grades' | 'settings';
+type NavId = 'analytics' | 'tests' | 'settings';
 type Screen = NavId | 'results';
 
 const StudentDashboard: React.FC = () => {
