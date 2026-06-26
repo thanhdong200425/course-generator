@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { toast } from '@heroui/react';
 import { useTranslation } from 'react-i18next';
 import { ProfilePasswordField } from '../../../components/common/profile-fields';
 import { authService } from '../../../services/auth.service';
@@ -13,39 +14,22 @@ export default function SettingsPasswordSection() {
   const [showNew, setShowNew] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [message, setMessage] = useState('');
-  const [isSuccess, setIsSuccess] = useState(false);
+
+  const canSubmit =
+    currentPassword.length > 0 &&
+    newPassword.length >= 8 &&
+    newPassword === confirmPassword;
 
   const handleSubmit = async () => {
-    setMessage('');
-    if (!currentPassword) {
-      setIsSuccess(false);
-      setMessage(t('validation.currentPasswordRequired'));
-      return;
-    }
-    if (newPassword.length < 8) {
-      setIsSuccess(false);
-      setMessage(t('validation.newPasswordTooShort'));
-      return;
-    }
-    if (newPassword !== confirmPassword) {
-      setIsSuccess(false);
-      setMessage(t('validation.passwordsDoNotMatch'));
-      return;
-    }
-
     setIsLoading(true);
     try {
       await authService.changePassword({ currentPassword, newPassword });
       setCurrentPassword('');
       setNewPassword('');
       setConfirmPassword('');
-      setIsSuccess(true);
-      setMessage(t('studentDashboard.settings.password.updateSuccess'));
-      setTimeout(() => setMessage(''), 3000);
+      toast.success(t('studentDashboard.settings.password.updateSuccess'));
     } catch (error) {
-      setIsSuccess(false);
-      setMessage(parseApiError(error));
+      toast.danger(parseApiError(error));
     } finally {
       setIsLoading(false);
     }
@@ -101,21 +85,13 @@ export default function SettingsPasswordSection() {
         <button
           type="button"
           onClick={handleSubmit}
-          disabled={isLoading}
+          disabled={isLoading || !canSubmit}
           className="sd-settings-btn-primary"
         >
           {isLoading
             ? t('studentDashboard.settings.password.updating')
             : t('studentDashboard.settings.password.updateButton')}
         </button>
-
-        {message && (
-          <p
-            className={`sd-settings-message ${isSuccess ? 'sd-settings-message-success' : 'sd-settings-message-error'}`}
-          >
-            {message}
-          </p>
-        )}
       </div>
     </div>
   );

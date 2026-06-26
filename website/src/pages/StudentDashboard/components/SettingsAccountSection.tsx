@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { Button, toast, Tooltip } from '@heroui/react';
+import { CircleHelp } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { authService } from '../../../services/auth.service';
 import type { User } from '../../../types';
@@ -12,73 +14,57 @@ export default function SettingsAccountSection({
 }: SettingsAccountSectionProps) {
   const { t } = useTranslation();
   const [user, setUser] = useState<User | null>(null);
-  const [formData, setFormData] = useState({ name: '', email: '' });
+  const [formData, setFormData] = useState({ name: '' });
   const [isEditing, setIsEditing] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [message, setMessage] = useState('');
-  const [isSuccess, setIsSuccess] = useState(false);
 
   useEffect(() => {
     authService.getProfile().then((data) => {
       if (data) {
         setUser(data);
-        setFormData({ name: data.name, email: data.email });
+        setFormData({ name: data.name });
       }
     });
   }, []);
 
   const handleUpdate = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsLoading(true);
-    setMessage('');
-    setIsSuccess(false);
 
     if (!formData.name.trim()) {
-      setMessage(t('validation.nameRequired'));
-      setIsLoading(false);
-      return;
-    }
-    if (!formData.email.trim()) {
-      setMessage(t('validation.emailRequired'));
-      setIsLoading(false);
+      toast.danger(t('validation.nameRequired'));
       return;
     }
 
+    setIsLoading(true);
     try {
-      const updated = await authService.updateProfile(formData);
+      const updated = await authService.updateProfile({ name: formData.name.trim() });
       setUser(updated);
       onUserUpdated(updated);
       setIsEditing(false);
-      setIsSuccess(true);
-      setMessage(t('studentDashboard.settings.account.updateSuccess'));
-      setTimeout(() => setMessage(''), 3000);
+      toast.success(t('studentDashboard.settings.account.updateSuccess'));
     } catch (err: unknown) {
       const response = (err as { response?: { status: number; data: { message?: string | string[] } } })
         .response;
       if (response) {
         const { status, data } = response;
-        if (status === 409) {
-          setMessage(t('profile.errors.emailTaken'));
-        } else if (status === 400) {
+        if (status === 400) {
           const msg = data.message;
           if (Array.isArray(msg)) {
-            if (msg.some((m) => m.includes('must be an email'))) {
-              setMessage(t('validation.emailInvalid'));
-            } else if (msg.some((m) => m.includes('should not be empty'))) {
-              setMessage(t('validation.nameRequired'));
+            if (msg.some((m) => m.includes('should not be empty'))) {
+              toast.danger(t('validation.nameRequired'));
             } else {
-              setMessage(msg[0] || t('profile.errors.invalidData'));
+              toast.danger(msg[0] || t('profile.errors.invalidData'));
             }
           } else {
-            setMessage(msg || t('profile.errors.invalidData'));
+            toast.danger(msg || t('profile.errors.invalidData'));
           }
         } else if (status === 401) {
-          setMessage(t('profile.errors.sessionExpired'));
+          toast.danger(t('profile.errors.sessionExpired'));
         } else {
-          setMessage(t('profile.errors.serverError'));
+          toast.danger(t('profile.errors.serverError'));
         }
       } else {
-        setMessage(t('profile.errors.networkError'));
+        toast.danger(t('profile.errors.networkError'));
       }
     } finally {
       setIsLoading(false);
@@ -87,10 +73,9 @@ export default function SettingsAccountSection({
 
   const handleCancel = () => {
     if (user) {
-      setFormData({ name: user.name, email: user.email });
+      setFormData({ name: user.name });
     }
     setIsEditing(false);
-    setMessage('');
   };
 
   if (!user) {
@@ -135,16 +120,31 @@ export default function SettingsAccountSection({
         </div>
 
         <div className="sd-settings-field">
-          <label className="sd-settings-label" htmlFor="sd-settings-email">
-            {t('studentDashboard.settings.account.emailLabel')}
-          </label>
+          <div className="flex items-center gap-1">
+            <label className="sd-settings-label mb-0" htmlFor="sd-settings-email">
+              {t('studentDashboard.settings.account.emailLabel')}
+            </label>
+            <Tooltip delay={0}>
+              <Button
+                isIconOnly
+                type="button"
+                variant="tertiary"
+                className="h-5 min-w-5 w-5 text-[#8A8D96]"
+                aria-label={t('studentDashboard.settings.account.emailLockedTooltip')}
+              >
+                <CircleHelp size={14} />
+              </Button>
+              <Tooltip.Content>
+                <p>{t('studentDashboard.settings.account.emailLockedTooltip')}</p>
+              </Tooltip.Content>
+            </Tooltip>
+          </div>
           <input
             id="sd-settings-email"
             type="email"
-            value={formData.email}
-            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-            readOnly={!isEditing}
-            className={`sd-settings-input${!isEditing ? ' sd-settings-input-readonly' : ''}`}
+            value={user.email}
+            disabled
+            className="sd-settings-input sd-settings-input-readonly"
           />
         </div>
 
@@ -168,14 +168,6 @@ export default function SettingsAccountSection({
               {t('common.cancel')}
             </button>
           </div>
-        )}
-
-        {message && (
-          <p
-            className={`sd-settings-message ${isSuccess ? 'sd-settings-message-success' : 'sd-settings-message-error'}`}
-          >
-            {message}
-          </p>
         )}
       </form>
     </div>

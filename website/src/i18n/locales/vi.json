@@ -872,6 +872,7 @@
         "edit": "Chỉnh sửa",
         "nameLabel": "Họ và tên",
         "emailLabel": "Email",
+        "emailLockedTooltip": "Email được dùng để đăng nhập và không thể thay đổi tại đây.",
         "save": "Lưu thay đổi",
         "saving": "Đang lưu…",
         "updateSuccess": "Cập nhật hồ sơ thành công."

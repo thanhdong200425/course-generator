@@ -888,6 +888,7 @@
         "edit": "Edit",
         "nameLabel": "Full name",
         "emailLabel": "Email",
+        "emailLockedTooltip": "Your email is linked to your sign-in and cannot be changed here.",
         "save": "Save changes",
         "saving": "Saving…",
         "updateSuccess": "Profile updated successfully."
