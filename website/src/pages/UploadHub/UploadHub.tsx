@@ -15,13 +15,14 @@ import { useFileUploads } from "./hooks/useFileUploads";
 import UploadDropzone from "./components/UploadDropzone";
 import UploadedFileCard from "./components/UploadedFileCard";
 import GeneratorSettingsPanel from "./components/GeneratorSettingsPanel";
+import GeneratorSettingsHandle from "./components/GeneratorSettingsHandle";
 import PdfPageSelectModal from "./components/PdfPageSelectModal";
 import ImageZoomModal from "./components/ImageZoomModal";
 import "../../styles/pages/upload-hub.css";
 
 const UploadHub: React.FC = () => {
   const { t } = useTranslation();
-  const { isSettingsOpen } = useSettings();
+  const { isSettingsOpen, toggleSettings } = useSettings();
   const navigate = useNavigate();
   const [activeStep] = useState(0);
   const [isGenerating, setIsGenerating] = useState(false);
@@ -193,9 +194,12 @@ const UploadHub: React.FC = () => {
               form={form}
               isGenerating={isGenerating}
               onGenerate={form.handleSubmit(onValid)}
+              onCollapse={toggleSettings}
             />
           )}
         </div>
+
+        {!isSettingsOpen && <GeneratorSettingsHandle onOpen={toggleSettings} />}
       </DashboardLayout>
 
       <PdfPageSelectModal

@@ -155,6 +155,8 @@
   },
   "uploadHub": {
     "generatorSettings": "Generator Settings",
+    "hideSettings": "Hide generator settings",
+    "showSettings": "Show generator settings",
     "tabExam": "Creating exam",
     "tabSlide": "Creating slide",
     "creationMode": "Creation mode",

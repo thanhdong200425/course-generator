@@ -15,7 +15,6 @@ type NavLeaf = {
   label: string;
   path: string;
   icon: React.ReactNode;
-  hasChevron?: boolean;
 };
 
 type NavGroup = {
@@ -78,7 +77,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
           label: t("nav.settings"),
           path: "/settings",
           icon: <SettingsIcon />,
-          hasChevron: true,
         },
       ],
     },
@@ -196,7 +194,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   >
                     {item.icon}
                     <span className="sidebar-nav-label flex-1">{item.label}</span>
-                    {item.hasChevron && <ChevronDownIcon />}
                   </NavLink>
                 );
               })}

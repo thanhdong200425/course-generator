@@ -151,7 +151,9 @@
     "goBack": "Quay lại và thử lại"
   },
   "uploadHub": {
-    "generatorSettings": "Cài đặt trình tạo",
+    "generatorSettings": "Cấu hình tham số",
+    "hideSettings": "Ẩn cấu hình tham số",
+    "showSettings": "Hiện cấu hình tham số",
     "tabExam": "Tạo đề thi",
     "tabSlide": "Tạo slide",
     "creationMode": "Chế độ tạo",
