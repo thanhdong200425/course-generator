@@ -878,6 +878,35 @@
       "timeTaken": "Time taken",
       "minutes": "{{count}} min",
       "accuracy": "Accuracy"
+    },
+    "settings": {
+      "title": "Settings",
+      "subtitle": "Manage your account and security preferences.",
+      "account": {
+        "title": "Account",
+        "subtitle": "Your name and email used for exam sessions and results.",
+        "edit": "Edit",
+        "nameLabel": "Full name",
+        "emailLabel": "Email",
+        "save": "Save changes",
+        "saving": "Saving…",
+        "updateSuccess": "Profile updated successfully."
+      },
+      "password": {
+        "title": "Security",
+        "subtitle": "Update your password to keep your account secure.",
+        "changeTitle": "Change password",
+        "changeHint": "Use at least 8 characters. Avoid reusing your current password.",
+        "currentLabel": "Current password",
+        "currentPlaceholder": "Your current password",
+        "newLabel": "New password",
+        "newPlaceholder": "At least 8 characters",
+        "confirmLabel": "Confirm new password",
+        "confirmPlaceholder": "Re-enter new password",
+        "updating": "Updating…",
+        "updateButton": "Update password",
+        "updateSuccess": "Password updated successfully."
+      }
     }
   },
   "joinExam": {

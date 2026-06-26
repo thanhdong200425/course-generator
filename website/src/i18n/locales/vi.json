@@ -862,6 +862,35 @@
       "timeTaken": "Thời gian làm",
       "minutes": "{{count}} phút",
       "accuracy": "Độ chính xác"
+    },
+    "settings": {
+      "title": "Cài đặt",
+      "subtitle": "Quản lý tài khoản và bảo mật của bạn.",
+      "account": {
+        "title": "Tài khoản",
+        "subtitle": "Họ tên và email dùng cho phiên thi và kết quả.",
+        "edit": "Chỉnh sửa",
+        "nameLabel": "Họ và tên",
+        "emailLabel": "Email",
+        "save": "Lưu thay đổi",
+        "saving": "Đang lưu…",
+        "updateSuccess": "Cập nhật hồ sơ thành công."
+      },
+      "password": {
+        "title": "Bảo mật",
+        "subtitle": "Cập nhật mật khẩu để giữ an toàn cho tài khoản.",
+        "changeTitle": "Đổi mật khẩu",
+        "changeHint": "Dùng ít nhất 8 ký tự. Tránh sử dụng lại mật khẩu hiện tại.",
+        "currentLabel": "Mật khẩu hiện tại",
+        "currentPlaceholder": "Mật khẩu hiện tại của bạn",
+        "newLabel": "Mật khẩu mới",
+        "newPlaceholder": "Ít nhất 8 ký tự",
+        "confirmLabel": "Xác nhận mật khẩu mới",
+        "confirmPlaceholder": "Nhập lại mật khẩu mới",
+        "updating": "Đang cập nhật…",
+        "updateButton": "Cập nhật mật khẩu",
+        "updateSuccess": "Cập nhật mật khẩu thành công."
+      }
     }
   },
   "joinExam": {

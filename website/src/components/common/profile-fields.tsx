@@ -3,7 +3,7 @@ import { Eye, EyeOff, Lock, Mail, User } from 'lucide-react';
 
 const labelClass = 'text-[12px] font-semibold text-[#5C5E64]';
 const inputClass =
-  'h-[38px] bg-[#F2F3F5] text-[14px] text-[#111218] placeholder:text-[#8A8D96] outline-none border-none w-full';
+  'h-[38px] px-2 bg-[#F2F3F5] text-[14px] text-[#111218] placeholder:text-[#8A8D96] outline-none border-none w-full';
 
 interface ProfileTextFieldProps {
   label: string;

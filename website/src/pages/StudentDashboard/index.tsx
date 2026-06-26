@@ -3,6 +3,7 @@ import { StudentDashboardLayout } from './StudentDashboardLayout';
 import { AnalyticsScreen } from './AnalyticsScreen';
 import { MyTestsScreen } from './MyTestsScreen';
 import { TestResultsScreen } from './TestResultsScreen';
+import { SettingsScreen } from './SettingsScreen';
 
 type NavId = 'analytics' | 'tests' | 'settings';
 type Screen = NavId | 'results';
@@ -31,6 +32,7 @@ const StudentDashboard: React.FC = () => {
     <StudentDashboardLayout activeNav={activeNav} onNav={handleNav}>
       {screen === 'analytics' && <AnalyticsScreen />}
       {screen === 'tests' && <MyTestsScreen onViewResults={handleViewResults} />}
+      {screen === 'settings' && <SettingsScreen />}
       {screen === 'results' && resultSessionId && (
         <TestResultsScreen sessionId={resultSessionId} onBack={handleBackFromResults} />
       )}
