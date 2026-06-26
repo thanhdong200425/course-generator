@@ -16,52 +16,68 @@ export interface AdminAnalyticsOverview {
   teachers: number;
   students: number;
   dau: number;
-  examToday: number;
-  examThisWeek: number;
-  examThisMonth: number;
+  examCount: number;
+  sessionCount: number;
+  submissionCount: number;
 }
 
 export interface AdminDauChart {
   data: DauPoint[];
 }
 
-export type DauRange = "7d" | "30d" | "90d";
+export interface AnalyticsMonthParams {
+  year: number;
+  month: number;
+}
 
-export async function getAdminAnalyticsOverview(): Promise<AdminAnalyticsOverview> {
+function buildMonthQuery({ year, month }: AnalyticsMonthParams): string {
+  const params = new URLSearchParams({
+    year: String(year),
+    month: String(month),
+  });
+  return `?${params.toString()}`;
+}
+
+export async function getAdminAnalyticsOverview(
+  month: AnalyticsMonthParams,
+): Promise<AdminAnalyticsOverview> {
   return axiosInstance.get(
-    API_ENDPOINTS.ADMIN.ANALYTICS.OVERVIEW,
+    `${API_ENDPOINTS.ADMIN.ANALYTICS.OVERVIEW}${buildMonthQuery(month)}`,
   ) as unknown as Promise<AdminAnalyticsOverview>;
 }
 
 export function useAdminAnalyticsOverviewQuery(
+  month: AnalyticsMonthParams,
   options?: Omit<
     UseQueryOptions<AdminAnalyticsOverview, Error>,
     "queryKey" | "queryFn"
   >,
 ): UseQueryResult<AdminAnalyticsOverview, Error> {
   return useQuery({
-    queryKey: ["admin", "analytics", "overview"],
-    queryFn: getAdminAnalyticsOverview,
+    queryKey: ["admin", "analytics", "overview", month.year, month.month],
+    queryFn: () => getAdminAnalyticsOverview(month),
     ...options,
   });
 }
 
-export async function getAdminDauChart(range: DauRange): Promise<AdminDauChart> {
+export async function getAdminDauChart(
+  month: AnalyticsMonthParams,
+): Promise<AdminDauChart> {
   return axiosInstance.get(
-    `${API_ENDPOINTS.ADMIN.ANALYTICS.DAU_CHART}?range=${range}`,
+    `${API_ENDPOINTS.ADMIN.ANALYTICS.DAU_CHART}${buildMonthQuery(month)}`,
   ) as unknown as Promise<AdminDauChart>;
 }
 
 export function useAdminDauChartQuery(
-  range: DauRange,
+  month: AnalyticsMonthParams,
   options?: Omit<
     UseQueryOptions<AdminDauChart, Error>,
     "queryKey" | "queryFn"
   >,
 ): UseQueryResult<AdminDauChart, Error> {
   return useQuery({
-    queryKey: ["admin", "analytics", "dau-chart", range],
-    queryFn: () => getAdminDauChart(range),
+    queryKey: ["admin", "analytics", "dau-chart", month.year, month.month],
+    queryFn: () => getAdminDauChart(month),
     ...options,
   });
 }

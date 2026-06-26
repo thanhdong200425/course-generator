@@ -4,12 +4,13 @@ import { useTranslation } from "react-i18next";
 import type { UploadHubFormValues } from "../upload-hub.schemas";
 import ExamSettings from "./ExamSettings";
 import SlideSettings from "./SlideSettings";
-import { SparkleIcon } from "./icons";
+import { ChevronsRightIcon, SparkleIcon } from "./icons";
 
 interface GeneratorSettingsPanelProps {
   form: UseFormReturn<UploadHubFormValues>;
   isGenerating: boolean;
   onGenerate: () => void;
+  onCollapse: () => void;
 }
 
 const TAB_CLASS =
@@ -20,6 +21,7 @@ export default function GeneratorSettingsPanel({
   form,
   isGenerating,
   onGenerate,
+  onCollapse,
 }: GeneratorSettingsPanelProps) {
   const { t } = useTranslation();
   const { watch, setValue, formState } = form;
@@ -29,6 +31,15 @@ export default function GeneratorSettingsPanel({
     <div className="settings-sidebar">
       <div className="settings-header">
         <h3>{t("uploadHub.generatorSettings")}</h3>
+        <button
+          type="button"
+          onClick={onCollapse}
+          aria-label={t("uploadHub.hideSettings")}
+          title={t("uploadHub.hideSettings")}
+          className="grid h-8 w-8 place-items-center rounded-lg text-slate-400 transition-colors hover:bg-blue-50 hover:text-blue-600"
+        >
+          <ChevronsRightIcon />
+        </button>
       </div>
       <Tabs
         selectedKey={mode}

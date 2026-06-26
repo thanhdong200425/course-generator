@@ -33,8 +33,6 @@ import FieldErrorMessage from "./FieldErrorMessage";
 import AuthFormError from "./AuthFormError";
 import AuthCheckbox from "./AuthCheckbox";
 import PasswordInputWithToggle from "../../components/common/PasswordInputWithToggle";
-import TextDivider from "../../components/common/TextDivider";
-import GoogleAuthButton from "../../components/common/GoogleAuthButton";
 import SuspendedModal from "./SuspendedModal";
 
 const Auth: React.FC<AuthProps> = ({
@@ -757,13 +755,6 @@ const Auth: React.FC<AuthProps> = ({
 
                     <AuthFormError message={loginError} />
                   </form>
-
-                  <motion.div variants={fieldVariants}>
-                    <TextDivider />
-                  </motion.div>
-                  <motion.div variants={fieldVariants}>
-                    <GoogleAuthButton role={requestRole} />
-                  </motion.div>
                 </motion.div>
               ) : activeRole === "teacher" && activeTab === "signup" ? (
                 <motion.div
@@ -1029,13 +1020,6 @@ const Auth: React.FC<AuthProps> = ({
 
                     <AuthFormError message={signupError} />
                   </form>
-
-                  <motion.div variants={fieldVariants}>
-                    <TextDivider text="or sign up with" />
-                  </motion.div>
-                  <motion.div variants={fieldVariants}>
-                    <GoogleAuthButton role={requestRole} />
-                  </motion.div>
                 </motion.div>
               ) : activeRole === "student" && activeTab === "login" ? (
                 <motion.div
@@ -1192,13 +1176,6 @@ const Auth: React.FC<AuthProps> = ({
 
                     <AuthFormError message={studentLoginError} />
                   </form>
-
-                  <motion.div variants={fieldVariants}>
-                    <TextDivider />
-                  </motion.div>
-                  <motion.div variants={fieldVariants}>
-                    <GoogleAuthButton role={requestRole} />
-                  </motion.div>
                 </motion.div>
               ) : (
                 <motion.div
@@ -1466,13 +1443,6 @@ const Auth: React.FC<AuthProps> = ({
 
                     <AuthFormError message={studentSignupError} />
                   </form>
-
-                  <motion.div variants={fieldVariants}>
-                    <TextDivider text="or sign up with" />
-                  </motion.div>
-                  <motion.div variants={fieldVariants}>
-                    <GoogleAuthButton role={requestRole} />
-                  </motion.div>
                 </motion.div>
               )}
             </AnimatePresence>

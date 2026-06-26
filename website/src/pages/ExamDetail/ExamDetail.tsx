@@ -42,6 +42,7 @@ import { thumbColorFromName } from "../../helpers/thumb";
 import { formatRelativeDate } from "../../helpers/date";
 import { BackIcon, EditIcon, ShareIcon } from "./icons";
 import { ShareExamModal } from "./ShareExamModal";
+import { useExamSessionByExamIdQuery } from "../../services/exam-session.service";
 
 type DifficultyFilter = "all" | "easy" | "medium" | "hard";
 type DifficultySort = "asc" | "desc" | null;
@@ -166,6 +167,7 @@ const ExamDetail = () => {
 
   const queryClient = useQueryClient();
   const { data: exam, isLoading, isError, error } = useExamByIdQuery(id!);
+  const { data: examSession } = useExamSessionByExamIdQuery(id ?? "");
 
   const updateExam = useUpdateExamMutation();
   const updateQuestion = useUpdateQuestionMutation();
@@ -741,7 +743,12 @@ const ExamDetail = () => {
           onClose={() => setShareOpen(false)}
           examId={exam.id}
           examTitle={exam.title}
-          subjectId={exam.subjectId}
+          examSession={examSession ?? null}
+          onSessionChanged={() => {
+            void queryClient.invalidateQueries({
+              queryKey: ["exam-session-by-exam", exam.id],
+            });
+          }}
         />
       )}
     </DashboardLayout>

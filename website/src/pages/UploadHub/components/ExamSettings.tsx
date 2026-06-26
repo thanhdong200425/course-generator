@@ -53,16 +53,6 @@ export default function ExamSettings({ form }: ExamSettingsProps) {
                   </Label>
                 </Checkbox.Content>
               </Checkbox>
-              <Checkbox value="single" id="q-single">
-                <Checkbox.Control>
-                  <Checkbox.Indicator />
-                </Checkbox.Control>
-                <Checkbox.Content>
-                  <Label htmlFor="q-single" className="checkbox-label">
-                    {t("uploadHub.optionSingle")}
-                  </Label>
-                </Checkbox.Content>
-              </Checkbox>
             </CheckboxGroup>
           )}
         />

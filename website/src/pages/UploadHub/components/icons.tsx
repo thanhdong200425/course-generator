@@ -120,6 +120,47 @@ export function SearchPlusIcon({ size = 16, strokeWidth = 2.5 }: IconProps) {
   );
 }
 
+/** Double chevron pointing right (collapse the settings rail toward the edge). */
+export function ChevronsRightIcon({ size = 18, strokeWidth = 2.5 }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      {...base}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <polyline points="13 17 18 12 13 7" />
+      <polyline points="6 17 11 12 6 7" />
+    </svg>
+  );
+}
+
+/** Sliders glyph (reopen the generator settings rail). */
+export function SlidersIcon({ size = 18, strokeWidth = 2 }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      {...base}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <line x1="4" y1="21" x2="4" y2="14" />
+      <line x1="4" y1="10" x2="4" y2="3" />
+      <line x1="12" y1="21" x2="12" y2="12" />
+      <line x1="12" y1="8" x2="12" y2="3" />
+      <line x1="20" y1="21" x2="20" y2="16" />
+      <line x1="20" y1="12" x2="20" y2="3" />
+      <line x1="1" y1="14" x2="7" y2="14" />
+      <line x1="9" y1="8" x2="15" y2="8" />
+      <line x1="17" y1="16" x2="23" y2="16" />
+    </svg>
+  );
+}
+
 /** Sparkle / generate glyph (primary action button). */
 export function SparkleIcon({ size = 16, strokeWidth = 2 }: IconProps) {
   return (

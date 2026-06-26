@@ -155,6 +155,8 @@
   },
   "uploadHub": {
     "generatorSettings": "Generator Settings",
+    "hideSettings": "Hide generator settings",
+    "showSettings": "Show generator settings",
     "tabExam": "Creating exam",
     "tabSlide": "Creating slide",
     "creationMode": "Creation mode",
@@ -329,6 +331,23 @@
     "open": "Open",
     "moreOptions": "More options"
   },
+  "generatedSlides": {
+    "title": "Generated Slides",
+    "deckCount_one": "{{count}} deck total",
+    "deckCount_other": "{{count}} decks total",
+    "createNew": "Create new slide",
+    "searchPlaceholder": "Search decks…",
+    "sortBy": "Sort by",
+    "sort": {
+      "updated": "Last updated",
+      "created": "Date created",
+      "title": "Title (A–Z)"
+    }
+  },
+  "slideDeckDetail": {
+    "backToDecks": "Back to decks",
+    "export": "Export"
+  },
   "examDetail": {
     "breadcrumb": "Generated Exams",
     "backToExams": "Back to Generated Exams",
@@ -478,16 +497,30 @@
     "timeLimitPlaceholder": "e.g. 45 (leave empty for untimed)",
     "inviteCodeLabel": "Invite code",
     "statusActive": "Active",
+    "statusClosed": "Closed",
+    "subtitleClosed": "This session is closed. Republish to accept submissions again.",
     "generatingCode": "Generating...",
     "publicLinkLabel": "Public link",
     "generatingLink": "Generating link...",
     "copy": "Copy",
     "done": "Done",
     "publishing": "Publishing...",
+    "republishing": "Republishing...",
+    "republish": "Republish exam",
     "acceptSubmissions": "Accept submissions",
     "toastInviteCodeCopied": "Invite code copied to clipboard",
     "toastLinkCopied": "Link copied to clipboard",
-    "toastCopyFailed": "Could not copy to clipboard"
+    "toastCopyFailed": "Could not copy to clipboard",
+    "closeSession": "Close session",
+    "closingSession": "Closing...",
+    "toastSessionClosed": "Exam session closed. Students can no longer join or submit.",
+    "toastSessionCloseFailed": "Could not close the exam session. Please try again.",
+    "closeConfirm": {
+      "title": "Close this session?",
+      "description": "Students will no longer be able to join or submit. You can republish later to reopen submissions.",
+      "confirm": "Close session",
+      "cancel": "Cancel"
+    }
   },
   "questionEditor": {
     "collapse": "Collapse",
@@ -733,6 +766,7 @@
       "subtitle": "Hi {{name}} — here's your performance summary.",
       "defaultName": "there",
       "loadError": "Could not load analytics. Please try again later.",
+      "joinExam": "Join an exam",
       "empty": {
         "title": "No test data yet",
         "description": "Take your first test to start tracking your scores, completion times, and improvement over time.",
@@ -858,6 +892,36 @@
       "timeTaken": "Time taken",
       "minutes": "{{count}} min",
       "accuracy": "Accuracy"
+    },
+    "settings": {
+      "title": "Settings",
+      "subtitle": "Manage your account and security preferences.",
+      "account": {
+        "title": "Account",
+        "subtitle": "Your name and email used for exam sessions and results.",
+        "edit": "Edit",
+        "nameLabel": "Full name",
+        "emailLabel": "Email",
+        "emailLockedTooltip": "Your email is linked to your sign-in and cannot be changed here.",
+        "save": "Save changes",
+        "saving": "Saving…",
+        "updateSuccess": "Profile updated successfully."
+      },
+      "password": {
+        "title": "Security",
+        "subtitle": "Update your password to keep your account secure.",
+        "changeTitle": "Change password",
+        "changeHint": "Use at least 8 characters. Avoid reusing your current password.",
+        "currentLabel": "Current password",
+        "currentPlaceholder": "Your current password",
+        "newLabel": "New password",
+        "newPlaceholder": "At least 8 characters",
+        "confirmLabel": "Confirm new password",
+        "confirmPlaceholder": "Re-enter new password",
+        "updating": "Updating…",
+        "updateButton": "Update password",
+        "updateSuccess": "Password updated successfully."
+      }
     }
   },
   "joinExam": {
@@ -1166,16 +1230,16 @@
     "title": "Platform Analytics",
     "subtitle": "Bird's-eye view of how the platform is being used daily",
     "metrics": {
-      "totalRegistered": "Total Registered",
+      "totalRegistered": "Registered This Month",
       "teachers": "Teachers",
       "students": "Students",
-      "activeToday": "Active Today (DAU)",
+      "avgDailyActive": "Avg. Daily Active (DAU)",
       "studentsCount_one": "{{count}} student",
       "studentsCount_other": "{{count}} students",
       "teachersCount_one": "{{count}} teacher",
       "teachersCount_other": "{{count}} teachers",
-      "percentOfAllUsers": "{{pct}}% of all users",
-      "loginRateToday": "{{pct}}% login rate today"
+      "percentOfAllUsers": "{{pct}}% of new registrations",
+      "avgLoginRate": "{{pct}}% avg. login rate"
     },
     "dau": {
       "title": "Daily Active Users",
@@ -1185,9 +1249,12 @@
     "examsGenerated": {
       "title": "Exams Generated",
       "subtitle": "exams generated",
-      "today": "Today",
-      "thisWeek": "This Week",
-      "thisMonth": "This Month"
+      "inMonth": "Exams in {{month}}",
+      "examsCreated": "exams created",
+      "sessionsHosted": "Sessions hosted",
+      "sessionsHostedSubtitle": "exam sessions opened",
+      "submissions": "Student submissions",
+      "submissionsSubtitle": "completed attempts"
     },
     "monthPicker": {
       "previousYear": "Previous year",
@@ -1305,7 +1372,6 @@
       "loadError": "Could not load system status.",
       "retry": "Retry",
       "services": {
-        "postgresql": "PostgreSQL",
         "qdrant": "Qdrant",
         "pipeline": "AI pipeline (FastAPI)"
       },
@@ -1336,6 +1402,7 @@
       "fullNamePlaceholder": "Your full name",
       "email": "Email",
       "emailPlaceholder": "admin@school.edu",
+      "emailLockedTooltip": "Your email is linked to your sign-in and cannot be changed here.",
       "currentPassword": "Current password",
       "currentPasswordPlaceholder": "Your current password",
       "newPassword": "New password",
@@ -1346,7 +1413,7 @@
     },
     "account": {
       "title": "Account",
-      "subtitle": "Update your display name and email.",
+      "subtitle": "Update your display name.",
       "updateSuccess": "Profile updated successfully.",
       "errors": {
         "nameRequired": "Full name is required.",

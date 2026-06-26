@@ -151,7 +151,9 @@
     "goBack": "Quay lại và thử lại"
   },
   "uploadHub": {
-    "generatorSettings": "Cài đặt trình tạo",
+    "generatorSettings": "Cấu hình tham số",
+    "hideSettings": "Ẩn cấu hình tham số",
+    "showSettings": "Hiện cấu hình tham số",
     "tabExam": "Tạo đề thi",
     "tabSlide": "Tạo slide",
     "creationMode": "Chế độ tạo",
@@ -323,6 +325,22 @@
     "open": "Mở",
     "moreOptions": "Tùy chọn khác"
   },
+  "generatedSlides": {
+    "title": "Slide đã tạo",
+    "deckCount_other": "Tổng cộng {{count}} bộ slide",
+    "createNew": "Tạo slide mới",
+    "searchPlaceholder": "Tìm kiếm slide…",
+    "sortBy": "Sắp xếp theo",
+    "sort": {
+      "updated": "Cập nhật gần đây",
+      "created": "Ngày tạo",
+      "title": "Tên A–Z"
+    }
+  },
+  "slideDeckDetail": {
+    "backToDecks": "Quay lại",
+    "export": "Xuất file"
+  },
   "examDetail": {
     "breadcrumb": "Đề thi đã tạo",
     "backToExams": "Quay lại Đề thi đã tạo",
@@ -468,16 +486,30 @@
     "timeLimitPlaceholder": "VD: 45 (để trống nếu không giới hạn thời gian)",
     "inviteCodeLabel": "Mã mời",
     "statusActive": "Đang hoạt động",
+    "statusClosed": "Đã đóng",
+    "subtitleClosed": "Phiên thi đã đóng. Xuất bản lại để tiếp tục nhận bài làm.",
     "generatingCode": "Đang tạo...",
     "publicLinkLabel": "Liên kết công khai",
     "generatingLink": "Đang tạo liên kết...",
     "copy": "Sao chép",
     "done": "Hoàn tất",
     "publishing": "Đang xuất bản...",
+    "republishing": "Đang xuất bản lại...",
+    "republish": "Xuất bản lại đề thi",
     "acceptSubmissions": "Nhận bài làm",
     "toastInviteCodeCopied": "Đã sao chép mã mời vào bộ nhớ tạm",
     "toastLinkCopied": "Đã sao chép liên kết vào bộ nhớ tạm",
-    "toastCopyFailed": "Không thể sao chép vào bộ nhớ tạm"
+    "toastCopyFailed": "Không thể sao chép vào bộ nhớ tạm",
+    "closeSession": "Đóng phiên thi",
+    "closingSession": "Đang đóng...",
+    "toastSessionClosed": "Đã đóng phiên thi. Học viên không thể tham gia hoặc nộp bài nữa.",
+    "toastSessionCloseFailed": "Không thể đóng phiên thi. Vui lòng thử lại.",
+    "closeConfirm": {
+      "title": "Đóng phiên thi này?",
+      "description": "Học viên sẽ không thể tham gia hoặc nộp bài. Bạn có thể xuất bản lại sau để mở lại.",
+      "confirm": "Đóng phiên thi",
+      "cancel": "Hủy"
+    }
   },
   "questionEditor": {
     "collapse": "Thu gọn",
@@ -722,6 +754,7 @@
       "subtitle": "Chào {{name}} — đây là tổng quan kết quả của bạn.",
       "defaultName": "bạn",
       "loadError": "Không thể tải dữ liệu phân tích. Vui lòng thử lại sau.",
+      "joinExam": "Tham gia bài thi",
       "empty": {
         "title": "Chưa có dữ liệu bài kiểm tra",
         "description": "Hãy làm bài kiểm tra đầu tiên để bắt đầu theo dõi điểm, thời gian hoàn thành và sự tiến bộ theo thời gian.",
@@ -843,6 +876,36 @@
       "timeTaken": "Thời gian làm",
       "minutes": "{{count}} phút",
       "accuracy": "Độ chính xác"
+    },
+    "settings": {
+      "title": "Cài đặt",
+      "subtitle": "Quản lý tài khoản và bảo mật của bạn.",
+      "account": {
+        "title": "Tài khoản",
+        "subtitle": "Họ tên và email dùng cho phiên thi và kết quả.",
+        "edit": "Chỉnh sửa",
+        "nameLabel": "Họ và tên",
+        "emailLabel": "Email",
+        "emailLockedTooltip": "Email được dùng để đăng nhập và không thể thay đổi tại đây.",
+        "save": "Lưu thay đổi",
+        "saving": "Đang lưu…",
+        "updateSuccess": "Cập nhật hồ sơ thành công."
+      },
+      "password": {
+        "title": "Bảo mật",
+        "subtitle": "Cập nhật mật khẩu để giữ an toàn cho tài khoản.",
+        "changeTitle": "Đổi mật khẩu",
+        "changeHint": "Dùng ít nhất 8 ký tự. Tránh sử dụng lại mật khẩu hiện tại.",
+        "currentLabel": "Mật khẩu hiện tại",
+        "currentPlaceholder": "Mật khẩu hiện tại của bạn",
+        "newLabel": "Mật khẩu mới",
+        "newPlaceholder": "Ít nhất 8 ký tự",
+        "confirmLabel": "Xác nhận mật khẩu mới",
+        "confirmPlaceholder": "Nhập lại mật khẩu mới",
+        "updating": "Đang cập nhật…",
+        "updateButton": "Cập nhật mật khẩu",
+        "updateSuccess": "Cập nhật mật khẩu thành công."
+      }
     }
   },
   "joinExam": {
@@ -1144,14 +1207,14 @@
     "title": "Phân tích nền tảng",
     "subtitle": "Cái nhìn tổng quan về cách nền tảng được sử dụng hằng ngày",
     "metrics": {
-      "totalRegistered": "Tổng số đã đăng ký",
+      "totalRegistered": "Đăng ký trong tháng",
       "teachers": "Giáo viên",
       "students": "Học viên",
-      "activeToday": "Đang hoạt động hôm nay (DAU)",
+      "avgDailyActive": "DAU trung bình hàng ngày",
       "studentsCount_other": "{{count}} học viên",
       "teachersCount_other": "{{count}} giáo viên",
-      "percentOfAllUsers": "{{pct}}% trên tổng số người dùng",
-      "loginRateToday": "Tỷ lệ đăng nhập hôm nay {{pct}}%"
+      "percentOfAllUsers": "{{pct}}% trên tổng đăng ký mới",
+      "avgLoginRate": "Tỷ lệ đăng nhập trung bình {{pct}}%"
     },
     "dau": {
       "title": "Người dùng hoạt động hàng ngày",
@@ -1161,9 +1224,12 @@
     "examsGenerated": {
       "title": "Đề thi đã tạo",
       "subtitle": "đề thi đã tạo",
-      "today": "Hôm nay",
-      "thisWeek": "Tuần này",
-      "thisMonth": "Tháng này"
+      "inMonth": "Đề thi trong {{month}}",
+      "examsCreated": "đề thi đã tạo",
+      "sessionsHosted": "Phiên thi đã mở",
+      "sessionsHostedSubtitle": "phiên thi được tạo",
+      "submissions": "Bài nộp của học viên",
+      "submissionsSubtitle": "lượt làm bài hoàn thành"
     },
     "monthPicker": {
       "previousYear": "Năm trước",
@@ -1279,7 +1345,6 @@
       "loadError": "Không thể tải tình trạng hệ thống.",
       "retry": "Thử lại",
       "services": {
-        "postgresql": "PostgreSQL",
         "qdrant": "Qdrant",
         "pipeline": "Quy trình AI (FastAPI)"
       },
@@ -1310,6 +1375,7 @@
       "fullNamePlaceholder": "Họ và tên của bạn",
       "email": "Email",
       "emailPlaceholder": "admin@school.edu",
+      "emailLockedTooltip": "Email được dùng để đăng nhập và không thể thay đổi tại đây.",
       "currentPassword": "Mật khẩu hiện tại",
       "currentPasswordPlaceholder": "Mật khẩu hiện tại của bạn",
       "newPassword": "Mật khẩu mới",
@@ -1319,7 +1385,7 @@
     },
     "account": {
       "title": "Tài khoản",
-      "subtitle": "Cập nhật tên hiển thị và email của bạn.",
+      "subtitle": "Cập nhật tên hiển thị của bạn.",
       "updateSuccess": "Đã cập nhật hồ sơ thành công.",
       "errors": {
         "nameRequired": "Họ và tên là bắt buộc.",

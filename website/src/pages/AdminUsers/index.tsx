@@ -1,11 +1,10 @@
 import { useState, useMemo, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, InputGroup, Checkbox, toast } from "@heroui/react";
+import { InputGroup, Checkbox, toast } from "@heroui/react";
 import { useQueryClient } from "@tanstack/react-query";
 import { cn } from "@/utils/cn";
 import AdminSidebar from "./components/AdminSidebar";
 import UserPanel, { RoleBadge, StatusBadge } from "./components/UserPanel";
-import InviteModal from "./components/InviteModal";
 import ConfirmModal from "./components/ConfirmModal";
 import { ROLE_STYLE, getInitials } from "./mock";
 import type { AdminUserItem, ActionType } from "./mock";
@@ -40,7 +39,6 @@ export default function AdminUsers() {
   const [statusFilter, setStatusFilter] = useState("All Statuses");
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [panelUser, setPanelUser] = useState<AdminUserItem | null>(null);
-  const [showInvite, setShowInvite] = useState(false);
   const [confirm, setConfirm] = useState<ConfirmState | null>(null);
   const [resetSuccess, setResetSuccess] = useState(false);
 
@@ -231,20 +229,6 @@ export default function AdminUsers() {
                 {t("adminUsers.subtitle")}
               </p>
             </div>
-            <Button
-              onPress={() => setShowInvite(true)}
-              className="h-[38px] px-[18px] text-white rounded-[10px] text-[13.5px] font-semibold flex items-center gap-[7px] bg-[#0485F7] shadow-[0_2px_8px_rgba(4,133,247,0.28)]"
-            >
-              <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
-                <path
-                  d="M6.5 1.5v10M1.5 6.5h10"
-                  stroke="white"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                />
-              </svg>
-              {t("adminUsers.actions.invite")}
-            </Button>
           </div>
 
           {/* Metrics */}
@@ -657,8 +641,6 @@ export default function AdminUsers() {
         onClose={() => setPanelUser(null)}
         onAction={(type, user) => openConfirm(type, [user])}
       />
-
-      <InviteModal open={showInvite} onClose={() => setShowInvite(false)} />
 
       {confirm && (
         <ConfirmModal

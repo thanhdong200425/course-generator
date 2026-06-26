@@ -1,28 +1,20 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
 import { Sidebar } from '../components/Sidebar';
 import { authService } from '../services/auth.service';
 import { storage } from '../utils/storage.utils';
 import type { User } from '../types';
-import { SearchField, Label, Button } from "@heroui/react";
 
 interface LayoutProps {
   children: React.ReactNode;
   backgroundColor?: string;
 }
 
-import { useSettings } from '../contexts/SettingsContext';
-import { useNeedsAttentionCount } from '../services/teacher-activity.service';
 import { BackToTop } from '../components/BackToTop';
 
 const SIDEBAR_COLLAPSED_KEY = 'sidebar_collapsed';
 const RAIL_WIDTH = 76;
 
 export const DashboardLayout: React.FC<LayoutProps> = ({ children, backgroundColor }) => {
-  const { t } = useTranslation();
-  const { toggleSettings } = useSettings();
-  const needsAttentionCount = useNeedsAttentionCount();
   const [user, setUser] = useState<User | null>(null);
   const [sidebarWidth, setSidebarWidth] = useState(256);
   const [isResizing, setIsResizing] = useState(false);
@@ -30,8 +22,6 @@ export const DashboardLayout: React.FC<LayoutProps> = ({ children, backgroundCol
     () => storage.get<boolean>(SIDEBAR_COLLAPSED_KEY) ?? false,
   );
   const resizingRef = useRef(false);
-  const location = useLocation();
-  const isUploadHub = location.pathname === '/upload-hub';
 
   const toggleCollapsed = useCallback(() => {
     setCollapsed((prev) => {
@@ -144,47 +134,6 @@ export const DashboardLayout: React.FC<LayoutProps> = ({ children, backgroundCol
         style={{ marginLeft: 0 }} // Flexbox takes care of layout, but we need to ensure Sidebar container has a fixed width
         className="flex-1 flex flex-col h-full"
       >
-        <header id="dashboard-header">
-          <SearchField name="search" className="w-full max-w-180 shadow-md rounded-lg">
-            <Label className="sr-only">{t('header.searchLabel')}</Label>
-            <SearchField.Group className="premium-search-field-group">
-              <SearchField.SearchIcon className="text-gray-400" />
-              <SearchField.Input
-                className="premium-search-input"
-                placeholder={t('header.searchPlaceholder')}
-              />
-              <SearchField.ClearButton className="text-gray-400 hover:text-gray-600" />
-            </SearchField.Group>
-          </SearchField>
-          <div id="dashboard-header-right" className="flex items-center">
-            {isUploadHub ? (
-              <Button 
-                onClick={toggleSettings}
-                className="bg-blue-600 text-white font-bold px-6 py-2 rounded-xl shadow-lg hover:bg-blue-700 transition-all flex items-center gap-2"
-              >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-                {t('header.settings')}
-              </Button>
-            ) : (
-              <>
-                <div className="flex items-center gap-2">
-                  <Link
-                    to="/notifications"
-                    aria-label={`Notifications${needsAttentionCount > 0 ? `, ${needsAttentionCount} need attention` : ''}`}
-                    className="relative p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all"
-                  >
-                    <BellIcon />
-                    {needsAttentionCount > 0 && (
-                      <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full border border-white bg-blue-500 px-0.5 text-[9px] font-bold text-white">
-                        {needsAttentionCount > 9 ? '9+' : needsAttentionCount}
-                      </span>
-                    )}
-                  </Link>
-                </div>
-              </>
-            )}
-          </div>
-        </header>
         <main id="dashboard-main-content">
           <div className="w-full">
             {children}
@@ -195,12 +144,6 @@ export const DashboardLayout: React.FC<LayoutProps> = ({ children, backgroundCol
     </div>
   );
 };
-
-const BellIcon = () => (
-  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"></path>
-  </svg>
-);
 
 const CollapseChevronIcon = ({ collapsed }: { collapsed: boolean }) => (
   <svg

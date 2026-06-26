@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { Chip, Skeleton } from "@heroui/react";
 import { ArrowLeft, ChevronDown, Download } from "lucide-react";
 import { DashboardLayout } from "../../layouts/DashboardLayout";
@@ -10,6 +11,7 @@ import {
 } from "../../utils/slideExportUtils";
 
 const SlideDeckDetail: React.FC = () => {
+  const { t } = useTranslation();
   const { id = "" } = useParams();
   const navigate = useNavigate();
   const { data: deck, isLoading, isError, error } = useSlideDeckByIdQuery(id);
@@ -33,7 +35,7 @@ const SlideDeckDetail: React.FC = () => {
           onClick={() => navigate("/generated-slides")}
           className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-800 mb-6 w-fit"
         >
-          <ArrowLeft size={16} /> Back to decks
+          <ArrowLeft size={16} /> {t("slideDeckDetail.backToDecks")}
         </button>
 
         {isLoading && (
@@ -76,7 +78,7 @@ const SlideDeckDetail: React.FC = () => {
                   className="border border-slate-200 text-[13px] font-medium text-slate-600 bg-white h-10 px-4 rounded-xl inline-flex items-center gap-2 transition cursor-pointer hover:bg-slate-50"
                 >
                   <Download size={16} />
-                  Export
+                  {t("slideDeckDetail.export")}
                   <ChevronDown size={16} />
                 </button>
                 {downloadOpen && (

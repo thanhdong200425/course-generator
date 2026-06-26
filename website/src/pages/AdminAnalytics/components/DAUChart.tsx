@@ -37,17 +37,22 @@ function fmtFull(date: Date) {
   return date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
 }
 
-export default function DAUChart({ data: allData, isLoading }: DAUChartProps) {
+function labelStep(dayCount: number) {
+  if (dayCount <= 7) return 1;
+  if (dayCount <= 14) return 2;
+  if (dayCount <= 31) return 5;
+  return Math.ceil(dayCount / 6);
+}
+
+export default function DAUChart({ data, isLoading }: DAUChartProps) {
   const { t } = useTranslation();
-  const [range, setRange] = useState(30);
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
   const [hoverPos, setHoverPos] = useState({ x: 0, y: 0 });
   const svgRef = useRef<SVGSVGElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const data = useMemo(() => allData.slice(Math.max(0, allData.length - range)), [allData, range]);
   const maxVal = useMemo(
-    () => Math.ceil((Math.max(...data.map((d) => d.value)) * 1.2) / 50) * 50,
+    () => Math.max(Math.ceil((Math.max(...data.map((d) => d.value), 0) * 1.2) / 50) * 50, 50),
     [data],
   );
 
@@ -81,12 +86,12 @@ export default function DAUChart({ data: allData, isLoading }: DAUChartProps) {
   );
 
   const xLabels = useMemo(() => {
-    const step = range === 7 ? 1 : range === 30 ? 6 : 15;
+    const step = labelStep(data.length);
     return data.reduce<{ i: number; d: (typeof data)[0] }[]>((acc, d, i) => {
       if (i % step === 0 || i === data.length - 1) acc.push({ i, d });
       return acc;
     }, []);
-  }, [data, range]);
+  }, [data]);
 
   const handleMouseMove = useCallback(
     (e: React.MouseEvent) => {
@@ -121,32 +126,11 @@ export default function DAUChart({ data: allData, isLoading }: DAUChartProps) {
 
   return (
     <div className={cn("bg-white rounded-2xl shadow-[0_1px_3px_rgba(0,0,0,0.04),0_4px_18px_rgba(0,0,0,0.06)]", isLoading && "opacity-60 pointer-events-none")}>
-      <div className="flex items-start justify-between px-6 pt-[22px]">
-        <div>
-          <div className="font-['Work_Sans'] text-base font-bold tracking-[-0.3px] text-[#111218] mb-0.5">
-            {t('adminAnalytics.dau.title')}
-          </div>
-          <div className="text-xs text-[#8A8D96]">{t('adminAnalytics.dau.subtitle')}</div>
+      <div className="px-6 pt-[22px]">
+        <div className="font-['Work_Sans'] text-base font-bold tracking-[-0.3px] text-[#111218] mb-0.5">
+          {t('adminAnalytics.dau.title')}
         </div>
-        <div className="flex bg-[#F2F3F5] rounded-[9px] p-[3px] gap-0.5">
-          {([7, 30, 90] as const).map((r) => (
-            <button
-              key={r}
-              onClick={() => {
-                setRange(r);
-                setHoverIdx(null);
-              }}
-              className={cn(
-                'h-7 px-[13px] rounded-[7px] text-xs font-medium transition-all',
-                r === range
-                  ? 'bg-white text-[#0485F7] shadow-[0_1px_3px_rgba(0,0,0,0.09),0_0_0_1px_rgba(4,133,247,0.12)]'
-                  : 'text-[#8A8D96] hover:text-[#5C5E64]',
-              )}
-            >
-              {r}D
-            </button>
-          ))}
-        </div>
+        <div className="text-xs text-[#8A8D96]">{t('adminAnalytics.dau.subtitle')}</div>
       </div>
 
       <div

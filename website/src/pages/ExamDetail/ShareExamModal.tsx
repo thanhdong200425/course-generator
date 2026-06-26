@@ -1,12 +1,13 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Copy } from "lucide-react";
 import { Button, Modal, toast } from "@heroui/react";
-import { getSubjects } from "../../services/exam.service";
 import {
+  useCloseExamSessionMutation,
   useCreateExamSessionMutation,
   useGenerateCodeQuery,
 } from "../../services/exam-session.service";
+import type { ExamSessionByExamResponse } from "../../types/dtos/exam-session.dto";
 import { configs } from "@/configs";
 
 interface ShareExamModalProps {
@@ -14,7 +15,8 @@ interface ShareExamModalProps {
   onClose: () => void;
   examId: string;
   examTitle: string;
-  subjectId?: string | null;
+  examSession: ExamSessionByExamResponse | null;
+  onSessionChanged: () => void;
 }
 
 const CopyIcon = () => <Copy className="size-3.5 shrink-0" strokeWidth={2} />;
@@ -37,67 +39,102 @@ export const ShareExamModal = ({
   onClose,
   examId,
   examTitle,
-  subjectId,
+  examSession,
+  onSessionChanged,
 }: ShareExamModalProps) => {
   const { t } = useTranslation();
-  const [, setSubjectName] = useState<string | null>(null);
-  const [timeLimit, setTimeLimit] = useState<string>(""); // minutes as string for input
-  const [generatedInviteCode, setGeneratedInviteCode] = useState<string>("");
+  const sessionTimeLimit =
+    examSession?.timeLimitMins != null ? String(examSession.timeLimitMins) : "";
+  const [timeLimitDraft, setTimeLimitDraft] = useState<string | null>(null);
+  const [closeConfirmOpen, setCloseConfirmOpen] = useState(false);
+  const timeLimit = timeLimitDraft ?? sessionTimeLimit;
 
-  const {
-    mutate: createSession,
-    data: sessionData,
-    isPending,
-  } = useCreateExamSessionMutation();
-  const { data: codeData } = useGenerateCodeQuery(
-    isOpen && !sessionData && !generatedInviteCode,
-  );
+  const isActive = examSession?.status === "ACTIVE";
+  const isClosed = examSession?.status === "CLOSED";
+  const isDraft = !examSession;
+  const canCopy = isActive;
+
+  const { mutate: createSession, isPending } = useCreateExamSessionMutation({
+    onSuccess: () => {
+      onSessionChanged();
+    },
+  });
+
+  const { mutate: closeSession, isPending: isClosing } =
+    useCloseExamSessionMutation({
+      onSuccess: () => {
+        toast.success(t("shareExamModal.toastSessionClosed"));
+        setCloseConfirmOpen(false);
+        onSessionChanged();
+      },
+      onError: () => {
+        toast.danger(t("shareExamModal.toastSessionCloseFailed"));
+      },
+    });
+
+  const shouldGenerateCode = isOpen && (isDraft || isClosed);
+  const { data: codeData } = useGenerateCodeQuery(shouldGenerateCode);
+  const publishInviteCode = codeData?.inviteCode ?? "";
   const baseUrl = configs.frontendUrl;
 
-  useEffect(() => {
-    if (!subjectId) return;
-
-    let cancelled = false;
-    getSubjects()
-      .then((subjects: { id: string; name: string }[]) => {
-        if (cancelled) return;
-        const match = subjects.find((s) => s.id === subjectId);
-        setSubjectName(match?.name ?? null);
-      })
-      .catch(() => {
-        if (!cancelled) setSubjectName(null);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [subjectId]);
-
-  useEffect(() => {
-    if (codeData?.inviteCode) {
-      setGeneratedInviteCode(codeData.inviteCode);
+  const handleOpenChange = (open: boolean) => {
+    if (!open) {
+      setTimeLimitDraft(null);
+      setCloseConfirmOpen(false);
+      onClose();
     }
-  }, [codeData]);
+  };
 
   const handlePublish = () => {
+    if (!publishInviteCode) return;
+
     createSession({
       examId,
-      inviteCode: generatedInviteCode,
+      inviteCode: publishInviteCode,
       timeLimitMins: timeLimit ? parseInt(timeLimit, 10) : undefined,
-      showAnswers: true, // Always show answers
+      showAnswers: true,
     });
   };
 
-  const inviteCode = sessionData?.inviteCode || generatedInviteCode;
-  const joinUrl =
-    sessionData?.publicLink || `${baseUrl}/join/${generatedInviteCode}`;
+  const handleConfirmClose = () => {
+    if (!examSession?.id) return;
+    closeSession(examSession.id);
+  };
+
+  const displayInviteCode =
+    examSession?.inviteCode ?? publishInviteCode;
+  const displayJoinUrl =
+    examSession?.publicLink ?? `${baseUrl}/join/${publishInviteCode}`;
+
+  const statusBadge = isActive
+    ? {
+        label: t("shareExamModal.statusActive"),
+        dotClass: "bg-emerald-500",
+        badgeClass: "bg-emerald-50 text-emerald-600",
+      }
+    : isClosed
+      ? {
+          label: t("shareExamModal.statusClosed"),
+          dotClass: "bg-amber-500",
+          badgeClass: "bg-amber-50 text-amber-700",
+        }
+      : {
+          label: t("status.draft"),
+          dotClass: "bg-gray-400",
+          badgeClass: "bg-gray-50 text-gray-600",
+        };
+
+  const subtitle = isActive
+    ? t("shareExamModal.subtitleActive")
+    : isClosed
+      ? t("shareExamModal.subtitleClosed")
+      : t("shareExamModal.subtitleDraft");
 
   return (
+    <>
     <Modal
       isOpen={isOpen}
-      onOpenChange={(open) => {
-        if (!open) onClose();
-      }}
+      onOpenChange={handleOpenChange}
     >
       <Modal.Backdrop variant="opaque" className="bg-black/40">
         <Modal.Container placement="center" className="p-4 w-full">
@@ -119,9 +156,7 @@ export const ShareExamModal = ({
                     {examTitle}
                   </Modal.Heading>
                   <p className="text-sm text-gray-500 font-normal mt-0.5">
-                    {sessionData
-                      ? t("shareExamModal.subtitleActive")
-                      : t("shareExamModal.subtitleDraft")}
+                    {subtitle}
                   </p>
                 </div>
                 <Modal.CloseTrigger className="shrink-0 mt-0.5 rounded-lg p-1.5 text-gray-400 hover:bg-gray-100 hover:text-gray-600" />
@@ -129,7 +164,6 @@ export const ShareExamModal = ({
             </Modal.Header>
 
             <Modal.Body className="px-6 flex flex-col gap-4 pt-2">
-              {/* FR-02: Time limit */}
               <div>
                 <label className="block text-xs font-medium text-gray-500 mb-2">
                   {t("shareExamModal.timeLimitLabel")}
@@ -138,40 +172,42 @@ export const ShareExamModal = ({
                   type="number"
                   placeholder={t("shareExamModal.timeLimitPlaceholder")}
                   value={timeLimit}
-                  onChange={(e) => setTimeLimit(e.target.value)}
-                  disabled={!!sessionData}
+                  onChange={(e) => setTimeLimitDraft(e.target.value)}
+                  disabled={isActive}
                   className="w-full rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-50 disabled:text-gray-500"
                 />
               </div>
 
-              {/* Invite code row */}
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-medium text-gray-500">
                     {t("shareExamModal.inviteCodeLabel")}
                   </span>
                   <span
-                    className={`inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${sessionData ? "bg-emerald-50 text-emerald-600" : "bg-gray-50 text-gray-600"}`}
+                    className={`inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${statusBadge.badgeClass}`}
                   >
                     <span
-                      className={`size-1.5 rounded-full ${sessionData ? "bg-emerald-500" : "bg-gray-400"}`}
+                      className={`size-1.5 rounded-full ${statusBadge.dotClass}`}
                     />
-                    {sessionData
-                      ? t("shareExamModal.statusActive")
-                      : t("status.draft")}
+                    {statusBadge.label}
                   </span>
                 </div>
-                <div className="flex items-center gap-2 rounded-xl bg-blue-50/80 border border-blue-100 px-4 py-3.5">
-                  <span className="flex-1 text-xl font-bold tracking-wide text-blue-600">
-                    {inviteCode || t("shareExamModal.generatingCode")}
+                <div
+                  className={`flex items-center gap-2 rounded-xl border px-4 py-3.5 ${isClosed ? "bg-gray-50 border-gray-200" : "bg-blue-50/80 border-blue-100"}`}
+                >
+                  <span
+                    className={`flex-1 text-xl font-bold tracking-wide ${isClosed ? "text-gray-500" : "text-blue-600"}`}
+                  >
+                    {displayInviteCode || t("shareExamModal.generatingCode")}
                   </span>
                   <Button
                     variant="secondary"
                     size="sm"
+                    isDisabled={!canCopy || !displayInviteCode}
                     className="shrink-0 h-9 px-3 rounded-lg border border-gray-200 bg-white text-gray-800 text-sm font-medium gap-1.5"
                     onPress={() =>
                       copyText(
-                        inviteCode!,
+                        displayInviteCode,
                         t("shareExamModal.toastInviteCodeCopied"),
                         t("shareExamModal.toastCopyFailed"),
                       )
@@ -183,24 +219,24 @@ export const ShareExamModal = ({
                 </div>
               </div>
 
-              {/* Public link row */}
               <div>
                 <span className="block text-xs font-medium text-gray-500 mb-2">
                   {t("shareExamModal.publicLinkLabel")}
                 </span>
                 <div className="flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2.5">
                   <span className="flex-1 text-sm text-gray-600 truncate min-w-0">
-                    {generatedInviteCode
-                      ? joinUrl
+                    {displayInviteCode
+                      ? displayJoinUrl
                       : t("shareExamModal.generatingLink")}
                   </span>
                   <Button
                     variant="secondary"
                     size="sm"
+                    isDisabled={!canCopy || !displayInviteCode}
                     className="shrink-0 h-9 px-3 rounded-lg border border-gray-200 bg-white text-gray-800 text-sm font-medium gap-1.5"
                     onPress={() =>
                       copyText(
-                        joinUrl!,
+                        displayJoinUrl,
                         t("shareExamModal.toastLinkCopied"),
                         t("shareExamModal.toastCopyFailed"),
                       )
@@ -214,22 +250,35 @@ export const ShareExamModal = ({
             </Modal.Body>
 
             <Modal.Footer className="px-6 pt-4 border-t-0">
-              {!sessionData ? (
+              {isActive ? (
+                <div className="flex w-full gap-3">
+                  <Button
+                    className="flex-1 h-11 rounded-xl bg-gray-100 text-gray-800 text-sm font-semibold hover:bg-gray-200 active:scale-[0.98] transition-all"
+                    onPress={onClose}
+                  >
+                    {t("shareExamModal.done")}
+                  </Button>
+                  <Button
+                    className="flex-1 h-11 rounded-xl bg-red-50 text-red-700 text-sm font-semibold border border-red-200 hover:bg-red-100 active:scale-[0.98] transition-all"
+                    onPress={() => setCloseConfirmOpen(true)}
+                    isDisabled={isClosing}
+                  >
+                    {t("shareExamModal.closeSession")}
+                  </Button>
+                </div>
+              ) : (
                 <Button
                   onPress={handlePublish}
-                  isDisabled={isPending}
+                  isDisabled={isPending || !publishInviteCode}
                   className="w-full h-11 rounded-xl bg-blue-600 text-white text-sm font-semibold shadow-[0_2px_8px_rgba(37,99,235,0.25)] hover:bg-blue-700 active:scale-[0.98] transition-all"
                 >
                   {isPending
-                    ? t("shareExamModal.publishing")
-                    : t("shareExamModal.acceptSubmissions")}
-                </Button>
-              ) : (
-                <Button
-                  className="w-full h-11 rounded-xl bg-gray-100 text-gray-800 text-sm font-semibold hover:bg-gray-200 active:scale-[0.98] transition-all"
-                  onPress={onClose}
-                >
-                  {t("shareExamModal.done")}
+                    ? isClosed
+                      ? t("shareExamModal.republishing")
+                      : t("shareExamModal.publishing")
+                    : isClosed
+                      ? t("shareExamModal.republish")
+                      : t("shareExamModal.acceptSubmissions")}
                 </Button>
               )}
             </Modal.Footer>
@@ -237,5 +286,53 @@ export const ShareExamModal = ({
         </Modal.Container>
       </Modal.Backdrop>
     </Modal>
+
+    <Modal
+      isOpen={closeConfirmOpen}
+      onOpenChange={(open) => {
+        if (!open && !isClosing) setCloseConfirmOpen(false);
+      }}
+    >
+      <Modal.Backdrop variant="opaque" className="bg-black/40">
+        <Modal.Container placement="center" className="p-4 w-full">
+          <Modal.Dialog
+            aria-labelledby="close-session-heading"
+            className="w-full max-w-md mx-auto rounded-2xl border-0 shadow-lg gap-0 pb-6"
+          >
+            <Modal.Header className="flex flex-col items-start gap-1 px-6 pt-6 pb-2 border-b-0">
+              <Modal.Heading
+                id="close-session-heading"
+                className="text-lg font-bold text-gray-900"
+              >
+                {t("shareExamModal.closeConfirm.title")}
+              </Modal.Heading>
+              <p className="text-sm text-gray-500 font-normal">
+                {t("shareExamModal.closeConfirm.description")}
+              </p>
+            </Modal.Header>
+            <Modal.Footer className="px-6 pt-4 border-t-0 flex gap-3 justify-end">
+              <Button
+                variant="secondary"
+                className="h-10 px-4 rounded-xl text-sm font-medium"
+                onPress={() => setCloseConfirmOpen(false)}
+                isDisabled={isClosing}
+              >
+                {t("shareExamModal.closeConfirm.cancel")}
+              </Button>
+              <Button
+                className="h-10 px-4 rounded-xl bg-red-600 text-white text-sm font-semibold hover:bg-red-700"
+                onPress={handleConfirmClose}
+                isDisabled={isClosing}
+              >
+                {isClosing
+                  ? t("shareExamModal.closingSession")
+                  : t("shareExamModal.closeConfirm.confirm")}
+              </Button>
+            </Modal.Footer>
+          </Modal.Dialog>
+        </Modal.Container>
+      </Modal.Backdrop>
+    </Modal>
+    </>
   );
 };

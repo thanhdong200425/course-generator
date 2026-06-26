@@ -15,20 +15,6 @@
   overflow: hidden;
 }
 
-#dashboard-header {
-  height: 77px;
-  padding: 0 40px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background-color: rgba(255, 255, 255, 0.5);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-  position: sticky;
-  top: 0;
-  z-index: 40;
-}
-
 #dashboard-main-content {
   flex: 1;
   padding: 40px;

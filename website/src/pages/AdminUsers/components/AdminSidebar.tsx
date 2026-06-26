@@ -126,18 +126,6 @@ export default function AdminSidebar() {
         }
       />
 
-      <NavItem
-        collapsed={collapsed}
-        label={t('adminNav.exams')}
-        disabled
-        icon={
-          <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
-            <rect x="1.5" y="2" width="12" height="11" rx="2" stroke="currentColor" strokeWidth="1.3" />
-            <path d="M4.5 6h6M4.5 8.5h4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
-          </svg>
-        }
-      />
-
       <div className={cn('h-px bg-white/[0.07] relative z-[1]', collapsed ? 'my-2 mx-1' : 'my-3')} />
 
       {!collapsed && <SectionLabel>{t('adminNav.sectionAI')}</SectionLabel>}

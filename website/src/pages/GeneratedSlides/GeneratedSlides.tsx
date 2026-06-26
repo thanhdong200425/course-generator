@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { Button, Skeleton } from "@heroui/react";
 import { motion, type Variants } from "framer-motion";
 import { DashboardLayout } from "../../layouts/DashboardLayout";
@@ -21,10 +22,16 @@ const PlusIcon = () => (
 );
 
 const SORT_OPTIONS = [
-  { value: "updated", label: "Last updated" },
-  { value: "created", label: "Date created" },
-  { value: "title", label: "Title (A–Z)" },
+  { value: "updated" },
+  { value: "created" },
+  { value: "title" },
 ];
+
+const SORT_LABEL_KEYS: Record<string, string> = {
+  updated: "generatedSlides.sort.updated",
+  created: "generatedSlides.sort.created",
+  title: "generatedSlides.sort.title",
+};
 
 const containerVariants: Variants = {
   hidden: {},
@@ -57,6 +64,7 @@ const DeckCardSkeleton = () => (
 );
 
 const GeneratedSlides = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState("updated");
@@ -94,10 +102,12 @@ const GeneratedSlides = () => {
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-2xl font-bold text-gray-900 tracking-tight">
-              Generated Slides
+              {t("generatedSlides.title")}
             </h1>
             <p className="text-sm text-gray-400 mt-1">
-              {isLoading ? "Loading…" : `${decks.length} decks total`}
+              {isLoading
+                ? t("common.loading")
+                : t("generatedSlides.deckCount", { count: decks.length })}
             </p>
           </div>
           <button
@@ -105,7 +115,7 @@ const GeneratedSlides = () => {
             onClick={() => navigate("/upload-hub")}
           >
             <PlusIcon />
-            Create new deck
+            {t("generatedSlides.createNew")}
           </button>
         </div>
 
@@ -131,7 +141,7 @@ const GeneratedSlides = () => {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search decks…"
+              placeholder={t("generatedSlides.searchPlaceholder")}
               className="w-full h-9 pl-8 pr-3 bg-white border border-gray-200 rounded-lg text-[13px] text-gray-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30"
             />
           </div>
@@ -142,11 +152,11 @@ const GeneratedSlides = () => {
               onChange={(e) => setSort(e.target.value)}
               className={selectClass}
               style={{ background: `white ${chevronBg}` }}
-              aria-label="Sort by"
+              aria-label={t("generatedSlides.sortBy")}
             >
               {SORT_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
-                  {opt.label}
+                  {t(SORT_LABEL_KEYS[opt.value])}
                 </option>
               ))}
             </select>

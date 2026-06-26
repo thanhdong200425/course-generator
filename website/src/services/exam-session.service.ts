@@ -4,6 +4,7 @@ import { API_ENDPOINTS } from "../api/endpoints";
 import type { 
   CreateExamSessionRequest, 
   CreateExamSessionResponse,
+  ExamSessionByExamResponse,
   GetExamSessionByCodeResponse,
   StartExamSessionResponse,
   SubmitExamRequest,
@@ -59,6 +60,50 @@ export function useGenerateCodeQuery(enabled: boolean) {
     queryFn: getGeneratedCode,
     enabled,
     staleTime: 0, // Always get a new one
+  });
+}
+
+/**
+ * GET `/exam-sessions/by-exam/:examId` — Get session for an exam (teacher)
+ */
+export async function getExamSessionByExamId(
+  examId: string,
+): Promise<ExamSessionByExamResponse | null> {
+  const data = await axiosInstance.get(
+    API_ENDPOINTS.EXAM_SESSIONS.BY_EXAM(examId),
+  );
+  return (data as unknown as ExamSessionByExamResponse | null) ?? null;
+}
+
+export function useExamSessionByExamIdQuery(examId: string, enabled = true) {
+  return useQuery({
+    queryKey: ["exam-session-by-exam", examId],
+    queryFn: () => getExamSessionByExamId(examId),
+    enabled: !!examId && enabled,
+  });
+}
+
+/**
+ * PATCH `/exam-sessions/:id/close` — Close an active exam session
+ */
+export async function patchCloseExamSession(
+  sessionId: string,
+): Promise<ExamSessionByExamResponse> {
+  const data = await axiosInstance.patch(
+    API_ENDPOINTS.EXAM_SESSIONS.CLOSE(sessionId),
+  );
+  return data as unknown as ExamSessionByExamResponse;
+}
+
+export function useCloseExamSessionMutation(
+  options?: Omit<
+    UseMutationOptions<ExamSessionByExamResponse, Error, string>,
+    "mutationFn"
+  >,
+): UseMutationResult<ExamSessionByExamResponse, Error, string> {
+  return useMutation({
+    mutationFn: patchCloseExamSession,
+    ...options,
   });
 }
 
