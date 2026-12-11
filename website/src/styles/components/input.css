@@ -1,0 +1,8 @@
+@layer components {
+  .input {
+    &:focus-visible,
+    &[data-focus-visible="true"] {
+      @apply border-primary ring-2 ring-primary/20;
+    }
+  }
+}

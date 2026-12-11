@@ -1,0 +1,50 @@
+/* src/styles/pages/create-exam.css */
+#create-exam-wrapper {
+  @apply mx-auto w-full;
+}
+
+#create-exam-steps-row {
+  @apply mb-4;
+}
+
+#create-exam-steps-line {
+  @apply hidden;
+}
+
+#create-exam-main-grid {
+  @apply grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_260px];
+}
+
+#create-exam-form-card {
+  @apply min-w-0;
+}
+
+.create-exam-input-grid {
+  @apply grid grid-cols-2 gap-4;
+}
+
+#create-exam-chapters-tags-box {
+  @apply min-h-[60px];
+}
+
+#create-exam-chapters-available-box {
+  @apply flex flex-wrap gap-2;
+}
+
+#create-exam-stats-panel {
+  @apply flex min-w-0 flex-col gap-4;
+}
+
+/* HeroUI Card on this page: custom shell (border, shadow) without double padding */
+#create-exam-stats-panel [data-slot="card"] {
+  @apply gap-0 p-0;
+}
+
+
+.chapter-badge {
+  @apply bg-[#0056D2] text-white px-3 py-1 rounded-lg text-xs font-bold flex items-center gap-2 shadow-sm shadow-blue-100;
+}
+
+.chapter-add-btn {
+  @apply text-[10px] font-bold px-3 py-1.5 rounded-lg border border-gray-100 bg-white text-gray-600 hover:border-blue-200 hover:text-blue-600 transition-all;
+}

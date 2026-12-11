@@ -1,0 +1,63 @@
+#dashboard-layout {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+#dashboard-main-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: transparent;
+  min-width: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#dashboard-main-content {
+  flex: 1;
+  padding: 40px;
+  overflow-y: auto;
+}
+
+/* Premium Search Field Styles */
+.premium-search-field-group {
+  display: flex !important;
+  height: 36px !important;
+  padding: 8px 12px !important;
+  align-items: center !important;
+  gap: 6px !important;
+  align-self: stretch !important;
+  border-radius: var(--field-radius, 12px) !important;
+  border: var(--field-border-width, 1px) solid var(--field-border, rgba(222, 222, 224, 0.10)) !important;
+  background: var(--field-background, #FFF) !important;
+  box-shadow: 
+    0 var(--depth, 0) var(--depth, 0) 0 rgba(255, 255, 255, 0.10) inset, 
+    0 2px 4px 0 var(--field-shadow, rgba(0, 0, 0, 0.04)), 
+    0 1px 2px 0 var(--field-shadow-2, rgba(0, 0, 0, 0.06)), 
+    0 0 1px 0 var(--field-shadow-2, rgba(0, 0, 0, 0.06)) !important;
+  backdrop-filter: blur(calc(var(--blur, 8px) / 2)) !important;
+  transition: all 0.2s ease;
+}
+
+.premium-search-field-group:focus-within {
+  border-color: #3b82f6 !important;
+  box-shadow: 
+    0 0 0 1px #3b82f6,
+    0 2px 4px 0 var(--field-shadow, rgba(0, 0, 0, 0.04)) !important;
+}
+
+.premium-search-input {
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  padding: 0 !important;
+  font-size: 14px !important;
+  color: #1f2937 !important;
+  width: 100% !important;
+}
+
+.premium-search-input::placeholder {
+  color: #9ca3af !important;
+}

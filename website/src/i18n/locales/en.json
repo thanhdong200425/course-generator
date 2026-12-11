@@ -1,0 +1,1444 @@
+{
+  "brand": {
+    "name": "TestMaker",
+    "tagline": "Scholar Portal"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "uploadHub": "Exam Builder",
+    "generatedContent": "Generated Content",
+    "generatedExams": "Exams",
+    "generatedSlides": "Slides",
+    "results": "Results",
+    "profile": "Profile",
+    "notification": "Notification",
+    "settings": "Settings"
+  },
+  "sidebar": {
+    "sectionMain": "Main",
+    "sectionSettings": "Settings",
+    "themeLight": "Light",
+    "themeDark": "Dark"
+  },
+  "studentNav": {
+    "sectionOverview": "Overview",
+    "analytics": "Analytics",
+    "myTests": "My Tests",
+    "grades": "Grades",
+    "settings": "Settings"
+  },
+  "header": {
+    "searchLabel": "Search",
+    "searchPlaceholder": "Search exams or questions...",
+    "settings": "Settings"
+  },
+  "roles": {
+    "instructor": "Instructor",
+    "student": "Student"
+  },
+  "auth": {
+    "logout": "Logout",
+    "google": {
+      "signingIn": "Signing you in with Google…",
+      "errorTitle": "Sign-in failed",
+      "failed": "We couldn't sign you in with Google. Please try again.",
+      "suspended": "This account has been suspended. Please contact support.",
+      "backToLogin": "Back to login"
+    },
+    "forgotPassword": {
+      "title": "Forgot password?",
+      "subtitle": "Enter the email linked to your account and we'll send you a link to reset your password.",
+      "emailLabel": "Email",
+      "emailPlaceholder": "you@school.edu",
+      "submit": "Send reset link",
+      "backToLogin": "Back to login",
+      "genericError": "Something went wrong. Please try again.",
+      "successTitle": "Check your email",
+      "successSubtitle": "If an account exists for {{email}}, we've sent a link to reset your password. The link expires in 24 hours.",
+      "resend": "Didn't get it? Send again",
+      "errors": {
+        "emailRequired": "Enter your email",
+        "emailInvalid": "Enter a valid email address"
+      }
+    }
+  },
+  "common": {
+    "loading": "Loading...",
+    "generate": "Generate",
+    "starting": "Starting…",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "close": "Close",
+    "delete": "Delete",
+    "selectAll": "Select all",
+    "deselectAll": "Deselect all"
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "vi": "Tiếng Việt"
+  },
+  "wizard": {
+    "steps": {
+      "config": "Config",
+      "generating": "Generating",
+      "review": "Review"
+    },
+    "phases": {
+      "configure": {
+        "label": "Configure",
+        "subtitle": "Exam parameters"
+      },
+      "generate": {
+        "label": "Generate",
+        "subtitle": "AI question generation"
+      },
+      "review": {
+        "label": "Review",
+        "subtitle": "Review and publish"
+      }
+    }
+  },
+  "difficulty": {
+    "easy": "Easy",
+    "medium": "Medium",
+    "hard": "Hard"
+  },
+  "dashboard": {
+    "eyebrow": "Teacher dashboard",
+    "welcome": "Welcome back, {{name}}",
+    "subtitle": "Here's how your classes are doing today. Keep your students moving forward.",
+    "createExam": "Create new exam",
+    "pendingReview": "Pending review",
+    "sessions_one": "{{count}} session",
+    "sessions_other": "{{count}} sessions",
+    "activeStudents": "Active students",
+    "defaultName": "Instructor",
+    "loadError": "Could not load dashboard. Please try again later.",
+    "noExams": "No exams yet. Create your first exam to see activity here.",
+    "noSubjects": "No subjects yet.",
+    "activity": {
+      "title": "Exam activity",
+      "subtitle": "Exams generated and reviewed",
+      "empty": "No session activity in this range yet.",
+      "examsCount_one": "{{count}} exam",
+      "examsCount_other": "{{count}} exams"
+    },
+    "subjects": {
+      "title": "By subject",
+      "subtitle": "Most active topics this month"
+    },
+    "recentExams": {
+      "title": "Recent exams",
+      "subtitle": "Top activity highlights",
+      "viewAll": "View all →",
+      "columns": {
+        "exam": "Exam",
+        "subject": "Subject",
+        "status": "Status",
+        "updated": "Updated"
+      },
+      "questionsCount_one": "{{count}} question",
+      "questionsCount_other": "{{count}} questions"
+    }
+  },
+  "generating": {
+    "titleQuestions": "Generating Questions",
+    "titleSlides": "Generating Slides",
+    "titleFailed": "Generation Failed",
+    "progressDone": "Done",
+    "descStarting": "Our AI is preparing to analyze your materials…",
+    "descSlides": "Our AI is analyzing your materials to build presentation slides.",
+    "descQuestions": "Our AI is analyzing your materials to create high-quality assessment questions.",
+    "descFailed": "Something went wrong while generating. Please go back and try again.",
+    "goBack": "Go back and try again"
+  },
+  "uploadHub": {
+    "generatorSettings": "Generator Settings",
+    "hideSettings": "Hide generator settings",
+    "showSettings": "Show generator settings",
+    "tabExam": "Creating exam",
+    "tabSlide": "Creating slide",
+    "creationMode": "Creation mode",
+    "estimatedProcessing": "Estimated processing: {{seconds}} seconds",
+    "uploadedFiles": "Uploaded files",
+    "loadingUploads": "Loading previous uploads…",
+    "questionTypes": "Question Types",
+    "optionMultiple": "Multiple choices",
+    "optionSingle": "Single answer",
+    "numQuestions": "Number of Questions",
+    "focusLabel": "Focus / topics (optional)",
+    "focusPlaceholder": "e.g. sorting algorithms, recursion, time complexity",
+    "difficultyDistribution": "Difficulty Distribution",
+    "remaining": "{{count}} remaining",
+    "allAllocated": "All {{count}} questions allocated",
+    "numSlides": "Number of slides",
+    "slideDensity": "Slide density",
+    "outputLanguage": "Output language",
+    "dropzoneTitle": "Architect Your Curriculum",
+    "dropzoneDesc": "Drop your lecture notes, textbooks, or research papers here to begin the synthesis.",
+    "quotaUsage": "{{used}} / {{limit}} files used",
+    "quotaFull": "Upload limit reached ({{limit}} files). Delete a file to upload more.",
+    "density": {
+      "concise": "Concise",
+      "balanced": "Balanced",
+      "detailed": "Detailed"
+    },
+    "language": {
+      "en": "English",
+      "vi": "Vietnamese"
+    },
+    "fileCard": {
+      "generatingPreviews": "Generating previews...",
+      "uploading": "Uploading {{progress}}%",
+      "reviewConfirm": "Review & Confirm",
+      "processing": "Processing {{progress}}%",
+      "processingFailed": "Processing failed",
+      "uploadedAt": "{{size}} • Uploaded {{time}}",
+      "deleteFile": "Delete file"
+    },
+    "pageModal": {
+      "title": "Select PDF pages to process",
+      "subtitle": "{{numPages}} pages • {{selected}} selected",
+      "hint": "💡 Click each page to select or deselect. Only content from selected pages will be extracted.",
+      "noPreview": "No preview available",
+      "page": "Page {{page}}",
+      "zoomIn": "Zoom in",
+      "deleteUploaded": "Delete uploaded file",
+      "deleteUploadedTooltip": "Permanently delete the uploaded file",
+      "confirmProcess": "Confirm & Process ({{count}})"
+    },
+    "toasts": {
+      "alreadyUploaded": "This file has already been uploaded.",
+      "processStartFailed": "Failed to start processing. Please try again.",
+      "retrievingPreviews": "Retrieving PDF previews...",
+      "previewFailed": "Failed to retrieve previews. Please try again.",
+      "fileDeleted": "File deleted successfully.",
+      "deleteFailed": "Failed to delete file from server.",
+      "unsupportedOne": "{{name}} is not a supported file type.",
+      "unsupportedMany": "{{count}} files are not supported file types.",
+      "startFailed": "Failed to start generation. Please try again.",
+      "slideStartFailed": "Failed to start slide generation. Please try again.",
+      "quotaReached": "Upload limit reached. You can have at most {{limit}} files. Delete one to upload more.",
+      "quotaPartial": "Only some files were added — you can have at most {{limit}} files."
+    }
+  },
+  "validation": {
+    "selectQuestionType": "Select at least one question type",
+    "sourceRequired": "Upload and process at least one file first",
+    "allocateAll": "Allocate all {{count}} questions across difficulty levels",
+    "titleRequired": "Title is required",
+    "subjectRequired": "Subject is required",
+    "chapterRequired": "Chapter is required",
+    "nameRequired": "Full name is required",
+    "emailRequired": "Please enter your email",
+    "emailInvalid": "Invalid email format",
+    "currentPasswordRequired": "Enter your current password.",
+    "newPasswordTooShort": "New password must be at least 8 characters.",
+    "passwordsDoNotMatch": "New passwords do not match."
+  },
+  "status": {
+    "ready": "Ready",
+    "draft": "Draft",
+    "generating": "Generating",
+    "failed": "Failed"
+  },
+  "createExam": {
+    "header": {
+      "title": "Exam parameters",
+      "subtitle": "Define the subject-matter scope for the AI-generated assessment.",
+      "aiReady": "AI ready"
+    },
+    "fields": {
+      "subject": "Subject *",
+      "chapter": "Chapter / Topic",
+      "chapterPlaceholder": "Select a chapter…",
+      "questionCount": "Number of questions *",
+      "questionCountHint": "From 5 to 100 questions",
+      "additionalRequirements": "Additional requirements",
+      "additionalRequirementsPlaceholder": "e.g. Focus on computational exercises, use domain-specific terminology…",
+      "charCount": "{{count}}/300 characters"
+    },
+    "difficulty": {
+      "structureTitle": "Difficulty structure",
+      "total": "Total: {{assigned}} / {{total}} questions",
+      "exactCount": "Count matches"
+    },
+    "bloom": {
+      "easy": "Remembering",
+      "medium": "Understanding",
+      "hard": "Higher-order application"
+    },
+    "ready": {
+      "title": "Are you ready?",
+      "description": "The AI will generate a unique list of questions based on the parameters you provide.",
+      "questionCountChip_one": "{{count}} question",
+      "questionCountChip_other": "{{count}} questions",
+      "subjectFallback": "Subject",
+      "generating": "Initializing AI…",
+      "startButton": "Start generating",
+      "eta": "Estimated time: ~45 seconds"
+    },
+    "toast": {
+      "subjectsLoadFailed": "Unable to load the subject list.",
+      "chaptersLoadFailed": "Unable to load the chapter list.",
+      "noChapterTitle": "Please select at least one chapter.",
+      "noChapterDescription": "Add at least one chapter or topic before generating the exam.",
+      "generateFailed": "Unable to generate questions.",
+      "tryAgainLater": "Please try again later."
+    }
+  },
+  "review": {
+    "title": "Review your exam",
+    "export": "Export",
+    "exporting": "Exporting…",
+    "exportPdf": "PDF Document (.pdf)",
+    "exportDocx": "Word Document (.docx)",
+    "exportModalHeading": "Export exam",
+    "exportTitleLabel": "File name",
+    "exportTitlePlaceholder": "Enter a name for the exported file",
+    "exportDefaultTitle": "Exam",
+    "exportConfirm": "Export",
+    "exportValidationRequired": "Please enter a file name",
+    "exportSheetCount": "{{count}} questions",
+    "exportFailed": "Failed to export file",
+    "exportTryAgain": "Please try again later.",
+    "saveExam": "Save exam"
+  },
+  "generatedExams": {
+    "title": "Generated Exams",
+    "examCount_one": "{{count}} exam total",
+    "examCount_other": "{{count}} exams total",
+    "createNew": "Create new exam",
+    "searchPlaceholder": "Search exams…",
+    "filterBySubject": "Filter by subject",
+    "allSubjects": "All subjects",
+    "sortBy": "Sort by",
+    "status": {
+      "all": "All",
+      "ready": "Ready"
+    },
+    "sort": {
+      "updated": "Recently updated",
+      "title": "Name A–Z",
+      "questions": "Most questions"
+    },
+    "loadError": "Failed to load exams: {{message}}",
+    "unknownError": "Unknown error",
+    "emptyFiltered": "No exams match these filters.",
+    "questionCount_one": "{{count}} question",
+    "questionCount_other": "{{count}} questions",
+    "open": "Open",
+    "moreOptions": "More options"
+  },
+  "generatedSlides": {
+    "title": "Generated Slides",
+    "deckCount_one": "{{count}} deck total",
+    "deckCount_other": "{{count}} decks total",
+    "createNew": "Create new slide",
+    "searchPlaceholder": "Search decks…",
+    "sortBy": "Sort by",
+    "sort": {
+      "updated": "Last updated",
+      "created": "Date created",
+      "title": "Title (A–Z)"
+    }
+  },
+  "slideDeckDetail": {
+    "backToDecks": "Back to decks",
+    "export": "Export"
+  },
+  "examDetail": {
+    "breadcrumb": "Generated Exams",
+    "backToExams": "Back to Generated Exams",
+    "loadFailed": "Failed to load exam: {{error}}",
+    "unknownError": "Unknown error",
+    "notFound": "Exam not found.",
+    "titlePlaceholder": "Exam title",
+    "questionsCount_one": "{{count}} question",
+    "questionsCount_other": "{{count}} questions",
+    "createdAt": "Created {{date}}",
+    "saving": "Saving…",
+    "saveChanges": "Save changes",
+    "editExam": "Edit exam",
+    "share": "Share",
+    "difficultyMix": "Difficulty mix",
+    "easyCount": "{{count}} easy",
+    "mediumCount": "{{count}} medium",
+    "hardCount": "{{count}} hard",
+    "filterAll": "All",
+    "sort": "Sort",
+    "sortEasyToHard": "Difficulty: Easy → Hard",
+    "sortHardToEasy": "Difficulty: Hard → Easy",
+    "export": "Export",
+    "exporting": "Exporting…",
+    "exportPdf": "PDF Document (.pdf)",
+    "exportDocx": "Word Document (.docx)",
+    "editingCount_one": "Editing {{count}} question",
+    "editingCount_other": "Editing {{count}} questions",
+    "addQuestion": "+ Add question",
+    "noChapterTooltip": "This exam has no chapter, so new questions can't be created.",
+    "noQuestionsYet": "No questions yet. Use “Add question” to create one.",
+    "deleteQuestion": "Delete question",
+    "noQuestionsAvailable": "No questions available for this exam yet.",
+    "noQuestionsMatch": "No questions match this filter.",
+    "toast": {
+      "exportFailed": "Failed to export file",
+      "tryAgainLater": "Please try again later.",
+      "cannotSave": "Unable to save",
+      "questionRequirements": "Each question needs content and all 4 answer options.",
+      "updateSuccess": "Exam updated successfully",
+      "updateFailed": "Failed to update exam"
+    }
+  },
+  "results": {
+    "eyebrow": "Generation result",
+    "meta_one": "Completed on {{date}} • {{count}} question",
+    "meta_other": "Completed on {{date}} • {{count}} questions",
+    "emptyState": "No exam data available. Create an exam from the configuration page.",
+    "goToCreate": "Go to exam creation",
+    "saveExam": "Save exam",
+    "saving": "Saving...",
+    "edit": "Edit",
+    "download": "Download",
+    "formatPdf": "PDF format",
+    "formatDocx": "DOCX format",
+    "exportToLms": "Export to LMS",
+    "saveEdit": "Save changes",
+    "saveSuccessTitle": "Exam saved successfully",
+    "saveSuccessDescription": "The exam has been saved to your library.",
+    "saveErrorTitle": "Failed to save exam",
+    "saveErrorDescription": "Please try again later.",
+    "exportError": "An error occurred while exporting the {{format}} file.",
+    "difficultyBadge": "Difficulty: {{score}}",
+    "bloomBadge": "Bloom Level {{level}}",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "stemPlaceholder": "Enter the question...",
+    "optionPlaceholder": "Option {{label}}",
+    "markCorrect": "Mark as correct answer",
+    "explanation": "Explanation",
+    "explanationPlaceholder": "Enter the explanation..."
+  },
+  "loading": {
+    "badge": "AI IN PROGRESS",
+    "heading": "Synthesizing Academic Content",
+    "subheading": "Our Digital Scholar is cross-referencing global curriculum standards and pedagogical models to build a custom exam for you.",
+    "pauseButton": "Pause generation",
+    "footerNote": "This usually takes about {{seconds}} seconds. Please don't close this tab.",
+    "exam": {
+      "placeholderTitle": "Exam in progress"
+    },
+    "steps": {
+      "retrieve": {
+        "label": "Retrieve",
+        "desc": "Gathering data"
+      },
+      "initialize": {
+        "label": "Initialize",
+        "desc": "Drafting questions"
+      },
+      "validate": {
+        "label": "Validate",
+        "desc": "Checking logic"
+      },
+      "rank": {
+        "label": "Rank",
+        "desc": "Balancing difficulty"
+      },
+      "finalize": {
+        "label": "Finalize",
+        "desc": "Formatting & publishing"
+      }
+    },
+    "status": {
+      "done": "DONE",
+      "running": "RUNNING",
+      "waiting": "WAITING",
+      "success": "SUCCESS",
+      "info": "INFO",
+      "pending": "PENDING"
+    },
+    "logs": {
+      "retrievedChunks_one": "Vector database lookup: found {{count}} pedagogical context entry.",
+      "retrievedChunks_other": "Vector database lookup: found {{count}} pedagogical context entries.",
+      "topicsVerified": "Topic mapping: \"Dynamics\", \"Quantum Tunneling Effect\" verified.",
+      "buildingDistractors": "Building multiple-choice distractor patterns...",
+      "synthesizingQuestion": "Synthesizing question 4: High complexity, Bloom's Taxonomy Level 5.",
+      "completed": "Exam generation complete. Ready for review."
+    },
+    "opsLog": {
+      "title": "AI activity log",
+      "pendingMessage": "Awaiting the validation chain for the Physics exam..."
+    },
+    "insight": {
+      "title": "Scholar's perspective",
+      "bodyPrefix": "Our AI is currently prioritizing",
+      "emphasis": "concept interleaving",
+      "bodySuffix": ". This technique ensures that questions require students to synthesize multiple principles, increasing the exam's value for assessment.",
+      "systemTemperature": "System temperature",
+      "optimal": "Optimal"
+    }
+  },
+  "saveExamModal": {
+    "heading": "Save Exam",
+    "titleLabel": "Exam title",
+    "titlePlaceholder": "e.g. Chapter 3 Mid-term Quiz",
+    "saving": "Saving…",
+    "saveSuccess": "Exam saved successfully!",
+    "saveFailed": "Failed to save exam. Please try again.",
+    "subjectsLoadFailed": "Failed to load subjects.",
+    "chaptersLoadFailed": "Failed to load chapters."
+  },
+  "shareExamModal": {
+    "subtitleActive": "Share the invite code or link with your students",
+    "subtitleDraft": "Configure sharing options for this exam",
+    "timeLimitLabel": "Time limit (minutes)",
+    "timeLimitPlaceholder": "e.g. 45 (leave empty for untimed)",
+    "inviteCodeLabel": "Invite code",
+    "statusActive": "Active",
+    "statusClosed": "Closed",
+    "subtitleClosed": "This session is closed. Republish to accept submissions again.",
+    "generatingCode": "Generating...",
+    "publicLinkLabel": "Public link",
+    "generatingLink": "Generating link...",
+    "copy": "Copy",
+    "done": "Done",
+    "publishing": "Publishing...",
+    "republishing": "Republishing...",
+    "republish": "Republish exam",
+    "acceptSubmissions": "Accept submissions",
+    "toastInviteCodeCopied": "Invite code copied to clipboard",
+    "toastLinkCopied": "Link copied to clipboard",
+    "toastCopyFailed": "Could not copy to clipboard",
+    "closeSession": "Close session",
+    "closingSession": "Closing...",
+    "toastSessionClosed": "Exam session closed. Students can no longer join or submit.",
+    "toastSessionCloseFailed": "Could not close the exam session. Please try again.",
+    "closeConfirm": {
+      "title": "Close this session?",
+      "description": "Students will no longer be able to join or submit. You can republish later to reopen submissions.",
+      "confirm": "Close session",
+      "cancel": "Cancel"
+    }
+  },
+  "questionEditor": {
+    "collapse": "Collapse",
+    "expand": "Expand",
+    "answer": "Answer",
+    "explanation": "Explanation",
+    "questionPlaceholder": "Enter question text…",
+    "explanationPlaceholder": "Add explanation…",
+    "difficulty": "Difficulty",
+    "optionPlaceholder": "Option {{label}}",
+    "correctAnswer": "Correct answer",
+    "markAsCorrect": "Mark as correct",
+    "correct": "Correct",
+    "markCorrect": "Mark correct"
+  },
+  "profile": {
+    "title": "My Profile",
+    "subtitle": "Manage your academic identity and teaching preferences.",
+    "accountInfo": "Account Information",
+    "editProfile": "Edit profile",
+    "fullNameLabel": "Full name",
+    "emailLabel": "Institutional email",
+    "saveChanges": "Save changes",
+    "updateSuccess": "Profile updated successfully!",
+    "errors": {
+      "emailTaken": "This email is already used by another account",
+      "invalidData": "Invalid update data",
+      "sessionExpired": "Session expired. Please sign in again.",
+      "serverError": "A system error occurred. Please try again later.",
+      "networkError": "Cannot reach the server. Check your network connection."
+    },
+    "summary": {
+      "exams": "Exams",
+      "questions": "Questions"
+    },
+    "password": {
+      "securityHeading": "Security",
+      "securitySubtitle": "Update your password to keep your account secure.",
+      "changeTitle": "Change password",
+      "changeHint": "Use at least 8 characters. Avoid reusing your current password.",
+      "currentLabel": "Current password",
+      "currentPlaceholder": "Your current password",
+      "newLabel": "New password",
+      "newPlaceholder": "At least 8 characters",
+      "confirmLabel": "Confirm new password",
+      "confirmPlaceholder": "Re-enter new password",
+      "updating": "Updating…",
+      "updateButton": "Update password",
+      "updateSuccess": "Password updated successfully."
+    }
+  },
+  "notifications": {
+    "loadError": "Could not load your activity feed. Please sign in again.",
+    "filters": {
+      "ariaLabel": "Filter activity",
+      "all": "All",
+      "exam": "Exams",
+      "session": "Sessions",
+      "upload": "Uploads",
+      "credit": "Credits"
+    },
+    "header": {
+      "title": "Notifications",
+      "subtitle": "Recent updates from your exams, sessions, and AI pipeline",
+      "scopedTo": "scoped to"
+    },
+    "needsAttention": {
+      "title": "Needs attention",
+      "empty": "No items need your attention right now."
+    },
+    "empty": {
+      "title": "No activity yet",
+      "filtered": "No activity in \"{{filterLabel}}\" for your account.",
+      "generic": "Generate an exam or upload a textbook to see updates here.",
+      "uploadHub": "Upload Hub",
+      "createExam": "Create exam"
+    },
+    "chip": {
+      "exam": "exam",
+      "review": "review",
+      "session": "session",
+      "credit": "credit",
+      "upload": "upload"
+    },
+    "dateGroups": {
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "earlier": "Earlier"
+    }
+  },
+  "settings": {
+    "page": {
+      "title": "Settings",
+      "subtitle": "AI usage quota and what appears on your Notifications feed"
+    },
+    "credits": {
+      "title": "AI Credits",
+      "description": "Monthly token quota for the exam generation pipeline. Quota is assigned by administrators.",
+      "loadError": "Could not load your credit quota. Please try again later.",
+      "loadErrorShort": "Could not load your credit quota.",
+      "usageHeading": "AI credits this month",
+      "usageLine": "{{used}} / {{quota}} credits · 1 credit = 1,000 tokens",
+      "footer": "Alert at {{threshold}}% quota · Resets on {{resetDate}}",
+      "status": {
+        "ok": "Normal",
+        "warning": "Low",
+        "blocked": "Exhausted"
+      }
+    },
+    "activity": {
+      "title": "Activity visibility",
+      "description": "Choose which updates appear on the Notifications page. Preferences are stored on this device.",
+      "feedGroup": "Activity feed",
+      "attentionGroup": "Needs attention",
+      "saveSuccess": "Activity preferences saved",
+      "saveError": "Could not save your preferences. Please try again."
+    },
+    "actions": {
+      "save": "Save changes",
+      "reset": "Reset to defaults",
+      "savedAt": "Saved at {{time}}"
+    },
+    "prefs": {
+      "EXAM_GENERATED": {
+        "label": "Exam generation complete",
+        "description": "When the question pipeline finishes successfully"
+      },
+      "EXAM_FAILED": {
+        "label": "Exam generation failed",
+        "description": "Failed jobs and validation errors"
+      },
+      "EXAM_REVIEW_PENDING": {
+        "label": "Questions pending review",
+        "description": "Draft questions that need your approval"
+      },
+      "SESSION_SUBMISSION": {
+        "label": "Student submissions",
+        "description": "When students submit an exam session"
+      },
+      "PDF_UPLOAD": {
+        "label": "Textbook uploads",
+        "description": "PDF indexed or processing failed in Upload Hub"
+      },
+      "CREDIT_USAGE": {
+        "label": "AI credit usage",
+        "description": "Per-run token usage after generation"
+      },
+      "CREDIT_WARNING": {
+        "label": "AI credit warning",
+        "description": "Shown in Needs attention when quota is running low"
+      },
+      "CREDIT_BLOCKED": {
+        "label": "AI credits exhausted",
+        "description": "Shown in Needs attention when monthly quota is reached"
+      }
+    }
+  },
+  "teacherAnalytics": {
+    "title": "Results",
+    "subtitle": "Submission stats across all your published exam sessions",
+    "loadError": "Failed to load results: {{message}}",
+    "unknownError": "Unknown error",
+    "noData": "No data",
+    "questionShort": "Q{{n}}",
+    "subject": {
+      "general": "General",
+      "withGrade": "{{subject}} · Grade {{grade}}"
+    },
+    "stats": {
+      "totalSubmissions": "Total submissions",
+      "started": "{{count}} started",
+      "avgScore": "Average score",
+      "avgScoreSub": "submitted only · /10 scale",
+      "sessionsWithResults": "Sessions with results",
+      "publishedSessions": "published sessions"
+    },
+    "table": {
+      "ariaLabel": "Published exam sessions",
+      "title": "Published Sessions",
+      "subtitle": "Click any session to view detailed results",
+      "empty": "No published exam sessions yet. Share an exam from Exam Detail to collect submissions.",
+      "colExam": "Exam",
+      "colSubmissions": "Submissions",
+      "colAvgScore": "Avg. score",
+      "colRange": "Range",
+      "questionCount": "{{count}} questions",
+      "view": "View →"
+    },
+    "detail": {
+      "breadcrumb": "Results",
+      "loadError": "Failed to load session: {{message}}",
+      "notFound": "Session not found.",
+      "summary": "{{submitted}} of {{started}} submitted · {{questions}} questions · {{code}}",
+      "stats": {
+        "submissions": "Submissions",
+        "completion": "{{pct}}% completion",
+        "goodPerformance": "Good performance",
+        "needsAttention": "Needs attention",
+        "avgTime": "Avg. time",
+        "perAttempt": "per submitted attempt",
+        "passRate": "Pass rate",
+        "passRateSub": "scored ≥ 6/10"
+      },
+      "submissions": {
+        "title": "Student Submissions",
+        "subtitle": "Click a submitted row to see full answer breakdown",
+        "empty": "No students have started this session yet.",
+        "colStudent": "Student",
+        "colScore": "Score",
+        "colTime": "Time",
+        "colSubmitted": "Submitted",
+        "inProgress": "In progress"
+      }
+    },
+    "histogram": {
+      "title": "Score Distribution",
+      "subtitle": "Submitted attempts (0–10)",
+      "empty": "No submitted scores yet",
+      "studentsCount_one": "{{count}} student",
+      "studentsCount_other": "{{count}} students"
+    },
+    "hardest": {
+      "title": "Hardest Questions",
+      "subtitle": "Lowest % correct across submitted attempts",
+      "aria": "Question {{n}}, {{pct}}% correct"
+    },
+    "breakdown": {
+      "correctCount": "{{correct}}/{{total}} correct",
+      "notSubmitted": "Student has not submitted yet.",
+      "noDetails": "No answer details.",
+      "correct": "Correct",
+      "incorrect": "Incorrect",
+      "close": "Close breakdown"
+    }
+  },
+  "studentDashboard": {
+    "layout": {
+      "expandSidebar": "Expand sidebar",
+      "collapseSidebar": "Collapse sidebar"
+    },
+    "analytics": {
+      "title": "Learning Analytics",
+      "subtitle": "Hi {{name}} — here's your performance summary.",
+      "defaultName": "there",
+      "loadError": "Could not load analytics. Please try again later.",
+      "joinExam": "Join an exam",
+      "empty": {
+        "title": "No test data yet",
+        "description": "Take your first test to start tracking your scores, completion times, and improvement over time.",
+        "cta": "Join an exam"
+      },
+      "scoreHistory": {
+        "title": "Score History",
+        "subtitle": "Your performance over time",
+        "loadError": "Could not load score history.",
+        "empty": "No scores in this period yet."
+      }
+    },
+    "ranges": {
+      "7d": "7 days",
+      "30d": "30 days",
+      "3m": "3 months",
+      "all": "All time"
+    },
+    "metrics": {
+      "averageScore": "Average Score",
+      "highestScore": "Highest Score",
+      "avgCompletion": "Avg Completion",
+      "accuracyRate": "Accuracy Rate",
+      "vsLastPeriod": "vs last period",
+      "vsClassAvg": "vs class avg",
+      "bestAttempt": "Best attempt"
+    },
+    "units": {
+      "outOfTen": "/10",
+      "pts": " pts",
+      "min": " min"
+    },
+    "myTests": {
+      "title": "My Tests",
+      "loading": "Loading tests…",
+      "summary_one": "{{count}} test total · {{inProgress}} in progress",
+      "summary_other": "{{count}} tests total · {{inProgress}} in progress",
+      "filters": {
+        "allStatuses": "All statuses",
+        "allSubjects": "All subjects"
+      },
+      "results_one": "{{count}} result",
+      "results_other": "{{count}} results",
+      "view": {
+        "table": "Table",
+        "cards": "Cards"
+      },
+      "table": {
+        "test": "Test",
+        "subject": "Subject",
+        "status": "Status",
+        "due": "Due",
+        "difficulty": "Difficulty",
+        "attempts": "Attempts",
+        "bestScore": "Best Score"
+      },
+      "status": {
+        "completed": "Completed",
+        "inProgress": "In Progress"
+      },
+      "difficulty": {
+        "Easy": "Easy",
+        "Medium": "Medium",
+        "Hard": "Hard"
+      },
+      "untimed": "Untimed",
+      "timeLimit": "{{count}} min",
+      "questionsShort": "{{count}} q",
+      "questions": "{{count}} questions",
+      "attemptsCount_one": "{{count}} attempt",
+      "attemptsCount_other": "{{count}} attempts",
+      "by": "by {{name}}",
+      "bestScoreLabel": "best score",
+      "notScored": "Not scored",
+      "viewResults": "View Results",
+      "loadError": "Could not load your tests. Please try again later.",
+      "emptyNone": "No tests yet. Join an exam to see it here.",
+      "emptyFiltered": "No tests match your filters."
+    },
+    "results": {
+      "back": "My Tests",
+      "loadError": "Could not load test results. Please try again later.",
+      "by": "by {{name}}",
+      "meta": "{{questions}} questions · {{timeLimit}} · {{duration}}",
+      "correctOf": "{{correct}}/{{total}} correct",
+      "passed": "Passed",
+      "belowPassing": "Below passing",
+      "notSubmitted": "In progress — not submitted yet",
+      "teacherFeedback": {
+        "title": "Teacher Feedback",
+        "from": "from {{name}}"
+      },
+      "questions": {
+        "title": "Questions",
+        "breakdown": "{{correct}} correct · {{incorrect}} incorrect",
+        "submitPrompt": "Submit the test to see question breakdown",
+        "noAnswers": "No answers to review yet.",
+        "noMatch": "No questions match this filter."
+      },
+      "filter": {
+        "all": "All",
+        "correct": "Correct",
+        "incorrect": "Incorrect"
+      },
+      "questionNum": "Q{{n}}",
+      "yourAnswer": "Your answer",
+      "correctAnswer": "Correct answer"
+    },
+    "comparison": {
+      "title": "Test Comparison",
+      "subtitle": "Your performance across attempts on the same test",
+      "loadError": "Could not load test comparison.",
+      "attemptsCount_one": "{{count}} attempt",
+      "attemptsCount_other": "{{count}} attempts",
+      "oneAttemptTitle": "Only 1 attempt so far",
+      "oneAttemptSubtitle": "Retake this test to compare your improvement",
+      "attemptLabel": "Attempt {{n}}"
+    },
+    "attemptCard": {
+      "header": "Attempt {{n}} · {{date}}",
+      "best": "Best",
+      "deltaVsPrev": "{{points}} pts vs prev attempt",
+      "timeTaken": "Time taken",
+      "minutes": "{{count}} min",
+      "accuracy": "Accuracy"
+    },
+    "settings": {
+      "title": "Settings",
+      "subtitle": "Manage your account and security preferences.",
+      "account": {
+        "title": "Account",
+        "subtitle": "Your name and email used for exam sessions and results.",
+        "edit": "Edit",
+        "nameLabel": "Full name",
+        "emailLabel": "Email",
+        "emailLockedTooltip": "Your email is linked to your sign-in and cannot be changed here.",
+        "save": "Save changes",
+        "saving": "Saving…",
+        "updateSuccess": "Profile updated successfully."
+      },
+      "password": {
+        "title": "Security",
+        "subtitle": "Update your password to keep your account secure.",
+        "changeTitle": "Change password",
+        "changeHint": "Use at least 8 characters. Avoid reusing your current password.",
+        "currentLabel": "Current password",
+        "currentPlaceholder": "Your current password",
+        "newLabel": "New password",
+        "newPlaceholder": "At least 8 characters",
+        "confirmLabel": "Confirm new password",
+        "confirmPlaceholder": "Re-enter new password",
+        "updating": "Updating…",
+        "updateButton": "Update password",
+        "updateSuccess": "Password updated successfully."
+      }
+    }
+  },
+  "joinExam": {
+    "eyebrow": "Student Portal",
+    "title": "Join an Exam Session",
+    "subtitle": "Enter the invite code your teacher shared with you to get started.",
+    "codeLabel": "Invite code",
+    "codeHint": "e.g. MATH-4821 — shared by your teacher",
+    "submit": "Join Exam",
+    "directLinkHint": "Got a direct link? Just open it in your browser — no code needed."
+  },
+  "examLobby": {
+    "loading": "Loading session details...",
+    "notFound": {
+      "title": "Session Not Found",
+      "descriptionBefore": "We couldn't find an active exam session with the code ",
+      "descriptionAfter": ". Please check the code and try again.",
+      "backToJoin": "← Back to Join"
+    },
+    "backToCodeEntry": "← Back to code entry",
+    "status": {
+      "OPEN": "OPEN",
+      "CLOSED": "CLOSED",
+      "SCHEDULED": "SCHEDULED"
+    },
+    "info": {
+      "questionsLabel": "Questions",
+      "questionsUnit": "qs",
+      "timeLimitLabel": "Time Limit",
+      "minutesUnit": "min",
+      "noLimit": "No limit"
+    },
+    "begin": {
+      "heading": "Ready to begin?",
+      "subheading": "Enter your full name — it will appear on your results sheet.",
+      "nameLabel": "Your full name",
+      "namePlaceholder": "e.g. Nguyễn Thị Mai",
+      "cta": "Begin Exam",
+      "starting": "Starting...",
+      "timerNote": "Timer begins immediately on entry and cannot be paused."
+    },
+    "rules": {
+      "questions_one": "{{count}} question · multiple choice",
+      "questions_other": "{{count}} questions · multiple choice",
+      "timer_one": "{{count}} minute · timer starts on entry",
+      "timer_other": "{{count}} minutes · timer starts on entry",
+      "oneAttempt": "One attempt — cannot be retaken"
+    },
+    "toast": {
+      "started": "Exam started!",
+      "startFailed": "Failed to start exam",
+      "sessionIdMissing": "Session ID is missing!",
+      "studentsOnly": "Only student accounts can join exams."
+    }
+  },
+  "takeExam": {
+    "title": "Exam in progress",
+    "invalidAccess": {
+      "title": "Invalid Access",
+      "message": "You need to enter the exam room from the lobby to start the test.",
+      "backToJoin": "← Back to join page"
+    },
+    "questionProgress": "of {{total}}",
+    "flag": "Flag",
+    "previous": "Previous",
+    "next": "Next",
+    "submit": "Submit Exam",
+    "submitting": "Submitting...",
+    "submitSuccess": "Exam submitted successfully!",
+    "submitError": "Submission failed",
+    "sessionIdMissing": "Session ID is missing!",
+    "confirmSubmit": {
+      "message": "Submit exam?\n\nAnswered: {{answered}} / {{total}}"
+    },
+    "navigator": {
+      "title": "Questions",
+      "answered": "Answered",
+      "flagged": "Flagged"
+    }
+  },
+  "examResult": {
+    "examComplete": "Exam Complete",
+    "backToHome": "Back to Home",
+    "titleFallback": "Exam Completed",
+    "subjectFallback": "General",
+    "gradeFallback": "Grade 6",
+    "noExplanation": "No detailed explanation available.",
+    "empty": {
+      "title": "No Result Data",
+      "description": "You need to complete an exam to view the results. If you just reloaded the page, your result data was cleared.",
+      "backToHome": "← Back to Home"
+    },
+    "duration": {
+      "seconds": "{{seconds}}s",
+      "minutesSeconds": "{{minutes}}m {{seconds}}s",
+      "notAvailable": "N/A"
+    },
+    "summary": {
+      "correct": "Correct",
+      "incorrect": "Incorrect",
+      "unanswered": "Unanswered",
+      "timeTaken": "Time Taken"
+    },
+    "breakdown": {
+      "title": "Question Breakdown",
+      "explanations": "Explanations"
+    },
+    "question": {
+      "aiExplanation": "AI Explanation",
+      "status": {
+        "correct": "Correct",
+        "incorrect": "Incorrect",
+        "unanswered": "Unanswered"
+      }
+    }
+  },
+  "adminNav": {
+    "adminTag": "Admin",
+    "sectionOverview": "Overview",
+    "sectionManage": "Manage",
+    "sectionAI": "AI",
+    "sectionSystem": "System",
+    "analytics": "Analytics",
+    "users": "Users",
+    "exams": "Exams",
+    "credits": "AI Credits",
+    "settings": "Settings",
+    "role": "Administrator",
+    "expand": "Expand sidebar",
+    "collapse": "Collapse sidebar"
+  },
+  "adminAuth": {
+    "badge": "Admin access only",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "admin@school.edu",
+    "backToSignIn": "Back to sign in",
+    "signIn": {
+      "title": "Welcome back",
+      "subtitle": "Sign in to your administrator account to manage the platform.",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "forgotPassword": "Forgot password?",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "submit": "Sign In",
+      "notAdmin": "Not an administrator?",
+      "errors": {
+        "emailRequired": "Enter your email",
+        "passwordRequired": "Password is required"
+      }
+    },
+    "forgot": {
+      "back": "Back to Sign In",
+      "title": "Reset password",
+      "subtitle": "Enter your admin email and we'll send you a reset link.",
+      "submit": "Send Reset Link",
+      "successTitle": "Check your inbox",
+      "successBody": "If <0>{{email}}</0> is linked to an admin account, you'll receive a reset link shortly.",
+      "errors": {
+        "emailInvalid": "Enter a valid email address"
+      }
+    },
+    "success": {
+      "title": "Signed in successfully",
+      "subtitle": "Redirecting you to the admin dashboard…",
+      "goToDashboard": "Go to Dashboard"
+    },
+    "leftPanel": {
+      "adminTag": "Admin",
+      "headingLine1": "Platform control,",
+      "headingLine2": "in your hands.",
+      "tagline": "Manage users, monitor activity, and keep the TestMaker platform running smoothly.",
+      "featureManageUsers": "Manage users and permissions",
+      "featureMonitorActivity": "Monitor platform activity",
+      "featureRestrictedAccess": "Restricted admin access only"
+    },
+    "cards": {
+      "overviewTitle": "Platform Overview",
+      "statUsers": "Users",
+      "statActive": "Active",
+      "statExams": "Exams",
+      "statusStudent": "Student",
+      "suspendedAccounts_one": "{{count}} suspended account",
+      "suspendedAccounts_other": "{{count}} suspended accounts",
+      "requireReview": "Require review",
+      "systemHealthy": "System healthy",
+      "allServicesOnline": "All services online"
+    }
+  },
+  "adminUsers": {
+    "title": "Users",
+    "subtitle": "Manage all accounts across the platform",
+    "loadError": "Failed to load users. Please refresh the page.",
+    "stats": {
+      "totalUsers": "Total Users",
+      "suspendedCount_one": "{{count}} suspended",
+      "suspendedCount_other": "{{count}} suspended",
+      "active": "Active",
+      "percentOfTotal": "{{percent}}% of total",
+      "students": "Students",
+      "teachersCount_one": "{{count}} teacher",
+      "teachersCount_other": "{{count}} teachers",
+      "suspended": "Suspended",
+      "allClear": "All clear",
+      "requireAttention": "Require attention"
+    },
+    "actions": {
+      "invite": "Invite User",
+      "view": "View",
+      "delete": "Delete",
+      "suspend": "Suspend",
+      "clearSelection": "Clear selection"
+    },
+    "toolbar": {
+      "searchPlaceholder": "Search by name or email…"
+    },
+    "filters": {
+      "allRoles": "All Roles",
+      "allStatuses": "All Statuses"
+    },
+    "role": {
+      "student": "Student",
+      "teacher": "Teacher",
+      "admin": "Admin"
+    },
+    "status": {
+      "active": "Active",
+      "suspended": "Suspended"
+    },
+    "selection": {
+      "selectAll": "Select all",
+      "selectUser": "Select {{name}}",
+      "selectedCount_one": "{{count}} selected",
+      "selectedCount_other": "{{count}} selected"
+    },
+    "table": {
+      "colUser": "User",
+      "colRole": "Role",
+      "colStatus": "Status",
+      "colJoined": "Joined",
+      "colLastActive": "Last Active",
+      "empty": "No users match your filters."
+    },
+    "confirm": {
+      "targetUsers_one": "{{count}} user",
+      "targetUsers_other": "{{count}} users",
+      "resetPassword": {
+        "title": "Reset Password",
+        "description": "A password reset link will be sent to {{email}}.",
+        "confirmLabel": "Send Reset Link"
+      },
+      "suspend": {
+        "title": "Suspend {{label}}",
+        "descriptionOne": "This user will be unable to log in.",
+        "descriptionMany": "These users will be unable to log in.",
+        "confirmLabel": "Suspend"
+      },
+      "activate": {
+        "title": "Activate {{label}}",
+        "descriptionOne": "This user will regain access to their account.",
+        "descriptionMany": "These users will regain access to their account.",
+        "confirmLabel": "Activate"
+      },
+      "delete": {
+        "title": "Delete {{label}}",
+        "descriptionOne": "This will permanently delete this account. This cannot be undone.",
+        "descriptionMany": "This will permanently delete these accounts. This cannot be undone.",
+        "confirmLabelOne": "Delete Account",
+        "confirmLabelMany": "Delete Accounts"
+      },
+      "cancel": "Cancel",
+      "done": "Done"
+    },
+    "toast": {
+      "resetLinkSent": "Reset link sent to {{email}}",
+      "resetLinkFallback": "user"
+    },
+    "invite": {
+      "title": "Invite User",
+      "subtitle": "An invite link will be sent to their email address.",
+      "emailLabel": "Email address",
+      "emailPlaceholder": "user@school.edu",
+      "roleLabel": "Role",
+      "cancel": "Cancel",
+      "send": "Send Invite",
+      "sentTitle": "Invite sent!",
+      "sentMessage": "An invite link was sent to <0>{{email}}</0>. They'll join as a <1>{{role}}</1> once they sign up.",
+      "done": "Done"
+    },
+    "panel": {
+      "close": "Close",
+      "accountInfo": "Account Info",
+      "dateJoined": "Date joined",
+      "lastActive": "Last active",
+      "status": "Status",
+      "activity": "Activity",
+      "testsTaken": "Tests taken",
+      "actionsTitle": "Actions",
+      "resetPassword": "Reset Password",
+      "activateAccount": "Activate Account",
+      "suspendAccount": "Suspend Account",
+      "deleteAccount": "Delete Account"
+    }
+  },
+  "adminAnalytics": {
+    "title": "Platform Analytics",
+    "subtitle": "Bird's-eye view of how the platform is being used daily",
+    "metrics": {
+      "totalRegistered": "Registered This Month",
+      "teachers": "Teachers",
+      "students": "Students",
+      "avgDailyActive": "Avg. Daily Active (DAU)",
+      "studentsCount_one": "{{count}} student",
+      "studentsCount_other": "{{count}} students",
+      "teachersCount_one": "{{count}} teacher",
+      "teachersCount_other": "{{count}} teachers",
+      "percentOfAllUsers": "{{pct}}% of new registrations",
+      "avgLoginRate": "{{pct}}% avg. login rate"
+    },
+    "dau": {
+      "title": "Daily Active Users",
+      "subtitle": "Unique users who logged in each day",
+      "activeUsers": "active users"
+    },
+    "examsGenerated": {
+      "title": "Exams Generated",
+      "subtitle": "exams generated",
+      "inMonth": "Exams in {{month}}",
+      "examsCreated": "exams created",
+      "sessionsHosted": "Sessions hosted",
+      "sessionsHostedSubtitle": "exam sessions opened",
+      "submissions": "Student submissions",
+      "submissionsSubtitle": "completed attempts"
+    },
+    "monthPicker": {
+      "previousYear": "Previous year",
+      "nextYear": "Next year",
+      "months": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ]
+    }
+  },
+  "adminCredits": {
+    "title": "AI Credits",
+    "subtitle": "Gemini API quota control & cost tracking · per teacher",
+    "monthTotal": "{{month}} total: {{amount}}",
+    "errors": {
+      "loadSettings": "Failed to load credit settings. Please refresh the page.",
+      "loadTeachers": "Failed to load teachers. Please refresh the page.",
+      "updateQuota": "Failed to update quota",
+      "updateSettings": "Failed to update settings"
+    },
+    "loading": {
+      "settings": "Loading settings…",
+      "teachers": "Loading teachers…",
+      "calls": "Loading calls…"
+    },
+    "teacherList": {
+      "heading": "Teachers",
+      "empty": "No teachers found."
+    },
+    "status": {
+      "ok": "Active",
+      "warning": "Warning",
+      "blocked": "Blocked"
+    },
+    "emptyState": {
+      "title": "Select a teacher",
+      "description": "Choose a teacher from the list to view their quota, token usage, and Gemini call log."
+    },
+    "globalSettings": {
+      "defaultQuota": "Default quota",
+      "defaultQuotaSuffix": " credits/mo",
+      "alertThreshold": "Alert threshold",
+      "alertThresholdSuffix": "% of quota",
+      "input": "Input",
+      "output": "Output",
+      "creditEquivalence": "1 credit = 1,000 tokens",
+      "resets": "Resets",
+      "resetsValue": "1st of each month"
+    },
+    "detail": {
+      "monthlyQuota": "Monthly quota",
+      "monthlyQuotaSuffix": " credits",
+      "alertAt": "Alert at",
+      "ofQuota": "of quota",
+      "resets": "Resets"
+    },
+    "summary": {
+      "creditsUsed": "Credits Used",
+      "creditsUsedSub": "{{used}} of {{quota}} · {{pct}}% used",
+      "promptTokens": "Prompt Tokens",
+      "promptTokensSub": "Input tokens sent",
+      "completionTokens": "Completion Tokens",
+      "completionTokensSub": "Output tokens received",
+      "estCost": "Est. Cost — {{month}}",
+      "estCostSub": "Gemini 2.0 Flash rates"
+    },
+    "callLog": {
+      "heading": "Pipeline Call Log",
+      "callsThisMonth_one": "{{count}} call this month",
+      "callsThisMonth_other": "{{count}} calls this month",
+      "colNumber": "#",
+      "colDateTime": "Date & Time",
+      "colPromptTokens": "Prompt Tokens",
+      "colCompletionTokens": "Completion Tokens",
+      "colCost": "Cost",
+      "emptyMonth": "No pipeline calls this month yet.",
+      "showAll_one": "Show all {{count}} call",
+      "showAll_other": "Show all {{count}} calls"
+    }
+  },
+  "adminSettings": {
+    "title": "Settings",
+    "description": "Admin alerts and platform health",
+    "alerts": {
+      "title": "Admin alerts",
+      "description": "Choose which events should surface in the admin panel. Stored on this device until server sync is available.",
+      "items": {
+        "TEACHER_QUOTA_EXHAUSTED": {
+          "label": "Teacher quota exhausted",
+          "description": "Alert when a teacher reaches their monthly AI credit limit."
+        },
+        "GENERATION_JOB_FAILED": {
+          "label": "Generation job failed",
+          "description": "Alert when AI question generation fails for a teacher."
+        }
+      },
+      "saveChanges": "Save changes",
+      "resetToDefaults": "Reset to defaults",
+      "savedAt": "Saved at {{time}}"
+    },
+    "system": {
+      "title": "System status",
+      "description": "Read-only snapshot of core services. Refreshes automatically every minute.",
+      "checking": "Checking services…",
+      "loadError": "Could not load system status.",
+      "retry": "Retry",
+      "services": {
+        "qdrant": "Qdrant",
+        "pipeline": "AI pipeline (FastAPI)"
+      },
+      "lastChecked": "Last checked: {{time}}",
+      "refreshing": "Refreshing…",
+      "refreshNow": "Refresh now"
+    },
+    "health": {
+      "ok": "OK",
+      "down": "Down"
+    }
+  },
+  "adminProfile": {
+    "title": "My Profile",
+    "description": "Manage your administrator account and security",
+    "loadError": "Could not load your profile. Please sign in again.",
+    "noData": "No profile data available.",
+    "administrator": "Administrator",
+    "memberSince": "Member since",
+    "actions": {
+      "edit": "Edit",
+      "saveChanges": "Save changes",
+      "saving": "Saving…",
+      "cancel": "Cancel"
+    },
+    "fields": {
+      "fullName": "Full name",
+      "fullNamePlaceholder": "Your full name",
+      "email": "Email",
+      "emailPlaceholder": "admin@school.edu",
+      "emailLockedTooltip": "Your email is linked to your sign-in and cannot be changed here.",
+      "currentPassword": "Current password",
+      "currentPasswordPlaceholder": "Your current password",
+      "newPassword": "New password",
+      "newPasswordPlaceholder_one": "At least {{count}} character",
+      "newPasswordPlaceholder_other": "At least {{count}} characters",
+      "confirmPassword": "Confirm new password",
+      "confirmPasswordPlaceholder": "Re-enter new password"
+    },
+    "account": {
+      "title": "Account",
+      "subtitle": "Update your display name.",
+      "updateSuccess": "Profile updated successfully.",
+      "errors": {
+        "nameRequired": "Full name is required.",
+        "emailRequired": "Email is required."
+      }
+    },
+    "security": {
+      "title": "Security",
+      "subtitle": "Manage your password and active session.",
+      "changePassword": "Change password",
+      "passwordHint_one": "Use at least {{count}} character. Avoid reusing your current password.",
+      "passwordHint_other": "Use at least {{count}} characters. Avoid reusing your current password.",
+      "updatePassword": "Update password",
+      "updating": "Updating…",
+      "updateSuccess": "Password updated successfully.",
+      "errors": {
+        "currentRequired": "Enter your current password.",
+        "minLength_one": "New password must be at least {{count}} character.",
+        "minLength_other": "New password must be at least {{count}} characters.",
+        "mismatch": "New passwords do not match."
+      }
+    },
+    "signOut": {
+      "title": "Sign out",
+      "description": "End your administrator session on this device."
+    }
+  }
+}

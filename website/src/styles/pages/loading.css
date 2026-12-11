@@ -1,0 +1,28 @@
+/* src/styles/pages/loading.css */
+#loading-page-wrapper {
+  @apply max-w-5xl mx-auto text-center py-12;
+}
+
+#loading-pipeline-row {
+  @apply flex justify-between items-start mb-24 px-8 relative;
+}
+
+#loading-pipeline-track {
+  @apply absolute top-[30px] left-0 w-full h-1 bg-gray-100 -z-10;
+}
+
+#loading-pipeline-progress {
+  @apply absolute top-[30px] left-0 h-1 bg-[#0056D2] -z-10 transition-all duration-1000;
+}
+
+#loading-main-content {
+  @apply grid grid-cols-1 lg:grid-cols-3 gap-8 text-left;
+}
+
+#loading-ops-log-card {
+  @apply lg:col-span-2 bg-[#1C1C1E] border-none p-6 shadow-2xl;
+}
+
+#loading-insight-card {
+  @apply p-8 border-l-4 border-l-[#822800] bg-white relative;
+}
