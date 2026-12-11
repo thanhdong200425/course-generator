@@ -1,0 +1,72 @@
+/* src/styles/pages/signup.css */
+#signup-page {
+  @apply min-h-screen bg-[#F8F9FA] flex p-0;
+}
+
+#signup-editorial {
+  @apply hidden lg:flex flex-1 bg-[#F8F9FA] flex-col p-12 justify-between;
+}
+
+#signup-logo-row {
+  @apply flex items-center gap-2;
+}
+
+#signup-logo-icon {
+  @apply w-8 h-8 bg-[#0056D2] rounded-lg flex items-center justify-center text-white;
+}
+
+#signup-editorial-content {
+  @apply max-w-lg;
+}
+
+#signup-main-title {
+  @apply text-4xl font-extrabold text-[#001D45] leading-tight mb-4;
+}
+
+#signup-main-desc {
+  @apply text-base text-gray-500 leading-relaxed mb-8;
+}
+
+#signup-features {
+  @apply space-y-4;
+}
+
+.signup-feature-card {
+  @apply flex gap-3 items-start p-4 rounded-2xl bg-white shadow-sm border border-gray-100;
+}
+
+.signup-feature-icon-wrapper {
+  @apply p-1.5 rounded-lg;
+}
+
+#signup-form-side {
+  @apply flex-1 bg-white lg:rounded-l-[40px] shadow-2xl flex flex-col items-center justify-center p-6 lg:p-12 overflow-y-auto;
+}
+
+#signup-form-container {
+  @apply w-full max-w-[400px];
+}
+
+#signup-form-header {
+  @apply mb-6 text-right lg:text-left;
+}
+
+#signup-form {
+  @apply space-y-4;
+}
+
+#signup-terms-row {
+  @apply flex items-center gap-2 py-1;
+}
+
+#signup-divider-row {
+  @apply mt-6;
+}
+
+#signup-google-btn-wrapper {
+  @apply flex justify-center;
+}
+
+.google-signup-btn {
+  @apply w-full h-11 border border-gray-200 rounded-lg flex items-center justify-center gap-2 hover:bg-gray-50 transition-colors font-semibold text-gray-700 text-sm;
+}

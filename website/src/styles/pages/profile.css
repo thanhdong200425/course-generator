@@ -1,0 +1,44 @@
+/* src/styles/pages/profile.css */
+#profile-page-wrapper {
+  @apply max-w-4xl mx-auto;
+}
+
+#profile-header {
+  @apply mb-10;
+}
+
+#profile-main-grid {
+  @apply grid grid-cols-1 lg:grid-cols-3 gap-8;
+}
+
+#profile-avatar-card {
+  @apply flex flex-col items-center py-10;
+}
+
+#profile-avatar-box {
+  @apply w-32 h-32 rounded-full overflow-hidden border-4 border-blue-50 mb-6 shadow-sm;
+}
+
+#profile-stats-row {
+  @apply w-full pt-6 border-t border-gray-100 flex justify-around;
+}
+
+#profile-info-card {
+  @apply lg:col-span-2 p-8;
+}
+
+#profile-security-card {
+  @apply lg:col-span-2 lg:col-start-2 p-8;
+}
+
+.profile-stat-item {
+  @apply text-center;
+}
+
+.profile-stat-value {
+  @apply text-xl font-bold text-gray-900;
+}
+
+.profile-stat-label {
+  @apply text-[10px] text-gray-400 font-bold uppercase;
+}

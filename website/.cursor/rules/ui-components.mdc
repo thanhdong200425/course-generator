@@ -1,0 +1,36 @@
+---
+description: Prefer HeroUI, reuse shared components, style with Tailwind only
+alwaysApply: false
+---
+# UI Components & Styling
+
+## Component priority
+
+1. **HeroUI first** — Use `@heroui/react` primitives (`Button`, `Input`, `Card`, `Modal`, `Chip`, `Select`, etc.) before building custom markup.
+2. **Existing shared components** — Check `src/components/` and `src/components/common/` before creating new UI (`InputField`, `SelectField`, `DifficultyChip`, `StatusChip`, etc.).
+3. **New shared components** — If HeroUI + existing pieces are not enough, add a small reusable component under `src/components/common/` (or a feature folder) and use it from pages instead of duplicating markup.
+
+## Styling
+
+- Use **Tailwind utility classes** via `className`. Merge with `cn()` from `@/utils/cn`.
+- Do **not** add page- or component-scoped `.css` / `.module.css` files. Global tokens live in `src/index.css` only.
+- Prefer design tokens (`--color-primary`, etc.) and Tailwind over inline `style={{}}` except for dynamic values (e.g. chart dimensions).
+
+## Structure
+
+- Keep pages thin; put logic in `src/services/` hooks and UI in `src/components/`.
+- Split large UIs into small, reusable components.
+
+```tsx
+// ❌ BAD — raw HTML + separate CSS file (import "./MyForm.css")
+<div className="my-form">
+  <input type="text" />
+</div>
+
+// ✅ GOOD — HeroUI + Tailwind + shared wrapper
+import { Button } from "@heroui/react";
+import InputField from "@/components/common/InputField";
+
+<InputField label="Title" required />
+<Button color="primary" className="mt-4">Save</Button>
+```
