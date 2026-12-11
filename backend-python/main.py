@@ -5,35 +5,7 @@ import tempfile
 
 import fitz
 import pymupdf4llm
-import torch
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
-from pydantic import BaseModel
-from transformers import AutoModelForSequenceClassification, AutoTokenizer
-
-from classifier import classifier
-
-
-class Chunk(BaseModel):
-    content: str
-    subject: str | None = None
-    chapter: float | None = None
-    lesson: float | None = None
-    topic: str | None = None
-
-
-class ChunksQualityRequest(BaseModel):
-    chunks: list[Chunk]
-    query: str
-
-
-class Question(BaseModel):
-    id: str
-    content: str
-
-
-class DifficultyRequest(BaseModel):
-    questions: list[Question]
-
 
 app = FastAPI()
 
@@ -93,49 +65,9 @@ def pdf_needs_ocr(doc: fitz.Document, page_list: list[int] | None) -> bool:
     return (total_chars / len(indices)) < MIN_NATIVE_CHARS_PER_PAGE
 
 
-tokenizer = AutoTokenizer.from_pretrained("BAAI/bge-reranker-v2-m3")
-model = AutoModelForSequenceClassification.from_pretrained("BAAI/bge-reranker-v2-m3")
-model.eval()
-
-
 @app.get("/")
 def read_root():
     return {"Hello": "Testmaker App"}
-
-
-@app.post("/chunks-rerank")
-def chunks_quality(request: ChunksQualityRequest):
-    pairs = [[request.query, chunk.content] for chunk in request.chunks]
-    with torch.no_grad():
-        inputs = tokenizer(
-            pairs, padding=True, truncation=True, return_tensors="pt", max_length=512
-        )
-        raw_scores = (
-            model(**inputs, return_dict=True)
-            .logits.view(
-                -1,
-            )
-            .float()
-        )
-        scores_list = raw_scores.tolist()
-    results = []
-    for i in range(len(scores_list)):
-        results.append(
-            {"content": request.chunks[i].content, "score": float(scores_list[i])}
-        )
-    results.sort(key=lambda x: x["score"], reverse=True)
-    return {"results": results}
-
-
-@app.post("/predict/difficulty")
-def predict_difficulty(request: DifficultyRequest):
-    contents = [q.content for q in request.questions]
-    predictions = classifier.predict(contents)
-    results = [
-        {"id": request.questions[i].id, **predictions[i]}
-        for i in range(len(predictions))
-    ]
-    return {"results": results}
 
 
 @app.post("/pdf-previews")

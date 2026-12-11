@@ -58,7 +58,7 @@ export function ProfileTextField({
             type={type}
             value={value}
             onChange={onChange ? (e) => onChange(e.target.value) : undefined}
-            isDisabled={disabled}
+            disabled={disabled}
             className={`${inputClass}${disabled ? ' cursor-not-allowed text-[#586064]' : ''}`}
             placeholder={placeholder}
           />

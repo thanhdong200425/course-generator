@@ -1,5 +1,4 @@
 import { Injectable, ServiceUnavailableException } from '@nestjs/common';
-import { OllamaEmbeddings } from '@langchain/ollama';
 import { GoogleGenerativeAIEmbeddings } from '@langchain/google-genai';
 import { QdrantClient } from '@qdrant/js-client-rest';
 import { RetrievedChunk } from '../types/question.types';
@@ -15,11 +14,6 @@ export class ChapterRetrievalService {
   constructor(private configService: ConfigService) {
     const qdrantUrl = configService.getOrThrow<string>('QDRANT_URL');
     const qdrantApiKey = configService.getOrThrow<string>('QDRANT_API_KEY');
-    const modelType = (configService.get<string>('MODEL_TYPE') ?? 'OLLAMA')
-      .trim()
-      .toUpperCase();
-    const useEmbeddingFromOllama =
-      configService.getOrThrow<string>('USE_EMBEDDING_FROM_OLLAMA').trim().toLowerCase() === 'true';
 
     this.collectionName = configService.getOrThrow('QDRANT_COLLECTION');
     this.qdrantClient = new QdrantClient({
@@ -27,36 +21,12 @@ export class ChapterRetrievalService {
       apiKey: qdrantApiKey,
     });
 
-    if (modelType === 'API') {
-      const apiKey = configService.getOrThrow<string>('GEMINI_API_KEY');
-      const model = useEmbeddingFromOllama
-        ? configService.getOrThrow<string>('OLLAMA_EMBEDDING_MODEL')
-        : (configService.get<string>('GEMINI_EMBEDDING_MODEL')?.trim() ??
-          'text-embedding-004');
-
-      if (useEmbeddingFromOllama) {
-        const ollamaBaseUrl =
-          configService.getOrThrow<string>('OLLAMA_BASE_URL');
-        this.embeddings = new OllamaEmbeddings({
-          model,
-          baseUrl: ollamaBaseUrl,
-        });
-      } else {
-        this.embeddings = new GoogleGenerativeAIEmbeddings({
-          apiKey,
-          modelName: model,
-        });
-      }
-    } else {
-      const ollamaBaseUrl = configService.getOrThrow<string>('OLLAMA_BASE_URL');
-      const embeddingModel = configService.getOrThrow<string>(
-        'OLLAMA_EMBEDDING_MODEL',
-      );
-      this.embeddings = new OllamaEmbeddings({
-        model: embeddingModel,
-        baseUrl: ollamaBaseUrl,
-      });
-    }
+    this.embeddings = new GoogleGenerativeAIEmbeddings({
+      apiKey: configService.getOrThrow<string>('GEMINI_API_KEY'),
+      modelName:
+        configService.get<string>('GEMINI_EMBEDDING_MODEL')?.trim() ??
+        'text-embedding-004',
+    });
   }
 
   async retrieveTopChunks(params: {
@@ -78,8 +48,8 @@ export class ChapterRetrievalService {
     }
 
     try {
-      const points = await this.qdrantClient.search(this.collectionName, {
-        vector: embedding,
+      const { points } = await this.qdrantClient.query(this.collectionName, {
+        query: embedding,
         limit: topK,
         with_payload: true,
         filter: {
@@ -148,8 +118,8 @@ export class ChapterRetrievalService {
     }
 
     try {
-      const points = await this.qdrantClient.search(this.collectionName, {
-        vector: embedding,
+      const { points } = await this.qdrantClient.query(this.collectionName, {
+        query: embedding,
         limit: topK,
         with_payload: true,
         filter: {

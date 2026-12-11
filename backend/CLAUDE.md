@@ -46,14 +46,15 @@ This is a NestJS backend for an AI-powered exam and question generation system. 
 
 The pipeline is implemented as a LangGraph state machine in `question-generation-graph.service.ts`:
 
-1. **Build query** — Constructs a semantic search query from subject/chapter metadata.
-2. **Retrieve chunks** — `ChapterRetrievalService` searches Qdrant for relevant `TextbookChunk` vectors.
-3. **Grade chunks** — Calls an external FastAPI service (`FASTAPI_BASE_URL`) to rerank/score retrieved chunks.
-4. **Build prompt** — `QuestionPromptService` assembles the LLM prompt with graded chunks.
-5. **Generate** — Sends prompt to LLM (Ollama or Gemini, decided by `create-question-llm.factory.ts`).
-6. **Validate** — `QuestionValidationService` parses and validates the JSON response.
+1. **Build query** — Uses the teacher's `focus`, or a generic query when it is empty.
+2. **Retrieve chunks** — `ChapterRetrievalService` searches Qdrant (Gemini embeddings) for the top chunks of the selected uploads.
+3. **Build prompt** — `QuestionPromptService` assembles the LLM prompt with the retrieved chunks.
+4. **Generate** — Sends prompt to Gemini (model built in `create-question-llm.factory.ts`).
+5. **Validate** — `QuestionValidationService` parses and validates the JSON response. The difficulty label comes from Gemini.
 
-The LLM provider is selected at startup via `MODEL_TYPE` env var (`OLLAMA` or `API`).
+The local reranker (bge-reranker) and the PhoBERT difficulty classifier were removed on 2026-12-11.
+
+Chat and embeddings both use Gemini (`@langchain/google-genai`). Ollama support was removed.
 
 ### Key Patterns
 
@@ -74,15 +75,12 @@ The LLM provider is selected at startup via `MODEL_TYPE` env var (`OLLAMA` or `A
 | `QDRANT_URL` | `localhost:6333` | Qdrant vector DB URL |
 | `QDRANT_API_KEY` | — | Qdrant API key |
 | `QDRANT_COLLECTION` | `textbook_chunks` | Collection name |
-| `MODEL_TYPE` | `OLLAMA` | `OLLAMA` or `API` (Gemini) |
-| `OLLAMA_BASE_URL` | `localhost:11434` | Ollama server URL |
-| `OLLAMA_MODEL` | `llama3.1` | Ollama chat model |
-| `OLLAMA_EMBED_MODEL` | `all-minilm` | Ollama embedding model |
-| `OLLAMA_TEMPERATURE` | `0.2` | Generation temperature |
-| `GEMINI_API_KEY` | — | Google Gemini API key (if `MODEL_TYPE=API`) |
-| `GEMINI_MODEL` | `gemini-2.0-flash` | Gemini model name |
+| `GEMINI_API_KEY` | — | Google Gemini API key (required) |
+| `GEMINI_MODEL` | `gemini-2.5-flash` | Gemini chat model name |
 | `GEMINI_EMBEDDING_MODEL` | `text-embedding-004` | Gemini embedding model |
-| `FASTAPI_BASE_URL` | — | Chunk reranking service URL |
+| `FASTAPI_BASE_URL` | `http://localhost:8000` | Python service (`backend-python/`): PDF preview, text extraction, OCR |
+| `MONGO_URI` | — | MongoDB connection string (required) |
+| `MONGO_COLLECTION` | — | MongoDB collection for textbook chunks (required) |
 
 ## External Services (Docker Compose)
 

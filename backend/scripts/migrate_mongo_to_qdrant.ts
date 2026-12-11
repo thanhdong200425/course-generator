@@ -1,7 +1,7 @@
 import dotenv from 'dotenv';
 import { MongoClient, Document } from 'mongodb';
 import { QdrantClient } from '@qdrant/js-client-rest';
-import ollama from 'ollama';
+import { GoogleGenerativeAIEmbeddings } from '@langchain/google-genai';
 import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 
@@ -31,8 +31,9 @@ const QDRANT_URL = getOrThrowVariable('QDRANT_URL');
 const QDRANT_API_KEY = getOrThrowVariable('QDRANT_API_KEY');
 const QDRANT_COLLECTION = getOrThrowVariable('QDRANT_COLLECTION');
 
-const OLLAMA_HOST = getOrThrowVariable('OLLAMA_BASE_URL');
-const EMBEDDING_MODEL = getOrThrowVariable('OLLAMA_EMBEDDING_MODEL');
+const GEMINI_API_KEY = getOrThrowVariable('GEMINI_API_KEY');
+const EMBEDDING_MODEL =
+  process.env.GEMINI_EMBEDDING_MODEL?.trim() || 'text-embedding-004';
 const BATCH_SIZE = Number(getOrThrowVariable('BATCH_SIZE'));
 const RESET_COLLECTION =
   (process.env.RESET_COLLECTION ?? 'false').toLowerCase() === 'true';
@@ -83,13 +84,14 @@ function chunkList<T>(items: T[], batchSize: number): T[][] {
   return chunks;
 }
 
-async function embedTexts(texts: string[]): Promise<number[][]> {
-  const response = await ollama.embed({
-    model: EMBEDDING_MODEL,
-    input: texts.map((text) => `search_document: ${text}`),
-  });
+// Must use the same embedding model as QdrantService and ChapterRetrievalService
+const embeddings = new GoogleGenerativeAIEmbeddings({
+  apiKey: GEMINI_API_KEY,
+  modelName: EMBEDDING_MODEL,
+});
 
-  return response.embeddings;
+async function embedTexts(texts: string[]): Promise<number[][]> {
+  return embeddings.embedDocuments(texts);
 }
 
 async function createCollectionIfNeeded(
@@ -133,7 +135,6 @@ async function resetCollectionIfRequested(client: QdrantClient): Promise<void> {
 }
 
 async function main(): Promise<void> {
-  console.log(`[INFO] Using Ollama host: ${OLLAMA_HOST}`);
   console.log(`[INFO] Using embedding model: ${EMBEDDING_MODEL}`);
 
   const mongoClient = new MongoClient(MONGO_URI);
@@ -146,12 +147,12 @@ async function main(): Promise<void> {
     console.log('[INFO] Connecting to MongoDB...');
     await mongoClient.connect();
 
-    console.log('[INFO] Checking Ollama embedding model...');
+    console.log('[INFO] Checking Gemini embedding model...');
     const warmupVectors = await embedTexts(['xin chao']);
     const vectorSize = warmupVectors[0]?.length;
 
     if (!vectorSize) {
-      throw new Error('Failed to get a sample embedding from Ollama.');
+      throw new Error('Failed to get a sample embedding from Gemini.');
     }
 
     console.log(`[INFO] Vector size: ${vectorSize}`);

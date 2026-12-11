@@ -1,0 +1,19 @@
+{
+  "name": "course-generator",
+  "private": true,
+  "description": "Root scripts to set up and run backend, backend-python and website with one command",
+  "scripts": {
+    "setup": "yarn install && yarn --cwd backend install && yarn --cwd website install && cd backend-python && uv sync && cd .. && yarn db:up && yarn db:migrate",
+    "dev": "yarn db:up && yarn db:migrate && concurrently --names py,api,web,urls --prefix-colors yellow,blue,green,magenta --kill-others-on-fail \"yarn dev:py\" \"yarn dev:api\" \"yarn dev:web\" \"yarn dev:urls\"",
+    "dev:urls": "node scripts/print-urls.mjs",
+    "dev:py": "cd backend-python && uv run uvicorn main:app --host 127.0.0.1 --port 8000 --reload --reload-exclude '.venv/*'",
+    "dev:api": "yarn --cwd backend start:dev",
+    "dev:web": "yarn --cwd website dev --port 5173 --strictPort",
+    "db:up": "cd backend && docker compose up -d --wait postgres qdrant mongodb",
+    "db:down": "cd backend && docker compose stop postgres qdrant mongodb",
+    "db:migrate": "yarn --cwd backend prisma:generate && yarn --cwd backend prisma:migrate"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

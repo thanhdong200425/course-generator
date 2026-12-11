@@ -2,22 +2,16 @@ import { Injectable, ServiceUnavailableException } from '@nestjs/common';
 import type { BaseChatModel } from '@langchain/core/language_models/chat_models';
 import { Annotation, StateGraph } from '@langchain/langgraph';
 import { ConfigService } from '@nestjs/config';
-import {
-  createQuestionLlm,
-  type QuestionLlmProvider,
-} from '../factories/create-question-llm.factory';
+import { createQuestionLlm } from '../factories/create-question-llm.factory';
 import { ChapterRetrievalService } from './chapter-retrieval.service';
 import { QuestionPromptService } from './question-prompt.service';
 import {
-  ChunkScore,
-  ClassifiedDifficulty,
   DifficultyCounts,
   DifficultyDistribution,
   GeneratedQuestion,
   RetrievedChunk,
 } from '../types/question.types';
 import { QuestionValidationService } from './question-validation.service';
-import { DifficultyReconciliationService } from './difficulty-reconciliation.service';
 
 export interface QuestionGenerationUsage {
   promptTokens: number;
@@ -35,35 +29,23 @@ const QuestionGenerationState = Annotation.Root({
   questions: Annotation<GeneratedQuestion[]>,
   query: Annotation<string>,
   focus: Annotation<string>,
-  chunksScore: Annotation<ChunkScore[]>,
-  classifiedDifficulties: Annotation<ClassifiedDifficulty[]>,
   usage: Annotation<QuestionGenerationUsage>,
 });
 
 @Injectable()
 export class QuestionGenerationGraphService {
   private readonly llm: BaseChatModel;
-  private readonly llmProvider: QuestionLlmProvider;
   private readonly modelLabel: string;
-  private readonly rerankServiceBaseUrl: string;
 
   constructor(
     private readonly chapterRetrievalService: ChapterRetrievalService,
     private readonly questionPromptService: QuestionPromptService,
     private readonly configService: ConfigService,
     private readonly questionValidationService: QuestionValidationService,
-    private readonly difficultyReconciliationService: DifficultyReconciliationService,
   ) {
-    const { llm, provider } = createQuestionLlm(configService);
+    const { llm, modelName } = createQuestionLlm(configService);
     this.llm = llm;
-    this.llmProvider = provider;
-    this.modelLabel =
-      provider === 'gemini'
-        ? (configService.get<string>('GEMINI_MODEL')?.trim() ??
-          'gemini-2.0-flash')
-        : (configService.get<string>('OLLAMA_MODEL')?.trim() ?? 'ollama');
-    this.rerankServiceBaseUrl =
-      configService.getOrThrow<string>('FASTAPI_BASE_URL');
+    this.modelLabel = modelName;
   }
 
   async run(
@@ -98,7 +80,7 @@ export class QuestionGenerationGraphService {
     const graph = new StateGraph(QuestionGenerationState)
       .addNode('buildQuery', async (state) => {
         // A teacher-supplied focus is the strongest relevance signal we have:
-        // it drives both the Qdrant vector search and the cross-encoder rerank.
+        // it drives the Qdrant vector search.
         // Fall back to a generic query when the teacher leaves it blank.
         const focus = state.focus?.trim();
         const query =
@@ -117,47 +99,6 @@ export class QuestionGenerationGraphService {
           });
         await report(30);
         return { chunks };
-      })
-      .addNode('gradeChunks', async (state) => {
-        const response = await fetch(
-          `${this.rerankServiceBaseUrl}/chunks-rerank`,
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              query: state.query,
-              chunks: state.chunks ?? [],
-            }),
-          },
-        );
-
-        if (!response.ok) {
-          throw new ServiceUnavailableException(
-            `Failed to rerank chunks from ${this.rerankServiceBaseUrl}/chunks-rerank.`,
-          );
-        }
-
-        const payload: unknown = await response.json();
-        const rerankResults = this.extractRerankResults(payload);
-        if (!rerankResults) {
-          throw new ServiceUnavailableException(
-            'The rerank service returned an invalid response.',
-          );
-        }
-
-        const rerankedChunks = rerankResults
-          .map((item) =>
-            state.chunks?.find((chunk) => chunk.content === item.content),
-          )
-          .filter((chunk): chunk is RetrievedChunk => chunk !== undefined);
-
-        const chunksScore = rerankResults.map((item) => ({
-          chunkContent: item.content,
-          score: item.score,
-        }));
-
-        await report(50);
-        return { chunks: rerankedChunks, chunksScore };
       })
       .addNode('buildPrompt', async (state) => {
         const prompt = this.questionPromptService.buildPrompt({
@@ -208,9 +149,7 @@ export class QuestionGenerationGraphService {
             );
           }
           throw new ServiceUnavailableException(
-            this.llmProvider === 'gemini'
-              ? 'Failed to generate questions from Gemini.'
-              : 'Failed to generate questions from Ollama.',
+            'Failed to generate questions from Gemini.',
           );
         }
 
@@ -236,65 +175,11 @@ export class QuestionGenerationGraphService {
         await report(85);
         return { rawModelOutput: content, questions: parsed, usage };
       })
-      .addNode('classifyDifficulty', async (state) => {
-        const payload = {
-          questions: state.questions.map((q, i) => ({
-            id: String(i),
-            content: q.question,
-          })),
-        };
-
-        const response = await fetch(
-          `${this.rerankServiceBaseUrl}/predict/difficulty`,
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload),
-          },
-        );
-
-        if (!response.ok) {
-          throw new ServiceUnavailableException(
-            `Failed to classify question difficulty from ${this.rerankServiceBaseUrl}/predict/difficulty.`,
-          );
-        }
-
-        const data = this.extractDifficultyResults(
-          (await response.json()) as unknown,
-        );
-        if (!data) {
-          throw new ServiceUnavailableException(
-            'The difficulty classifier returned an invalid response.',
-          );
-        }
-
-        // Keep PhoBERT's labels in their own state slot. We deliberately do NOT
-        // overwrite the LLM-generated difficulties here — the reconcile step
-        // decides which source wins.
-        await report(90);
-        return { classifiedDifficulties: data };
-      })
-      .addNode('reconcileDifficulty', async (state) => {
-        // If PhoBERT's distribution matches the request, trust its labels;
-        // otherwise fall back to the LLM's labels so the exam keeps the
-        // requested distribution. PhoBERT's raw prediction is preserved either
-        // way (see DifficultyReconciliationService).
-        const questions = this.difficultyReconciliationService.reconcile({
-          llmQuestions: state.questions,
-          classified: state.classifiedDifficulties ?? [],
-          targetCounts: difficultyCounts,
-        });
-        await report(95);
-        return { questions };
-      })
       .addEdge('__start__', 'buildQuery')
       .addEdge('buildQuery', 'retrieveContext')
-      .addEdge('retrieveContext', 'gradeChunks')
-      .addEdge('gradeChunks', 'buildPrompt')
+      .addEdge('retrieveContext', 'buildPrompt')
       .addEdge('buildPrompt', 'generateQuestions')
-      .addEdge('generateQuestions', 'classifyDifficulty')
-      .addEdge('classifyDifficulty', 'reconcileDifficulty')
-      .addEdge('reconcileDifficulty', '__end__')
+      .addEdge('generateQuestions', '__end__')
       .compile();
 
     const result = await graph.invoke({
@@ -308,8 +193,6 @@ export class QuestionGenerationGraphService {
       questions: [],
       query: '',
       focus: input.focus ?? '',
-      chunksScore: [],
-      classifiedDifficulties: [],
       usage: { promptTokens: 0, completionTokens: 0 },
     });
 
@@ -318,57 +201,6 @@ export class QuestionGenerationGraphService {
       usage: result.usage,
       model: this.modelLabel,
     };
-  }
-
-  private extractDifficultyResults(
-    payload: unknown,
-  ): ClassifiedDifficulty[] | null {
-    if (
-      typeof payload !== 'object' ||
-      payload === null ||
-      !('results' in payload) ||
-      !Array.isArray((payload as { results?: unknown }).results)
-    ) {
-      return null;
-    }
-
-    const results = (
-      payload as {
-        results: Array<{ id?: unknown; difficulty?: unknown }>;
-      }
-    ).results;
-
-    return results.filter(
-      (item): item is ClassifiedDifficulty =>
-        typeof item.id === 'string' &&
-        (item.difficulty === 'easy' ||
-          item.difficulty === 'medium' ||
-          item.difficulty === 'hard'),
-    );
-  }
-
-  private extractRerankResults(
-    payload: unknown,
-  ): Array<{ content: string; score: number }> | null {
-    if (
-      typeof payload !== 'object' ||
-      payload === null ||
-      !('results' in payload) ||
-      !Array.isArray((payload as { results?: unknown }).results)
-    ) {
-      return null;
-    }
-
-    const results = (
-      payload as { results: Array<{ content?: unknown; score?: unknown }> }
-    ).results;
-
-    return results
-      .filter(
-        (item): item is { content: string; score: number } =>
-          typeof item.content === 'string' && typeof item.score === 'number',
-      )
-      .map((item) => ({ content: item.content, score: item.score }));
   }
 
   private parseAndValidateQuestions(

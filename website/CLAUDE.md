@@ -38,7 +38,7 @@ No Redux, Zustand, or Jotai.
 
 - **Axios instance** at `src/api/axios.instance.ts` — request interceptor injects Bearer token; response interceptor unwraps `response.data`, handles 401 (clears storage → redirect `/login`).
 - **Endpoints** centralized in `src/api/endpoints.ts`.
-- **Base URL** from `VITE_API_URL` env var (default: `http://localhost:3000/api`).
+- **Base URL** from `VITE_API_URL` env var (default: `http://localhost:3344`, the NestJS backend; it has no `/api` prefix).
 
 ### Path Alias
 
@@ -68,7 +68,7 @@ HeroUI React v3 for UI components. Framer Motion for animations. `clsx` + `tailw
 ### Environment Variables
 
 ```
-VITE_API_URL           # Backend base URL (default: http://localhost:3000/api)
+VITE_API_URL           # Backend base URL (default: http://localhost:3344)
 VITE_APP_NAME          # App display name
 VITE_GOOGLE_AUTH_URL   # Google OAuth redirect URL
 ```

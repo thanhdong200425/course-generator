@@ -2,15 +2,9 @@ import { Injectable, ServiceUnavailableException } from '@nestjs/common';
 import type { BaseChatModel } from '@langchain/core/language_models/chat_models';
 import { Annotation, StateGraph } from '@langchain/langgraph';
 import { ConfigService } from '@nestjs/config';
-import {
-  createQuestionLlm,
-  type QuestionLlmProvider,
-} from '../../exam-generation/factories/create-question-llm.factory';
+import { createQuestionLlm } from '../../exam-generation/factories/create-question-llm.factory';
 import { ChapterRetrievalService } from '../../exam-generation/services/chapter-retrieval.service';
-import type {
-  ChunkScore,
-  RetrievedChunk,
-} from '../../exam-generation/types/question.types';
+import type { RetrievedChunk } from '../../exam-generation/types/question.types';
 import { SlidePromptService } from './slide-prompt.service';
 import { SlideValidationService } from './slide-validation.service';
 import {
@@ -37,16 +31,13 @@ const SlideGenerationState = Annotation.Root({
   rawModelOutput: Annotation<string>,
   slides: Annotation<GeneratedSlide[]>,
   query: Annotation<string>,
-  chunksScore: Annotation<ChunkScore[]>,
   usage: Annotation<SlideGenerationUsage>,
 });
 
 @Injectable()
 export class SlideGenerationGraphService {
   private readonly llm: BaseChatModel;
-  private readonly llmProvider: QuestionLlmProvider;
   private readonly modelLabel: string;
-  private readonly rerankServiceBaseUrl: string;
 
   constructor(
     private readonly chapterRetrievalService: ChapterRetrievalService,
@@ -54,16 +45,9 @@ export class SlideGenerationGraphService {
     private readonly configService: ConfigService,
     private readonly slideValidationService: SlideValidationService,
   ) {
-    const { llm, provider } = createQuestionLlm(configService);
+    const { llm, modelName } = createQuestionLlm(configService);
     this.llm = llm;
-    this.llmProvider = provider;
-    this.modelLabel =
-      provider === 'gemini'
-        ? (configService.get<string>('GEMINI_MODEL')?.trim() ??
-          'gemini-2.0-flash')
-        : (configService.get<string>('OLLAMA_MODEL')?.trim() ?? 'ollama');
-    this.rerankServiceBaseUrl =
-      configService.getOrThrow<string>('FASTAPI_BASE_URL');
+    this.modelLabel = modelName;
   }
 
   async run(
@@ -102,47 +86,6 @@ export class SlideGenerationGraphService {
         await report(30);
         return { chunks };
       })
-      .addNode('gradeChunks', async (state) => {
-        const response = await fetch(
-          `${this.rerankServiceBaseUrl}/chunks-rerank`,
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              query: state.query,
-              chunks: state.chunks ?? [],
-            }),
-          },
-        );
-
-        if (!response.ok) {
-          throw new ServiceUnavailableException(
-            `Failed to rerank chunks from ${this.rerankServiceBaseUrl}/chunks-rerank.`,
-          );
-        }
-
-        const payload: unknown = await response.json();
-        const rerankResults = this.extractRerankResults(payload);
-        if (!rerankResults) {
-          throw new ServiceUnavailableException(
-            'The rerank service returned an invalid response.',
-          );
-        }
-
-        const rerankedChunks = rerankResults
-          .map((item) =>
-            state.chunks?.find((chunk) => chunk.content === item.content),
-          )
-          .filter((chunk): chunk is RetrievedChunk => chunk !== undefined);
-
-        const chunksScore = rerankResults.map((item) => ({
-          chunkContent: item.content,
-          score: item.score,
-        }));
-
-        await report(50);
-        return { chunks: rerankedChunks, chunksScore };
-      })
       .addNode('buildPrompt', async (state) => {
         const prompt = this.slidePromptService.buildPrompt({
           chunks: state.chunks ?? [],
@@ -178,9 +121,7 @@ export class SlideGenerationGraphService {
         } catch (error: unknown) {
           console.error('[CRITICAL ERROR] LLM execution failed:', error);
           throw new ServiceUnavailableException(
-            this.llmProvider === 'gemini'
-              ? 'Failed to generate slides from Gemini.'
-              : 'Failed to generate slides from Ollama.',
+            'Failed to generate slides from Gemini.',
           );
         }
 
@@ -204,8 +145,7 @@ export class SlideGenerationGraphService {
       })
       .addEdge('__start__', 'buildQuery')
       .addEdge('buildQuery', 'retrieveContext')
-      .addEdge('retrieveContext', 'gradeChunks')
-      .addEdge('gradeChunks', 'buildPrompt')
+      .addEdge('retrieveContext', 'buildPrompt')
       .addEdge('buildPrompt', 'generateSlides')
       .addEdge('generateSlides', '__end__')
       .compile();
@@ -220,7 +160,6 @@ export class SlideGenerationGraphService {
       rawModelOutput: '',
       slides: [],
       query: '',
-      chunksScore: [],
       usage: { promptTokens: 0, completionTokens: 0 },
     });
 
@@ -229,30 +168,6 @@ export class SlideGenerationGraphService {
       usage: result.usage,
       model: this.modelLabel,
     };
-  }
-
-  private extractRerankResults(
-    payload: unknown,
-  ): Array<{ content: string; score: number }> | null {
-    if (
-      typeof payload !== 'object' ||
-      payload === null ||
-      !('results' in payload) ||
-      !Array.isArray((payload as { results?: unknown }).results)
-    ) {
-      return null;
-    }
-
-    const results = (
-      payload as { results: Array<{ content?: unknown; score?: unknown }> }
-    ).results;
-
-    return results
-      .filter(
-        (item): item is { content: string; score: number } =>
-          typeof item.content === 'string' && typeof item.score === 'number',
-      )
-      .map((item) => ({ content: item.content, score: item.score }));
   }
 
   private parseAndValidateSlides(

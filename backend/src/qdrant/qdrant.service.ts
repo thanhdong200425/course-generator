@@ -1,7 +1,6 @@
 import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { GoogleGenerativeAIEmbeddings } from '@langchain/google-genai';
-import { OllamaEmbeddings } from '@langchain/ollama';
 import { Embeddings } from '@langchain/core/embeddings';
 import { QdrantClient } from '@qdrant/js-client-rest';
 import { QdrantUpsertPayload } from './qdrant.interface';
@@ -21,26 +20,12 @@ export class QdrantService implements OnModuleInit {
     });
     this.collectionName = config.getOrThrow<string>('QDRANT_COLLECTION');
 
-    const modelType = (config.get<string>('MODEL_TYPE') ?? 'OLLAMA')
-      .trim()
-      .toUpperCase();
-    const useEmbedingFromOllama =
-      config.getOrThrow<string>('USE_EMBEDDING_FROM_OLLAMA').trim().toLowerCase() === 'true';
-
-
-    if (modelType === 'API' && !useEmbedingFromOllama) {
-      this.embeddings = new GoogleGenerativeAIEmbeddings({
-        apiKey: config.getOrThrow<string>('GEMINI_API_KEY'),
-        modelName:
-          config.get<string>('GEMINI_EMBEDDING_MODEL')?.trim() ??
-          'text-embedding-004',
-      });
-    } else {
-      this.embeddings = new OllamaEmbeddings({
-        model: config.getOrThrow<string>('OLLAMA_EMBEDDING_MODEL'),
-        baseUrl: config.getOrThrow<string>('OLLAMA_BASE_URL'),
-      });
-    }
+    this.embeddings = new GoogleGenerativeAIEmbeddings({
+      apiKey: config.getOrThrow<string>('GEMINI_API_KEY'),
+      modelName:
+        config.get<string>('GEMINI_EMBEDDING_MODEL')?.trim() ??
+        'text-embedding-004',
+    });
   }
 
   async onModuleInit() {
@@ -49,7 +34,7 @@ export class QdrantService implements OnModuleInit {
         this.collectionName,
       );
       if (!exists) {
-        // This line is just specify the dimension of the vector since our server supports dynamic models (Gemini or Ollama)
+        // Embed one sample text to get the vector size of the current embedding model
         const example = await this.embeddings.embedQuery('example');
         await this.client.createCollection(this.collectionName, {
           vectors: { size: example.length, distance: 'Cosine' },

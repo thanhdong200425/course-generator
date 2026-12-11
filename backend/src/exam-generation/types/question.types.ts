@@ -23,15 +23,7 @@ export interface GeneratedQuestion {
   answer: string;
   /** Verbatim text of each correct choice; for standard MCQ exactly one string matching an entry in `options`. */
   correctOptions: string[];
-  /** Final difficulty used for the exam (reconciled from the LLM label and PhoBERT). */
-  difficulty: DifficultyLevel;
-  /** PhoBERT's raw classification, kept for comparison against the final difficulty. */
-  predictedDifficulty?: DifficultyLevel;
-}
-
-/** A single question's difficulty as returned by the PhoBERT classifier. */
-export interface ClassifiedDifficulty {
-  id: string;
+  /** Difficulty label given by the LLM. */
   difficulty: DifficultyLevel;
 }
 
@@ -39,9 +31,4 @@ export interface GenerateQuestionsInput {
   uploadIds: string[];
   numQuestions: number;
   difficultyDist: DifficultyDistribution;
-}
-
-export interface ChunkScore {
-  chunkContent: string;
-  score: number;
 }

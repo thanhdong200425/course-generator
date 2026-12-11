@@ -42,7 +42,7 @@ export class GenerateQuestionsDto {
   /**
    * Optional teacher-supplied focus describing what the exam should cover
    * (e.g. "sorting algorithms, recursion, time complexity"). When present it
-   * becomes the semantic retrieval + rerank query and steers generation;
+   * becomes the semantic retrieval query and steers generation;
    * when empty, the pipeline falls back to a generic query.
    */
   @IsOptional()

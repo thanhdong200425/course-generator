@@ -69,7 +69,7 @@ Graduation-Project-Web/
     Tạo file `.env` tại thư mục gốc (nếu chưa có) và cấu hình các biến sau:
     ```env
     # API
-    VITE_API_URL=http://localhost:3000/api
+    VITE_API_URL=http://localhost:3344
 
     # Branding
     VITE_APP_NAME="Graduation AI"

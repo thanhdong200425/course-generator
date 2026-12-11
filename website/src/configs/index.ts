@@ -5,7 +5,7 @@
 
 export const configs = {
   // API Configuration
-  apiBaseUrl: import.meta.env.VITE_API_URL || "http://localhost:3000/api",
+  apiBaseUrl: import.meta.env.VITE_API_URL || "http://localhost:3344",
   frontendUrl: import.meta.env.VITE_FRONTEND_URL || "http://localhost:5173",
   // App Branding
   appName: import.meta.env.VITE_APP_NAME || "TestMaker AI",
