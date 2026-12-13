@@ -138,6 +138,9 @@ export function useFileUploads() {
           return {
             file,
             uploadId: u.id,
+            // PARSING waits for the user, so there is nothing to poll. Every
+            // later step (EXTRACTING included) runs on the server: poll it, so
+            // the card still finishes after a page reload.
             isPending: u.status === "PENDING" && u.currentStep !== "PARSING",
           };
         });
@@ -254,7 +257,14 @@ export function useFileUploads() {
     // Chuyển card sang trạng thái processing đầy đủ
     setFiles((prev) =>
       prev.map((f) =>
-        f.id === cardId ? { ...f, status: "processing", progress: 30 } : f,
+        f.id === cardId
+          ? {
+              ...f,
+              status: "processing",
+              progress: 30,
+              currentStep: "EXTRACTING",
+            }
+          : f,
       ),
     );
 
@@ -264,7 +274,15 @@ export function useFileUploads() {
         { selectedPages },
       );
       startPolling(cardId, uploadId);
-    } catch {
+    } catch (error: unknown) {
+      // 409 = the backend already runs this upload (for example a second tab).
+      // Follow that run instead of marking the card as failed.
+      if (axios.isAxiosError(error) && error.response?.status === 409) {
+        if (!pollingIntervals.current.has(cardId)) {
+          startPolling(cardId, uploadId);
+        }
+        return;
+      }
       toast.danger(t("uploadHub.toasts.processStartFailed"));
       setFiles((prev) =>
         prev.map((f) => (f.id === cardId ? { ...f, status: "error" } : f)),
@@ -276,6 +294,7 @@ export function useFileUploads() {
     if (
       file.currentStep === "PARSING" &&
       file.status !== "done" &&
+      file.status !== "error" &&
       file.uploadId
     ) {
       try {

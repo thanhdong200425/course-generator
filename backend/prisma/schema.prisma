@@ -262,7 +262,8 @@ enum PdfUploadStatus {
 }
 
 enum CurrentStep {
-  PARSING
+  PARSING // waiting for the user to pick pages
+  EXTRACTING // Python is extracting text / running OCR on the picked pages
   CHUNKING
   EMBEDDING
   STORING

@@ -35,6 +35,15 @@ function FileMeta({ file }: { file: UploadedFile }) {
       </span>
     );
   }
+  if (file.status === "error") {
+    return (
+      <span className="text-red-500 font-bold">
+        {t("uploadHub.fileCard.processingFailed")}
+      </span>
+    );
+  }
+  // PARSING = waiting for the user to pick pages. Text extraction has its own
+  // step (EXTRACTING), so a confirmed upload no longer shows this link.
   if (file.currentStep === "PARSING" && file.status !== "done") {
     return (
       <span className="text-amber-600 font-bold flex items-center gap-1">
@@ -47,13 +56,6 @@ function FileMeta({ file }: { file: UploadedFile }) {
     return (
       <span className="text-blue-500 font-bold">
         {t("uploadHub.fileCard.processing", { progress: file.progress })}
-      </span>
-    );
-  }
-  if (file.status === "error") {
-    return (
-      <span className="text-red-500 font-bold">
-        {t("uploadHub.fileCard.processingFailed")}
       </span>
     );
   }
@@ -70,7 +72,10 @@ export default function UploadedFileCard({
 }: UploadedFileCardProps) {
   const { t } = useTranslation();
   const isBusy = file.status === "transferring" || file.status === "processing";
-  const isParsing = file.currentStep === "PARSING" && file.status !== "done";
+  const isParsing =
+    file.currentStep === "PARSING" &&
+    file.status !== "done" &&
+    file.status !== "error";
 
   return (
     <motion.div

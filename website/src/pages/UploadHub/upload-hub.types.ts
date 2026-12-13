@@ -17,7 +17,10 @@ export interface UploadQuota {
 export interface UploadStatusResponse {
   id: string;
   status: "PENDING" | "INDEXED" | "FAILED";
-  currentStep: "PARSING" | "CHUNKING" | "EMBEDDING" | "STORING" | "DONE";
+  currentStep:
+    | "PARSING"
+    | "EXTRACTING"
+    | "CHUNKING" | "EMBEDDING" | "STORING" | "DONE";
   progress: number;
 }
 

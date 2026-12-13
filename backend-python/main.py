@@ -2,8 +2,10 @@ import base64
 import json
 import os
 import tempfile
+import time
 
 import fitz
+import numpy as np
 import pymupdf4llm
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 
@@ -38,17 +40,43 @@ def _ocr_result_page_text(res) -> str:
     return "\n".join(t.strip() for t in texts if t and str(t).strip())
 
 
+# Same scale PaddleX uses when it reads a PDF itself (zoom=2.0, about 144 dpi).
+OCR_RENDER_ZOOM = 2.0
+
+
+def _render_page_bgr(page: fitz.Page) -> np.ndarray:
+    pix = page.get_pixmap(matrix=fitz.Matrix(OCR_RENDER_ZOOM, OCR_RENDER_ZOOM), alpha=False)
+    rgb = np.frombuffer(pix.samples, dtype=np.uint8).reshape(pix.height, pix.width, pix.n)
+    # PaddleOCR expects BGR arrays (OpenCV order), like its own PDF reader gives.
+    return np.ascontiguousarray(rgb[:, :, ::-1])
+
+
 def ocr_pdf_with_paddle(pdf_path: str, page_list: list[int] | None) -> str:
+    """OCR only the selected pages (0-based), one page at a time.
+
+    Before, `ocr.predict(pdf_path)` ran OCR on every page of the file and then
+    dropped the pages that were not selected.
+    """
     ocr = _get_paddle_ocr()
-    pages_result = list(ocr.predict(pdf_path))
-
-    if page_list is not None:
-        page_set = set(page_list)
-        pages_result = [r for r in pages_result if r and r.get("page_index") in page_set]
-
-    parts = [_ocr_result_page_text(r) for r in pages_result]
-    parts = [p for p in parts if p]
-    return "\n\n".join(parts)
+    doc = fitz.open(pdf_path)
+    try:
+        indices = _page_indices(doc, page_list)
+        parts: list[str] = []
+        for done, index in enumerate(indices, start=1):
+            started = time.monotonic()
+            image = _render_page_bgr(doc[index])
+            for res in ocr.predict(image):
+                text = _ocr_result_page_text(res)
+                if text:
+                    parts.append(text)
+            print(
+                f"[ocr] page {index + 1} ({done}/{len(indices)}) "
+                f"in {time.monotonic() - started:.1f}s",
+                flush=True,
+            )
+        return "\n\n".join(parts)
+    finally:
+        doc.close()
 
 
 def _page_indices(doc: fitz.Document, page_list: list[int] | None) -> list[int]:

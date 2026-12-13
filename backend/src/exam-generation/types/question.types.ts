@@ -14,6 +14,10 @@ export interface RetrievedChunk {
   chapter?: number;
   lesson?: number;
   topic?: string;
+  /** Stable id from Qdrant payload: `${pdfUploadId}_chunk_${index}`. Missing on old points. */
+  chunkId?: string;
+  /** Similarity score from Qdrant (Cosine: higher = closer). */
+  score?: number;
 }
 
 export interface GeneratedQuestion {

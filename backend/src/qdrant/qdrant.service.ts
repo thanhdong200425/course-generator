@@ -5,6 +5,9 @@ import { Embeddings } from '@langchain/core/embeddings';
 import { QdrantClient } from '@qdrant/js-client-rest';
 import { QdrantUpsertPayload } from './qdrant.interface';
 
+export const buildChunkId = (pdfUploadId: string, index: number): string =>
+  `${pdfUploadId}_chunk_${index}`;
+
 @Injectable()
 export class QdrantService implements OnModuleInit {
   private readonly logger = new Logger(QdrantService.name);
@@ -75,12 +78,15 @@ export class QdrantService implements OnModuleInit {
         return;
       }
 
-      for (const chunk of chunks) {
+      for (const [index, chunk] of chunks.entries()) {
         const vector = await this.embeddings.embedQuery(chunk);
         points.push({
           id: crypto.randomUUID(),
           vector,
           payload: {
+            // Stable id: same upload + same chunk order gives the same id.
+            // The index matches `chunkIndex` in MongoDB (same `chunks` array).
+            chunkId: buildChunkId(pdfUploadId, index),
             content: chunk,
             subject: subjectName,
             chapter: chapterIndex,

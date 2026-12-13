@@ -1,4 +1,8 @@
-import { Injectable, ServiceUnavailableException } from '@nestjs/common';
+import {
+  Injectable,
+  Logger,
+  ServiceUnavailableException,
+} from '@nestjs/common';
 import { GoogleGenerativeAIEmbeddings } from '@langchain/google-genai';
 import { QdrantClient } from '@qdrant/js-client-rest';
 import { RetrievedChunk } from '../types/question.types';
@@ -7,6 +11,7 @@ import { Embeddings } from '@langchain/core/embeddings';
 
 @Injectable()
 export class ChapterRetrievalService {
+  private readonly logger = new Logger(ChapterRetrievalService.name);
   private readonly qdrantClient: QdrantClient;
   private readonly collectionName: string;
   private readonly embeddings: Embeddings;
@@ -142,9 +147,13 @@ export class ChapterRetrievalService {
             typeof payload.subject === 'string' ? payload.subject : undefined,
           chapter:
             typeof payload.chapter === 'number' ? payload.chapter : undefined,
+          chunkId:
+            typeof payload.chunkId === 'string' ? payload.chunkId : undefined,
+          score: point.score,
         });
       }
 
+      this.logRetrievedChunks(query ?? 'bài tập', chunks);
       return chunks;
     } catch (error) {
       console.error('Retrieval error:', error);
@@ -152,6 +161,21 @@ export class ChapterRetrievalService {
         'Failed to search upload content from Qdrant.',
       );
     }
+  }
+
+  private logRetrievedChunks(query: string, chunks: RetrievedChunk[]): void {
+    const PREVIEW_LENGTH = 150;
+    const rows = chunks.map((chunk) => ({
+      chunkId: chunk.chunkId ?? '(no chunkId)',
+      score: chunk.score,
+      content:
+        chunk.content.length > PREVIEW_LENGTH
+          ? `${chunk.content.slice(0, PREVIEW_LENGTH)}…`
+          : chunk.content,
+    }));
+    this.logger.log(
+      `Retrieved ${chunks.length} chunks for query "${query}":\n${JSON.stringify(rows, null, 2)}`,
+    );
   }
 
   private buildChapterQuery(subjectCode: string, chapterNo: number): string {

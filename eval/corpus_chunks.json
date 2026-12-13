@@ -1,0 +1,642 @@
+[
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_0",
+    "pointId": "958ac4b4-0d8d-46e7-aa8f-ccff7fb5daf8",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "Chưng I - N TP VÀ B TC V S T NHIN\nCác kin thúc v s tư nhin là chìa khoá đ m ca vào th gii các con sô.\nTrong chương I, bên cnh vic ôn tp và h thng hoá các ni đung v sót nhin\nđã hc  bc Tiu hc, còn thêm nhiu ni dung m : phép náng lén lu tha, s\nnguyên tô và hp s, uc chung và bi chung. Nhng kin thúc nn móng và quan\ntrng này s mang đn cho chúng ta nhiu hiu bit mi m và thú v.\n§1. Tp hp. Phn t ca tp hp\nHy làm quen vi tp hp và các kí hiu  ,\n1.\nCác ví d\nKhái nim tp hp thưng găp trong toán hc và cå trong đi sng.\nChng hn :\nTp hp các đ vt (sách, bút) đt trên bàn (h.1).\nHinh 1\np hp các hc sinh ca lp 6A.\nTp hp các s t nhiên nh hơn 4.\nTp hp các ch cái a, h c.\n4\n\n2.\nCách vit. Các kí hiu\nNgưi ta thưng đt tên tp hp bng ch cái in hoa.\nGiA là tp hp các s t nhin nh hơn 4. Gi B là tp hp các ch cái\na, b, c. Ta vit :\nA = {0 ; 1 ; 2 ; 3} hay A = {1 ; 3 ; 2 ; 0} ...\nB = {a, b, c } hay B = {b, a, c} ..\nCác s 0, 1, 2, 3 là các phn t ca tp hp A. Các ch cái a, b, c là các\nphn t ca tp hp B.\nKí hiu : 1  A, đc là 1 thu"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_1",
+    "pointId": "f908c2fe-93cd-45d4-bd42-336e712b3e00",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "t :\nA = {0 ; 1 ; 2 ; 3} hay A = {1 ; 3 ; 2 ; 0} ...\nB = {a, b, c } hay B = {b, a, c} ..\nCác s 0, 1, 2, 3 là các phn t ca tp hp A. Các ch cái a, b, c là các\nphn t ca tp hp B.\nKí hiu : 1  A, đc là 1 thuc A hoc 1 là phn t ca A ;\n5  A, đc là 5 khng thuc A hoc 5 khng là phán t ca A.\nChú ý :\nCác phn t ca mt tp hp đưc vit trong hai du ngoc nhn { }\ncách nhau bi du \";\" (nu có phn t là s) hoc du \",\".\nMi phn t đưc lit k mt ln, th t lit k tu ý.\nĐ vit tp hp A nói trên, ngoài cách vit lit kê tt c các phn t ca tγ;\nhp đó, ta còn có th vit :\nA = {x  N | x < 4}, trong đó N là tp hp các s t nhiên.\nTrong cách vit này, ta đã chi ra tính cht đc trưng cho các phn t x ca\ntp hp A, đó là x  N và x < 4.\nĐ vit mt tp hp, thưng có hai cách :\nLit k các phn t ca tp hp.\nCh ra tính cht đc trưng cho các phn t ca tp hp đó.\nNgưi ta còn minh ho tp hp bng mt vòng kín như  hình 2, trongđó\nmi phn t ca tp hp đư biu din bi mt du chm bên trong vng\nkín đó.\n-B\n1\n2\n• 0\nA\nc\nb\nHinh 2\n5\n\n?l\nVit tp hp D các só t nhin nh hơn 7 ri đin kí"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_2",
+    "pointId": "a989d2ac-7173-4956-a8be-f8ba678bf2a8",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "gưi ta còn minh ho tp hp bng mt vòng kín như  hình 2, trongđó\nmi phn t ca tp hp đư biu din bi mt du chm bên trong vng\nkín đó.\n-B\n1\n2\n• 0\nA\nc\nb\nHinh 2\n5\n\n?l\nVit tp hp D các só t nhin nh hơn 7 ri đin kí hiu thích hp vào\nó vuông : 2Ω D ; 10D.\n?2\nVi tp hp các ch cái trong tù \"NHA TRANG\".\nBi tp\n1.\nVit tp hp A các s t nhiên lón hơn 8 và nh hơn 14 bng hai cách, sau\nđó đin kí hiu thích hp vào  vưng :\n12□A\n;\n16□A.\n2.\nVit tp hp các ch cái trong t \"TON HC\".\n3.\nCho hai tp hp :\nA = {a, b}\nB = {b, x, y}.\nĐin kí hiu thch hp vào  vưông :\nx□A ; yσB ; bΩA b□B\n4.\nNhìn các hình 3, 4 và 5, vit các tp hp A, B, M, H.\nB\nM\n-H\nA\nsách\n26\nbút\n• b\nv\n15\na •\n• mū\nHinh 3\nHinh 4\nHinh 5\n5.\na) Mt năm gm bn quý. Vit tp hp A các tháng ca quý hai trong nām.\nb) Vit tp hp B các tháng (dương lch) có 30 ngày.\n§2. Tp hp cc s t nhin\nCó gì khác nhau gia hai tp hp N và N* ?\n1.\nTp hp N và tp hp N\nCác s 0, 1, 2, 3, …. là các s t nhin. Tp hp các s t nhiên đưc\nkí hiu là N,\n6\n\nN = {0 ; 1 : 2 ; 3 ; ... }.\nCác sô 0, 1, 2, 3, ... là các p"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_3",
+    "pointId": "9bb00081-ce95-4276-84d5-d0b982775ee9",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "Có gì khác nhau gia hai tp hp N và N* ?\n1.\nTp hp N và tp hp N\nCác s 0, 1, 2, 3, …. là các s t nhin. Tp hp các s t nhiên đưc\nkí hiu là N,\n6\n\nN = {0 ; 1 : 2 ; 3 ; ... }.\nCác sô 0, 1, 2, 3, ... là các phân\n2\n3\nS\nt ca tp hp N. Chúngđưc\nHinh 6\nbiu din trên mt tia s như  hình 6.\nMi s t nhin đưc biu din bi mt đim trèn tia s. Đim biu din s\nt nhiên a trên tia sô gi là đim a.\nTp hp các s t nhin khác 0 đư kí hiu là N°.\nN* = { 1 ; 2 ; 3 ; 4 ; ... }.\n2.\nTh t trong tp hp s t nhin\na) Trong hai s t nhin khác nhau, có mt s nh hơn s kia. Khi s a nh\nhơn s b, ta vit a < b hoc b > a.\nTrong hai đim trên tia sô (tia s nàm ngang, chiu mi tên  tia sô đi t trái\nsang phi), đim  bn trái biu din s nh hơn, chng hn đim 2  bn\ntrái đim 5.\nNgoài ra ngưi ta cūng vit a ≤ b đ chi a < b hoc a = b, vit b ≥ a đ chi\nb > a hoc b = a.\nb) Nu a < b và b < c thì a < c. Ví d : T a < 10 và 10 < 12 suy ra a < 12.\nc) Mi s t nhiên có mt s lin sau duy nht, chng hn s t nhin lin\nsau s 2 là s 3. S 2 là sơ lin trưc sơ 3, s 2 và s 3 là hai"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_4",
+    "pointId": "4423ebc4-c933-43cf-a5d0-d9a0e10c3678",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "= a.\nb) Nu a < b và b < c thì a < c. Ví d : T a < 10 và 10 < 12 suy ra a < 12.\nc) Mi s t nhiên có mt s lin sau duy nht, chng hn s t nhin lin\nsau s 2 là s 3. S 2 là sơ lin trưc sơ 3, s 2 và s 3 là hai s t nhiên liên\ntip. Hai s t nhiên lin tip thìhơn kém nhau mt đơn v.\nd) S 0 là s t nhin nh nht. Không có s t nhiên ln nht.\ne) Tp hp các s t nhiên có vô s phn t.\nĐin vào chô trông d ba sô  mi dòng là ba s t nhiên lién tip tăng dn :\n28, .... .\n.., 100, ...\nBài tp\n6.a) Vit s t nhiên lin sau mi s :\n17;99; a (viaN).\n7\n\nb) Vit s tư nhin lin trưc mi s :\n35;\n1000; b (vi b  N*).\n7.\nVit các tp hp sau bng cách lit k các phn t :\na) A = { x  N | 12 < x < 16} ;\nb) B = { x  N |x < 5} ;\nc) C = { x ε N | 13 ≤ x ≤ 15 }.\n8.\nVit tp hp A các s t nhin không vưt quá 5 bng hai cách. Biu din\ntrên tia s các phn t ca tp hp A.\n9.\nĐin vào ch trng đ tai s  mi dòng là hai s t nhiên lin tip tăng dn :\n.. , 8\na, ...\n10.Đin vào ch trng đ ba s  mi dng là ba s t nhiên lin tip gim dn :\n... , 4600, ..\n.. , ... , a,\n§3. Ghi s t n"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_5",
+    "pointId": "5ba2abdc-b9a5-4d17-9e4f-4d15840ecee0",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "hp A.\n9.\nĐin vào ch trng đ tai s  mi dòng là hai s t nhiên lin tip tăng dn :\n.. , 8\na, ...\n10.Đin vào ch trng đ ba s  mi dng là ba s t nhiên lin tip gim dn :\n... , 4600, ..\n.. , ... , a,\n§3. Ghi s t nhin\nh thp phn, giá tr ca mi ch s trong mt s\nthay đi theo v trí như th nào ?\n1.\nS và ch s\nĐ ghi s ba trăm mưi hai, ta vit : 312. Vi mưi ch s sau, ta ghi đưc\nmi s t nhiên :\nCh s\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nĐc là\nkhông\nmt\nhai\nba\nbn\nsáu\nbåy\nnăm\ntám\nchín\nMt s t nhiên có th có mt, hai, ba, .. ch s.\nVí d :7 là s có mt ch s.\n53 là sδ có hai ch s.\n312 là s có ba ch s.\n5415 là s có bn ch s.\n8\n\nChú ý :\na) Khi vit các s t nhiên có t năm chū s tr lên, ngưi ta thưng vit\ntách riêng tùng nhóm ba ch s ké tù phi sang trái cho d đc, chng\nhn : 15712314.\nb) Cán phân bit : s vi ch s, s chc vi ch s hàng chc, sô trăm vi\nchū sô hàng trăm, ... Ví d :\nCh s\nCh s\nS đã cho\nS trăm\nS chc\nCác ch s\nhàng trăm\nhàng chc\n3895\n38\n8\n389\n9\n3,8, 9,5\n2.\nH thp phn\nCách ghi s như  trên là cách ghi s trong h thp phân. Trong h thp phân,\nc mưi"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_6",
+    "pointId": "79e84895-05fc-4ba5-ba43-176dadbe32da",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "sô hàng trăm, ... Ví d :\nCh s\nCh s\nS đã cho\nS trăm\nS chc\nCác ch s\nhàng trăm\nhàng chc\n3895\n38\n8\n389\n9\n3,8, 9,5\n2.\nH thp phn\nCách ghi s như  trên là cách ghi s trong h thp phân. Trong h thp phân,\nc mưi đon vi  mt hàng thì làm thành mt đon v  hàng lin trưc nó.\nTrong cách ghi s nói trên, mi ch s trong mt s  nhng v trí khác nhau\ncó nhng giá tr khác nhau. Ví d :\n222 = 200 + 20 + 2\nab=a.10+b\nvi a ≠0\nabc = a .100 +b . 10 + c\nvóia ≠ 0.\nKí hiu ab chi s t nhiên có hai ch s, ch s hàng chc là a, ch s hàng\nđơn v là b.\nKí hiu abc ch s t nhiên có ba ch s, ch s hàng trăm là a, ch s hàng\nchc là b, ch s hàng đơn vi là c.\n?\nHāy vit :\nS t nhin ln nht có ba chū sô.\n— Só t nhiên ln nht có ba ch sô khác nhau.\n3.\nChú ý\nNgoài cách ghi s như trên, còn có nhng\ncách ghi s khác, chng hn cách ghi s\nLa Mā.\nTrên mt đng h. hình 7 có ghi các s\nLa Mā t 1 đn 12. Các sδ La Mã này\nVIII\nđưc ghi bi ba ch s :\nCh s\nI\nV\nX\nGiá tr tương úng\n1\n5\n10\ntrong h thp phân\nHinh 7\n9\n\nDùng các nhóm ch sô {V (sô 4), IX (sδ 9) và các ch s I, V"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_7",
+    "pointId": "d43b0e97-50e3-4a7e-9eb9-6311c42031ca",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "hình 7 có ghi các s\nLa Mā t 1 đn 12. Các sδ La Mã này\nVIII\nđưc ghi bi ba ch s :\nCh s\nI\nV\nX\nGiá tr tương úng\n1\n5\n10\ntrong h thp phân\nHinh 7\n9\n\nDùng các nhóm ch sô {V (sô 4), IX (sδ 9) và các ch s I, V, X làm các\nthành phn, ngưi ta vit các s La Mã t 1 đn 10 như sau :\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\nNéu thêm vào bên trái mi s trên :\nMt ch s X ta đư các s La Mă t 1 1 đn 20 ;\nHai ch s X ta đưc các s La Mā t 21 đn 30.\nC th :\nXI\nXII\nXIII\nXIV\nXV\nXVI\nXVII\nXVIII\nXIX\nXX\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\nXXI\nXXII XXIII XXIV XXV XXVI XXVII XXVIII XXIX XXX\n21\n27\n28\n29\n30\nCách ghi s trong h La Mā không thvn tin bng cách ghi s trong h\nthp phân.\nBi tp\n11.a) Vit s t nhin có s chc là 135, ch s hàng đơn v là 7.\nb) Đin vào bng :\nCh s\nS chc\nCh s\nS đã cho\nS trăm\nhàng trăm\nhàng che\n1425\n2307\n12.\nVit tp hp các ch s ca s 2000.\n13.\na) Vit s t nhin nh nht có bn ch s.\nb) Vit s t nhiên nh nht có bn ch s khác nhau.\n14.\nDng ba ch s 0, 1, 2, hãy vit tt cå các s t nhiên có ba ch s mà các\nch s khác nhau"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_8",
+    "pointId": "2d0bae1c-e3d1-4b03-8e6d-538dbda4f2b2",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "Vit tp hp các ch s ca s 2000.\n13.\na) Vit s t nhin nh nht có bn ch s.\nb) Vit s t nhiên nh nht có bn ch s khác nhau.\n14.\nDng ba ch s 0, 1, 2, hãy vit tt cå các s t nhiên có ba ch s mà các\nch s khác nhau.\nVI = V − 1\n15.\na) Đc các s La Mā sau :\nXIV\nXXVI.\nb) Vit các ssau bngs\nLa Mã : 17 ; 25.\nHinh 8\nc) Cho chín que điêm đưc sp xp như trn hình 8. Hãy chuyn ch mt\nque diêm đ đưc kt qu đúng.\n10\n\nCó th em chưabit\na) Ngay t đu th ki VII,\nngưi n Đ đā vit các ch\nDX\ns 0, 1, 2, , 9 gn như\ndng hin nay chúng ta\nNV\nA\nđang dng. Ngưi Å Rp\nIZA\nhc đưc cách vit ca\nngưi n Đ và truyn nó\nm\nvào châu u. Vi th các ch\ns vit như hin nay thưng\n12345\ngi là ch s  Rp (h.9).\n6789.0\nHinh 9\nb) La Mã là mt đ quc hng mnh tn ti\nt th ki II trưc Công nguyên đn th ki V\nsau Công nguyên, bao gm nhiu lãnh th\nquanh Đa Trung Hi. Trung tâm ln nht\nca đ quc La Mā là thành ph La Mã,\nhin nay là Rô-ma, thů dôI-ta-li-a. Trong\ncác ch s La Mā, không có kí hiu đ chí\nV\ns 0. Các kí hiu I, V có hình nh ca ngón\nHinh 10\ntay, bàn tay (h.10).\nTrong h"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_9",
+    "pointId": "e9326a80-2440-4a37-85f8-84e06906c8ca",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "m ln nht\nca đ quc La Mā là thành ph La Mã,\nhin nay là Rô-ma, thů dôI-ta-li-a. Trong\ncác ch s La Mā, không có kí hiu đ chí\nV\ns 0. Các kí hiu I, V có hình nh ca ngón\nHinh 10\ntay, bàn tay (h.10).\nTrong h La Mã có by ch s :\nKí hiu\n-\nV\n×\nL\nC\nD\nM\nGiá tr tương úng\n1\n5\n10\n50\n100\n500\n1000\ntrong h thp phn\nDo mi ch s La Mä không vit lin nhau quá ba ln nên có sáu s đc bit (trong\ncác s này, ch s có giá tr nh đng trưc ch s có giá tr ln làm gim giá tr\nca ch s có giá tr ln) :\nIV\nIX\nXL\nXC\nCD\nCM\n4\n9\n40\n90\n400\n900\n11\n\nCác nhóm ch s IV, IX, XL, XC, CD, CM và by chũ s I, V, X, L, C, D, M là các\nthành phn đ to s La Mã. Giá tr ca s La Mã là tng các thành phn ca nó.\nLưu ý răng, trong cách ghi s La Mã, k t trái sang phi, ngưi ta ghi các thành\nphn t ln đn nh. Ví d :\nXVIII = X + V + | + | + | = 10 + 5 + 1 + 1 + 1 = 18\nXXIV = X + X + IV = 10 + 10 + 4 = 24.\nS 46 vit trong h La Mā là XLVI, s 2002 vit trong h La Mã là MMII, còn s\n1999 vit trong h La Mā khá phc tp : MCMXCiX.\n§4. S phn t ca mt tp hp. Tp hp con\nMt tp h"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_10",
+    "pointId": "04a091f9-6ffc-4531-8580-8578eff80cf8",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "18\nXXIV = X + X + IV = 10 + 10 + 4 = 24.\nS 46 vit trong h La Mā là XLVI, s 2002 vit trong h La Mã là MMII, còn s\n1999 vit trong h La Mā khá phc tp : MCMXCiX.\n§4. S phn t ca mt tp hp. Tp hp con\nMt tp hp có th có bao nhiu phn t ?\n1.\nS phn t ca mt tp hp\nCho các tp hp :\nA = { 5 }\nB = {x, y}\nC = { 1 ; 2 ; 3 ; .. ; 100}\nN = {0 ; 1 : 2 ; 3 ; ... }.\nTa ni : Tp hp A có mt phn t, tp hp B có hai phn t, tp hp C có\n100 phn t, tp hpN có v s phn t.\n?1\nCác tp hp sau có hao nhiu phn t ?\nD = {0}, E = {bt, thưc}, H = {x  N |x ≤ 10}.\n?2\nTim sôt nhién x mà x + 5 = 2.\nChú ý :\nTp hp khng có phn t nào gi là tp hp rng.\nTp hp rng đưc kí hiu là .\nVí d : Tp hp các s t nhiên x sao cho x + 5 = 2 là tp hp rng.\nMt tp hp có th có mt phn t, có nhiu phn t, có v sô phn t,\ncũng có th không có phn t nào.\n12\n\n2.\nTp hp con\nVí d : Cho hai tphp :\nE = {x, y},\nF = {x, y, c, d} (h.11).\nE\nF\nc\nTa thy mi phn t ca tp hp E đu thuc\ntp hp F, ta gi tp hp E là tp hp con ca\nd\nx\ntp hp F.\nNéu mi phn t ca tp hp A đu thuc\ntp hp B thì tp hp A g"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_11",
+    "pointId": "1f3312dc-e53c-4d10-bdda-4b8d84e96a13",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": ": Cho hai tphp :\nE = {x, y},\nF = {x, y, c, d} (h.11).\nE\nF\nc\nTa thy mi phn t ca tp hp E đu thuc\ntp hp F, ta gi tp hp E là tp hp con ca\nd\nx\ntp hp F.\nNéu mi phn t ca tp hp A đu thuc\ntp hp B thì tp hp A gi là tp hp con\nHinh 11\nca tp hp B.\nTa kí hiu : A  B hay B  A và đc là : A là tp hp con c tp hpB,\nhoc A đưc cha trong B, hoc B cha A.\nVí d : Tp hp D các hc sinh n trong mt lp là tp hp con ca tp hp H\ncác hc sinh trong lp đó, ta vit : D  H.\n?3\nCho ba tp hp : M = {1 ; 5}. A = { 1 ; 3 ; 5}, B = {5 ; 1 ; 3}.\nDùng kí hiu  đ th hin quan hé gia hai trong ba tp hp trén.\nChú ý : Nu A  B và B  A thì ta ni A và B là hai tp hp băng nhu.\nkí hiu A = B.\nBi tp\n16.\nMi tp hp sau có bao nhiêu phn t ?\na) Tp hp A các s t nhin x mà x  8 = 12.\nb) Tp hp B các s t nhiên x mà x + 7 = 7.\nc) Tp hp C các s t nhin x mà x . 0 = 0.\nd) Tp hp D các s t nhiên x mà x . 0 = 3.\n17.\nVit các tp hp sau và cho bit mi tp hp có bao nhiêu phn t ?\na) Tp hp A các s t nhin khng vưt qưá 20\nb) Tp hpB các s t nhin ln hơn 5 nhưng nh hơn 6.\n18"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_12",
+    "pointId": "a76f9223-8d46-48de-87d0-ef8cc0c508b2",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "= 0.\nd) Tp hp D các s t nhiên x mà x . 0 = 3.\n17.\nVit các tp hp sau và cho bit mi tp hp có bao nhiêu phn t ?\na) Tp hp A các s t nhin khng vưt qưá 20\nb) Tp hpB các s t nhin ln hơn 5 nhưng nh hơn 6.\n18.\nCho A = {0}. Có th nói rng A là tp hp rng hay không ?\n19.\nVit tp hp A các s t nhin nh hơn 10. tp hp B các s t nhin nh\nhơn 5, ri dùng kí hiu  đ th hin quan h gia hai tp hp trên.\n20,\nCho tp hp A = {15 ; 24}. Đin kí hiu  ,  hoc = vào ô vuông cho đng :\na) 15 A ;\nb) { 15}A ;\nc) { 15 ; 24}  A.\n13\n\nLuyn tp\n21.\nTp hp A = {8 ; 9 ; 10 ; . ; 20} có 20  8 + 1 = 13 (phn t).\nóng qut : Tp hp các s t nhiên tù a đn b có b  a + 1 phn t.\nHāy tính s phn t ca tp hp sau : B = { 10 ; 11 ; 12 ; .. ; 99}.\n22.\nS chn là s t nhiên có chũ s tn cùng là 0, 2, 4, 6, 8 ; s lé là s t nhiên\ncó ch s tn cng là 1, 3, 5, 7, 9. Hai s chn (hoc l) lin tip thì hơn kém\nnhau 2 đơn vi.\na) Vit tp hp C các s chn nh hơn 10.\nb) Vit tp hp L các s lé ln hơn 10 nhưg nh hơn 20.\nc) Vit tp hp A ba s chn liên tip, trong đó s nh nht là 18.\nd) V"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_13",
+    "pointId": "54ca0d0b-ca52-499f-9987-215b5201c53b",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "i s chn (hoc l) lin tip thì hơn kém\nnhau 2 đơn vi.\na) Vit tp hp C các s chn nh hơn 10.\nb) Vit tp hp L các s lé ln hơn 10 nhưg nh hơn 20.\nc) Vit tp hp A ba s chn liên tip, trong đó s nh nht là 18.\nd) Vit tp hp B bn s l liên tip, trong đó s ln nht là 31.\n23.\nTp hp C = {8 ; 10 ; 12 ; …. ; 30} có (30  8) : 2 + 1 = 12 (phn t).\nTóng quát :\nTp hp các s chn t s chăn a đn s chn b có (b  a) : 2 + 1 phn t.\nTp hp các s l t s l m đn s l n có (n  m) : 2 + 1 phn t.\nHāy tính s phn t ca các tp hp sau :\nD = {21 ; 23 ; 25 ; ... ; 99}\nE = {32 ; 34 ; 36 ; .. ; 96}.\n24.Cho A là tp hp các s t nhin nh hơn 10,\nB là tp hp các s chn,\nN* là tp hp các s t nhin khác 0.\nĐùng kí hiu  đ th hin quan h ca mi tp hp trn vi tp hp N các\ns t nhiên.\n25.\nCho bng sau (theo Nién giám năm 1999) :\nDin tích\nDin tích\nNưc\nNưc\n(nghìn km²)\n(nghìn km²)\nBru-náy\n6\nMi-an-ma\n677\nCam-pu-chia\n181\nPhi-líp-pin\n300\nIn-đó-nê-xi-a\n1919\nThái Lan\n513\nLào\n237\nVit Nam\n331\nMa-lai-xi-a\n330\nXin-ga-po\n1\nVit tp hp A bn nưc có din tích ln nht, vit tp hp B b"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_14",
+    "pointId": "ede1b197-1d1d-4677-8b98-5caccd71ddf8",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "(nghìn km²)\nBru-náy\n6\nMi-an-ma\n677\nCam-pu-chia\n181\nPhi-líp-pin\n300\nIn-đó-nê-xi-a\n1919\nThái Lan\n513\nLào\n237\nVit Nam\n331\nMa-lai-xi-a\n330\nXin-ga-po\n1\nVit tp hp A bn nưc có din tích ln nht, vit tp hp B ba nưc có\ndiên tích nhò nht\n14\n\n§5. Phép cng và phép nhn\nPhép cng và phép nhân các s t nhiên\ncó tính cht gì ging nhau ?\n1.\nTng và tích hai s t nhin\nTiu hc ta đā bit : Phép cng hai s t nhin bt kì cho ta mt s t nhin\nduy nht gi là tng ca chúng, phép nhn hai s t nhién bt kì cho ta mt\ns t nhiên duy nht gi là tích ca chúng. Ngưi ta dùng du “+\" d chi\nphép cng, dùng du “×\" hoc “.\" đ chi phép nhn.\na\n=\ne\na\nb = d\n(S6 hng) + (S6 hng) = (Tng)\n(Tha s) . (Tha s) = (Tích)\nTrong mt tích mà các tha s đu bng ch hoc chí có mt tha s bng\ns, ta có th không cn vit du nhn gia các tha s. Ví d : a.b = ab ;\n4.x.y = 4xy.\n?1\nĐin vào ch trng :\na\n12\n21\n1\nb\n5\n0\n48\n15\na + b\na.b\n0\n?2\nĐin vào ch trng :\na) Tích ca mt s vi s0 thì bng ..\nb) Nu tich ca hai tha s mà bng 0 thì có ít nht mt tha s bng ….\n2.\nTính cht ca phép cng và ph"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_15",
+    "pointId": "62d7210e-b163-4de5-9682-f904dc4424c3",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "1\nĐin vào ch trng :\na\n12\n21\n1\nb\n5\n0\n48\n15\na + b\na.b\n0\n?2\nĐin vào ch trng :\na) Tích ca mt s vi s0 thì bng ..\nb) Nu tich ca hai tha s mà bng 0 thì có ít nht mt tha s bng ….\n2.\nTính cht ca phép cng và phép nhân s t nhin\nTiu hc ta dā bit các tính cht sau ca phép cng và phép nhn :\nPhép tính\nCng\nNhân\nTính cht\nGiao hoán\na + b = b + a\na.b=b.a\nKt hp\n(a + b) + c = a + (b + c)\n(a . b) . c = a . (b . c)\nCng vi s 0\na + 0 = 0 + a = a\nNhn vi s 1\na . l = \\ . a =a\nPhn phi ca phép\na(b + c) = ab + ac\nnhn đi vi phép cng\n15\n\n§5. Phép cng và php nhn\nPhép cng và phép nhân các s t nhiên\ncó tính cht gì ging nhau ?\n1.\nTng và tích hai s t nhiên\nTiu hc ta đā bit : Phép cng hai s t nhin bt kì cho ta mt s t nhin\nduy nht gi là tng ca chúng, phép nhân hai s t nhiên bt kì cho ta mt\ns t nhin duy nht gi là tích cà chúng. Ngưi ta dùng du “+\" d chi\nphép cng, dùrig du “×’\" hoc “.\" đ chi phép nhn.\na\n=\ne\na\nb = d\n(S hg)+ (S hng) = (Tng)\n(Tha s) . (Tha s) = (Tích)\nTrong mt tích mà các tha s đu bng ch hoc chi có mt tha s bng\ns,"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_16",
+    "pointId": "8fa8788e-f8d2-425b-9c24-7203529fb8f9",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "ưi ta dùng du “+\" d chi\nphép cng, dùrig du “×’\" hoc “.\" đ chi phép nhn.\na\n=\ne\na\nb = d\n(S hg)+ (S hng) = (Tng)\n(Tha s) . (Tha s) = (Tích)\nTrong mt tích mà các tha s đu bng ch hoc chi có mt tha s bng\ns, ta có th không cn vit du nhn gia các tha s. Ví d : a.b = ab ;\n4.x.y = 4xy.\n?1\nĐin vào ch iróng :\na\n12\n21\n1\nb\n5\n0\n48\n15\na+b\na . b\n0\n?2\nĐin vào ch trng :\na) Tích ca mt s v s0 thì bng ….\nb) Nu tích ca hai tha s mà bng 0 thì có ít nht mt tha s bng ..\n2.\nTính cht ca phép cng và phép nhân s t nhiên\nTiu hc ta đā bit các tính cht sau ca phép cng và phép nhân :\nPhép tính\nCng\nNhàn\nTính cht\nGiao hoán\na + b = b + a\na.b=b.a\nKt hp\n(a + b) + c = a + (b + c)\n(a. b) . c = a .(b . c)\nCng vi s 0\na + 0 = 0 + a = a\nNhn v s 1\na . 1 = l . a = a\nPhân phi ca phép\na(b + c) = ab + ac\nnhn đi v phép cng\n15\n\nTa có th phát biu bng li các tính cht trên như sau :\na) Tính cht giao hoán :\nKhi đi ch các s hng trong mt tng thì tng không đi.\nKhi đi ch các tha sô trong mt tích thì tích không đi.\nb) Tính cht kt hp :\nMun cng mt"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_17",
+    "pointId": "bf5131d0-29da-45c6-b556-2985aef295cc",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "biu bng li các tính cht trên như sau :\na) Tính cht giao hoán :\nKhi đi ch các s hng trong mt tng thì tng không đi.\nKhi đi ch các tha sô trong mt tích thì tích không đi.\nb) Tính cht kt hp :\nMun cng mt tng hai s v mt s th ba, ta có thé cng s th nht\nvi tng ca sô thú hai và sô thú ba.\nMun nhn mt tích hai s vi mt só thú ba, ta có th nhân sô th nht\nvói tích ca sô th hai và só th ba.\nc) Tính cht phn phi ca phép nhân đi vi phép cng :\nMun nhán mt sô vi mt tng, ta có th nhàn s đó vi tng s hng ca\ntng, ri cng các kt qu li.\n?3\nTinh nhanh :\na) 46 + 17 + 54 ;\nb) 4 .37.25 ;\n.c) 87 .36 + 87 .64.\nBi tp\n26.Cho các s liu v quãng đưng b :\nHà Ni - Vīnh Yn : 54km,\nVīnh Yèn - Vit Trì : 19km,\nVit Trì - Yn Bái :82km.\nTính quāng đưng mt 6 tô đi t Hà Ni lên Yên Bái qua Vīnh Yèn và\nVit Trì.\n27.\nÁp dng các tính cht ca phép cng và phép nhn\nđ tính nhanh :\n11\n12\na) 86 + 357 + 14 ;\nb) 72 + 69 + 128 ;\n10\nc) 25.5.4.27.2 ;\nd) 28 . 64 + 28 . 36.\ne\n28.\nTrên hình 12, đng h chi 9 gi 18 phút, hai kim\n8\nđng h chia mt đng h thàn"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_18",
+    "pointId": "cb7bb2b1-c651-4475-ad2b-5675c6099451",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "phép cng và phép nhn\nđ tính nhanh :\n11\n12\na) 86 + 357 + 14 ;\nb) 72 + 69 + 128 ;\n10\nc) 25.5.4.27.2 ;\nd) 28 . 64 + 28 . 36.\ne\n28.\nTrên hình 12, đng h chi 9 gi 18 phút, hai kim\n8\nđng h chia mt đng h thành hai phn, mi\n6\n5\nphn có sáu s. Tính tng các sô  mi phn, em\ncó nhn xét gì ?\nHinh 12\n16\n\n29.Đin vào ch trng trong bng thanh toán sau :\nSō\nS lưng\nGiá đon v\nTng s tin\nLoi hàng\nth t\n(quyn)\n(dông)\n(đông)\n1\nV loi 1\n35\n2000\n2\nV loi 2\n42\n-\n1500\n••.\n3\nV loi 3\n38\n1200\nCng\n30.Tìm s t nhin x, bit :\na) (x − 34) . 15 = 0 ;\nb) 18 . (x − 16) = 18.\nLuyn tp 1\n31. Tính nhanh :\na) 135 + 360 + 65 + 40 ;\nb) 463 + 318 + 137 + 22 ;\nc) 20 + 21 + 22 + .. + 29 + 30.\n32.\nCó th tính nhanh tng 97 + 19 bng cách áp dng tính cht kt hp ca\nphép cng :\n97 + 19 = 97 + (3 + 16) = (97 + 3) + 16 = 100 + 16 = 116.\nHāy tính nhanh các tng sau bng cách làm tương t như trên :\na) 996 + 45 ;\nb) 37 + 198.\n33.\nCho dãy s sau : 1, 1, 2, 3, 5, 8, ...\nTrong đāy s trên, mi s (k t s th ba) bng tng ca hai s lin trưc.\nHāy vit tip bn s na ca dāy s"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_19",
+    "pointId": "a53cf1a2-a17a-4215-aff3-dfa2c79b47a3",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "ng sau bng cách làm tương t như trên :\na) 996 + 45 ;\nb) 37 + 198.\n33.\nCho dãy s sau : 1, 1, 2, 3, 5, 8, ...\nTrong đāy s trên, mi s (k t s th ba) bng tng ca hai s lin trưc.\nHāy vit tip bn s na ca dāy s.\n34.\nS đng máy tính b túi\nCác bài tp v máy tính b túi trong cun sách này đư trình bày theo cách\ns dng máy tính b túi SHARP TK-340 ; nhiu loi máy tính b túi khác\ncng đưc s dng tương t.\n2 -TOÁN6/1-A\n17\n\na) Gii thiu mt s nút (phím) trong máy tính\nb túi (h.13) :\nSHAR\nNút m máy :\nON/C\nTIP2345678M\n- Nút tt máy :\nOFF\nCác nút s t 0 đn 9 :\n0\n…\n9\n− Nút du cng : +\n%\nS\nNút du “=” cho phép hin ra kt qu trên\nCE\nmàn hin s :=\nHinh 13\n- Nút xoá (xoá s va đưa vào b nhâm) : CE\nb) Cng hai hay nhiu s :\nPhép tính\nNút ăn\nKt qu\n13 + 28\n1\n3\n+\n2\n8\n=\n41\n214 + 37 + 9\n2\n1\n4\n+\n3\n+\n9\n260\nc) Dùng máy tính b túi tính các tng :\n1364 + 4578; 6453+ 1469 5421+1469;\n3124 + 1469;\n1534 + 217 + 217 ± 217.\nCó th em chưa bit\nCU BÉ GII TÍNH TON\nNhà toán hc Đúc Gau-xơ (Gauss), ngưi đưc mnh danh là vua ca các nhà\ntoán hc, sinh ra tro"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_20",
+    "pointId": "0772531a-6f69-479f-8e6f-c37b697ab741",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": ":\n1364 + 4578; 6453+ 1469 5421+1469;\n3124 + 1469;\n1534 + 217 + 217 ± 217.\nCó th em chưa bit\nCU BÉ GII TÍNH TON\nNhà toán hc Đúc Gau-xơ (Gauss), ngưi đưc mnh danh là vua ca các nhà\ntoán hc, sinh ra trong mt gia đinh th sa ng nưc kiêm ngh làm vưn. Ngay\nt thu mi lên ba, thiên tài toán hc ca Gau-x đã l rô. Ngưi ta k răng trong\nkhi ngưi cha đc bn thanh toán tin, Gau-xơ đã gi cha và nói :\n- Cha đã tính sai, phi th này mi đúng !\nMi ngưi không tin, nhưng khi kim tra li thi Gau-xð tính đng. Gau-xð đã bit\ntính trưc khi đi hc.\n18\n2 -TOÁN6/1-B\n\nBy tui Gau-xo đn trưng. Lúc đu chng có\ngì đcbit, nhưng khi bt đu hc môn S hc\nthi câu t ra rãt tài năng. Mt ln thy giáo ra cho\nc lp bài toán tm tng tt c các s t nhiên t\n1 đn 100. Thy va đc và phân tích đu bài thì\nGau-xơ đã tr li :\n- Em gii xong ri !\nThy giáo không tin, cho rng cu đã gii sai vì\nđây là mt bài toán khó, không th gii nhanh\nnhư th đưc. Nhưng sau khi kim tra, thy giáo\nvô cng ngc nhiên, chng nhng đáp s đúng\nmà cách gii còn cc kì đc đáo.\nGau-xα đã t"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_21",
+    "pointId": "9a94ba04-1c45-466d-b332-6396a52cddb3",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "ng tin, cho rng cu đã gii sai vì\nđây là mt bài toán khó, không th gii nhanh\nnhư th đưc. Nhưng sau khi kim tra, thy giáo\nvô cng ngc nhiên, chng nhng đáp s đúng\nmà cách gii còn cc kì đc đáo.\nGau-xα đã tính tng 1 + 2 + 3 + … + 99 + 100 . Gau-xσ (Gauss ; 1777 - 1855)\nnh th nào ?\nGau-xơ nhn thy rng căp hai s đu và cui, cũng như tng căp hai s cách đu\ns đu và s cui đu có tng bng101 :\n1 + 2 + 3 + .…. + 98 + 99 + 100.\nCó 50 căp như th, do đó kt qu là : 101 . 50 = 5050.\nMt cách khác tính tng trên :\nS= 1 + 2 +…+ 99+100\nS= 100 + 99+…+ 2 + 1\nnên\n2S = 101 + 101 + .. + 101 + 101 (có 100 sõ hng).\nDo đó\nS= 101. 100 :2 =5050.\nNhư vy đ tính tng các s t nhiên liên tip, chí cn ly s đu cng s cui,\nnhn vi s s hng ri chia cho 2.\nQuy tc trên cũng đng đi vi tng các s t nhin cách đu, chng hn : tng\ncác s chn liên tip, tng các s l liêntip..\nChng hn :\n101 + 103 + 105 + . + 197 + 199 (có 50 sô)\n= (101+ 199) .50 : 2 = 7500.\nLuyn tp2\n35.\nTm các tích bng nhau mà không cân tính kt qu ca mi tích :\n15.2.6; 4.4.9; 5.3.12; 8"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_22",
+    "pointId": "1c148c43-2a76-468c-8de2-102899b4d7f4",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "tng các s l liêntip..\nChng hn :\n101 + 103 + 105 + . + 197 + 199 (có 50 sô)\n= (101+ 199) .50 : 2 = 7500.\nLuyn tp2\n35.\nTm các tích bng nhau mà không cân tính kt qu ca mi tích :\n15.2.6; 4.4.9; 5.3.12; 8.18; 15.3.4; 8.2.9.\n36.\nCó th tính nhm tích 45 . 6 bng cách :\nÁp dng tính cht kt hp ca phép nhân :\n45.6 = 45 . (2 .3) = (45 .2) .3 = 90 .3 = 270.\nÁp dng tính cht phân phi ca phép nhân đi vi phép cng :\n45 .6 = (40 + 5).6 = 40 .6 + 5 .6 = 240 + 30 = 270.\n19\n\na) Hãy tính nhm bng cách áp dng tính cht kt hp ca phép nhân :\n15.4;25.12;\n[25 , 16.\nb) Hãy tính nhm bng cách áp đng tính cht phân phi ca phép nhân đi\nvi phép cng :\n25.12; 34.11;\n47 . 101.\n37.\nÁp dng tính cht a(b  c) = ab  ac đ tính nhm :\nVí d :\n13.99 = 13 .(100 -- 1) = 1300  13 = 1287.\nHāy tính :\n16.19; 46.99; 35.98.\n38.\nS dng máy tính b túi\nNút du nhân :\n×\nPhép tính\nNút n\nKt qu\n42.37\n4\n2\n×\n3\n7\n=\n1554\n158.46.7\n58\n×46 ×7=\n50 876\nDùng máy tính b túi đ tính :\n375.376; 624.625; 13.81.215.\n39.\nĐ : S 142857 có tính cht rt đc bit. Hãy nhn nó vi"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_23",
+    "pointId": "ece3d092-80a5-4e86-b0d7-0d38ad4c7e34",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "Nút du nhân :\n×\nPhép tính\nNút n\nKt qu\n42.37\n4\n2\n×\n3\n7\n=\n1554\n158.46.7\n58\n×46 ×7=\n50 876\nDùng máy tính b túi đ tính :\n375.376; 624.625; 13.81.215.\n39.\nĐ : S 142857 có tính cht rt đc bit. Hãy nhn nó vi mi s 2, 3, 4, 5, 6,\nem s tìm đưc tính cht đc bit y.\n40.\nBình Ngó đai cáo ra đi năm nào ?\nNăm abcd , Nguyn Trãi vit Bình Ngô đi cáo tng kt thng li ca cuc\nkháng chin do L Li lãnh đo chng quân Minh. Bit ràng ab Ià tng s\nngày trong hai tun l, còn cd găp đôi ab . Tính xem năm abcd là nām nào ?\n§6. Php trù và phép chia\nPhép cng và phép nhân lun thc hin đưc\ntrong tp hp s t nhin. Còn phép tr và phép chia ?\n1.\nPhép tr hai s t nhin\nNgưi ta dùng du “” đ chi phép tr.\na\n-\n(S b tr)  (S tr) = (Hiu)\n20\n\nVi hai s tư hin 5 và 2, có sá t nhin x mà 2 + x = 5 (vì 2 + 3 = 5).\nTuy nhiên, vi hai s t nhiên 5 và 6 không có s t nhin x nào đ 6 + x = 5.\nCho hai sôtư nhin a và b, nu có só tư nhiên x sao cho b + x = a thì ta có\nphép tr a − b = x.\nTa có th tìm đưc hiêu nh tia s :\nHình 14 cho thây 5  2 = 3 ; hình 15 cho"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_24",
+    "pointId": "e98affaa-aa75-4754-8c63-12db0b81c7de",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "ng có s t nhin x nào đ 6 + x = 5.\nCho hai sôtư nhin a và b, nu có só tư nhiên x sao cho b + x = a thì ta có\nphép tr a − b = x.\nTa có th tìm đưc hiêu nh tia s :\nHình 14 cho thây 5  2 = 3 ; hình 15 cho thy 7  3 = 4. Hình 16 cho tháy\nkhóng có hiu 5  6 trong phm vi s t nhiên.\n2\n:3\n4\n5\n2\n3\n:4\n5\n6\n3\n4\nHinh 14\nHinh 15\n6.\no\n1\n2\n3\n4\n5\nHình 16\n?1\nĐin vào ch trng :\na) a − a = ... ;\nb) a − 0 = .. ;\nc) Điu kin đ có biu a  b là ...\n2.\nPhép chia ht và phép chia có dư\nVi hai s t nhiên 12 và 3, có s t nhin x mà 3 . x = 12 (vì 3 . 4 = 12). Tuy\nnhiên, vi hai s t nhiên 12 và 5 khng có s t nhin x nào đ 5 . x = 12.\nCho hai s t nhin a và b, trong đó b ≠ 0, nu có só t nhin x sao cho\nb . x = a thì ta nói a chia ht cho b và ta có phép chia ht a : b = x.\nNgưi ta dùng du “:’ đ chí phép chia.\na\nb =\ne\n(S b chia) : (S chia) = (Thưng)\n?2\nDin vào ch trng :\na) 0 : a = ... (a ≠ 0) ;\nb) a : a = ... (a ≠ 0) ;\nc) a:1 = ..\n• Xét hai phép chia sau :\n12\n3\n14\n3\n0\n4\n2\n4\n21\n\nPhép chia 12 cho 3 là phép chia ht : 12 chia cho 3 đưc"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_25",
+    "pointId": "965e0852-a2bb-4619-a1aa-b370cc542387",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "hia) = (Thưng)\n?2\nDin vào ch trng :\na) 0 : a = ... (a ≠ 0) ;\nb) a : a = ... (a ≠ 0) ;\nc) a:1 = ..\n• Xét hai phép chia sau :\n12\n3\n14\n3\n0\n4\n2\n4\n21\n\nPhép chia 12 cho 3 là phép chia ht : 12 chia cho 3 đưc 4. Phép chia 14\ncho 3 là phép chia có dư : 14 chia ch 3 đưc 4 dư 2. Ta có :\n14\n4 + 2\n(S bi chia) = (S chia) . (Thưng) + (S dư)\nTng quát : Cho hai s t nhin a và b trong đ b ≠ 0, ta lun tìm đưc hai\ns t nhin q và r duy nht sao cho :\na = b . q + r trong đó 0 ≤ r < b.\nNu r = 0 thì ta có phép chia ht.\nNu r ≠ 0 thì ta có phép chia có dư.\n?3\nĐin vào ô trông  các trưng hp có thé xy ra :\nS b chia\n600\n1312\n15\nS chia\n17\n32\n0\n13\nThưong\n4\nS dư\n15\n1. Điu kin đ thc hin đưc phép tr là sô b tr ln hon hoc bng\nsó trù.\n2. S t nhin a chia ht cho só t nhin b khác 0 nu có sô t nhin q\nsao cho\na = b . q\n3. Trong phép chia có du :\nS b chia = S chia × Thương + S dư\na = b. q + r (0 < r < b)\nSó dư bao gi cūng nh hơn s chia.\n4. S chia bao gi cng khác 0.\nBi tp\n41.\nHà Ni, Hu, Nha Trang, Thành ph H Chí Minh nm trên quc l"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_26",
+    "pointId": "6024deab-e49f-43ba-a450-ff6e079ca3eb",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "chia có du :\nS b chia = S chia × Thương + S dư\na = b. q + r (0 < r < b)\nSó dư bao gi cūng nh hơn s chia.\n4. S chia bao gi cng khác 0.\nBi tp\n41.\nHà Ni, Hu, Nha Trang, Thành ph H Chí Minh nm trên quc l 1 theo\nth t như trên. Cho bit các quāng đưng trên quc l y :\nHà Ni - Hu : 658km,\nHà Ni - Nha Trang : 1278km,\nHà Ni - Thành ph H Chí Minb : 1710km.\nTính các quãng đưng : Hu - Nha Trang, Nha Trang - Thành ph H Chí Minh.\n22\n\n42.\nCác s liu v kênh đào\nLuan\nĐon\n10\nXuy-ê (Ai Cp) nôi Đa\nMác-xây\n-dét-xa\nTrung Hi và Hng Hi đưc\ncho trong bng 1 và bng 2.\nBom-bay\na) Trong bng 1, các s liu\nKênh\nXuy-é\nnăm 1955 tăng thêm (hay\nCHU PHI\ngiàm bót)bao nhiêu so vói\nnăm 1869(năm khánh thành\nÁN Đ\nkênh đào) ?\nDUONG\nb) Nh đi qua kênh đào\nXuy-ê, mi hành trình trong\nMui Hão Vong\nbng 2gim bót đưc bao\nnhiêu kilômét?\nHinh 17\nBång 1\nKênh đào Xuy-ê\nNăm 1869\nNăm 1955\nChiu rng mt kênh\n58m\n135m\nChiu rng đáy kênh\n22m\n50m\nĐ sâu ca kênh\n6m\n13m\nThi gian tàu qua kênh\n48 giò\n14 giò\nBång 2\nHành trình\nQua mũi Ho Vng\nQua kênh Xuy-ê\nLu"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_27",
+    "pointId": "f0a6dec9-b19c-4055-8322-f21f10d7119e",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "Bång 1\nKênh đào Xuy-ê\nNăm 1869\nNăm 1955\nChiu rng mt kênh\n58m\n135m\nChiu rng đáy kênh\n22m\n50m\nĐ sâu ca kênh\n6m\n13m\nThi gian tàu qua kênh\n48 giò\n14 giò\nBång 2\nHành trình\nQua mũi Ho Vng\nQua kênh Xuy-ê\nLuân Đôn - Bom-bay\n17 400km\n10 100km\nMác-xây - Bom-bay\n16 000km\n7 400km\nÔ-đét-xa - Bom-bay\n19 000km\n6 800km\n43.\nTính khi lưng ca qu bí  hình 18 khi cân thăng bng :\n1kg\n500g\n100g\nHinh 18\n23\n\n44.\nTm s t nhiên x, bit :\na) x : 13 = 41 ;\nb) 1428 : x = 14 ;\nc) 4x : 17 = 0 ;\nd) 7x − 8 = 713 ;\ne) 8(x − 3) = 0 ;\ng) 0 : x = 0.\n45.\nĐin vào ô trng sao cho a = b . q + r vi 0 ≤ r < b :\na\n392\n278\n357\n420\nb\n28\n13\n21\n14\nq\n25\n12\nr\n10\n0\n46.\na) Trong phép chia cho 2, s dư có th bng 0 hoc 1. Trong mi phép chia\ncho 3, cho 4, cho 5, s dư có th bng bao nhiêu?\nb) Dng tng quát ca s chia ht cho 2 là 2k, dng tng quát ca s chia\ncho 2 đư 1 là 2k + 1vi k N. Hãy vit dng tng quát ca s chia ht cho 3,\ns chia cho 3 dư 1, s chia cho 3 dư 2.\nLuyn tp 1\n47.\nTm s tư nhiên x, bit :\na) (x − 35) − 120 = 0 ;\nb) 124 + (118 − x) = 217 ;"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_28",
+    "pointId": "5a799611-0d40-4680-ac92-424f5396399f",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "chia\ncho 2 đư 1 là 2k + 1vi k N. Hãy vit dng tng quát ca s chia ht cho 3,\ns chia cho 3 dư 1, s chia cho 3 dư 2.\nLuyn tp 1\n47.\nTm s tư nhiên x, bit :\na) (x − 35) − 120 = 0 ;\nb) 124 + (118 − x) = 217 ;\nc) 156  (x + 61) = 82.\n48.\nTính nhm bng cách thêm vào  s hng này, bt đi  s hng kia cùng mt\ns thích hp :\nVí d :\n57 + 96 = (57  4) + (96 + 4) = 53 + 100 = 153.\nHāy tính nhm :35 + 98 ;\n46 + 29.\n49.\nTính nhm bng cách thêm vào s b tr và s tr cùng mt s thích hp :\nVí d : 135  98 = (135 + 2)  (98 + 2) = 137  100 = 37.\nHãy tính nhm : 321  96 ;\n1354  997.\n50.\nS đng máy tính b túi\nNút đu tr :\nPhép tính\nNút ân\nKt qu\n35 - 16\n3\n5\n=\n1\n6\n=\n19\n45  28 + 14\n4\n5\n-\n2\n8\n+\n−\n4\n=\n31\n522712\n5\n2\n-\n2\n7\n-\n1\n2\n=\n13\n24\n\nDùng máy tính b túi đ tính :\n425257;9156;82 56;7356;652~464646.\n51.\nĐ : Đin s thích hp vào ô vung\n2\nhình bên sao cho tng các sá  mi\n5\ndòng,  mi ct,  mi đưngchéo\ndu băng nhau.\n8\n6\nLuyn tp 2\n52.\na) Tính nhm bng cách nhn tha s này, chia tha s kia cho cùng mt s\n−\nthích hp :\n14.50; 16:25.\nb) Tính nhm bng các"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_29",
+    "pointId": "b0bd4f05-730e-4849-a27f-feeae8c93cc4",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "bên sao cho tng các sá  mi\n5\ndòng,  mi ct,  mi đưngchéo\ndu băng nhau.\n8\n6\nLuyn tp 2\n52.\na) Tính nhm bng cách nhn tha s này, chia tha s kia cho cùng mt s\n−\nthích hp :\n14.50; 16:25.\nb) Tính nhm bng cách nhn cå s b chia và s chia vi cùng mt s\nthích hp :\n2100:50; 1400:25.\nc) Tính nhm bng cách áp dng tính cht (a + b) : c = a : c + b ; c (trưng\nhp chia ht) :\n132:12; 96:8.\n53.\nBn Tam dùng 21 000 đng mua v. Có hai loi v : loi I giá 2000 đng\nmt quyn, loi II giá 1500 đng mt quyn. Bn Tâm mua đưc nhiu nht\nbao nhiêu quyn v nu ;\na) Tâm ch mua v loi I ?\nb) Tâm chi mua v loi II ?\n54.\nMt tàu ho cn ch 1000 khách du lch. Bit rng mi toa có 12 khoang.\nmi khoang có 8 ch ngi. Cn ít nht my toa đ ch ht s khách dư lch ?\n55.\nSů dng máy tính b túi\nNút du chia :\n÷\nPhép tính\nNút n\nKt qu\n608 : 32\n6\n0\n8\n+\n3\n2\n19\n=\nDùng máy tính b túi :\nTính vn tc ca mt  tô bit rng trong 6 gi  t đi đưc 288km.\nTính chiu dài ming đt hình ch nht có din tích 1530 m², chiu rng 34m.\n25\n\nCó th em chưa bit\nCÂU CHUYN V LCH\nHoàng đ La Mã Ju-lo"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_30",
+    "pointId": "9a472928-725f-4281-8b3c-461802088e72",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "máy tính b túi :\nTính vn tc ca mt  tô bit rng trong 6 gi  t đi đưc 288km.\nTính chiu dài ming đt hình ch nht có din tích 1530 m², chiu rng 34m.\n25\n\nCó th em chưa bit\nCÂU CHUYN V LCH\nHoàng đ La Mã Ju-lo Xê-da cho áp dng lch mang tên ông t năm 45 trưc\nCông nguyn. Lch này quy đnh mt năm có 365 ngày và c bn năm có mt năm\n366 ngày. Năm c 366 ngày gi là năm nhun. Năm có s ch năm chia ht cho 4\nlà năm nhưn, chng hn năm 2004 là năm nhun vì s 2004 chia ht cho 4.\nCách tính bn năm có mt năm nhun làm cho đn năm 1582, ch b chm đi\n10 ngày so vi ngày thc t. Vì th năm 1582, giáo hoàng Gr-goa Xill quy đnh\nnhũng năm có s chí năm chia ht cho 100 mà không chia ht cho 400 không là\nnăm nhun, và ngày tip theo ngày 4-10-1582 là ngày 15-10-1582. Theo lch đ6 (ta\ngi là lch mi), các năm sau không là năm nhun : 1700, 1800, 1900, 2100.\nSau năm 1582, nưc Nga vān duy trì lch cũ nên đn năm 1917, lch Nga đã chm\n13 ngày so vi ch mi (đā chm 10 ngày, li chm thêm 3 ngày na do đã tính các\nnăm 1700, 1800, 1900 là năm nhun). Cá"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_31",
+    "pointId": "428b3549-c838-4af8-8241-5761db3f6302",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "00, 1900, 2100.\nSau năm 1582, nưc Nga vān duy trì lch cũ nên đn năm 1917, lch Nga đã chm\n13 ngày so vi ch mi (đā chm 10 ngày, li chm thêm 3 ngày na do đã tính các\nnăm 1700, 1800, 1900 là năm nhun). Cách mng tháng Mưi Nga n ra ngày\n25-10-1917 theo lch Nga và là ngày 7-11-1917 theo lch mi.\n§7. Lu tha vi s mū t nhin.\nNhân hai lu tha cng cơ s\na + a + a + a = a . 4,\ncòn a.a. a. a =?\n1.\nLu th vi s m t nhin\nNgưi ta vit gn 2.2.2 thành 2³ ; a . a. a. a thành a4.\nTa gi 2³, a4 là mt lu tha, a4 đc là : a m bn hoc a lu tha bn,\nhoc lu tha bc bn ca a. Ta có đnh nghīa :\nLuý tha bc n ca a là tích ca n tha só bng nhau, mi tha s\nbàng a :\na=a.a..... a\n(n ≠0)\nn tha sô\na gi là cơ s, n gi là s mū.\nPhép nhân nhiu tha s bng nhau gi là phép nâng lên lu tha.\n26\n\n?1\nĐin sô vào ô trông cho đúng :\nLu tha\nCo sõ\nS mū\nGiá tr ca lu tha\n72\n23\na\n4\nChú ý :\n4\na² còn đưc gi là a binh phương (hay bình phương ca a).\na³ còn đưc gi là a lp phương (hay lp phương ca a).\nQuy uc : al = a.\n2.\nNhân hai lu tha cng cơ s\nVí d : Vit tích"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_32",
+    "pointId": "fb7ba0d6-b9c9-4999-b8cd-154b916a85c5",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "tr ca lu tha\n72\n23\na\n4\nChú ý :\n4\na² còn đưc gi là a binh phương (hay bình phương ca a).\na³ còn đưc gi là a lp phương (hay lp phương ca a).\nQuy uc : al = a.\n2.\nNhân hai lu tha cng cơ s\nVí d : Vit tích ca hai lu tha sau thành mt lu tha :\n23³.22\na4. a{3.\nTa có : 23.2² = (2.2.2). (2.2)= 25 (=23+2)\na. a3 =(a.a.a. a).(a.a.a)= a7\n(=a4+3).\nTng quát :\na™a = am+n\nChú ý :\n•\nKhi nhân hai lu tha cùng cơ só, ta giū nguyėn cơ s và cng các\nsó mũ.\n?2\nVit tích ca hai lu tha sau thành mt lu tha :\nx5.x4;\na4.a.\nBi tp\n56.Vit gn các tích sau bng cách dùng lu tha :\na)5.5.5.5.5.5;\nb)6.6.6.3.2;\nc)2.2.2.3.3;\nd) 100. 10, 10. 10.\n27\n\n57. Tính giá tr các lu thùa sau :\na) 23, 24, 25, 26, 27, 28, 29, 210 ;\nb) 32,33, 34,35 ;\nc) 42, 43,44 ;\nd) 5{,5³,54 ;\ne) 62, 63,64.\n58.\na) Lp bng bình phương ca các s t nhin t 0 đn 20.\nb) Vit mi s sau thành bình phương ca mt s t nhin : 64 ; 169 ; 196.\n59,\na) Lp bng lp phương ca các s t nhiên t 0 đn 10.\nb) Vit mi s sau thành łp phương ca mt s t nhin : 27 ; 125 ; 216.\n60.\nVit kt quå mi"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_33",
+    "pointId": "ab61cbfc-90f2-42a5-8aab-2b3da5af5e89",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": ") Vit mi s sau thành bình phương ca mt s t nhin : 64 ; 169 ; 196.\n59,\na) Lp bng lp phương ca các s t nhiên t 0 đn 10.\nb) Vit mi s sau thành łp phương ca mt s t nhin : 27 ; 125 ; 216.\n60.\nVit kt quå mi phép tính sau dưi dng mt lu tha :\na) 33.34\nb) 5{².57 ;\nc) 75 .7.\nCó th em chưa bit\nLu tha (t Hán - Vit) có nghīa là nhn chng cht lên.\nLuyn tp\n61.\nTrong các s sau, s nào là lu tha ca mt s t nhin vi s mũ l hơn 1\n(chú ý rng có nhg s có nhiu cách vit dưi dng lu tha) :\n8, 16, 20, 27, 60, 64, 81, 90, 100?\n62. a) Tính : 102 ; 103 ; 104 ; 105 ; 106.\nb) Vit mi s sau dưi dng lu tha ca 10 :\n1 000; 1 000 000; 1 ti; 1 00. 9.\n12 ch s 0\n3.Đin du “×’ vào  thích hp :\nCau\nDúng\nSai\na) 2³. 2 = 26\nb) 23.2 = 25\nc) 54.5=54\n28\n\n.Vit kt qu phép tính dưi đng mt lu tha :\nqj 2³.2²2 .24 ;\nb) 102. 103. 105 ;\nc) x. x5 ;\nd) a{³.a{².a.\n65.\nBång cách tính, em hãy cho bit s nào ln hon trong hai s sau?\na) 2³ và 3² ;\nb) 24 và 4² ;\nc) 25 và 5² ;\nd) 210 và 100.\n66,\nĐ: Ta bit 11² =121 ; 111² =12 321.\nHāy d đoán : 1111²bng bao n"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_34",
+    "pointId": "4351eee6-7aed-409e-b33c-9b8e4112269b",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "a{³.a{².a.\n65.\nBång cách tính, em hãy cho bit s nào ln hon trong hai s sau?\na) 2³ và 3² ;\nb) 24 và 4² ;\nc) 25 và 5² ;\nd) 210 và 100.\n66,\nĐ: Ta bit 11² =121 ; 111² =12 321.\nHāy d đoán : 1111²bng bao nhiu ? Kim tra li d đoán đó.\n§8. Chia hai tu tha cùng co s\na10:a^² =\n1. Ví du\nTa đã bit 5³ . 54 = 57. Hãy suy ra :\n57:5³ =? 57:54 =?.\nTa dābit a4.a²=a. Dođa : a =a (=a9-5) ;\na9:a4=a{ (=a9-4)via≠0.\n2.\nTng quát\nVi m > n ta có :\nam:a=a−n(a ≠0).\nTrong trưng hp m = n, ta có : a™ : a™ = 1 vi a ≠ 0 (vì s b chia bng s\nchia), chng hn\n54 :54= 1.\nTa quy ưc a0 = 1 (a ≠ 0).\nTóng quát :\na™:a²=a-n(a≠0m≥n)\nChú ý :\nKhi chia hai lu tha cùng cơ s (khác 0), ta giū nguyên cơ s và trù các\nsô mū.\n29\n\n?2\nVit thương ca hai lu tha sau dưi dng mt lu tha :\na) 712 : 74 ;\nb) x6 : x³ (x ≠0);\nc) a4 : a4 (a ≠ 0).\n3.\nChú ý\nMi s t nhin đu vit đưc dưi dng tng các lu tha ca 10.\nVí d :\n2475=2.1000+4.100+7.10+5= 2.10³+4.10²+7.10+5.100\n(đ ý rng 2 .10³ là tng hai lu tha ca 10 vì 2 .10³ = 10³ +10³ ; cũng\nvy đi vi các s 4 . 10², 7 ."
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_35",
+    "pointId": "6b028106-3f2b-470f-a605-6253cc7d6d33",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "t nhin đu vit đưc dưi dng tng các lu tha ca 10.\nVí d :\n2475=2.1000+4.100+7.10+5= 2.10³+4.10²+7.10+5.100\n(đ ý rng 2 .10³ là tng hai lu tha ca 10 vì 2 .10³ = 10³ +10³ ; cũng\nvy đi vi các s 4 . 10², 7 . 10, 5. 10º).\n?3\nVit các sô 538 ; ābcd dưi dng tng các lu tha ca 10.\nBi tp\n67.Vit kt qu mi phép tính sau dưi dng mt lu tha :\na) 38:34;\nb) 108:102;\nc) a6 : a (a ≠ 0).\n68.\nTính bng hai cách :\nCách 1 : Tíπh s bi chia, tính s chia ri tính thương.\nCách 2 : Chia hai lư tha cng cơ s ri tính kt qu.\na) 210 : 28 ;\nb) 46:43;\nc) 85 :84 ;\nd) 74 :74.\n69.\nĐin ch Đ (đúng) hoc ch S (sai) vào  vung :\na) 3.34 bng : 312□\n912 □.\n3 ,\n67\n□\n−\nb) 5:5 bàng: 55□. 54□\n5^³□\n14 □\nc) 2³. 4²bng : 86□.\n65\n□,\n2'□,\n26 □\n70,\nVit các s : 987 ; 2564 ; abcde dưi dng tng các lu tha ca 10.\n71.Tim s t nhin c, bit ràng v mi n  N* ta có :\na) cn = 1 ;\nb) c = 0.\n30\n\n72.\nS chính phương là s bng bình phương ca mt s t nhiên (ví d : 0, 1, 4,\n9, 16, …). Mi tng sau có là mt s chính phương không ?\na) 13+23 ;\nb) 13+2³+3 ;\nc) 1³ +2³ +3³ +43.\n§"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_36",
+    "pointId": "faeaeb2b-172e-49b5-b020-1161654ffe48",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": ":\na) cn = 1 ;\nb) c = 0.\n30\n\n72.\nS chính phương là s bng bình phương ca mt s t nhiên (ví d : 0, 1, 4,\n9, 16, …). Mi tng sau có là mt s chính phương không ?\na) 13+23 ;\nb) 13+2³+3 ;\nc) 1³ +2³ +3³ +43.\n§9. Th t thc hin cc php tnh\nKhi tính toán, cn chú ý đn th t thc hin các phép tính\n1.\nNhc li v biu thc\nCác s đưc ni vi nhau b du các phép tính (cng, tr, nhân, chia, nàng\nlên lu tha) làm thành mt biu thú.\nChång hn :5+3-2 12:6.2;\n4²là các biu thc.\nChú ý :\na) Mi s cūng đưc coi là mt biu thúc.\nb) Trong biu th có th có các du ngoc đ chi th t thc hin các\nphép tinh.\n2.\nTh t thc hin các phép tính trong biu thc\na) Đ vi biu thc khng có du ngoc :\nNu chí có phép cng, tr hoc chi có phép nhân, chia, ta thc hin phép\ntính theo th t t trái sang phi.\nVí du : 48 − 32 + 8 = 16 + 8 = 24 ;\n60 : 2 . 5 = 30.5 = 150.\nNu có các phép tính cng, tr, nhπ, chia, nng lên lu tha, ta thc hin\nphép tính nâng lên lu tha trưc, ri đn nhân và chia, cuì cùng đn cng\nvà trù.\nVí du : 4.3² -5.6= 4.9 5.6= 36  30 = 6.\nb) Đ v biu thc có d"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_37",
+    "pointId": "2ebc02e2-0b95-4471-9a69-e678a1cd7b48",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "có các phép tính cng, tr, nhπ, chia, nng lên lu tha, ta thc hin\nphép tính nâng lên lu tha trưc, ri đn nhân và chia, cuì cùng đn cng\nvà trù.\nVí du : 4.3² -5.6= 4.9 5.6= 36  30 = 6.\nb) Đ v biu thc có du ngoc :\nNu biu thc có các du ngoc : ngoc tròn ( ), ngoc vưng { ], ngoc nhn {},\nta thc hin phép tính trong du ngoc trn trưc, ri thc hin phép tính trong\ndu ngoc vung, cui cùng thc hin phép tính trong du ngoc nhn.\n31\n\nVí d :100 : {2 . [52  (35  8)]} = 100 : {2 . [52  27]} =\n= 100 : {2 . 25} = 100 : 50 = 2.\n?1\nTính :\na) 6²:4.3+2.5² ;\nb) 2(5 . 4²18).\n?2\nTìm s t nhin x, bit : a) (6x  39) : 3 = 201 ;\nb) 23 + 3x = 56 : 53.\n1. Th t thc hin các phép tnh đi vi biu thc không có du ngoc :\nLu tha → Nhân và chia → Cng và trù\n2. Thú t thc hin các phép tính đi vi biu thc có du ngoc :\n0→(→{}\nBi tp\n7. Thc hin phép tính :\na) 5. 4² -18 :3² ;\nb) 3³ . 18 - 3³ . 12 ;\nc) 39 .213 + 87 . 39 ;\nd) 80 − [130 − (12  4)² ].\n74.\nTm s tư nhin x, bit :\na) 541 + (218 − x) = 735 ;\nb) 5(x + 35) = 515 ;\nc) 96 − 3(x + 1) = 42 ;"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_38",
+    "pointId": "780eb4a6-cb07-4185-a033-1038045e175b",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "hép tính :\na) 5. 4² -18 :3² ;\nb) 3³ . 18 - 3³ . 12 ;\nc) 39 .213 + 87 . 39 ;\nd) 80 − [130 − (12  4)² ].\n74.\nTm s tư nhin x, bit :\na) 541 + (218 − x) = 735 ;\nb) 5(x + 35) = 515 ;\nc) 96 − 3(x + 1) = 42 ;\nd) 12x −33 = 3² . 33.\n75.\nĐin s thích hp vào ô vưng :\na)□\n+3\n→\n□\n×4\n60\nb)□\n×3\nA\n-4\n11\n76.\nĐ : Trang đ Nga dng bn ch s 2 cùng v du phép tính và du ngoc\n(nu cn) vit đãy tính có kt qu ln łưt bng 0, 1, 2, 3, 4.\nEm hãy giúp Nga làm điu đó.\nLuyn tp\n77.Thc hin phép tính :\na) 27 . 75 + 25 . 27  150 ;\nb) 12 : {390 : {500 − (125 + 35 . 7)]}.\n32\n\n78.Tính giá tr ca biu thc :\n12 000  (1500 . 2 + 1800.3 + 1800.2 : 3).\n79.\nĐ : Đin vào ch trng ca bài toán sau sao cho đ giài bài toán đ, ta phi\ntính giá tr cùa biu thc nêu trong bài 78.\nAn mua hai bút bi giá .. đng mt chic, mua ba quyn v giá .. đng mt\nquyn, mua mt quyn sách và mt gói phong bì. Bit s tin mua ba quyn\nsách băng s tin mua hai quyn v, tng s tin phi trå là 12 000 đng.\nTính giá mt gói phong bì.\n80.\nĐin vào ô vuông các du thích hp (= , < , >) :\n$1{"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_39",
+    "pointId": "f9724c3e-9664-4828-a156-a41649ba1c80",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "mt quyn sách và mt gói phong bì. Bit s tin mua ba quyn\nsách băng s tin mua hai quyn v, tng s tin phi trå là 12 000 đng.\nTính giá mt gói phong bì.\n80.\nĐin vào ô vuông các du thích hp (= , < , >) :\n$1{□}$\n1³□12 -02\n(0+1)²□0{² +12\n2²}□1 + 3\n2^³3□$3{2-2}\n(1 + 2)² □ 1² + 2²\n3²□1 + 3 + 5\n$3^{{□6^{2- 3{2}$\n(2+3)² □2² + 3²\n4^³□10^{2 -{2.\n81.S dng máy tính b túi\nĐ thêm s vào ni dung b nh, ta n nút :M +.\nĐ bt s  ni dung b nh, ta n nút :M.\nĐ gi li ni dung ghi trong b nh, ta n nút :MR hayRMhayR - CM\nBiu thc\nNú n\nKt quá\n(8  2) . 3\n8\n-\n2\n×\n3\n/\n18\n3 . (8  2)\nThc hin như đng trên\n2.6+3.5\n2\nX\n6\nM+\n3\n×\n5\nM+ MR\n27\n98 2.37\n9\n8\nM+\n2\nX\n7\nM- MR\n24\nChú ý : Khi s đng các nútM+, M−, trên màn hình xut hin ch M.\nSau khi đā s dng nútMRđ tìm kt qu ca phép tính, mun chuyn\nsaπg phép tính mi. đ xoá ch M đó, ta n nútOFF.\nDùng máy tính b túi đ tính :\n(274 + 318) . 6 ;\n34 .29 + 14 . 35 ;\n49 .62- 32.51.\n82.\nĐ : Cng đng các dán ic Vit Nam có bao nhiu dân tc ?\nTính giá tr cùa biu thc 34 3³, em s tìm đưc cu trà li.\n3-TOÁN6/"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_40",
+    "pointId": "836feae7-6317-4203-bfcb-d9645ccea4e5",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "Dùng máy tính b túi đ tính :\n(274 + 318) . 6 ;\n34 .29 + 14 . 35 ;\n49 .62- 32.51.\n82.\nĐ : Cng đng các dán ic Vit Nam có bao nhiu dân tc ?\nTính giá tr cùa biu thc 34 3³, em s tìm đưc cu trà li.\n3-TOÁN6/1-A\n33\n\n§10. Tính cht chia ht ca mt tng\n-\nCó nhng trưng hp không tính tng hai s\nmà vn xác đnh đưc tng đó có chia ht\nhay khng chia ht cho mt s nào đó\n1.\nNhc li v quan h chia ht\nTa đã bit (§6) : S t nhin a chia ht cho s t nhiên b khác 0 nu có st\nnhién k sao cho a = b . k.\nKí hiu a chia ht cho b là a : b.\nNu a không chia ht cho b, ta kí hiu a b.\n2.\nTính cht 1\na) Vit hai schia ht cho 6. Tng ca chúng có chia ht cho 6 không ?\nb) Vit hai s chia ht cho 7. Tng ca chúng có chia ht cho 7 khng ?\n• Nu a  m và b  m thì (a + b) : m.\na m vb  m ⇒ (a + b) : m\nKí hiν“→\" đc là suy ra (hoc kéo theo).\nTrong cách vit tng quát, đ cho gn trong sách không ghi a, b, m  N,\nm ≠ 0.\nTa có th vit a + b : m hoc (a + b) : m đu đưc.\n•\nChú ý :\na) Tính cht 1 cũng đúng đ vi mt hiu (a ≥ b) :\na  m và b  m  (a − b) : m.\nb) Tính c"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_41",
+    "pointId": "78b89974-4172-43bf-8c0d-6b74aaa46095",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "t tng quát, đ cho gn trong sách không ghi a, b, m  N,\nm ≠ 0.\nTa có th vit a + b : m hoc (a + b) : m đu đưc.\n•\nChú ý :\na) Tính cht 1 cũng đúng đ vi mt hiu (a ≥ b) :\na  m và b  m  (a − b) : m.\nb) Tính cht 1 cūng đúng đ v mt tng có nhiu s hng :\nam, b m v cm⇒(a+b+c)m,\nNu tt cá các sô hng cúa mt tng đu chia ht cho cùng mt só\nthì tng chia hét cho só đó.\nam, bm v c m ⇒ (a + b + c)m\n34\n3-TOÁN6/1-B\n\n3.\nTính cht 2\n?2\na) Vit hai s trong đó có mt s không chia ht cho 4, s còn li chia ht\ncho 4. Tng ca chúng có chia ht cho 4 không ?\nb) Vit hai só trong đó có mt s khóng chia ht cho 5, s còn li chia hêt\ncho 5. Tóng ca chúng có chia hét cho 5 không ?\na % mvbm ⇒ (a+b) % m\nChú ý :\na) Tính ch 2 cng đúng đ vi mt hiu (a > b) :\na ¿m vàbm ⇒ (a − b) ∑ m\na m vàb m ⇒ (a − b) ζ m.\nb) Tính cht 2 cng đúng đ vi mt tng có nhiu s hng, trong đó chí có\nmt s hng khng chia ht cho m, các sô hng còn li đu chia ht cho m :\nam, bm và c m ⇒ (a + b+ c) %'m.\nNu chí có mt s hng ca tng khng chia ht cho mt sô, còn các\ns hng khác đu c"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_42",
+    "pointId": "79cebbc1-a5be-4661-ac2c-63ce40a27508",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "nhiu s hng, trong đó chí có\nmt s hng khng chia ht cho m, các sô hng còn li đu chia ht cho m :\nam, bm và c m ⇒ (a + b+ c) %'m.\nNu chí có mt s hng ca tng khng chia ht cho mt sô, còn các\ns hng khác đu chia ht cho s đó thì tng không chia ht cho s đó.\na m, b mvàc m ⇒ (a + b + c)   m\n?3\nKhông tính các tng, các hiu, xét xem các tng, các hiu sau có chia\nht cho 8 không :\n80+168016; 80 +128012 ;\n32 + 40 + 24 ; 32 + 40 + 12.\n?4\nCho ví d hai sa và b trong đó a không chia ht cho 3, b không chia ht\ncho 3 nhưng a + b chia ht cho 3.\nBài tp\n83.√\nÁp dng tính cht chia ht, xét xem mi tng sau có chia ht cho 8 không :\na) 48 + 56 ;\nb) 80 + 17.\n84.\nÁp dng tính cht chia ht, xét xem hiu nào chia ht cho 6 :\na) 54  36 ;\nb) 60  14.\n35\n\n85.Áp dng tính cht chia ht, xét xem tng nào chia ht cho 7 :\na) 35 + 49 + 210 ;\nb) 42 + 50 + 140 ;\nc) 560 + 18 + 3.\n86.Đin du ‘×’ vào ô thích hp trong các câu sau và gii thích điu đó :\nCâu\nDúng\nSai\na) 134 . 4 + 16 chia ht cho 4.\nb) 21 . 8 + 17 chia ht cho 8.\nc) 3 . 100 + 34 chia ht"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_43",
+    "pointId": "2c02c42a-b90c-491c-88c2-73bb0ed7625c",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "42 + 50 + 140 ;\nc) 560 + 18 + 3.\n86.Đin du ‘×’ vào ô thích hp trong các câu sau và gii thích điu đó :\nCâu\nDúng\nSai\na) 134 . 4 + 16 chia ht cho 4.\nb) 21 . 8 + 17 chia ht cho 8.\nc) 3 . 100 + 34 chia ht cho 6.\nLuyn tp\n87.\nCho tng : A = 12 + 14 + 16 + x vi x  N. Tim x dđ :\na) A chia ht cho 2 ;\nb) A không chia ht cho 2.\n88.\nKhi chia s t nhin a cho 12, ta đưc s dư là 8. Hi s a có chia ht cho 4\nkhông ? Có chia ht cho 6 không ?\n89.\nĐin du “×’ vào ô thích hp trong các câu sau :\nCâu\nDúng\nSai\na) Nu mi s hng ca tng chia ht cho 6\nthì tng chia ht cho·6.\nb)Nu mi s hng ca tng khng chia ht cho 6\nthì tng không chia ht cho 6.\nc) Nu tng ca hai s chia ht cho 5 và mt trong\nhai s đó chia ht cho 5 thì s còn li chia ht cho 5.\nd) Nu hiu ca hai s chia ht cho 7 vàmt trong\nhai s đó chia ht cho 7 thì s còn l chia ht cho 7.\n90.\nGch dưi s mà em chn :\na) Nu a : 3 và b : 3 thì tng a + b chia ht cho 6 ; 9 ; 3.\nb) Nu a : 2 và b : 4 thì tng a + b chia ht cho 4 ; 2 ; 6.\nc) Nu a : 6 và b : 9 thì tng a + b chia ht cho 6 ; 3"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_44",
+    "pointId": "2ecc4322-482c-449c-bd47-25095609777a",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "o 7.\n90.\nGch dưi s mà em chn :\na) Nu a : 3 và b : 3 thì tng a + b chia ht cho 6 ; 9 ; 3.\nb) Nu a : 2 và b : 4 thì tng a + b chia ht cho 4 ; 2 ; 6.\nc) Nu a : 6 và b : 9 thì tng a + b chia ht cho 6 ; 3 ; 9.\n36\n\n§11. Du hiu chia ht cho 2, cho 5\nDùng các tính cht chia ht,\ncó th gii thích các du hiu chia ht cho 2, cho 5\n1.\nNhn xét m du\nTa thy : 90 = 9 . 10 = 9 . 2 . 5 chia ht cho 2, cho 5 ;\n610 = 61 . 10 = 61 . 2 . 5 chia ht cho 2, cho 5 ;\n1240 = 124 . 10 = 124 . 2 . 5 chia ht cho 2, cho 5.\nNhn xét : Các s có ch s tn cùng là 0 đu chia ht cho 2 và chia ht\ncho 5.\n2.\nDu hiu chia ht cho 2\nVí d : Xét s n = 43*.\nThay du * bi ch s nào thì n chia ht cho 2 ?\nThay du * bi ch s nào thì n không chia ht cho 2 ?\nGiđi : Ta vit :43* = 430 + *.\nNu thay du * bi mt trong các ch s 0, 2, 4, 6, 8 (tc là ch s chn) thì\nn chia ht cho 2, vì cå hai s hng đu chia ht cho 2.\nKt lun 1. S có ch s tn cùng là ch s chăn thì chia h cho 2.\nNu thay du * bi mt trong các ch s 1, 3, 5, 7, 9 (tc {à ch s l) thì n\nkhng chia ht cho 2,"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_45",
+    "pointId": "3dcb006e-5657-4437-8270-e6d46615124b",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "ì\nn chia ht cho 2, vì cå hai s hng đu chia ht cho 2.\nKt lun 1. S có ch s tn cùng là ch s chăn thì chia h cho 2.\nNu thay du * bi mt trong các ch s 1, 3, 5, 7, 9 (tc {à ch s l) thì n\nkhng chia ht cho 2, vì mt s hng khng chia ht cho 2, s hng còn li\nchia ht cho 2.\nKt lun 2. Scó ch s tn cùng là ch s l thì không chia ht cho 2.\nCác s có ch s tn cùng là ch s chn thì chia ht cho 2\nvà chí nhng sô đó mi chia ht cho 2.\n?1\nTrong các s sau, s nào chia ht cho 2, s nào không chia h cho 2 ?\n328 : 1437 ; 895 ; 1234.\n3.\nDu hiu chia ht cho 5\nVí d : Xét s n = 43*.\nThay du * bi ch s nào thì n chia ht cho 5?\n37\n\nThay du * bi ch s nào thì n không chia ht cho 5?\nGii : Ta vit : 43* = 430 + *.\nNu thay du * bi ch s 0 hoc 5 thì n chia ht cho 5, vì cå hai s hng\nđu chia ht cho 5.\nKt lun 1. S có ch s tn cng là 0 hoc 5 thì chia ht cho 5.\nNu thay du * b mt trong các ch s 1, 2, 3, 4, 6, 7, 8, 9 thì n khôπg chia\nhêt cho 5. vì m s hng khng chia ht cho 5, s hng còn li chia ht cho 5.\nKt lun 2. S có chū s tn cùng khác 0 và 5"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_46",
+    "pointId": "fe0dea06-ec63-400b-898c-b7f1ed149711",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "ì chia ht cho 5.\nNu thay du * b mt trong các ch s 1, 2, 3, 4, 6, 7, 8, 9 thì n khôπg chia\nhêt cho 5. vì m s hng khng chia ht cho 5, s hng còn li chia ht cho 5.\nKt lun 2. S có chū s tn cùng khác 0 và 5 thì không chia ht cho 5.\nCác s có ch s tn cùng là 0 hoc 5 thì chia ht cho 5\nvà ch nhng s dó mi chia ht cho 5.\n?2\nĐin ch s vào du* đ đươc s 37*chia ht cho 5.\nBi tp\n91.Trong các s sau, s nào chia ht cho 2, s nào chia ht cho 5 ?\n652 ; 850 ; 1546 ; 785 ; 6321.\n92.Cho các s : 2141 ; 1345 ; 4620 ; 234. Trong các sδ đó :\na) S nào chia ht cho 2 mà không chia ht cho 5 ?\nb) S nào chia ht cho 5 mà không chia ht cho 2 ?\nc) S no chia ht cho cå 2 và 5 ?\n93.\nTng (hiu) sau có chia ht cho 2 không, có chia ht cho 5 không ?\na) 136 + 420 ;\nb) 625  450 ;\nc) 1.2.3.4.5. 6 + 42 ;\nd) 1.2.3.4.5.635.\n94.\nKhng thc hin phép chia, hãy m s đư khi chia mi s sau đy cho 2,\ncho 5 :\n813; 264; 736; 6547.\n95.Đin ch s vào du * đ đưc s 54 *tho mãn điu kin :\na) Chia ht cho 2 ;\nb) Chia ht cho 5.\n38\n\nLuyn tp\n96.\nĐin ch s vào du *"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_47",
+    "pointId": "64345c26-6abf-4b01-9e2d-83ba7913c470",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "hép chia, hãy m s đư khi chia mi s sau đy cho 2,\ncho 5 :\n813; 264; 736; 6547.\n95.Đin ch s vào du * đ đưc s 54 *tho mãn điu kin :\na) Chia ht cho 2 ;\nb) Chia ht cho 5.\n38\n\nLuyn tp\n96.\nĐin ch s vào du * đ đưc s *85tho măn điu kin :\na) Chia ht cho 2 ;\nb) Chia htcho 5.\n97.\nDùng ba ch s 4, 0, 5, hāy ghép thành các s t nhiên có ba ch s khác\nnhau tho măn điu kin :\na) S đó chia ht cho 2 ;\nb) S đ6 chia ht cho 5.\n98.\nĐánh du “” vào ô thích hp trong các câu sau :\nCâu\nDúng\nSai\na) S có ch s tn cùng bng 4 thì chia ht cho 2.\nb) S chia ht cho 2 thì có ch s tn cng bng 4.\nc) S chia ht cho 2 và chia ht cho 5\nthì có ch s tn cùng bng 0.\nd) S chia ht cho 5 thì có ch s tn cng bng 5.\n99.\nTîm s t nhiên có hai ch sð,\ncác ch s ging nhau, bit\nrăng s đó chia ht cho 2 và\nchia cho 5 thì dư 3.\n100.\nÔ tô đu tiên ra đi năm nào ?\nÔ tô du tin ra di năm\nn = abbc, trong dó n : 5 và\na, b, c  { 1 ; 5 ; 8} (a, b, c khác\nHinh 19\nnhau).\n§12. Du hiu chia ht cho 3, cho 9\nDu hiêu chia ht cho 3, cho 9 có gì khác vi\ndu hiu chia ht ch"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_48",
+    "pointId": "66e6c69e-13e6-40b6-8bfa-7c45fe5c2bbf",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "nào ?\nÔ tô du tin ra di năm\nn = abbc, trong dó n : 5 và\na, b, c  { 1 ; 5 ; 8} (a, b, c khác\nHinh 19\nnhau).\n§12. Du hiu chia ht cho 3, cho 9\nDu hiêu chia ht cho 3, cho 9 có gì khác vi\ndu hiu chia ht cho 2, cho 5?\nNhn xét m đu\nNhn xét : Mi s đu vit đưc dưi dng tng các ch s ca nó cng vi\nmt s chia ht cho 9.\n39\n\nXét s 378, ta thy 378 = 3 . 100 + 7 . 10 + 8.\nVit 100 thành 99 + 1, vit 10 thành 9 + 1 (các s 99 và 9 chia ht cho 9).\nta đưc :\n378 = 3. (99 + 1) +7 .(9 + 1) + 8\n= 3 .99 +3 + 7.9 + 7 + 8\n= (3 + 7 + 8) + (3 . 1 1 .9 + 7 .9)\n= (tng các ch s) + (sδ chia ht cho 9).\nNhư vy, s 378 vit đưc dưi dng tng các ch s ca nó ({à 3 + 7 + 8)\ncng vi mt s chia ht cho 9 ({à 3 . 11 . 9 + 7 . 9).\nVídu: 253 =2.100+5.10+ 3\n= 2 . (99 + 1) + 5 . (9 + 1) + 3\n=2.99+2+5.9+5+3\n= (2 + 5 + 3) + (2 . 11 . 9 + 5 . 9)\n= (tng các ch s) + (s chia ht cho 9).\n2.\nDu hiu chia ht cho 9\nVí d : Áp dng nhn xét m đu, xét xem :\nS 378 có chia ht cho 9 không ? S 253 có chia ht cho 9 không ?\nTheo nhn xét m đu :\n378 = (3 + 7 + 8) + (s"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_49",
+    "pointId": "472013df-efeb-449c-8896-ad64020f12f5",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "ng các ch s) + (s chia ht cho 9).\n2.\nDu hiu chia ht cho 9\nVí d : Áp dng nhn xét m đu, xét xem :\nS 378 có chia ht cho 9 không ? S 253 có chia ht cho 9 không ?\nTheo nhn xét m đu :\n378 = (3 + 7 + 8) + (s chia ht cho 9)\n= 18 + (s chia ht cho 9).\nS 378 chia ht cho 9 vì c hai s hng đu chia ht cho 9.\nKt lun 1. S có tng các ch s chia h cho 9 thì chia h cho 9.\n253 = (2 + 5 + 3) + (s chia ht cho 9)\n= 10 + (s chia ht cho 9).\nS 253 không chia ht cho 9 vì mt s hng không chia ht cho 9, s hng\ncn li chia ht cho 9.\nKt lun 2. S có tng các ch sô không chia ht cho 9 thi khóng chia ht\ncho 9.\nCác s có tng các ch s chia ht cho 9 thi chia ht cho 9\nvà chi nhng s đó mi chia ht cho 9.\n?\nTrong các s sau, s nào chia ht cho 9, s nào không chia ht cho 9 ?\n621 ; 1205 ; 1327 ; 6354.\n40\n\n3.\nDu hiu chia ht cho 3\nVí d : Áp dng nhn xét m đu, xét xem :\nS 2031 có chia ht cho 3 không ? S 3415 có chia ht cho 3 không?\nTheo nhn xét m đu :\n2031 = (2 + 0 + 3 + 1) + (s chia ht cho 9)\n= 6 + (s chia ht cho 9)\n= 6 + (s chia ht cho 3)"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_50",
+    "pointId": "24e488eb-06c1-48df-b7b1-aeef63dbd7d9",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "ng nhn xét m đu, xét xem :\nS 2031 có chia ht cho 3 không ? S 3415 có chia ht cho 3 không?\nTheo nhn xét m đu :\n2031 = (2 + 0 + 3 + 1) + (s chia ht cho 9)\n= 6 + (s chia ht cho 9)\n= 6 + (s chia ht cho 3).\nS 2031 chia ht cho 3 vì c hai s hang đu chia ht cho 3.\n)\nKt lun 1. S có tng các ch s chia ht cho 3 thì chia ht cho 3.\n3415 = (3 + 4 + 1 + 5) + (s chia ht cho 9)\n= 13 + (s chia ht cho 9)\n= 13 + (s chia ht cho 3).\nS 3415 không chia ht cho 3 vì mt s hng không chia ht cho 3, s hng\ncòn li chia ht cho 3,\nKt lun 2. S có tng các ch s khng chia ht cho 3 thì khng chia ht\ncho 3.\nCác s có tng các ch s chia ht cho 3 thì chia ht cho 3\nvà chí nhūng s đó mi chia hét cho 3.\n?2\nĐin chū s vào du * đ đưc s 157*chia ht cho 3.\nBi tp\n101.Trong các s sau, s nào chia ht cho 3, s nào chia h cho 9 ?\n187; 1347 ; 2515 ; 6534 ; 93 258.\n102.Cho các s : 3564 ; 4352 ; 6531 ; 6570 ; 1248.\na) Vit tp hp A các s chia ht cho 3 trong các s trên.\nb) Vit tp hρ B các s chia ht cho 9 trong các s trên.\nc) Dùng kí hiu  đ th hin qua"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_51",
+    "pointId": "2eb4179a-bf3c-4e8e-a325-078c832651a2",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "6534 ; 93 258.\n102.Cho các s : 3564 ; 4352 ; 6531 ; 6570 ; 1248.\na) Vit tp hp A các s chia ht cho 3 trong các s trên.\nb) Vit tp hρ B các s chia ht cho 9 trong các s trên.\nc) Dùng kí hiu  đ th hin quan h gia hai tp hp A và B.\n103.\nTng (hiu) sau có chia ht cho 3 không, có chia ht cho 9 không?\na) 1251 + 5316 ;\nb) 5436  1324 ;\nc) 1.2.3.4.5.6+27.\n41\n\n104. Đin ch s vào du *d :\na) 5*8chia ht cho 3 ;\nb) 6*3chia hêt cho 9 ;\nc) 43*chia ht cho cà 3 và 5 ;\nd) *81* chia ht cho cà 2, 3, 5, 9. (Trong mt s có nhiu du *, các du *\nkhng nht thit thay bi các ch s ging nhau).\n105,\nDùng ba trong bn ch s 4, 5, 3, 0 hãy ghép thành các s t nhiên có ba\nch s sao cho các s đó :\na) Chia ht cho 9 ;\nb) Chia ht cho 3 mà không chia ht cho 9.\nLuyn tp\n106.Vit sô tư nhin nh nht có năm ch s sao cho sð đó :\na) Chia ht cho 3;\nb) Chia ht cho 9.\n107.Đin du “×” vào  thích hp trong các câu sau :\nCâu\nDúng\nSai\na) Mt s chia ht cho 9 thì s đó chia ht cho 3.\nb) Mt s chia ht cho 3 thì s đ chia ht cho 9.\nc) Mt s chia ht cho 15 thì s"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_52",
+    "pointId": "aa79740d-64bf-481e-8952-7fe84efe55a1",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "b) Chia ht cho 9.\n107.Đin du “×” vào  thích hp trong các câu sau :\nCâu\nDúng\nSai\na) Mt s chia ht cho 9 thì s đó chia ht cho 3.\nb) Mt s chia ht cho 3 thì s đ chia ht cho 9.\nc) Mt s chia ht cho 15 thì s đó chia ht cho 3.\nd) Mt s chia ht cho 45 thì s đó chia ht cho 9.\n108.\nMt s có tng các ch s chia cho 9 (cho 3) dư m thì s đó chia cho 9\n(cho 3) cũng đư m,\nVí d : S 1543 có tng các ch s bng : 1 + 5 + 4 + 3 = 13. S 13 chia cho 9\ndư 4, chia cho 3 dư 1. Do đó s 1543 chia cho 9 dư 4, chia cho 3 dư 1.\nTìm s dư khi chia mi s sau cho 9. cho 3 : 1546 ; 1527 ; 2468 ; 1011.\n109.Gi m là s dư ca a khi chia cho 9. Đin vào các ô trng :\na\n16\n213\n827\n468\nm\n110. Trong phép nhân a . b = c, gi :\nm là s dư ca a khi chia cho 9, n là s dư ca b khi chia cho 9,\nr là s dư ca tích m . n khi chia cho 9, d là s dư ca c khi chia cho 9.\n42\n\nĐin vào các ô trng ri so sánh r và d trong mi trưng hp sau :\na\n78\n64\n72\n6\n47\n59\n21\no\n3666\n3776\n1512\nm\n6\nn\n2\nr\n3\nd\n3\nC th em chưa bit\nPHP TH VI S 9\nBài 110 cho ta mt cách kim tra kt qu"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_53",
+    "pointId": "feb68572-cdc2-492c-81db-6487f6480bd3",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "chia cho 9.\n42\n\nĐin vào các ô trng ri so sánh r và d trong mi trưng hp sau :\na\n78\n64\n72\n6\n47\n59\n21\no\n3666\n3776\n1512\nm\n6\nn\n2\nr\n3\nd\n3\nC th em chưa bit\nPHP TH VI S 9\nBài 110 cho ta mt cách kim tra kt qu ca\nphép nhn. Ch cn ln lưt tính m, n, r, d ri\nso sánh r vi d. Nu r ≠ d thì chc chn phép\nm\n6\nnhàn làm sai. Nu r = d thì có nhiu khà\nr\nd\n3\nnāng là phép nhân làm đúng.\no\nTrong thc hành, ta thưng vit các s m, n,\na)\nb)\nr, d như  hình 20a.\nHinh 20\nVi a = 78, b = 47, c = 3666, ta có hình 20b.\n§13. Uc v bi\nThêm nhng cách mi đ din đt quan h a chia ht cho b\n1.\nƯc và bi\nNu có s t nhin a chia ht cho s t nhin b thì ta nói a là bi cα b,\ncòn b gi là ưc ca a.\n?1\nS 18 có là bi ca 3 không ? Có là bi ca 4 không ?\nSó 4 có là ưc ca 12 không ? Có là ưc ca 15 không ?\n43\n\n2.\nCách tm ưc và bi\nTa kí hiu tp hp các ưc ca a là U(a), tp hp các bi ca a là B(a).\nVí đu 1 : Tm các bôi nh hơn 30 ca 7.\nLn lưt nhân 7 vi 0, 1, 2, 3, 4, ta đưc các bi nh hơn 30 ca 7 là : 0, 7,\n14, 21, 28 (bi tip theo ca 7 là 35 ln hơn 30).\nTa có"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_54",
+    "pointId": "35b0f3d0-412c-49f3-a359-ff52b57738b8",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "a là U(a), tp hp các bi ca a là B(a).\nVí đu 1 : Tm các bôi nh hơn 30 ca 7.\nLn lưt nhân 7 vi 0, 1, 2, 3, 4, ta đưc các bi nh hơn 30 ca 7 là : 0, 7,\n14, 21, 28 (bi tip theo ca 7 là 35 ln hơn 30).\nTa có th tìm các bi ca mt só khác 0 bng cách nhn sô đó ln lưt v\n0, 1, 2, 3, ...\n?2\nTìm các s t nhiên x mà x  B(8) và x < 40.\nVí d 2 : Tm tp hp U(8).\nLn lưt chia 8 cho 1, 2, 3, 4, 5, 6, 7, 8, ta thy 8 chi chia ht cho 1, 2, 4, 8.\nDo đó :\nU(8) = {1 ; 2 ; 4 ; 8].\nTa có th tìm các ưc ca a (a > 1) bng cách ln lưt chia a cho các sô t\nnhin tù 1 đn a đ xét xema chia ht cho nhng s nào, khi đó các só y\nlà uc ca a.\n?3\nVit các phán t ca tp hp U(12).\n?4\nTìm các ưc ca l và tìm mt vài bi ca 1.\nBi tp\n111.a) Tim các bi ca 4 trong các s : 8 ; 14 ; 20 ; 25.\nb) Vit tp hp các bi ca 4 nh hơn 30.\nc) Vit dng tng quát các s là bi ca 4.\n112.Tîm các ưc ca 4, ca 6, ca 9, ca t3 và ca 1.\n113.Tìm các s t nhiên x sao cho :\na) x  B(12) và 20 ≤ x ≤ 50 ;\nb) x : 15 và 0 < x ≤ 40 ;\nc) x  U(20) và x > 8 ;\nd) 16 : x.\n44\n\n114.Có 36 hc"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_55",
+    "pointId": "2e5bbb9d-5675-4884-ac9b-7499c85a3237",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "là bi ca 4.\n112.Tîm các ưc ca 4, ca 6, ca 9, ca t3 và ca 1.\n113.Tìm các s t nhiên x sao cho :\na) x  B(12) và 20 ≤ x ≤ 50 ;\nb) x : 15 và 0 < x ≤ 40 ;\nc) x  U(20) và x > 8 ;\nd) 16 : x.\n44\n\n114.Có 36 hc sinh vui chơi. Các bn đó mun chia đu 36 ngưi vào các nhóm.\nTrong các cách chia sau, cách nào thc hin đưc ? Hăy đin vào ô trông\ntrong trưng hp chia dưc.\nCách chia\nS nhóm\nS ngưi  mt nhóm\nTh nht\n4\nTh hai\n6\nThú ba\n8\nTh tư\n12\nTrò chơi Đưa nga v đich\"\nLúc đu, nga đt  ô s 1, đích   s 18 (h.21).\nNga\nDích\n-\n7\n1\n2 3 4 5 6 7' 8 9 10 11 12 13 14 15 16 17 18\nHinh 21\nHai bn A và B ln lưt đưa ngư v phía đích, mi ln đn lưt phi đi it nht 1 ,\nnhiu nht 3 . Ngưi nào đưa nga v ích trưc là ngưi thng cuc.\nCc em hãy cùng chơi và tìm cách chơi đ thng cuc.\nCh  : Saư mt s ván có th đi lut chơi : Thay điu kin đ nhiu nht 3  bi\n2 6, hoc 4 ô...\n§14. S nguyên t. Hp s. Bng s nguyn t\nMi s trong các s 2, 3, 5, 7 có bao nhiu ưc\n: ?\n1.\nS ngưyên t. Hp s\nXét bng sau :\nSó a\n2\n3\n4\n5\n6\nCác ưc ca a\n1 ; 2\nl ; 3\n1 ; 2 ; 4\n1 ; 5\n1 ;2"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_56",
+    "pointId": "7647ead3-0aef-4786-a4bb-7d321bdd253e",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "3  bi\n2 6, hoc 4 ô...\n§14. S nguyên t. Hp s. Bng s nguyn t\nMi s trong các s 2, 3, 5, 7 có bao nhiu ưc\n: ?\n1.\nS ngưyên t. Hp s\nXét bng sau :\nSó a\n2\n3\n4\n5\n6\nCác ưc ca a\n1 ; 2\nl ; 3\n1 ; 2 ; 4\n1 ; 5\n1 ;2 ;3 ; 6\n45\n\nTrong các s 2, 3, 4, 5, 6, ta thāy :\nS 2, s 3 và sδ 5 chi có hai ưc là 1 và chính nó ; s 4 và s 6 có nhiu hơn\nhai μc.\nTa gi các sô 2, 3, 5 là s nguyên t, các s 4 và 6 là hp s.\nSó nguyn t là só t nhin lón hơn 1, ch có hai ưc là 1 và chính nó.\nHp s là s t nhin lón hon 1, có nhiu hơn hai ưc.\n?\nTrong các s7, 8, 9, s nào là sô nguyên tô, sô nào là hp sô ? Vi sao ?\nChú ý :\na) S0 và s 1 không là s nguyn t và cng khng là hp s.\nb) Các s nguyên tô nh hơn 10 là 2, 3, 5, 7.\n2.\nLp bng các s nguyên t nh hơn 100\nTrưc ht ta vit các s t nhiên t 2 đn 99, chúng gm các s nguyn t và\nhp s. Ta s loi đi các hp s. Ta đã bit các s nguyn t nh hơn 10 là\n2, 3, 5, 7.\nGiū lai s 2, loai các s là bi ca 2 mà łn hơn 2.\nGi lai s 3, loai các s là bôi ca 3 mà ln hơn 3.\nGi lai sô 5, loai các slà bôi ca 5 mà lón hon"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_57",
+    "pointId": "5cab7c72-a5b3-479d-a69d-7c7332b589a6",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "ác hp s. Ta đã bit các s nguyn t nh hơn 10 là\n2, 3, 5, 7.\nGiū lai s 2, loai các s là bi ca 2 mà łn hơn 2.\nGi lai s 3, loai các s là bôi ca 3 mà ln hơn 3.\nGi lai sô 5, loai các slà bôi ca 5 mà lón hon 5.\nGi lai s 7, loai các s là bôi ca 7 mà ln hơn 7.\nCác s còn li trong bng không chia ht cho mi s ngưyên t nh hơn 10.\nChúnglà các s nguyên t và đưc đóng khung trong bng sau :\n2\n3\n4\n5\n6\n7\n8\n2\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40\n41\n42\n43\n44\n45\n46\n47\n48\n49\n50\n51\n52\n53\n54\n55\n56\n57\n58\n59\n60\n61\n62\n63\n64\n65\n66\n67\n68\n69\n70\n71\n72\n73\n74\n75\n76\n77\n78\n79\n80\n81\n82\n83\n84\n85\n86\n87\n88\n89\n90\n91\n92\n93\n94\n95\n96\n97\n98\n99\n46\n\nTa đưc 25 s nguyn t nh hơn 100(*) là : 2, 3, 5, 7, 11, 13, 17, 19, 23, 29,\n31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97.\nS nguyén t nh nht là s2, đó là sô nguyn t chăn duy nht.\nCui sách có bàng các s nguyên t nh hơn 1000.\nBi tp\n115.Các s sau là s nguyên t hay hp s ?\n312; 213; 435;417; 3311;67.\n116.Gi P là tp hp các s ngu"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_58",
+    "pointId": "3fb07f00-6512-4331-8a3c-268923136dfa",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "nguyén t nh nht là s2, đó là sô nguyn t chăn duy nht.\nCui sách có bàng các s nguyên t nh hơn 1000.\nBi tp\n115.Các s sau là s nguyên t hay hp s ?\n312; 213; 435;417; 3311;67.\n116.Gi P là tp hp các s nguyn t. Đin kí hiu ,  hoc  vào ô vung\ncho đúng :\n83]P, 91□P, 15□N. P□N.\n117.Dùng bång s nguyên tô  cui sách, tìm các s nguyên t trong các s sau :\n117; 131; 313; 469; 647.\n118.Tng (hiu) sau là s nguyn t hay hp s?\na) 3.4.5 + 6.7 ;\nb)7.9.l1.13-2.3.4.7;\nc)3.5.7+11.13.17;\nd) 16 354 + 67 541.\n119.Thay ch s vào du * đ dưc hp s :1* ; 3*.\nLuyên tp\n120.Thay ch s vào du * đ đưc s nguyên t : 5* ; 9*.\n121.a) Tîm s t nhiên k đ 3 . k là s nguyên t.\nb) Tìm s t nbin k đ 7 . k tà s nguyên t.\n122.Đin du “×” vào ô thích hp :\nCâu\nDúng\nSai\na) Có hai sô t nhiên lin tip đu là s nguyên t.\nb) Có ba s l lin tip đu là s nguyên t.\nc) Mi s nguyên t đu là s lè.\nd) Mi s nguyên t đu có ch s tn cùng là mt\ntrong các ch s 1, 3, 7, 9.\n(*) Trong cách làm trn, các hp s đưc sàng lc đi, các s ngưyên t đưc gi li. Nhà toán\nhc c Hi Lp"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_59",
+    "pointId": "b7292ed2-e4ee-4745-853d-40dcb10ef199",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "uyên t.\nc) Mi s nguyên t đu là s lè.\nd) Mi s nguyên t đu có ch s tn cùng là mt\ntrong các ch s 1, 3, 7, 9.\n(*) Trong cách làm trn, các hp s đưc sàng lc đi, các s ngưyên t đưc gi li. Nhà toán\nhc c Hi Lp Ø-ra-t-xten (276 - 194 trưc Cng nguyn) đāvit các s ưên giy c sy\ncng trn mt cái khung ri di thng các hp s. Bng các s nguyên t còn li ging như\nmt cái sàng và dưc gi là sàng O-ra-t-xten.\n47\n\n123. Đin vào bng sau mi s nguyên t p mà bình phương ca nó không vưt\nquá a, túc là p² ≤ a :\na\n29\n67\n49\n127\n173\n253\n2,3,5\np\nCó th em chưa bit\nKIM TRA MT S LÀ S NGUYN T\nĐ kt lun s a là s nguyên t (a > 1), ch cn chng t rng nó không chia ht\ncho mi s nguyên t mà binh phương không vưt quá a. Như vy :\n29 là s nguyên t vì nó không chia ht cho 2, 3, 5.\n67 là s nguyên t vì nó không chia ht cho 2, 3, 5, 7.\n127 là s nguyên t vì nó không chia ht cho 2, 3, 5, 7,11.\n173 là s nguyên t vì nó không chia ht cho 2, 3, 5, 7, 11, 13.\n124.\nMáy bay có đng cơ ra đi năm nào?\nMáy bay có đng cơ ra đi năm\nabcd, trong đó :\na là s có đ"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_60",
+    "pointId": "66b7f9f6-49eb-412c-a0e0-c4e7eb615fae",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "ên t vì nó không chia ht cho 2, 3, 5, 7,11.\n173 là s nguyên t vì nó không chia ht cho 2, 3, 5, 7, 11, 13.\n124.\nMáy bay có đng cơ ra đi năm nào?\nMáy bay có đng cơ ra đi năm\nabcd, trong đó :\na là s có đúng mt ưc ;\nb là hp s l nh nht ;\nc không phi là s nguyên t,\nkhông phi là hp s và c ≠ 1 ;\nd là s nguyên t l nh nht.\nHình 22\n§15. Phân tích mt s ra tha s nguyên t\nLàm th nào đ vit mt s dưi dng\ntích các tha s nguyên t?\nPhân tích mt s ra tha snguyên t là gì?\nVí d :Vit sô 300 dưi dng mt tích ca nhiu tha s lón hon 1, vi\nmi tha s lai làm như vy (nu có th).\n48\n\nChng hn có th làm như sau :\n300\n300\n300\n6\n50\n3\n100\n3\n100\n/\\\n/\n/\\\n2 3 2 25\n10\n10\n4\n25\n/\\\n/ 70\n/\n5 5\n2 5 2 5\n2 2 5 5\nHinh 23\nHinh 24\nHinh 25\n300 = 6. 50 =2.3.2.25 =2.3.2.5.5 (h.23).\n300=3.100=3.10.10 =3.2.5.2.5(h.24).\n300=3.100=3.4.25 =3.2.2.5.5(h.25).\nCác s 2, 3, 5 là các s ngưyên t. Ta nói rng 300 đã đư phân tích ra tha\ns nguyên t.\nPhân tích mt s t nhiên lón hơn 1 ra thùa s nguyn tó là vit s dó\ndưi dng mt tích các thùa s nguyén t.\n•\nChú ý :"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_61",
+    "pointId": "8029dfd7-6630-469a-b73f-2be710663d49",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "h.25).\nCác s 2, 3, 5 là các s ngưyên t. Ta nói rng 300 đã đư phân tích ra tha\ns nguyên t.\nPhân tích mt s t nhiên lón hơn 1 ra thùa s nguyn tó là vit s dó\ndưi dng mt tích các thùa s nguyén t.\n•\nChú ý :\na) Dng phân tích ra tha s nguyên t ca mi s nguyên tlà chinh sô đó.\nb) Mi hp s đu phân tích đưc ra tha s nguyn tô.\n2.\nCách phân tích mt s ra tha s nguyên t\nTa còn có th phân tích s 300 ra tha s nguyên t \"theo ct dc\" :\n300\n2\n150\n2\n75\n3\n25\n5\n5\n5\n1\nDo dó 300 = 2 .2 .3 .5 .5.\nVit gn bng lu tha, ta đưc : 300 = 2² . 3 . 52 .\n(Trong cách phân tích mt s ra tha s nguyên t, ta thưng vit các ưc\nnguyén t theo th t t nh đn ln).\n4-TOÁNG/1-A\n49\n\nNhn xét : Dù phân tích mt s ra tha s nguyên t băng cách nào thì cui\ncùng ta cūng đưc cùng mt kt qu.\nPhán tích sô 420 ra tha s nguyên tô.\nBài tp\n125.Phân tích các s sau ra tha s nguyên t :\na) 60 ;\nb) 84 ;\nc) 285 ;\nd) 1035 ;\ne) 400 ;\ng) 1 000 000.\n126.An phân tích các s 120, 306, 567 ra tha s nguyên t như sau :\n120 = 2 . 3 . 4 . 5 ;\n306=2.3.51;\n567 = 9².7.\nAn làm n"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_62",
+    "pointId": "1580be4f-33fb-4f74-b92f-c9c9ccf3c1ab",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "au ra tha s nguyên t :\na) 60 ;\nb) 84 ;\nc) 285 ;\nd) 1035 ;\ne) 400 ;\ng) 1 000 000.\n126.An phân tích các s 120, 306, 567 ra tha s nguyên t như sau :\n120 = 2 . 3 . 4 . 5 ;\n306=2.3.51;\n567 = 9².7.\nAn làm như trên có đúng không ? Hāy sa li trong trưng hp An làm\nkhông đng.\n127. Phân tích các s sau ra tha s nguyn t ri cho bit mi s đó chia ht cho\ncác s nguyên t nào ?\na) 225 ;\nb) 1800 ;\nc) 1050 ;\nd) 3060.\n128.Cho s a = 2³ . 5² .11. Mõi s 4, 8, 16, 11, 20 có là ưc ca a hay không ?\nLuyn tp\n129. a) Cho s a = 5 . 13. Hãy vit tt cà các ưc ca a.\nb) Cho s b = 2º . Hāy vit tt c các ưc ca b.\nc) Cho s c = 3² . 7. Hăy vit tt c các ưc ca c.\n130.Phân tích các s sau ra tha s nguyên t ri tìm tp hp các ưc ca mi s :\n5175;42;30.\n131. a) Tích ca hai s t nhiên bng 42. Tm mi s.\nb) Tích ca hai s t nhin a và b bng 30. Tm a và b, bit rng a < b.\n132.Tâm có 28 viên bi. Tâm mun xp s bi dó vào các túi sao cho s bi  các\ntúi đu bng nhau. Hi Tm có th xp 28 vién bi đ vào my túì ? (k cà\ntrưng hp xp vào mt túi).\n50\n4 -TOÁN6/1-8"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_63",
+    "pointId": "73ca8e3d-73e0-4d88-9b13-e8ffac8027e6",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "a và b, bit rng a < b.\n132.Tâm có 28 viên bi. Tâm mun xp s bi dó vào các túi sao cho s bi  các\ntúi đu bng nhau. Hi Tm có th xp 28 vién bi đ vào my túì ? (k cà\ntrưng hp xp vào mt túi).\n50\n4 -TOÁN6/1-8\n\n133.a) Phn tích s 111 ra tha s nguyên t ri tìm tp hp các ưc ca 111.\nb) Thay du * bi ch s thch hp :\n**  * = 111.\nCó th em chưa bit\nCCH XC ĐNH S LUNG CÁC UC CA MT S\nĐ tính s lưng các ưc ca s m (m > 1) ta xét dng phn tích ca s m ra tha\ns nguyên t :\nNu m = a* thì m có x + 1 ưc.\nNu m = a* .b thì m có (x + 1)(y + 1) ưc.\nNéu m = a*.b.c² thì m có (x + 1)(y + 1)(z + 1) ưc.\nV d : S 32 = 25 nên s 32 có 5 + 1 = 6 (ưc).\nS 63 = 3².7 nên s 63 có (2 + 1)(1 + 1) = 6 (ưc).\nS 60 = 2².3.5 nên s 60 có (2 + 1)(1 + 1)(1 + 1) = 12 (ưc).\nEm hãy th đng công thc trn đ tính s lưng các ưc ca 81, 250, 126.\n§16. c chung v bi chung\nNhng s nào va là ưc ca 4, va là ưc ca 6 ?\nTa chi xét ưc chung, bi chung ca các s khác 0.\n1.\nUc chung\nVí d : Vit tp hp các ưc ca 4 và tp hp các ưc ca 6, ta c :\nU(4) = {1 ; 2 ; 4}\nU(6) = {1 ; 2"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_64",
+    "pointId": "cd992b60-435f-425a-b874-daab39789f61",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "bi chung\nNhng s nào va là ưc ca 4, va là ưc ca 6 ?\nTa chi xét ưc chung, bi chung ca các s khác 0.\n1.\nUc chung\nVí d : Vit tp hp các ưc ca 4 và tp hp các ưc ca 6, ta c :\nU(4) = {1 ; 2 ; 4}\nU(6) = {1 ; 2 ; 3 ; 6}\nCác sð 1 và 2 va là ưc ca 4, va là ưc ca 6. Ta nói chúng là các\nưc chung ca 4 và 6.\nUc chung ca hai hay nhiu sô là uc cúa tt c các sô đó.\n51\n\nTa kí hiu tp hp các ưc chug ca 4 và 6 là UC (4, 6). Ta c :\nUC (4, 6) = (1 ; 2}.\nx  UC (a, b) nu a : x v b : x\nTương t ta cũng có :\nx  UC (a, b, c) nu a  x , b  x và c : x\n?1\nKhng đnh sau đúng hay sai ?\n8  UC (16, 40) ;\n8  UC (32, 28).\n2.\nBi chung\nVí đ : Vit tp hp A các bi ca 4 và tp hp B các bi ca 6, ta có :\nA = {0 ; 4 ; 8 ; 12 ; 16 ; 20 ; 24 ; 28 ; ...}\nB = {0 ; 6 ; 12 ; 18 ; 24 ; ...}\nCác s 0, 12, 24, ... va là bi ca 4, va là bi ca 6. Ta nói chúng là các\nbi chung cúa 4 và 6.\nBi chung ca hai hay nhiu s là bi ca t c các s đó.\nTa kí hiu tp hp các bi chung ca 4 và 6 là BC (4, 6).\nx  BC (a, b) n x  a v x : b\nTương t ta cng có :\nx  BC (a, b, c)"
+  },
+  {
+    "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_65",
+    "pointId": "986179b3-03b5-4660-9623-85193175c16f",
+    "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+    "subject": "",
+    "chapter": 0,
+    "content": "chúng là các\nbi chung cúa 4 và 6.\nBi chung ca hai hay nhiu s là bi ca t c các s đó.\nTa kí hiu tp hp các bi chung ca 4 và 6 là BC (4, 6).\nx  BC (a, b) n x  a v x : b\nTương t ta cng có :\nx  BC (a, b, c) nu x : a, x : b và x : c\n?2\nĐin s vào ô vuông đ đưc mt khng đnh đúng :\n6  BC (3.σ).\nChú ý\nTp hp UC (4, 6) = {1 ; 2}, to thành bi\n• 3\ncác phn t chung ca hai tp hp Ư(4) và\n• 6\nU(6), gi là giao ca hai tp hop U(4) và\nU(6) (phn gch sc trn hìh 26).\nU(4)\nU(6)\nGiao ca hai tp hp là mt tp hp gm\nUC(4, 6)\nHinh 26\ncác phn t chung ca hai tp hp đó.\n52"
+  },
+  {
+    "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_0",
+    "pointId": "07fb08c4-3136-4a7e-b0c5-bb8c657380b1",
+    "pdfUploadId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840",
+    "subject": "",
+    "chapter": 0,
+    "content": "UBND PHƯỜNG TAM LONG **TRƯỜNG TRUNG HỌC CƠ SỞ DƯƠNG VĂN MẠNH** \n\n## **ĐỀ CƯƠNG ÔN TẬP KIỂM TRA ĐÁNH GIÁ CUỐI HỌC KÌ II MÔN TOÁN – LỚP 6 -NĂM HỌC: 2025 - 2026** \n\n## **Phần I: Kiến thức trọng tâm** \n\n**Phần số học:** \n\n+ Khái niệm phân số, cách viết và đọc phân số, hai phân số bằng nhau. \n\n+ Tính chất cơ bản của phân số \n\n- + So sánh phân số \n\n- + Các phép tính cộng, trừ, nhân, chia phân số. \n\n- + Giá trị phân số của một số \n\n+ Hỗn số, số thập phân, các phép tính với số thập phân \n\n+ Tỉ số, tỉ số phần trăm, các bài toán về tỉ số phần trăm. \n\n**Phần hình học:** \n\n+ Hình có trục đối xứng, hình có tâm đối xứng \n\n+Ứng dụng trong cuộc sống cúa tính đối xứng. \n\n+ Điểm, đường thẳng, tia, đoạn thẳng, đường thẳng song song và cắt nhau. \n\n+ Trung điểm đoạn thẳng \n\n+ Góc và các loại góc đặc biệt. \n\n**Phần xác suất thống kê** \n\n+ Phép thử nghiệm – sự kiện \n\n+ Xác suất thực nghiệm \n\n**Phần II: Một số dạng bài tập** \n\n**A. TRẮC NGHIỆM:** _Khoanh tròn chữ cái đứng trước câu trả lời đúng duy nhất_ **Câ"
+  },
+  {
+    "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_1",
+    "pointId": "1526a50a-fef3-4646-a58d-81ab3f6c1711",
+    "pdfUploadId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840",
+    "subject": "",
+    "chapter": 0,
+    "content": "Phần xác suất thống kê** \n\n+ Phép thử nghiệm – sự kiện \n\n+ Xác suất thực nghiệm \n\n**Phần II: Một số dạng bài tập** \n\n**A. TRẮC NGHIỆM:** _Khoanh tròn chữ cái đứng trước câu trả lời đúng duy nhất_ **Câu 1.** Phân số[74] được viết dưới dạng hỗn số là 8 \n\n**==> picture [426 x 258] intentionally omitted <==**\n\n1 \n\n**Câu 6.** 5% của 80m là **A.** 400m \n\n**C.** 1600m \n\n**D.** 4m \n\n**Câu 7.** Biết[2] của x bằng 40 thì giá trị của x là 5 \n\n## **B.** 16m \n\n**A.** 16 **B.** -16 **C.** 100 **D.** -100 **Câu 8.** Làm tròn số 69,283 đến chữ số thập phân thứ 2 ta được kết quả là **A.** 69,28 **B.** 69,29 **C.** 69,30 **D.** 70 **Câu 9.** Làm tròn số 53,226 đến hàng phần mười ta được kết quả là **A.** 53 **B.** 54 **C.** 53,2 **D.** 53,23 **Câu 10.** Kết quả so sánh hai số thập phân 895,169 và 895,166 là **A.** 895,169 > 895,166 **B.** 895,169 = 895,166 **C.** 895,169 < 895,166 **D.** Không so sánh được **Câu 11.** Trong một cuộc thi chạy 50m nam, có 3 bạn học sinh đạt thành tích cao nhất là Tùng 59,"
+  },
+  {
+    "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_2",
+    "pointId": "6babb2b6-7690-4821-96e2-d84e2955db4f",
+    "pdfUploadId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840",
+    "subject": "",
+    "chapter": 0,
+    "content": "**A.** 895,169 > 895,166 **B.** 895,169 = 895,166 **C.** 895,169 < 895,166 **D.** Không so sánh được **Câu 11.** Trong một cuộc thi chạy 50m nam, có 3 bạn học sinh đạt thành tích cao nhất là Tùng 59,42 giây, Bình 52,25 giây, Nam 56,85 giây. Các vị trí về nhất, nhì, ba lần lượt là **A.** Tùng, Bình, Nam. **B.** Nam, Tùng, Bình. **C.** Bình, Nam, Tùng. **D.** Bình, Tùng, Nam. **Câu 12.** Giá trị của x thỏa mãn (-1,23) . x = 4,551 là **A.** -3,6 **B.** -3,7 **C.** -3,8 **D.** -3,9 **Câu 13.** Phân số[8] viết dưới dạng phần trăm có kết quả là 25 **A.** 32% **B.** 68% **C.** 320% **D.** 8% **Câu 14.** 40% số học sinh của lớp 6A là 20 bạn. Vậy lớp 6A có số học sinh là **A.** 60 bạn **B.** 55 bạn **C.** 50 bạn **D.** 40 bạn \n\n**==> picture [413 x 62] intentionally omitted <==**\n\n**Câu 16.** Trong hình vẽ dưới đây, đường thẳng d đi qua những điểm nào? \n\n**==> picture [198 x 81] intentionally omitted <==**\n\n**A.** _K_ , _O_ . **B.** _K_ , _H_ . **C.** _O_ , _E_ . **D.** _E_ , _H_ **Câu 17.** T"
+  },
+  {
+    "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_3",
+    "pointId": "ec00f9cc-b452-4951-96d9-b02e109ef795",
+    "pdfUploadId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840",
+    "subject": "",
+    "chapter": 0,
+    "content": "g hình vẽ dưới đây, đường thẳng d đi qua những điểm nào? \n\n**==> picture [198 x 81] intentionally omitted <==**\n\n**A.** _K_ , _O_ . **B.** _K_ , _H_ . **C.** _O_ , _E_ . **D.** _E_ , _H_ **Câu 17.** Trong hình vẽ dưới đây, kể tên một bộ ba điểm thẳng hàng? \n\n**==> picture [176 x 75] intentionally omitted <==**\n\n**==> picture [457 x 12] intentionally omitted <==**\n\n2 \n\n**Câu 18.** Trong hình vẽ dưới đây, điểm nào nằm giữa hai điểm C và D ? \n\n**==> picture [188 x 54] intentionally omitted <==**\n\n**A.** A **B. Câu 19.** Chọn phát biểu đúng **A.** Góc có số đo 120120 _[[o]]_ là góc vuông. \n\n**B.** C **C.** E **D.** D \n\n**A.** Góc có số đo 120120 _[[o]]_ là góc vuông. **B.** Góc có số đo 80 _[o]_ là góc tù. **C.** Góc  có số đo 100 _[o]_ là góc nhọn. **D.** Góc có số đo 170 _[o]_ là góc tù. **Câu 20.** Trong hình vẽ, góc tù được biểu diễn bởi: _**a) b) c) d)**_ **A.** Hình a **B.** Hình b **C.** Hình c **D.** Hình d \n\n0 0 0 0 0 **Câu 21.** Cho các góc với số đo như sau: A = 180 ; B = 15 ;C"
+  },
+  {
+    "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_4",
+    "pointId": "e26c4ea0-0eb2-40eb-97ac-9fde2cffdbd0",
+    "pdfUploadId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840",
+    "subject": "",
+    "chapter": 0,
+    "content": "âu 20.** Trong hình vẽ, góc tù được biểu diễn bởi: _**a) b) c) d)**_ **A.** Hình a **B.** Hình b **C.** Hình c **D.** Hình d \n\n0 0 0 0 0 **Câu 21.** Cho các góc với số đo như sau: A = 180 ; B = 15 ;C = 30 ; D = 95 ; E = 90 . Trong các góc đó, số góc nhọn là **A.** 1 **B.** 2 **C.** 3 **D.** 4 **Câu 22.** Cho hình vẽ bên. Điểm thuộc đoạn thẳng NQ là \n\n**==> picture [231 x 35] intentionally omitted <==**\n\n**A.** Điểm P **B.** Điểm N **Câu 23.** Cho hình vẽ, chọn khẳng định sai \n\n**B.** Điểm N \n\n**C.** Điểm M **D.** Điểm Q \n\n**==> picture [143 x 113] intentionally omitted <==**\n\n**A.** Đường thẳng m đi qua điểm A. **B.** Đường thẳng n không đi qua điểm A. \n\n**C.** Đường thẳng n đi qua điểm B. \n\n**D.** Đường thẳng m đi qua ba điểm A, B, C. \n\n**Câu 24.** Điểm M là trung điểm của đoạn thẳng AB khi \n\n**B.** M nằm giữa A và B \n\n**A.** MA = MB \n\n**C.** M nằm giữa A và B và MA = MB **D.** AM = AB **Câu 25.** Có nhiều nhất bao nhiêu đường thẳng đi qua ba điểm phân biệt thẳng hàng cho trước **A.**"
+  },
+  {
+    "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_5",
+    "pointId": "f96f7752-8f2f-496a-af87-81e2fd836dc4",
+    "pdfUploadId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840",
+    "subject": "",
+    "chapter": 0,
+    "content": "hi \n\n**B.** M nằm giữa A và B \n\n**A.** MA = MB \n\n**C.** M nằm giữa A và B và MA = MB **D.** AM = AB **Câu 25.** Có nhiều nhất bao nhiêu đường thẳng đi qua ba điểm phân biệt thẳng hàng cho trước **A.** Vô số **B.** 2 **C.** 0 **D.** 1 **Câu 26.** Góc xOt dưới đây có số đo là \n\n**==> picture [208 x 98] intentionally omitted <==**\n\n**A.** 150  **B.** 120  \n\n**C.** 30  **D.** 50  **Câu 27.** Trong hình vẽ dưới đây có số góc đỉnh A là \n\n**==> picture [140 x 73] intentionally omitted <==**\n\n**A.** 2 góc \n\n**B.** 3 góc \n\n**C.** 4 góc **D.** 5 góc \n\n3 \n\n**Câu 28.** Tập hợp các kết quả có thể xảy ra của phép thử nghiệm tung một đồng xu là \n\n**A.** X = {N, S} **B.** X = {N} **C.** X = {S} **D.** X = {NN, S} \n\n**Câu 29.** Hãy viết tập hợp các kết quả có thể xảy ra khi gieo một con xúc xắc 6 mặt \n\n**A.** 1; 2; 3; 4; 5; 6 **B.** Y = 6 **C.** 6 **D.** Y = {1; 2; 3; 4; 5; 6} **Câu 30.** Trong hộp có 10 lá thư có bì thư giống nhau, bên trong mỗi bì thư có 1 mảnh giấy và được đánh số từ 1 đến 10. M"
+  },
+  {
+    "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_6",
+    "pointId": "e088a931-90be-45a1-a266-8269bfab9989",
+    "pdfUploadId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840",
+    "subject": "",
+    "chapter": 0,
+    "content": "**A.** 1; 2; 3; 4; 5; 6 **B.** Y = 6 **C.** 6 **D.** Y = {1; 2; 3; 4; 5; 6} **Câu 30.** Trong hộp có 10 lá thư có bì thư giống nhau, bên trong mỗi bì thư có 1 mảnh giấy và được đánh số từ 1 đến 10. Mỗi bạn lấy ngẫu nhiên một bì thư, xem số ghi trên lá thư rồi trả lại vào bì và cho vào hộp. Tập hợp tất cả các kết quả có thể xảy ra là \n\n**A.** A = {1; 2; 3; 4; 5; 6; 7; 8; 9; 10} **B.** A = {10} **C.** 10 **D.** 1 **Câu 31.** Trong một hộp có 1 quả bóng xanh và 9 bóng vàng có kích thước giống nhau. An lấy ra đồng thời 2 bóng từ hộp, hỏi có tất cả bao nhiêu kết quả có thể xảy ra? \n\n**A.** 1 **B.** 2 **C.** 3 **D.** 4 \n\n## **B. TỰ LUẬN I. SỐ HỌC** \n\n_**Bài 1**_ **:** Tính giá trị của các biểu thức sau \n\n**==> picture [463 x 192] intentionally omitted <==**\n\n_**Bài 3:**_ Tìm x, biết: \n\n**==> picture [423 x 89] intentionally omitted <==**\n\n_**Bài 5**_ **:** Tìm tỉ số giữa hai số a và b, biết \n\na) a = 12kg và b = 18kg \n\n**==> picture [148 x 27] intentionally omitted <==**\n\n**==> picture [427"
+  },
+  {
+    "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_7",
+    "pointId": "83c2d6e1-d384-42fb-b55a-f84174407b4c",
+    "pdfUploadId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840",
+    "subject": "",
+    "chapter": 0,
+    "content": "cture [423 x 89] intentionally omitted <==**\n\n_**Bài 5**_ **:** Tìm tỉ số giữa hai số a và b, biết \n\na) a = 12kg và b = 18kg \n\n**==> picture [148 x 27] intentionally omitted <==**\n\n**==> picture [427 x 88] intentionally omitted <==**\n\n4 \n\n− _e_ ) 5,36.12,34 + ( 5,36 ) .2,34 _**Bài 8** :_ Một lớp có 40 học sinh xếp loại học lực gồm ba loại: Tốt, Khá, Đạt. Số học sinh Tốt 3 chiếm[1] 5  số học sinh cả lớp. Số học sinh đạt bằng 8  số học sinh còn lại. \n\na) Tính số học sinh mỗi loại. \n\nb) Tính tỉ số phần trăm số học sinh khá so với cả lớp. _**Bài 9**_ **:** Bài kiểm tra Toán của lớp 6A sau khi chấm xong được xếp thành 3 loại: số bài loại Tốt 2 chiếm 8[3] tổng số bài, số bài loại khá bằng 5 tổng số bài. Số bài loại Đạt chiếm 9 bài. \n\na) Tính tổng số bài kiểm tra của lớp 6A. \n\nb) Tính tỉ số phần trăm của số bài loại giỏi so với tổng số bài của lớp. _**Bài 10**_ : Một hình chữ nhật có chiều dài bằng 30m, chiều rộng bằng 75% chiều dài. Tính chu vi và diện tích hình chữ nhật đó. \n\n_**Bài 11**_ *"
+  },
+  {
+    "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_8",
+    "pointId": "7c42305d-f571-429e-8c53-ecedfc8a8c79",
+    "pdfUploadId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840",
+    "subject": "",
+    "chapter": 0,
+    "content": "trăm của số bài loại giỏi so với tổng số bài của lớp. _**Bài 10**_ : Một hình chữ nhật có chiều dài bằng 30m, chiều rộng bằng 75% chiều dài. Tính chu vi và diện tích hình chữ nhật đó. \n\n_**Bài 11**_ **:** Khu vườn nhà ông Năm trồng 250 cây ăn trái gồm ba loại: xoài, cam và nhãn. Trong đó \n\nsố cây xoài chiếm 20% tổng số cây của vườn và số ~~c~~ ây cam bằng[3] 5  số cây xoài. \n\na) Tính số cây mỗi loại có trong khu vườn. \n\nb) Tính tỉ số phần trăm số cây cam so với tổng số cây trong khu vườn. \n\n_**Bài 12:**_ Một cửa hàng nhập về 100 cái áo với giá gốc mỗi cái là 250 000 đồng. Cửa hàng đã bán \n\n60 cái áo với giá mỗi cái lãi 25% so với giá gốc; 40 cái còn lại bán lỗ 5% so với giá gốc. Hỏi sau khi bán hết 100 cái áo cửa hàng đó lãi hay lỗ bao nhiêu tiền? \n\n_**Bài 16**_ **:** Cô Hà mua 80 cái quần với giá mua một cái quần là 250 000 đồng. Lúc đầu cô bán 40 cái quần so với giá mua cô lãi được 20%, sau đó cô bán 40 cái quần còn lại so với giá cô mua lỗ 5%. Hỏi khi bán hết 80 cái quần, cô Hà lời"
+  },
+  {
+    "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_9",
+    "pointId": "39173935-0842-4d68-b6a2-89cebbb41699",
+    "pdfUploadId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840",
+    "subject": "",
+    "chapter": 0,
+    "content": "với giá mua một cái quần là 250 000 đồng. Lúc đầu cô bán 40 cái quần so với giá mua cô lãi được 20%, sau đó cô bán 40 cái quần còn lại so với giá cô mua lỗ 5%. Hỏi khi bán hết 80 cái quần, cô Hà lời hay lỗ bao nhiêu tiền? \n\n_**Bài 17**_ **:** Làm tròn số \n\na) 25,627 đến hàng phần trăm b) 357,1246 đến hàng chục \n\nc) 52,276 đến hàng phần mười d) 41,174 đến hàng đơn vị \n\n## **II. HÌNH HỌC** \n\n_**Bài 1**_ **.** Trong các hình dưới đây hình nào có trục đối xứng. \n\n**==> picture [347 x 67] intentionally omitted <==**\n\n_**Bài 2**_ : Vẽ đường thẳng a \n\n**==> picture [492 x 99] intentionally omitted <==**\n\n**----- Start of picture text -----**<br>\nA<br>a) Vẽ điểm M không nằm trên đường thẳng a. Viết kí hiệu.<br>b) Vẽ điểm N nằm trên đường thẳng a. Viết kí hiệu.  D<br>Bài 3: Dựa vào hình vẽ và gọi tên  E<br>a) Tất cả bộ ba điểm thẳng hàng.<br>b) Hai bộ ba điểm không thẳng hàng.  C<br>B<br>F<br>**----- End of picture text -----**<br>\n\n_**Bài 4:**_ Cho hình vẽ và trả lời các câu hỏi. a) Đường thẳ"
+  },
+  {
+    "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_10",
+    "pointId": "cde436f7-8881-4344-99aa-c91275ce999b",
+    "pdfUploadId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840",
+    "subject": "",
+    "chapter": 0,
+    "content": "tên  E<br>a) Tất cả bộ ba điểm thẳng hàng.<br>b) Hai bộ ba điểm không thẳng hàng.  C<br>B<br>F<br>**----- End of picture text -----**<br>\n\n_**Bài 4:**_ Cho hình vẽ và trả lời các câu hỏi. a) Đường thẳng m cắt những đoạn thẳng nào? \n\n**==> picture [164 x 87] intentionally omitted <==**\n\nb) Đường thẳng m không cắt đoạn thẳng nào? _**Bài 5:**_ Cho hình vẽ sau \n\na) Ba điểm nào thẳng hàng? Ba điểm nào không thẳng hàng? \n\n5 \n\nb) Điểm nào thuộc đường thẳng d? Điểm nào không thuộc đường thẳng d? \n\nc) Viết các tia gốc C. Viết các đoạn thẳng có trong hình. \n\nd) Đo và cho biết số đo của góc BAC. Góc BAC là góc vuông, góc nhọn, góc tù hay góc bẹt? \n\n## _**Bài 6:**_ \n\na) Vẽ đoạn thẳng MN có độ dài bằng 8cm. Vẽ điểm P là trung điểm của đoạn thẳng MN. Tính độ dài đoạn thẳng PN. \n\n**==> picture [186 x 120] intentionally omitted <==**\n\n**----- Start of picture text -----**<br>\nd<br>D<br>B<br>A C E<br>**----- End of picture text -----**<br>\n\nb) Cho đoạn thẳng EF. Gọi A và B lần lượt là trung điểm của cá"
+  },
+  {
+    "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_11",
+    "pointId": "a38b96da-afc6-484c-91e5-52e7a7a9b458",
+    "pdfUploadId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840",
+    "subject": "",
+    "chapter": 0,
+    "content": "] intentionally omitted <==**\n\n**----- Start of picture text -----**<br>\nd<br>D<br>B<br>A C E<br>**----- End of picture text -----**<br>\n\nb) Cho đoạn thẳng EF. Gọi A và B lần lượt là trung điểm của các đoạn thẳng EF và EA. Chứng tỏ EF = 4EB. \n\n_**Bài 7:**_ Cho hình vẽ \n\na) Điểm nào thuộc đường thẳng m? Ba điểm nào thẳng hàng? \n\nb) Đường thẳng nào cắt đường thẳng AD? Đường thẳng nào song song với đường thẳng AD? \n\nc) Viết các tia gốc C. \n\nd) Đo và cho biết số đo của góc DAC. Góc DAC là góc vuông, góc nhọn, góc tù hay góc bẹt? _**Bài 8:**_ Cho hình vẽ \n\na) Viết tên các điểm thuộc đường thẳng h? Ba điểm nào thẳng hàng? \n\nb) Đường thẳng nào cắt đường thẳng AB? Đường thẳng nào song song với đường thẳng AB? \n\nc) Viết các tia gốc C. \n\nd) Đo và cho biết số đo của góc ACD. Góc ACD là góc vuông, góc nhọn, góc tù hay góc bẹt? \n\n**==> picture [198 x 127] intentionally omitted <==**\n\n**----- Start of picture text -----**<br>\nm<br>D<br>a<br>B A C<br>**----- End of picture text -----**<br>\n\n**==> pic"
+  },
+  {
+    "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_12",
+    "pointId": "aa366c23-0fbf-42fb-9911-35d6caa7d591",
+    "pdfUploadId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840",
+    "subject": "",
+    "chapter": 0,
+    "content": "nhọn, góc tù hay góc bẹt? \n\n**==> picture [198 x 127] intentionally omitted <==**\n\n**----- Start of picture text -----**<br>\nm<br>D<br>a<br>B A C<br>**----- End of picture text -----**<br>\n\n**==> picture [195 x 112] intentionally omitted <==**\n\n## **III. XÁC SUẤT THỐNG KÊ** \n\n_**Bài 1:**_ Trong hộp có 1 bóng xanh (X), 1 bóng đỏ (Đ) và 1 bóng vàng (V). Hòa lấy ra lần lượt từng bóng, ghi màu quả bóng rồi trả nó lại hộp. Kết quả 9 lần lấy bóng cho ở bảng sau \n\n|Lần lấythứ|1|2|3|4|5|6|7|8|9|\n|---|---|---|---|---|---|---|---|---|---|\n|Màu bóng|X|V|X|Đ|X|X|V|Đ|V|\n\na) Hãy cho biết kết quả của lần lấy bóng thứ 4 và thứ 5. \n\nb) Hãy cho biết có bao nhiêu kết quả khác nhau có thể xảy ra trong mỗi lần lấy bóng. _**Bài 2:**_ Bể bơi mở cửa vào các ngày thứ Ba, thứ Năm và Chủ nhật hàng tuần. Viên chọn ra hai ngày trong tuần để đi bơi. Hãy liệt kê tất cả các kết quả có thể xảy ra. \n\n_**Bài 3:**_ Gieo một con xúc xắc 6 mặt cân đối. Hãy đánh giá xem các sự kiện sau là chắc chắn, không thể hay có thể xả"
+  },
+  {
+    "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_13",
+    "pointId": "ac1120e7-a29d-4101-bf2a-c76972917bf8",
+    "pdfUploadId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840",
+    "subject": "",
+    "chapter": 0,
+    "content": "a hai ngày trong tuần để đi bơi. Hãy liệt kê tất cả các kết quả có thể xảy ra. \n\n_**Bài 3:**_ Gieo một con xúc xắc 6 mặt cân đối. Hãy đánh giá xem các sự kiện sau là chắc chắn, không thể hay có thể xảy ra. \n\na) Mặt xuất hiện có số chấm chia hết cho 7.            b) Mặt xuất hiện có số chấm nhỏ hơn 10. c) Mặt xuất hiện có số chấm lớn hơn 5. \n\n6"
+  }
+]

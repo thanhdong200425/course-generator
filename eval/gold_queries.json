@@ -1,0 +1,205 @@
+[
+  {
+    "id": "q1",
+    "source": "sgk_ocr",
+    "query": "các cách viết một tập hợp và kí hiệu thuộc, không thuộc",
+    "pdfUploadIds": [
+      "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+      "6a4877f6-d076-4ff1-9edf-58c6f43a3840"
+    ],
+    "relevantChunkIds": [
+      "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_0",
+      "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_1"
+    ]
+  },
+  {
+    "id": "q2",
+    "source": "sgk_ocr",
+    "query": "các tính chất của phép cộng và phép nhân số tự nhiên để tính nhanh",
+    "pdfUploadIds": [
+      "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+      "6a4877f6-d076-4ff1-9edf-58c6f43a3840"
+    ],
+    "relevantChunkIds": [
+      "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_15",
+      "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_16",
+      "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_17"
+    ]
+  },
+  {
+    "id": "q3",
+    "source": "sgk_ocr",
+    "query": "phép chia hết và chia có dư, số dư phải nhỏ hơn số chia",
+    "pdfUploadIds": [
+      "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+      "6a4877f6-d076-4ff1-9edf-58c6f43a3840"
+    ],
+    "relevantChunkIds": [
+      "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_24",
+      "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_25",
+      "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_26"
+    ]
+  },
+  {
+    "id": "q4",
+    "source": "sgk_ocr",
+    "query": "quy tắc nhân và chia hai lũy thừa có cùng cơ số",
+    "pdfUploadIds": [
+      "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+      "6a4877f6-d076-4ff1-9edf-58c6f43a3840"
+    ],
+    "relevantChunkIds": [
+      "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_32",
+      "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_34"
+    ]
+  },
+  {
+    "id": "q5",
+    "source": "sgk_ocr",
+    "query": "thứ tự làm phép tính khi biểu thức có ngoặc tròn, ngoặc vuông, ngoặc nhọn",
+    "pdfUploadIds": [
+      "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+      "6a4877f6-d076-4ff1-9edf-58c6f43a3840"
+    ],
+    "relevantChunkIds": [
+      "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_36",
+      "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_37"
+    ]
+  },
+  {
+    "id": "q6",
+    "source": "sgk_ocr",
+    "query": "xét một tổng có chia hết cho một số không mà không cần tính tổng",
+    "pdfUploadIds": [
+      "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+      "6a4877f6-d076-4ff1-9edf-58c6f43a3840"
+    ],
+    "relevantChunkIds": [
+      "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_40",
+      "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_41",
+      "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_42"
+    ]
+  },
+  {
+    "id": "q7",
+    "source": "sgk_ocr",
+    "query": "nhận biết số chia hết cho 3, cho 9 qua tổng các chữ số",
+    "pdfUploadIds": [
+      "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+      "6a4877f6-d076-4ff1-9edf-58c6f43a3840"
+    ],
+    "relevantChunkIds": [
+      "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_48",
+      "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_49",
+      "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_50"
+    ]
+  },
+  {
+    "id": "q8",
+    "source": "sgk_ocr",
+    "query": "phân biệt số nguyên tố và hợp số",
+    "pdfUploadIds": [
+      "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+      "6a4877f6-d076-4ff1-9edf-58c6f43a3840"
+    ],
+    "relevantChunkIds": [
+      "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_55",
+      "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_56"
+    ]
+  },
+  {
+    "id": "q9",
+    "source": "sgk_ocr",
+    "query": "tìm ước chung và bội chung của hai số",
+    "pdfUploadIds": [
+      "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+      "6a4877f6-d076-4ff1-9edf-58c6f43a3840"
+    ],
+    "relevantChunkIds": [
+      "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_63",
+      "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_64",
+      "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_65"
+    ]
+  },
+  {
+    "id": "q10",
+    "source": "de_cuong",
+    "query": "bài toán mua bán có lãi lỗ tính theo phần trăm giá vốn",
+    "pdfUploadIds": [
+      "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+      "6a4877f6-d076-4ff1-9edf-58c6f43a3840"
+    ],
+    "relevantChunkIds": [
+      "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_8",
+      "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_9"
+    ]
+  },
+  {
+    "id": "q11",
+    "source": "de_cuong",
+    "query": "làm tròn số thập phân đến hàng phần mười, phần trăm",
+    "pdfUploadIds": [
+      "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+      "6a4877f6-d076-4ff1-9edf-58c6f43a3840"
+    ],
+    "relevantChunkIds": [
+      "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_1",
+      "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_9"
+    ]
+  },
+  {
+    "id": "q12",
+    "source": "de_cuong",
+    "query": "trung điểm của đoạn thẳng và cách tính độ dài đoạn thẳng",
+    "pdfUploadIds": [
+      "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+      "6a4877f6-d076-4ff1-9edf-58c6f43a3840"
+    ],
+    "relevantChunkIds": [
+      "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_4",
+      "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_5",
+      "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_10",
+      "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_11"
+    ]
+  },
+  {
+    "id": "q13",
+    "source": "de_cuong",
+    "query": "nhận dạng góc nhọn, góc vuông, góc tù, góc bẹt dựa vào số đo",
+    "pdfUploadIds": [
+      "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+      "6a4877f6-d076-4ff1-9edf-58c6f43a3840"
+    ],
+    "relevantChunkIds": [
+      "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_3",
+      "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_4",
+      "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_10",
+      "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_11"
+    ]
+  },
+  {
+    "id": "q14",
+    "source": "de_cuong",
+    "query": "câu trắc nghiệm về các kết quả có thể xảy ra khi tung đồng xu hoặc gieo xúc xắc",
+    "pdfUploadIds": [
+      "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+      "6a4877f6-d076-4ff1-9edf-58c6f43a3840"
+    ],
+    "relevantChunkIds": [
+      "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_5",
+      "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_6"
+    ]
+  },
+  {
+    "id": "q15",
+    "source": "de_cuong",
+    "query": "những kiến thức trọng tâm cần ôn thi cuối học kì 2 môn toán lớp 6",
+    "pdfUploadIds": [
+      "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+      "6a4877f6-d076-4ff1-9edf-58c6f43a3840"
+    ],
+    "relevantChunkIds": [
+      "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_0"
+    ]
+  }
+]

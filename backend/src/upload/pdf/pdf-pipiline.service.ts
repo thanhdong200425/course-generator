@@ -5,10 +5,22 @@ import {
 } from '@nestjs/common';
 import { CurrentStep } from '@prisma/client';
 import { readFileSync } from 'fs';
+import {
+  Agent,
+  fetch as undiciFetch,
+  FormData as UndiciFormData,
+} from 'undici';
 import { ConfigService } from '@nestjs/config';
 import { PrismaService } from '../../prisma/prisma.service';
 import { MongodbService } from '../../mongodb/mongodb.service';
 import { QdrantService } from '../../qdrant/qdrant.service';
+
+/**
+ * OCR of a scanned book runs on CPU and can take many minutes (about 6-8 s per
+ * page). Node's built-in fetch stops waiting for response headers after 300 s,
+ * so a 132-page scan always failed at exactly 5 minutes.
+ */
+const EXTRACT_TIMEOUT_MS = 30 * 60 * 1000;
 
 export interface ParsedPdfResult {
   pdfUploadId: string;
@@ -20,6 +32,12 @@ export interface ParsedPdfResult {
 export class PdfPipelineService {
   private readonly logger = new Logger(PdfPipelineService.name);
   private readonly fastApiBaseUrl: string;
+  // Own undici Agent + undici's own fetch/FormData, so the versions match.
+  // (Node's global fetch uses its bundled undici, which can differ.)
+  private readonly extractAgent = new Agent({
+    headersTimeout: EXTRACT_TIMEOUT_MS,
+    bodyTimeout: EXTRACT_TIMEOUT_MS,
+  });
 
   constructor(
     private readonly prisma: PrismaService,
@@ -114,12 +132,14 @@ export class PdfPipelineService {
       : null;
 
     try {
-      await this.updateProgress(pdfUploadId, 30, 'PARSING');
+      // UploadService already moved the record to EXTRACTING; this keeps the
+      // pipeline correct if it is called from somewhere else.
+      await this.updateProgress(pdfUploadId, 30, 'EXTRACTING');
 
       const buffer = readFileSync(record.filePath);
       const fileBlob = new Blob([buffer], { type: 'application/pdf' });
 
-      const formData = new FormData();
+      const formData = new UndiciFormData();
       formData.append('file', fileBlob, record.fileName);
       if (selectedPages && selectedPages.length > 0) {
         formData.append('pages', JSON.stringify(selectedPages));
@@ -129,9 +149,11 @@ export class PdfPipelineService {
         `Sending PDF to Python extractor at ${this.fastApiBaseUrl}/extract-pdf`,
       );
 
-      const response = await fetch(`${this.fastApiBaseUrl}/extract-pdf`, {
+      const response = await undiciFetch(`${this.fastApiBaseUrl}/extract-pdf`, {
         method: 'POST',
         body: formData,
+        dispatcher: this.extractAgent,
+        signal: AbortSignal.timeout(EXTRACT_TIMEOUT_MS),
       });
 
       if (!response.ok) {

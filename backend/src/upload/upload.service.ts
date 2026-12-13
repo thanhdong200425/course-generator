@@ -12,7 +12,10 @@ import { MongodbService } from '../mongodb/mongodb.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { QdrantService } from '../qdrant/qdrant.service';
 import { PdfUploadResponseDto } from './upload.dto';
-import { PdfPipelineService, ParsedPdfResult } from './pdf/pdf-pipiline.service';
+import {
+  PdfPipelineService,
+  ParsedPdfResult,
+} from './pdf/pdf-pipiline.service';
 
 const UPLOAD_DIR = join(process.cwd(), 'public', 'userUploads');
 
@@ -77,9 +80,7 @@ export class UploadService {
     }
 
     // Lấy ảnh preview ngay lập tức (đồng bộ) để trả về cho frontend
-    const extracted = await this.pdfPipeline.extractText(
-      record.id,
-    );
+    const extracted = await this.pdfPipeline.extractText(record.id);
 
     return {
       id: record.id,
@@ -99,10 +100,28 @@ export class UploadService {
     uploadId: string,
     selectedPages?: number[],
   ): Promise<void> {
-    // Chạy ngầm — không await để trả về 202 ngay lập tức
-    this.pdfPipeline.processSelectedPages(uploadId, selectedPages).catch((error) => {
-      console.error(`Error processing selected pages for ${uploadId}:`, error);
+    // Claim the record in one atomic update: only a record that waits for page
+    // selection (PENDING + PARSING) can start. A second click, or a second tab,
+    // gets 409 instead of starting another OCR run of the same file.
+    const { count } = await this.prisma.pdfUpload.updateMany({
+      where: { id: uploadId, status: 'PENDING', currentStep: 'PARSING' },
+      data: { currentStep: 'EXTRACTING', progress: 30 },
     });
+    if (count === 0) {
+      throw new ConflictException(
+        'This upload is already being processed or is not waiting for page selection',
+      );
+    }
+
+    // Chạy ngầm — không await để trả về 202 ngay lập tức
+    this.pdfPipeline
+      .processSelectedPages(uploadId, selectedPages)
+      .catch((error) => {
+        console.error(
+          `Error processing selected pages for ${uploadId}:`,
+          error,
+        );
+      });
   }
 
   /**
