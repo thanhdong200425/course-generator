@@ -1,0 +1,2560 @@
+{
+  "embeddingModel": "gemini-embedding-2",
+  "rerankers": {
+    "dense+qwen": "Qwen/Qwen3-Reranker-0.6B",
+    "dense+bge": "BAAI/bge-reranker-v2-m3"
+  },
+  "fetchK": 20,
+  "results": {
+    "dense": [
+      {
+        "id": "q1",
+        "source": "sgk_ocr",
+        "query": "các cách viết một tập hợp và kí hiệu thuộc, không thuộc",
+        "recall": {
+          "3": 1,
+          "5": 1,
+          "10": 1
+        },
+        "ranks": {
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_0": 2,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_1": 1
+        },
+        "top": [
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_1",
+            "score": 0.69600755
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_0",
+            "score": 0.68329734
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_11",
+            "score": 0.6783672
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_2",
+            "score": 0.6689194
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_12",
+            "score": 0.66340905
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_4",
+            "score": 0.641379
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_10",
+            "score": 0.63919836
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_51",
+            "score": 0.63096464
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_3",
+            "score": 0.6240585
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_13",
+            "score": 0.60159886
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "source": "sgk_ocr",
+        "query": "các tính chất của phép cộng và phép nhân số tự nhiên để tính nhanh",
+        "recall": {
+          "3": 0.3333333333333333,
+          "5": 0.3333333333333333,
+          "10": 1
+        },
+        "ranks": {
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_15": 6,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_16": 10,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_17": 1
+        },
+        "top": [
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_17",
+            "score": 0.74268806
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_22",
+            "score": 0.73812914
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_18",
+            "score": 0.719531
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_14",
+            "score": 0.71339285
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_23",
+            "score": 0.70074975
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_15",
+            "score": 0.70011073
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_43",
+            "score": 0.6932117
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_28",
+            "score": 0.6927341
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_20",
+            "score": 0.68504965
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_16",
+            "score": 0.6819122
+          }
+        ]
+      },
+      {
+        "id": "q3",
+        "source": "sgk_ocr",
+        "query": "phép chia hết và chia có dư, số dư phải nhỏ hơn số chia",
+        "recall": {
+          "3": 0.6666666666666666,
+          "5": 0.6666666666666666,
+          "10": 1
+        },
+        "ranks": {
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_24": 10,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_25": 2,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_26": 1
+        },
+        "top": [
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_26",
+            "score": 0.66883004
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_25",
+            "score": 0.6678536
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_52",
+            "score": 0.653209
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_51",
+            "score": 0.644591
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_43",
+            "score": 0.63907933
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_53",
+            "score": 0.6370343
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_42",
+            "score": 0.6366724
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_47",
+            "score": 0.62179524
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_28",
+            "score": 0.61835164
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_24",
+            "score": 0.6130234
+          }
+        ]
+      },
+      {
+        "id": "q4",
+        "source": "sgk_ocr",
+        "query": "quy tắc nhân và chia hai lũy thừa có cùng cơ số",
+        "recall": {
+          "3": 1,
+          "5": 1,
+          "10": 1
+        },
+        "ranks": {
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_32": 3,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_34": 1
+        },
+        "top": [
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_34",
+            "score": 0.768913
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_31",
+            "score": 0.68101704
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_32",
+            "score": 0.6793659
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_33",
+            "score": 0.6708789
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_35",
+            "score": 0.67070717
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_37",
+            "score": 0.66707194
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_36",
+            "score": 0.6539681
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_42",
+            "score": 0.64709294
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_14",
+            "score": 0.6467116
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_23",
+            "score": 0.6465318
+          }
+        ]
+      },
+      {
+        "id": "q5",
+        "source": "sgk_ocr",
+        "query": "thứ tự làm phép tính khi biểu thức có ngoặc tròn, ngoặc vuông, ngoặc nhọn",
+        "recall": {
+          "3": 1,
+          "5": 1,
+          "10": 1
+        },
+        "ranks": {
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_36": 3,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_37": 1
+        },
+        "top": [
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_37",
+            "score": 0.73468393
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_38",
+            "score": 0.64785296
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_36",
+            "score": 0.6461711
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_39",
+            "score": 0.63546664
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_17",
+            "score": 0.601744
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_34",
+            "score": 0.6006788
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_23",
+            "score": 0.597996
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_14",
+            "score": 0.5928581
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_18",
+            "score": 0.5920001
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_43",
+            "score": 0.5890333
+          }
+        ]
+      },
+      {
+        "id": "q6",
+        "source": "sgk_ocr",
+        "query": "xét một tổng có chia hết cho một số không mà không cần tính tổng",
+        "recall": {
+          "3": 0.3333333333333333,
+          "5": 1,
+          "10": 1
+        },
+        "ranks": {
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_40": 5,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_41": 4,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_42": 2
+        },
+        "top": [
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_43",
+            "score": 0.7063408
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_42",
+            "score": 0.7026956
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_51",
+            "score": 0.6795805
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_41",
+            "score": 0.67931235
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_40",
+            "score": 0.6778666
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_50",
+            "score": 0.6715826
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_45",
+            "score": 0.6705419
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_44",
+            "score": 0.66552746
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_28",
+            "score": 0.66145086
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_52",
+            "score": 0.66111636
+          }
+        ]
+      },
+      {
+        "id": "q7",
+        "source": "sgk_ocr",
+        "query": "nhận biết số chia hết cho 3, cho 9 qua tổng các chữ số",
+        "recall": {
+          "3": 0.3333333333333333,
+          "5": 1,
+          "10": 1
+        },
+        "ranks": {
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_48": 5,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_49": 4,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_50": 2
+        },
+        "top": [
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_51",
+            "score": 0.7356634
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_50",
+            "score": 0.70965964
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_52",
+            "score": 0.70297956
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_49",
+            "score": 0.70134234
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_48",
+            "score": 0.6978884
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_43",
+            "score": 0.6789976
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_42",
+            "score": 0.67033976
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_44",
+            "score": 0.6636065
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_45",
+            "score": 0.65443015
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_46",
+            "score": 0.6503904
+          }
+        ]
+      },
+      {
+        "id": "q8",
+        "source": "sgk_ocr",
+        "query": "phân biệt số nguyên tố và hợp số",
+        "recall": {
+          "3": 0.5,
+          "5": 0.5,
+          "10": 1
+        },
+        "ranks": {
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_55": 7,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_56": 2
+        },
+        "top": [
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_58",
+            "score": 0.70443904
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_56",
+            "score": 0.6883992
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_59",
+            "score": 0.6596391
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_3",
+            "score": 0.64459705
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_60",
+            "score": 0.6430797
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_57",
+            "score": 0.64226204
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_55",
+            "score": 0.617571
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_63",
+            "score": 0.61519045
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_61",
+            "score": 0.6136738
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_43",
+            "score": 0.609012
+          }
+        ]
+      },
+      {
+        "id": "q9",
+        "source": "sgk_ocr",
+        "query": "tìm ước chung và bội chung của hai số",
+        "recall": {
+          "3": 1,
+          "5": 1,
+          "10": 1
+        },
+        "ranks": {
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_63": 3,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_64": 1,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_65": 2
+        },
+        "top": [
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_64",
+            "score": 0.71028924
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_65",
+            "score": 0.68657917
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_63",
+            "score": 0.6781522
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_54",
+            "score": 0.66484946
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_53",
+            "score": 0.65494096
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_55",
+            "score": 0.6437279
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_43",
+            "score": 0.6394151
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_56",
+            "score": 0.63348234
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_51",
+            "score": 0.62596333
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_58",
+            "score": 0.614565
+          }
+        ]
+      },
+      {
+        "id": "q10",
+        "source": "de_cuong",
+        "query": "bài toán mua bán có lãi lỗ tính theo phần trăm giá vốn",
+        "recall": {
+          "3": 1,
+          "5": 1,
+          "10": 1
+        },
+        "ranks": {
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_8": 1,
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_9": 2
+        },
+        "top": [
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_8",
+            "score": 0.69576925
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_9",
+            "score": 0.64495593
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_30",
+            "score": 0.625059
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_39",
+            "score": 0.6197768
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_23",
+            "score": 0.6050024
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_17",
+            "score": 0.6010968
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_42",
+            "score": 0.59966576
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_29",
+            "score": 0.59929806
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_18",
+            "score": 0.5984334
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_43",
+            "score": 0.597065
+          }
+        ]
+      },
+      {
+        "id": "q11",
+        "source": "de_cuong",
+        "query": "làm tròn số thập phân đến hàng phần mười, phần trăm",
+        "recall": {
+          "3": 1,
+          "5": 1,
+          "10": 1
+        },
+        "ranks": {
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_1": 1,
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_9": 2
+        },
+        "top": [
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_1",
+            "score": 0.6308207
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_9",
+            "score": 0.5848838
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_2",
+            "score": 0.5844303
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_6",
+            "score": 0.58316827
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_8",
+            "score": 0.5750212
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_30",
+            "score": 0.56241584
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_0",
+            "score": 0.5620124
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_7",
+            "score": 0.55793554
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_13",
+            "score": 0.5546502
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_51",
+            "score": 0.5545535
+          }
+        ]
+      },
+      {
+        "id": "q12",
+        "source": "de_cuong",
+        "query": "trung điểm của đoạn thẳng và cách tính độ dài đoạn thẳng",
+        "recall": {
+          "3": 0.5,
+          "5": 0.75,
+          "10": 0.75
+        },
+        "ranks": {
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_4": null,
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_5": 3,
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_10": 2,
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_11": 5
+        },
+        "top": [
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_30",
+            "score": 0.6040988
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_10",
+            "score": 0.6039643
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_5",
+            "score": 0.6005955
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_26",
+            "score": 0.6000731
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_11",
+            "score": 0.5980652
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_0",
+            "score": 0.59013945
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_23",
+            "score": 0.5885288
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_17",
+            "score": 0.5858728
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_36",
+            "score": 0.5825119
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_14",
+            "score": 0.5766316
+          }
+        ]
+      },
+      {
+        "id": "q13",
+        "source": "de_cuong",
+        "query": "nhận dạng góc nhọn, góc vuông, góc tù, góc bẹt dựa vào số đo",
+        "recall": {
+          "3": 0.5,
+          "5": 0.75,
+          "10": 1
+        },
+        "ranks": {
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_3": 2,
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_4": 3,
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_10": 4,
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_11": 8
+        },
+        "top": [
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_12",
+            "score": 0.62253654
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_3",
+            "score": 0.5773217
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_4",
+            "score": 0.552325
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_10",
+            "score": 0.5412433
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_51",
+            "score": 0.5405907
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_43",
+            "score": 0.53735256
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_17",
+            "score": 0.5361021
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_11",
+            "score": 0.53598934
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_13",
+            "score": 0.53351176
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_0",
+            "score": 0.53158
+          }
+        ]
+      },
+      {
+        "id": "q14",
+        "source": "de_cuong",
+        "query": "câu trắc nghiệm về các kết quả có thể xảy ra khi tung đồng xu hoặc gieo xúc xắc",
+        "recall": {
+          "3": 1,
+          "5": 1,
+          "10": 1
+        },
+        "ranks": {
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_5": 2,
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_6": 3
+        },
+        "top": [
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_13",
+            "score": 0.72513276
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_5",
+            "score": 0.6912174
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_6",
+            "score": 0.6871661
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_12",
+            "score": 0.6796218
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_1",
+            "score": 0.6521294
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_0",
+            "score": 0.6071807
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_43",
+            "score": 0.601365
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_51",
+            "score": 0.5979781
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_63",
+            "score": 0.5950897
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_52",
+            "score": 0.5936116
+          }
+        ]
+      },
+      {
+        "id": "q15",
+        "source": "de_cuong",
+        "query": "những kiến thức trọng tâm cần ôn thi cuối học kì 2 môn toán lớp 6",
+        "recall": {
+          "3": 1,
+          "5": 1,
+          "10": 1
+        },
+        "ranks": {
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_0": 1
+        },
+        "top": [
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_0",
+            "score": 0.71531296
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_1",
+            "score": 0.63223696
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_13",
+            "score": 0.622828
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_43",
+            "score": 0.6207402
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_0",
+            "score": 0.61779153
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_17",
+            "score": 0.615559
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_36",
+            "score": 0.6109818
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_58",
+            "score": 0.6072253
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_28",
+            "score": 0.6059593
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_8",
+            "score": 0.60437346
+          }
+        ]
+      }
+    ],
+    "dense+qwen": [
+      {
+        "id": "q1",
+        "source": "sgk_ocr",
+        "query": "các cách viết một tập hợp và kí hiệu thuộc, không thuộc",
+        "recall": {
+          "3": 1,
+          "5": 1,
+          "10": 1
+        },
+        "ranks": {
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_0": 1,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_1": 2
+        },
+        "top": [
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_0",
+            "score": 3.3125
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_1",
+            "score": 2.3125
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_2",
+            "score": 0.125
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_12",
+            "score": -0.375
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_4",
+            "score": -1.6875
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_51",
+            "score": -2.6875
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_63",
+            "score": -2.75
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_65",
+            "score": -3.0625
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_11",
+            "score": -3.6875
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_10",
+            "score": -3.875
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "source": "sgk_ocr",
+        "query": "các tính chất của phép cộng và phép nhân số tự nhiên để tính nhanh",
+        "recall": {
+          "3": 1,
+          "5": 1,
+          "10": 1
+        },
+        "ranks": {
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_15": 3,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_16": 1,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_17": 2
+        },
+        "top": [
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_16",
+            "score": 6.1875
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_17",
+            "score": 5.9375
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_15",
+            "score": 4.625
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_14",
+            "score": 3.75
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_18",
+            "score": 3.125
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_22",
+            "score": 1.1875
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_21",
+            "score": 1.1875
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_23",
+            "score": 0.375
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_28",
+            "score": -0.25
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_40",
+            "score": -1.0625
+          }
+        ]
+      },
+      {
+        "id": "q3",
+        "source": "sgk_ocr",
+        "query": "phép chia hết và chia có dư, số dư phải nhỏ hơn số chia",
+        "recall": {
+          "3": 1,
+          "5": 1,
+          "10": 1
+        },
+        "ranks": {
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_24": 2,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_25": 1,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_26": 3
+        },
+        "top": [
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_25",
+            "score": 6.125
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_24",
+            "score": 2.5625
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_26",
+            "score": 1.625
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_44",
+            "score": 0.5
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_47",
+            "score": 0.3125
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_28",
+            "score": 0.0625
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_43",
+            "score": -0.125
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_52",
+            "score": -0.1875
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_46",
+            "score": -0.6875
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_41",
+            "score": -0.6875
+          }
+        ]
+      },
+      {
+        "id": "q4",
+        "source": "sgk_ocr",
+        "query": "quy tắc nhân và chia hai lũy thừa có cùng cơ số",
+        "recall": {
+          "3": 1,
+          "5": 1,
+          "10": 1
+        },
+        "ranks": {
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_32": 2,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_34": 1
+        },
+        "top": [
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_34",
+            "score": 4.5
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_32",
+            "score": 2.375
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_37",
+            "score": 1.0625
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_31",
+            "score": 0.5
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_35",
+            "score": -0.875
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_33",
+            "score": -1.5625
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_36",
+            "score": -2.3125
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_23",
+            "score": -3.5
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_43",
+            "score": -3.75
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_28",
+            "score": -3.875
+          }
+        ]
+      },
+      {
+        "id": "q5",
+        "source": "sgk_ocr",
+        "query": "thứ tự làm phép tính khi biểu thức có ngoặc tròn, ngoặc vuông, ngoặc nhọn",
+        "recall": {
+          "3": 1,
+          "5": 1,
+          "10": 1
+        },
+        "ranks": {
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_36": 3,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_37": 1
+        },
+        "top": [
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_37",
+            "score": 5.5625
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_38",
+            "score": -1.8125
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_36",
+            "score": -3.5
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_18",
+            "score": -4.3125
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_28",
+            "score": -5.0625
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_39",
+            "score": -5.125
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_34",
+            "score": -5.25
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_16",
+            "score": -5.6875
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_22",
+            "score": -6
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_14",
+            "score": -6.1875
+          }
+        ]
+      },
+      {
+        "id": "q6",
+        "source": "sgk_ocr",
+        "query": "xét một tổng có chia hết cho một số không mà không cần tính tổng",
+        "recall": {
+          "3": 1,
+          "5": 1,
+          "10": 1
+        },
+        "ranks": {
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_40": 3,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_41": 1,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_42": 2
+        },
+        "top": [
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_41",
+            "score": 5.375
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_42",
+            "score": 5.125
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_40",
+            "score": 4.8125
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_43",
+            "score": 3.25
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_49",
+            "score": 3.25
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_50",
+            "score": 2.9375
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_44",
+            "score": 2
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_46",
+            "score": 2
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_51",
+            "score": 1.1875
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_45",
+            "score": 0.75
+          }
+        ]
+      },
+      {
+        "id": "q7",
+        "source": "sgk_ocr",
+        "query": "nhận biết số chia hết cho 3, cho 9 qua tổng các chữ số",
+        "recall": {
+          "3": 0.6666666666666666,
+          "5": 1,
+          "10": 1
+        },
+        "ranks": {
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_48": 4,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_49": 1,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_50": 3
+        },
+        "top": [
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_49",
+            "score": 5.75
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_51",
+            "score": 5.5
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_50",
+            "score": 5.5
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_48",
+            "score": 5.1875
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_52",
+            "score": 4.4375
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_47",
+            "score": 2
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_44",
+            "score": 1.25
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_41",
+            "score": 0.8125
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_53",
+            "score": 0.375
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_28",
+            "score": -1.3125
+          }
+        ]
+      },
+      {
+        "id": "q8",
+        "source": "sgk_ocr",
+        "query": "phân biệt số nguyên tố và hợp số",
+        "recall": {
+          "3": 0.5,
+          "5": 0.5,
+          "10": 0.5
+        },
+        "ranks": {
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_55": 14,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_56": 1
+        },
+        "top": [
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_56",
+            "score": 4.375
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_58",
+            "score": 3.25
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_57",
+            "score": 2.9375
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_60",
+            "score": 1.8125
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_59",
+            "score": 0.5625
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_62",
+            "score": 0.5
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_63",
+            "score": -0.875
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_61",
+            "score": -1.375
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_54",
+            "score": -1.625
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_0",
+            "score": -1.6875
+          }
+        ]
+      },
+      {
+        "id": "q9",
+        "source": "sgk_ocr",
+        "query": "tìm ước chung và bội chung của hai số",
+        "recall": {
+          "3": 1,
+          "5": 1,
+          "10": 1
+        },
+        "ranks": {
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_63": 3,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_64": 1,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_65": 2
+        },
+        "top": [
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_64",
+            "score": 4.25
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_65",
+            "score": 3.8125
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_63",
+            "score": 2.625
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_54",
+            "score": 1.875
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_53",
+            "score": -0.5625
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_55",
+            "score": -2.375
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_62",
+            "score": -2.4375
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_0",
+            "score": -3.5625
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_23",
+            "score": -3.5625
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_43",
+            "score": -3.9375
+          }
+        ]
+      },
+      {
+        "id": "q10",
+        "source": "de_cuong",
+        "query": "bài toán mua bán có lãi lỗ tính theo phần trăm giá vốn",
+        "recall": {
+          "3": 1,
+          "5": 1,
+          "10": 1
+        },
+        "ranks": {
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_8": 1,
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_9": 2
+        },
+        "top": [
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_8",
+            "score": 2.5625
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_9",
+            "score": 1.75
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_29",
+            "score": -5.125
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_0",
+            "score": -6.125
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_18",
+            "score": -6.625
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_28",
+            "score": -7.40625
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_23",
+            "score": -7.46875
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_14",
+            "score": -7.5
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_20",
+            "score": -7.5
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_43",
+            "score": -7.65625
+          }
+        ]
+      },
+      {
+        "id": "q11",
+        "source": "de_cuong",
+        "query": "làm tròn số thập phân đến hàng phần mười, phần trăm",
+        "recall": {
+          "3": 1,
+          "5": 1,
+          "10": 1
+        },
+        "ranks": {
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_1": 2,
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_9": 1
+        },
+        "top": [
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_9",
+            "score": 2.25
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_1",
+            "score": -0.5
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_0",
+            "score": -1.5625
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_6",
+            "score": -2.25
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_5",
+            "score": -4.0625
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_8",
+            "score": -4.5625
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_19",
+            "score": -5.1875
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_2",
+            "score": -5.9375
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_51",
+            "score": -5.9375
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_29",
+            "score": -6.25
+          }
+        ]
+      },
+      {
+        "id": "q12",
+        "source": "de_cuong",
+        "query": "trung điểm của đoạn thẳng và cách tính độ dài đoạn thẳng",
+        "recall": {
+          "3": 0.5,
+          "5": 0.5,
+          "10": 0.75
+        },
+        "ranks": {
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_4": null,
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_5": 9,
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_10": 1,
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_11": 3
+        },
+        "top": [
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_10",
+            "score": 2.3125
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_0",
+            "score": -1.4375
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_11",
+            "score": -2.1875
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_29",
+            "score": -4.875
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_26",
+            "score": -5.8125
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_9",
+            "score": -6.125
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_8",
+            "score": -6.5625
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_18",
+            "score": -6.6875
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_5",
+            "score": -7.1875
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_63",
+            "score": -7.375
+          }
+        ]
+      },
+      {
+        "id": "q13",
+        "source": "de_cuong",
+        "query": "nhận dạng góc nhọn, góc vuông, góc tù, góc bẹt dựa vào số đo",
+        "recall": {
+          "3": 0.75,
+          "5": 1,
+          "10": 1
+        },
+        "ranks": {
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_3": 4,
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_4": 2,
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_10": 3,
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_11": 1
+        },
+        "top": [
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_11",
+            "score": 2.75
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_4",
+            "score": 2.375
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_10",
+            "score": 2.1875
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_3",
+            "score": 1.6875
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_0",
+            "score": -2.4375
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_12",
+            "score": -4.3125
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_5",
+            "score": -5.0625
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_17",
+            "score": -6.125
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_18",
+            "score": -6.90625
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_8",
+            "score": -7.96875
+          }
+        ]
+      },
+      {
+        "id": "q14",
+        "source": "de_cuong",
+        "query": "câu trắc nghiệm về các kết quả có thể xảy ra khi tung đồng xu hoặc gieo xúc xắc",
+        "recall": {
+          "3": 0.5,
+          "5": 1,
+          "10": 1
+        },
+        "ranks": {
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_5": 1,
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_6": 4
+        },
+        "top": [
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_5",
+            "score": 4.375
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_12",
+            "score": 3.1875
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_13",
+            "score": 2.875
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_6",
+            "score": -0.8125
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_1",
+            "score": -2.375
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_55",
+            "score": -3.375
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_0",
+            "score": -3.5625
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_63",
+            "score": -3.625
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_52",
+            "score": -3.875
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_43",
+            "score": -4.8125
+          }
+        ]
+      },
+      {
+        "id": "q15",
+        "source": "de_cuong",
+        "query": "những kiến thức trọng tâm cần ôn thi cuối học kì 2 môn toán lớp 6",
+        "recall": {
+          "3": 1,
+          "5": 1,
+          "10": 1
+        },
+        "ranks": {
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_0": 1
+        },
+        "top": [
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_0",
+            "score": 4.8125
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_41",
+            "score": -1.6875
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_63",
+            "score": -2
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_43",
+            "score": -2.0625
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_0",
+            "score": -2.0625
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_37",
+            "score": -2.375
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_20",
+            "score": -2.5625
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_14",
+            "score": -2.6875
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_8",
+            "score": -3.4375
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_23",
+            "score": -3.4375
+          }
+        ]
+      }
+    ],
+    "dense+bge": [
+      {
+        "id": "q1",
+        "source": "sgk_ocr",
+        "query": "các cách viết một tập hợp và kí hiệu thuộc, không thuộc",
+        "recall": {
+          "3": 0.5,
+          "5": 0.5,
+          "10": 1
+        },
+        "ranks": {
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_0": 8,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_1": 1
+        },
+        "top": [
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_1",
+            "score": 0.021894138306379318
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_6",
+            "score": 0.01900496333837509
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_4",
+            "score": 0.01682168059051037
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_63",
+            "score": 0.014795155264437199
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_9",
+            "score": 0.010557051748037338
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_51",
+            "score": 0.009499835781753063
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_43",
+            "score": 0.009459699504077435
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_0",
+            "score": 0.008515480905771255
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_8",
+            "score": 0.008416215889155865
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_11",
+            "score": 0.00798107497394085
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "source": "sgk_ocr",
+        "query": "các tính chất của phép cộng và phép nhân số tự nhiên để tính nhanh",
+        "recall": {
+          "3": 0.6666666666666666,
+          "5": 1,
+          "10": 1
+        },
+        "ranks": {
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_15": 2,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_16": 4,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_17": 1
+        },
+        "top": [
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_17",
+            "score": 0.5301011800765991
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_15",
+            "score": 0.3819039762020111
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_18",
+            "score": 0.30453553795814514
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_16",
+            "score": 0.23193350434303284
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_14",
+            "score": 0.1557784229516983
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_37",
+            "score": 0.028616908937692642
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_23",
+            "score": 0.024691864848136902
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_36",
+            "score": 0.01990792714059353
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_21",
+            "score": 0.016943950206041336
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_22",
+            "score": 0.016835123300552368
+          }
+        ]
+      },
+      {
+        "id": "q3",
+        "source": "sgk_ocr",
+        "query": "phép chia hết và chia có dư, số dư phải nhỏ hơn số chia",
+        "recall": {
+          "3": 1,
+          "5": 1,
+          "10": 1
+        },
+        "ranks": {
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_24": 2,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_25": 1,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_26": 3
+        },
+        "top": [
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_25",
+            "score": 0.7795770764350891
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_24",
+            "score": 0.19946062564849854
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_26",
+            "score": 0.14155952632427216
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_46",
+            "score": 0.06398282200098038
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_27",
+            "score": 0.06388120353221893
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_52",
+            "score": 0.04166068881750107
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_43",
+            "score": 0.02201814018189907
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_47",
+            "score": 0.02195071429014206
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_34",
+            "score": 0.019239570945501328
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_28",
+            "score": 0.018411995843052864
+          }
+        ]
+      },
+      {
+        "id": "q4",
+        "source": "sgk_ocr",
+        "query": "quy tắc nhân và chia hai lũy thừa có cùng cơ số",
+        "recall": {
+          "3": 0.5,
+          "5": 1,
+          "10": 1
+        },
+        "ranks": {
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_32": 4,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_34": 1
+        },
+        "top": [
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_34",
+            "score": 0.1918438971042633
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_37",
+            "score": 0.11248831450939178
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_31",
+            "score": 0.08415453881025314
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_32",
+            "score": 0.065951406955719
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_36",
+            "score": 0.04320608451962471
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_25",
+            "score": 0.020742516964673996
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_23",
+            "score": 0.01923324167728424
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_35",
+            "score": 0.014991444535553455
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_43",
+            "score": 0.014372138306498528
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_52",
+            "score": 0.009460598230361938
+          }
+        ]
+      },
+      {
+        "id": "q5",
+        "source": "sgk_ocr",
+        "query": "thứ tự làm phép tính khi biểu thức có ngoặc tròn, ngoặc vuông, ngoặc nhọn",
+        "recall": {
+          "3": 0.5,
+          "5": 1,
+          "10": 1
+        },
+        "ranks": {
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_36": 4,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_37": 1
+        },
+        "top": [
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_37",
+            "score": 0.043853774666786194
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_39",
+            "score": 0.03401526063680649
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_38",
+            "score": 0.03025437518954277
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_36",
+            "score": 0.019990872591733932
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_33",
+            "score": 0.01751483976840973
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_18",
+            "score": 0.013726754114031792
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_23",
+            "score": 0.012610405683517456
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_16",
+            "score": 0.012422860600054264
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_14",
+            "score": 0.010394525714218616
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_22",
+            "score": 0.010049526579678059
+          }
+        ]
+      },
+      {
+        "id": "q6",
+        "source": "sgk_ocr",
+        "query": "xét một tổng có chia hết cho một số không mà không cần tính tổng",
+        "recall": {
+          "3": 0.3333333333333333,
+          "5": 0.3333333333333333,
+          "10": 0.6666666666666666
+        },
+        "ranks": {
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_40": 7,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_41": 11,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_42": 1
+        },
+        "top": [
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_42",
+            "score": 0.015046428889036179
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_43",
+            "score": 0.01165411900728941
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_48",
+            "score": 0.010366028174757957
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_46",
+            "score": 0.01008124090731144
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_51",
+            "score": 0.009438171051442623
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_49",
+            "score": 0.00923238042742014
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_40",
+            "score": 0.008998686447739601
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_50",
+            "score": 0.007085718214511871
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_25",
+            "score": 0.005660525523126125
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_44",
+            "score": 0.005509203299880028
+          }
+        ]
+      },
+      {
+        "id": "q7",
+        "source": "sgk_ocr",
+        "query": "nhận biết số chia hết cho 3, cho 9 qua tổng các chữ số",
+        "recall": {
+          "3": 0.6666666666666666,
+          "5": 1,
+          "10": 1
+        },
+        "ranks": {
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_48": 1,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_49": 3,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_50": 4
+        },
+        "top": [
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_48",
+            "score": 0.9331662058830261
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_51",
+            "score": 0.8938164710998535
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_49",
+            "score": 0.7954198718070984
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_50",
+            "score": 0.7703630924224854
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_52",
+            "score": 0.6978065371513367
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_47",
+            "score": 0.6151946187019348
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_44",
+            "score": 0.5625202059745789
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_43",
+            "score": 0.28936871886253357
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_53",
+            "score": 0.25245773792266846
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_46",
+            "score": 0.23017044365406036
+          }
+        ]
+      },
+      {
+        "id": "q8",
+        "source": "sgk_ocr",
+        "query": "phân biệt số nguyên tố và hợp số",
+        "recall": {
+          "3": 0.5,
+          "5": 0.5,
+          "10": 1
+        },
+        "ranks": {
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_55": 7,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_56": 1
+        },
+        "top": [
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_56",
+            "score": 0.17865923047065735
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_62",
+            "score": 0.031645335257053375
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_61",
+            "score": 0.027842847630381584
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_57",
+            "score": 0.02233932912349701
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_0",
+            "score": 0.020642682909965515
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_60",
+            "score": 0.01978445053100586
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_55",
+            "score": 0.014563883654773235
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_58",
+            "score": 0.007978251203894615
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_59",
+            "score": 0.007577606476843357
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_53",
+            "score": 0.0063178627751767635
+          }
+        ]
+      },
+      {
+        "id": "q9",
+        "source": "sgk_ocr",
+        "query": "tìm ước chung và bội chung của hai số",
+        "recall": {
+          "3": 1,
+          "5": 1,
+          "10": 1
+        },
+        "ranks": {
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_63": 2,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_64": 1,
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_65": 3
+        },
+        "top": [
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_64",
+            "score": 0.1341707706451416
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_63",
+            "score": 0.08494320511817932
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_65",
+            "score": 0.057569053024053574
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_54",
+            "score": 0.046906325966119766
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_62",
+            "score": 0.030617021024227142
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_53",
+            "score": 0.029622701928019524
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_43",
+            "score": 0.027220262214541435
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_56",
+            "score": 0.022810854017734528
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_55",
+            "score": 0.021193157881498337
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_23",
+            "score": 0.018805868923664093
+          }
+        ]
+      },
+      {
+        "id": "q10",
+        "source": "de_cuong",
+        "query": "bài toán mua bán có lãi lỗ tính theo phần trăm giá vốn",
+        "recall": {
+          "3": 1,
+          "5": 1,
+          "10": 1
+        },
+        "ranks": {
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_8": 1,
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_9": 2
+        },
+        "top": [
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_8",
+            "score": 0.374516099691391
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_9",
+            "score": 0.10848633944988251
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_39",
+            "score": 0.028881041333079338
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_20",
+            "score": 0.02185424230992794
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_43",
+            "score": 0.018607858568429947
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_63",
+            "score": 0.018046189099550247
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_40",
+            "score": 0.017738914117217064
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_22",
+            "score": 0.017334142699837685
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_2",
+            "score": 0.016384486109018326
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_28",
+            "score": 0.015030904673039913
+          }
+        ]
+      },
+      {
+        "id": "q11",
+        "source": "de_cuong",
+        "query": "làm tròn số thập phân đến hàng phần mười, phần trăm",
+        "recall": {
+          "3": 1,
+          "5": 1,
+          "10": 1
+        },
+        "ranks": {
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_1": 1,
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_9": 2
+        },
+        "top": [
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_1",
+            "score": 0.7763625383377075
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_9",
+            "score": 0.5426637530326843
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_2",
+            "score": 0.10009749233722687
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_0",
+            "score": 0.08547043800354004
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_20",
+            "score": 0.07666592299938202
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_6",
+            "score": 0.06729724258184433
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_8",
+            "score": 0.05809301510453224
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_19",
+            "score": 0.05472439527511597
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_7",
+            "score": 0.04713965207338333
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_5",
+            "score": 0.04076547175645828
+          }
+        ]
+      },
+      {
+        "id": "q12",
+        "source": "de_cuong",
+        "query": "trung điểm của đoạn thẳng và cách tính độ dài đoạn thẳng",
+        "recall": {
+          "3": 0.5,
+          "5": 0.75,
+          "10": 0.75
+        },
+        "ranks": {
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_4": null,
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_5": 5,
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_10": 1,
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_11": 2
+        },
+        "top": [
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_10",
+            "score": 0.9312381148338318
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_11",
+            "score": 0.6464545726776123
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_0",
+            "score": 0.3567865192890167
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_40",
+            "score": 0.012869445607066154
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_5",
+            "score": 0.01232291292399168
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_18",
+            "score": 0.010876303538680077
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_36",
+            "score": 0.010304968804121017
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_29",
+            "score": 0.008786455728113651
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_30",
+            "score": 0.008580673485994339
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_9",
+            "score": 0.008174329064786434
+          }
+        ]
+      },
+      {
+        "id": "q13",
+        "source": "de_cuong",
+        "query": "nhận dạng góc nhọn, góc vuông, góc tù, góc bẹt dựa vào số đo",
+        "recall": {
+          "3": 0.75,
+          "5": 1,
+          "10": 1
+        },
+        "ranks": {
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_3": 2,
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_4": 5,
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_10": 3,
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_11": 1
+        },
+        "top": [
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_11",
+            "score": 0.7587521076202393
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_3",
+            "score": 0.6688307523727417
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_10",
+            "score": 0.5176595449447632
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_12",
+            "score": 0.2447700947523117
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_4",
+            "score": 0.18413665890693665
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_5",
+            "score": 0.017912914976477623
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_0",
+            "score": 0.010533671826124191
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_43",
+            "score": 0.002954852534458041
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_18",
+            "score": 0.0022762701846659184
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_8",
+            "score": 0.0021743206307291985
+          }
+        ]
+      },
+      {
+        "id": "q14",
+        "source": "de_cuong",
+        "query": "câu trắc nghiệm về các kết quả có thể xảy ra khi tung đồng xu hoặc gieo xúc xắc",
+        "recall": {
+          "3": 0.5,
+          "5": 1,
+          "10": 1
+        },
+        "ranks": {
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_5": 1,
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_6": 4
+        },
+        "top": [
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_5",
+            "score": 0.9878993630409241
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_13",
+            "score": 0.9010570645332336
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_12",
+            "score": 0.8605446219444275
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_6",
+            "score": 0.05358973145484924
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_63",
+            "score": 0.006631531286984682
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_51",
+            "score": 0.006328835152089596
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_2",
+            "score": 0.005176730453968048
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_55",
+            "score": 0.004249985329806805
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_39",
+            "score": 0.00400644401088357
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_43",
+            "score": 0.003454109188169241
+          }
+        ]
+      },
+      {
+        "id": "q15",
+        "source": "de_cuong",
+        "query": "những kiến thức trọng tâm cần ôn thi cuối học kì 2 môn toán lớp 6",
+        "recall": {
+          "3": 1,
+          "5": 1,
+          "10": 1
+        },
+        "ranks": {
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_0": 1
+        },
+        "top": [
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_0",
+            "score": 0.9797937273979187
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_63",
+            "score": 0.07480933517217636
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_14",
+            "score": 0.04482487216591835
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_43",
+            "score": 0.04428417608141899
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_1",
+            "score": 0.039829324930906296
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_20",
+            "score": 0.030861593782901764
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_23",
+            "score": 0.030479343608021736
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_37",
+            "score": 0.0297138299793005
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_0",
+            "score": 0.029129136353731155
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_36",
+            "score": 0.027150055393576622
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -6,13 +6,15 @@
  *
  * - "dense" calls ChapterRetrievalService.retrieveChunksByUploadIds, the same
  *   method question and slide generation use (same Gemini embedding model, same
- *   Qdrant filter). The app has no rerank step yet, so there is only this column.
- *   To compare a reranker in round 2, add an entry to RETRIEVERS.
+ *   Qdrant filter). The app itself still does not rerank.
+ * - "dense+qwen" and "dense+bge" each reorder those same 20 chunks
+ *   (eval/rerank_qwen.py). A chunk outside the 20 cannot move in.
  * - Query embeddings are cached in eval/.cache/ (key = model + query), so a rerun
  *   with the same queries and model makes no Gemini calls.
  * - Each run also writes eval/results/<timestamp>.json for later comparison.
  */
 import { createRequire } from 'node:module';
+import { spawn, type ChildProcessWithoutNullStreams } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { ConfigService } from '@nestjs/config';
@@ -29,7 +31,13 @@ backendRequire('dotenv').config({ path: join(ROOT, 'backend', '.env'), quiet: tr
 const KS = [3, 5, 10] as const;
 // Fetch more than 10 only to show where a missed chunk ended up. Recall@10
 // uses the first 10, the same list the app gets with topK = 10.
+// dense+rerank reorders this same list; it does not fetch a wider candidate set.
 const FETCH_K = 20;
+const RERANKERS = [
+  { name: 'dense+qwen', model: 'Qwen/Qwen3-Reranker-0.6B' },
+  { name: 'dense+bge', model: 'BAAI/bge-reranker-v2-m3' },
+] as const;
+const RERANK_READY_TIMEOUT_MS = 30 * 60 * 1000;
 
 type GoldQuery = {
   id: string;
@@ -101,20 +109,145 @@ function envConfig(): ConfigService {
   return { get, getOrThrow } as unknown as ConfigService;
 }
 
-function buildRetrievers(): Retriever[] {
+type Reranker = {
+  rerank: (query: string, documents: string[]) => Promise<number[]>;
+  close: () => void;
+};
+
+function startReranker(model: string): Promise<Reranker> {
+  const proc: ChildProcessWithoutNullStreams = spawn(
+    'uv',
+    [
+      'run',
+      '--no-project',
+      '--with',
+      'sentence-transformers',
+      'python',
+      join(EVAL_DIR, 'rerank_qwen.py'),
+      model,
+    ],
+    {
+      cwd: ROOT,
+      stdio: ['pipe', 'pipe', 'inherit'],
+      env: {
+        ...process.env,
+        PYTORCH_ENABLE_MPS_FALLBACK: '1',
+        TOKENIZERS_PARALLELISM: 'false',
+        HF_HUB_DISABLE_TELEMETRY: '1',
+      },
+    },
+  );
+
+  let buffer = '';
+  let nextId = 0;
+  const pending = new Map<
+    number,
+    { resolve: (scores: number[]) => void; reject: (error: Error) => void }
+  >();
+  let settled = false;
+  let resolveReady: () => void;
+  let rejectReady: (error: Error) => void;
+  const ready = new Promise<void>((resolve, reject) => {
+    resolveReady = resolve;
+    rejectReady = reject;
+  });
+  const fail = (error: Error) => {
+    if (!settled) {
+      settled = true;
+      rejectReady(error);
+    }
+    for (const waiter of pending.values()) waiter.reject(error);
+    pending.clear();
+  };
+
+  const timer = setTimeout(() => {
+    fail(new Error(`${model} was not ready within ${RERANK_READY_TIMEOUT_MS}ms`));
+    proc.kill();
+  }, RERANK_READY_TIMEOUT_MS);
+
+  proc.stdout.setEncoding('utf8');
+  proc.stdout.on('data', (chunk: string) => {
+    buffer += chunk;
+    let newline = buffer.indexOf('\n');
+    while (newline >= 0) {
+      const line = buffer.slice(0, newline).trim();
+      buffer = buffer.slice(newline + 1);
+      newline = buffer.indexOf('\n');
+      if (!line.startsWith('{')) continue;
+      let message: { ready?: boolean; id?: number; scores?: number[]; error?: string };
+      try {
+        message = JSON.parse(line);
+      } catch (error) {
+        fail(error instanceof Error ? error : new Error(String(error)));
+        continue;
+      }
+      if (message.ready) {
+        if (!settled) {
+          settled = true;
+          clearTimeout(timer);
+          resolveReady();
+        }
+        continue;
+      }
+      if (typeof message.id !== 'number') continue;
+      const waiter = pending.get(message.id);
+      pending.delete(message.id);
+      if (!waiter) continue;
+      if (message.error) waiter.reject(new Error(message.error));
+      else waiter.resolve(message.scores ?? []);
+    }
+  });
+  proc.on('error', (error) => fail(error));
+  proc.on('exit', (code) => {
+    if (code !== 0 && code !== null) {
+      fail(new Error(`${model} exited with code ${code}`));
+    }
+  });
+
+  return ready.then(() => ({
+    rerank(query, documents) {
+      if (documents.length === 0) return Promise.resolve([]);
+      const id = nextId++;
+      return new Promise((resolve, reject) => {
+        pending.set(id, { resolve, reject });
+        proc.stdin.write(JSON.stringify({ id, query, documents }) + '\n');
+      });
+    },
+    close() {
+      clearTimeout(timer);
+      proc.stdin.end();
+    },
+  }));
+}
+
+function reranked(dense: Retriever['retrieve'], reranker: Reranker): Retriever['retrieve'] {
+  return async (q, topK) => {
+    const chunks = await dense(q, topK);
+    const scores = await reranker.rerank(
+      q.query,
+      chunks.map((chunk) => chunk.content),
+    );
+    return chunks
+      .map((chunk, index) => ({ ...chunk, score: scores[index] }))
+      .sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
+  };
+}
+
+function buildRetrievers(rerankers: Reranker[]): Retriever[] {
   const service = new ChapterRetrievalService(envConfig());
   withEmbeddingCache(service);
+  const dense = (q: GoldQuery, topK: number) =>
+    service.retrieveChunksByUploadIds({
+      uploadIds: q.pdfUploadIds,
+      topK,
+      query: q.query,
+    });
   return [
-    {
-      name: 'dense',
-      retrieve: (q, topK) =>
-        service.retrieveChunksByUploadIds({
-          uploadIds: q.pdfUploadIds,
-          topK,
-          query: q.query,
-        }),
-    },
-    // Round 2: { name: 'dense+rerank', retrieve: async (q, topK) => rerank(q.query, await dense(q, 50)).slice(0, topK) },
+    { name: 'dense', retrieve: dense },
+    ...RERANKERS.map((spec, index) => ({
+      name: spec.name,
+      retrieve: reranked(dense, rerankers[index]),
+    })),
   ];
 }
 
@@ -156,7 +289,7 @@ function printTable(results: Record<string, QueryResult[]>): void {
   const sources = ['all', ...new Set(results[names[0]].map((r) => r.source))];
   console.log('\nRecall (mean over queries)');
   console.log(
-    'retriever'.padEnd(14) +
+    'retriever'.padEnd(12) +
       'subset'.padEnd(12) +
       'n'.padStart(3) +
       KS.map((k) => `@${k}`.padStart(8)).join(''),
@@ -167,7 +300,7 @@ function printTable(results: Record<string, QueryResult[]>): void {
         (r) => source === 'all' || r.source === source,
       );
       console.log(
-        name.padEnd(14) +
+        name.padEnd(12) +
           source.padEnd(12) +
           String(rows.length).padStart(3) +
           KS.map((k) => ' ' + pct(mean(rows.map((r) => r.recall[k])))).join(''),
@@ -204,7 +337,9 @@ async function main(): Promise<void> {
   const gold: GoldQuery[] = JSON.parse(
     readFileSync(join(EVAL_DIR, 'gold_queries.json'), 'utf-8'),
   );
-  const retrievers = buildRetrievers();
+  const rerankers = [];
+  for (const spec of RERANKERS) rerankers.push(await startReranker(spec.model));
+  const retrievers = buildRetrievers(rerankers);
   const results: Record<string, QueryResult[]> = {};
 
   try {
@@ -216,11 +351,13 @@ async function main(): Promise<void> {
       }
     }
   } finally {
+    for (const reranker of rerankers) reranker.close();
     saveCache();
   }
 
   console.log(
     `${gold.length} queries, embedding model ${embeddingModel}, ` +
+      `rerankers ${RERANKERS.map((spec) => spec.model).join(', ')}, ` +
       `Gemini embedding calls this run: ${apiCalls} (others from cache)`,
   );
   printTable(results);
@@ -232,7 +369,16 @@ async function main(): Promise<void> {
   const out = join(resultsDir, `${stamp}.json`);
   writeFileSync(
     out,
-    JSON.stringify({ embeddingModel, fetchK: FETCH_K, results }, null, 2) + '\n',
+    JSON.stringify(
+      {
+        embeddingModel,
+        rerankers: Object.fromEntries(RERANKERS.map((spec) => [spec.name, spec.model])),
+        fetchK: FETCH_K,
+        results,
+      },
+      null,
+      2,
+    ) + '\n',
   );
   console.log(`\nSaved ${out}`);
 }
