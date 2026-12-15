@@ -16,9 +16,10 @@ import { MongodbService } from '../../mongodb/mongodb.service';
 import { QdrantService } from '../../qdrant/qdrant.service';
 
 /**
- * OCR of a scanned book runs on CPU and can take many minutes (about 6-8 s per
- * page). Node's built-in fetch stops waiting for response headers after 300 s,
- * so a 132-page scan always failed at exactly 5 minutes.
+ * OCR of a scanned book runs on CPU. Tesseract takes about 0.5 s per page on a
+ * MacBook (about 1 min for 132 pages). A small VPS can be several times slower.
+ * Node's built-in fetch stops waiting for response headers after 300 s, so a
+ * long OCR run needs its own, longer timeout.
  */
 const EXTRACT_TIMEOUT_MS = 30 * 60 * 1000;
 

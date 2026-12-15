@@ -13,7 +13,9 @@
     "db:down": "cd backend && docker compose stop postgres qdrant mongodb",
     "db:migrate": "yarn --cwd backend prisma:generate && yarn --cwd backend prisma:migrate",
     "eval:export": "yarn --cwd backend -s ts-node --transpile-only -P tsconfig.json ../eval/export_corpus.ts",
-    "eval": "yarn --cwd backend -s ts-node --transpile-only -P tsconfig.json ../eval/run_eval.ts"
+    "eval": "yarn --cwd backend -s ts-node --transpile-only -P tsconfig.json ../eval/run_eval.ts",
+    "eval:longcontext": "yarn --cwd backend -s ts-node --transpile-only -P tsconfig.json ../eval/compare_longcontext.ts",
+    "eval:reingest": "yarn --cwd backend -s ts-node --transpile-only -P tsconfig.json ../eval/reingest_upload.ts"
   },
   "devDependencies": {
     "concurrently": "^10.1.0"

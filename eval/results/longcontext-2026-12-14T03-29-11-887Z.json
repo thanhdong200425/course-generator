@@ -1,0 +1,896 @@
+{
+  "startedAt": "2026-12-14T03:29:11.887Z",
+  "model": "gemini-3.5-flash-lite",
+  "judgeModel": "gemini-3.5-flash-lite",
+  "seed": 20261214,
+  "queryIds": [
+    "q1",
+    "q8",
+    "q4",
+    "q12",
+    "q14"
+  ],
+  "config": {
+    "numQuestions": 5,
+    "difficultyDist": {
+      "easy": 40,
+      "medium": 40,
+      "hard": 20
+    },
+    "difficultyCounts": {
+      "easy": 2,
+      "medium": 2,
+      "hard": 1
+    },
+    "topK": 10
+  },
+  "pricing": {
+    "inputPer1MUsd": null,
+    "outputPer1MUsd": null
+  },
+  "documents": [
+    {
+      "pdfUploadId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+      "fileName": "sach-giao-khoa-toan-6-tap-1.pdf",
+      "filePath": "/Users/thanh/MyApps/active/course-generator/backend/public/userUploads/9674a8b0f4a5c36a501c37a6975b4b0a7c0d4eac3d4bc6502c3e363ee80177bb.pdf",
+      "bytes": 4069427,
+      "tokens": 73921
+    },
+    {
+      "pdfUploadId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840",
+      "fileName": "de-cuong-cuoi-ky-2-toan-6-nam-2025-2026-truong-thcs-duong-van-manh-tp-hcm.pdf",
+      "filePath": "/Users/thanh/MyApps/active/course-generator/backend/public/userUploads/eb72b3b971610ec18e30c053314dfca5aab71900494888f4c935862fce7607be.pdf",
+      "bytes": 396953,
+      "tokens": 3361
+    }
+  ],
+  "queries": [
+    {
+      "id": "q1",
+      "source": "sgk_ocr",
+      "query": "các cách viết một tập hợp và kí hiệu thuộc, không thuộc",
+      "relevantChunkIds": [
+        "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_0",
+        "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_1"
+      ],
+      "bRequestTokens": 77656,
+      "A": {
+        "latencyMs": 2906,
+        "retrieveMs": 523,
+        "generateMs": 2383,
+        "promptText": "You are an exam question generator.\nGenerate exactly 5 multiple-choice questions based on the provided context.\nDistribute difficulty exactly as: 2 easy, 2 medium, and 1 hard.\nPrioritise the following teacher focus when choosing what to ask about: \"các cách viết một tập hợp và kí hiệu thuộc, không thuộc\". Stay within the provided context.\nUse only the concepts and facts from the provided context. Do not invent facts not present in context.\nWhen the context contains numerical values, you MAY vary those numbers to create distinct questions — always adjust the correct answer to match the changed values.\nEach question must have exactly 4 options in an array and exactly 1 correct option.\nRandomize the position of the correct answer across the 4 options — do not always place it at the same position (A, B, C, or D).\nField \"answer\" must be a short direct answer or key explanation in Vietnamese — not the text of a choice.\nField \"correctOptions\" must be a JSON array with exactly one string: the correct choice copied verbatim from \"options\".\nDifficulty levels: \"easy\" = recall of a single fact or definition; \"medium\" = applying, comparing, or interpreting a concept; \"hard\" = multi-step reasoning or synthesising several concepts.\nTag every question with a \"difficulty\" field whose value is exactly \"easy\", \"medium\", or \"hard\", matching the distribution above.\nAll questions, options, and answers must be written in Vietnamese.\nReturn ONLY valid JSON (no markdown, no backticks) as an array with this schema:\n[{\"question\":\"...\",\"options\":[\"A\",\"B\",\"C\",\"D\"],\"answer\":\"...\",\"correctOptions\":[\"...\"],\"difficulty\":\"easy|medium|hard\"}]\n\nContext:\nChunk 1:\nt :\nA = {0 ; 1 ; 2 ; 3} hay A = {1 ; 3 ; 2 ; 0} ...\nB = {a, b, c } hay B = {b, a, c} ..\nCác s 0, 1, 2, 3 là các phn t ca tp hp A. Các ch cái a, b, c là các\nphn t ca tp hp B.\nKí hiu : 1  A, đc là 1 thuc A hoc 1 là phn t ca A ;\n5  A, đc là 5 khng thuc A hoc 5 khng là phán t ca A.\nChú ý :\nCác phn t ca mt tp hp đưc vit trong hai du ngoc nhn { }\ncách nhau bi du \";\" (nu có phn t là s) hoc du \",\".\nMi phn t đưc lit k mt ln, th t lit k tu ý.\nĐ vit tp hp A nói trên, ngoài cách vit lit kê tt c các phn t ca tγ;\nhp đó, ta còn có th vit :\nA = {x  N | x < 4}, trong đó N là tp hp các s t nhiên.\nTrong cách vit này, ta đã chi ra tính cht đc trưng cho các phn t x ca\ntp hp A, đó là x  N và x < 4.\nĐ vit mt tp hp, thưng có hai cách :\nLit k các phn t ca tp hp.\nCh ra tính cht đc trưng cho các phn t ca tp hp đó.\nNgưi ta còn minh ho tp hp bng mt vòng kín như  hình 2, trongđó\nmi phn t ca tp hp đư biu din bi mt du chm bên trong vng\nkín đó.\n-B\n1\n2\n• 0\nA\nc\nb\nHinh 2\n5\n\n?l\nVit tp hp D các só t nhin nh hơn 7 ri đin kí\n\nChunk 2:\nChưng I - N TP VÀ B TC V S T NHIN\nCác kin thúc v s tư nhin là chìa khoá đ m ca vào th gii các con sô.\nTrong chương I, bên cnh vic ôn tp và h thng hoá các ni đung v sót nhin\nđã hc  bc Tiu hc, còn thêm nhiu ni dung m : phép náng lén lu tha, s\nnguyên tô và hp s, uc chung và bi chung. Nhng kin thúc nn móng và quan\ntrng này s mang đn cho chúng ta nhiu hiu bit mi m và thú v.\n§1. Tp hp. Phn t ca tp hp\nHy làm quen vi tp hp và các kí hiu  ,\n1.\nCác ví d\nKhái nim tp hp thưng găp trong toán hc và cå trong đi sng.\nChng hn :\nTp hp các đ vt (sách, bút) đt trên bàn (h.1).\nHinh 1\np hp các hc sinh ca lp 6A.\nTp hp các s t nhiên nh hơn 4.\nTp hp các ch cái a, h c.\n4\n\n2.\nCách vit. Các kí hiu\nNgưi ta thưng đt tên tp hp bng ch cái in hoa.\nGiA là tp hp các s t nhin nh hơn 4. Gi B là tp hp các ch cái\na, b, c. Ta vit :\nA = {0 ; 1 ; 2 ; 3} hay A = {1 ; 3 ; 2 ; 0} ...\nB = {a, b, c } hay B = {b, a, c} ..\nCác s 0, 1, 2, 3 là các phn t ca tp hp A. Các ch cái a, b, c là các\nphn t ca tp hp B.\nKí hiu : 1  A, đc là 1 thu\n\nChunk 3:\n: Cho hai tphp :\nE = {x, y},\nF = {x, y, c, d} (h.11).\nE\nF\nc\nTa thy mi phn t ca tp hp E đu thuc\ntp hp F, ta gi tp hp E là tp hp con ca\nd\nx\ntp hp F.\nNéu mi phn t ca tp hp A đu thuc\ntp hp B thì tp hp A gi là tp hp con\nHinh 11\nca tp hp B.\nTa kí hiu : A  B hay B  A và đc là : A là tp hp con c tp hpB,\nhoc A đưc cha trong B, hoc B cha A.\nVí d : Tp hp D các hc sinh n trong mt lp là tp hp con ca tp hp H\ncác hc sinh trong lp đó, ta vit : D  H.\n?3\nCho ba tp hp : M = {1 ; 5}. A = { 1 ; 3 ; 5}, B = {5 ; 1 ; 3}.\nDùng kí hiu  đ th hin quan hé gia hai trong ba tp hp trén.\nChú ý : Nu A  B và B  A thì ta ni A và B là hai tp hp băng nhu.\nkí hiu A = B.\nBi tp\n16.\nMi tp hp sau có bao nhiêu phn t ?\na) Tp hp A các s t nhin x mà x  8 = 12.\nb) Tp hp B các s t nhiên x mà x + 7 = 7.\nc) Tp hp C các s t nhin x mà x . 0 = 0.\nd) Tp hp D các s t nhiên x mà x . 0 = 3.\n17.\nVit các tp hp sau và cho bit mi tp hp có bao nhiêu phn t ?\na) Tp hp A các s t nhin khng vưt qưá 20\nb) Tp hpB các s t nhin ln hơn 5 nhưng nh hơn 6.\n18\n\nChunk 4:\ngưi ta còn minh ho tp hp bng mt vòng kín như  hình 2, trongđó\nmi phn t ca tp hp đư biu din bi mt du chm bên trong vng\nkín đó.\n-B\n1\n2\n• 0\nA\nc\nb\nHinh 2\n5\n\n?l\nVit tp hp D các só t nhin nh hơn 7 ri đin kí hiu thích hp vào\nó vuông : 2Ω D ; 10D.\n?2\nVi tp hp các ch cái trong tù \"NHA TRANG\".\nBi tp\n1.\nVit tp hp A các s t nhiên lón hơn 8 và nh hơn 14 bng hai cách, sau\nđó đin kí hiu thích hp vào  vưng :\n12□A\n;\n16□A.\n2.\nVit tp hp các ch cái trong t \"TON HC\".\n3.\nCho hai tp hp :\nA = {a, b}\nB = {b, x, y}.\nĐin kí hiu thch hp vào  vưông :\nx□A ; yσB ; bΩA b□B\n4.\nNhìn các hình 3, 4 và 5, vit các tp hp A, B, M, H.\nB\nM\n-H\nA\nsách\n26\nbút\n• b\nv\n15\na •\n• mū\nHinh 3\nHinh 4\nHinh 5\n5.\na) Mt năm gm bn quý. Vit tp hp A các tháng ca quý hai trong nām.\nb) Vit tp hp B các tháng (dương lch) có 30 ngày.\n§2. Tp hp cc s t nhin\nCó gì khác nhau gia hai tp hp N và N* ?\n1.\nTp hp N và tp hp N\nCác s 0, 1, 2, 3, …. là các s t nhin. Tp hp các s t nhiên đưc\nkí hiu là N,\n6\n\nN = {0 ; 1 : 2 ; 3 ; ... }.\nCác sô 0, 1, 2, 3, ... là các p\n\nChunk 5:\n= 0.\nd) Tp hp D các s t nhiên x mà x . 0 = 3.\n17.\nVit các tp hp sau và cho bit mi tp hp có bao nhiêu phn t ?\na) Tp hp A các s t nhin khng vưt qưá 20\nb) Tp hpB các s t nhin ln hơn 5 nhưng nh hơn 6.\n18.\nCho A = {0}. Có th nói rng A là tp hp rng hay không ?\n19.\nVit tp hp A các s t nhin nh hơn 10. tp hp B các s t nhin nh\nhơn 5, ri dùng kí hiu  đ th hin quan h gia hai tp hp trên.\n20,\nCho tp hp A = {15 ; 24}. Đin kí hiu  ,  hoc = vào ô vuông cho đng :\na) 15 A ;\nb) { 15}A ;\nc) { 15 ; 24}  A.\n13\n\nLuyn tp\n21.\nTp hp A = {8 ; 9 ; 10 ; . ; 20} có 20  8 + 1 = 13 (phn t).\nóng qut : Tp hp các s t nhiên tù a đn b có b  a + 1 phn t.\nHāy tính s phn t ca tp hp sau : B = { 10 ; 11 ; 12 ; .. ; 99}.\n22.\nS chn là s t nhiên có chũ s tn cùng là 0, 2, 4, 6, 8 ; s lé là s t nhiên\ncó ch s tn cng là 1, 3, 5, 7, 9. Hai s chn (hoc l) lin tip thì hơn kém\nnhau 2 đơn vi.\na) Vit tp hp C các s chn nh hơn 10.\nb) Vit tp hp L các s lé ln hơn 10 nhưg nh hơn 20.\nc) Vit tp hp A ba s chn liên tip, trong đó s nh nht là 18.\nd) V\n\nChunk 6:\n= a.\nb) Nu a < b và b < c thì a < c. Ví d : T a < 10 và 10 < 12 suy ra a < 12.\nc) Mi s t nhiên có mt s lin sau duy nht, chng hn s t nhin lin\nsau s 2 là s 3. S 2 là sơ lin trưc sơ 3, s 2 và s 3 là hai s t nhiên liên\ntip. Hai s t nhiên lin tip thìhơn kém nhau mt đơn v.\nd) S 0 là s t nhin nh nht. Không có s t nhiên ln nht.\ne) Tp hp các s t nhiên có vô s phn t.\nĐin vào chô trông d ba sô  mi dòng là ba s t nhiên lién tip tăng dn :\n28, .... .\n.., 100, ...\nBài tp\n6.a) Vit s t nhiên lin sau mi s :\n17;99; a (viaN).\n7\n\nb) Vit s tư nhin lin trưc mi s :\n35;\n1000; b (vi b  N*).\n7.\nVit các tp hp sau bng cách lit k các phn t :\na) A = { x  N | 12 < x < 16} ;\nb) B = { x  N |x < 5} ;\nc) C = { x ε N | 13 ≤ x ≤ 15 }.\n8.\nVit tp hp A các s t nhin không vưt quá 5 bng hai cách. Biu din\ntrên tia s các phn t ca tp hp A.\n9.\nĐin vào ch trng đ tai s  mi dòng là hai s t nhiên lin tip tăng dn :\n.. , 8\na, ...\n10.Đin vào ch trng đ ba s  mi dng là ba s t nhiên lin tip gim dn :\n... , 4600, ..\n.. , ... , a,\n§3. Ghi s t n\n\nChunk 7:\n18\nXXIV = X + X + IV = 10 + 10 + 4 = 24.\nS 46 vit trong h La Mā là XLVI, s 2002 vit trong h La Mã là MMII, còn s\n1999 vit trong h La Mā khá phc tp : MCMXCiX.\n§4. S phn t ca mt tp hp. Tp hp con\nMt tp hp có th có bao nhiu phn t ?\n1.\nS phn t ca mt tp hp\nCho các tp hp :\nA = { 5 }\nB = {x, y}\nC = { 1 ; 2 ; 3 ; .. ; 100}\nN = {0 ; 1 : 2 ; 3 ; ... }.\nTa ni : Tp hp A có mt phn t, tp hp B có hai phn t, tp hp C có\n100 phn t, tp hpN có v s phn t.\n?1\nCác tp hp sau có hao nhiu phn t ?\nD = {0}, E = {bt, thưc}, H = {x  N |x ≤ 10}.\n?2\nTim sôt nhién x mà x + 5 = 2.\nChú ý :\nTp hp khng có phn t nào gi là tp hp rng.\nTp hp rng đưc kí hiu là .\nVí d : Tp hp các s t nhiên x sao cho x + 5 = 2 là tp hp rng.\nMt tp hp có th có mt phn t, có nhiu phn t, có v sô phn t,\ncũng có th không có phn t nào.\n12\n\n2.\nTp hp con\nVí d : Cho hai tphp :\nE = {x, y},\nF = {x, y, c, d} (h.11).\nE\nF\nc\nTa thy mi phn t ca tp hp E đu thuc\ntp hp F, ta gi tp hp E là tp hp con ca\nd\nx\ntp hp F.\nNéu mi phn t ca tp hp A đu thuc\ntp hp B thì tp hp A g\n\nChunk 8:\n6534 ; 93 258.\n102.Cho các s : 3564 ; 4352 ; 6531 ; 6570 ; 1248.\na) Vit tp hp A các s chia ht cho 3 trong các s trên.\nb) Vit tp hρ B các s chia ht cho 9 trong các s trên.\nc) Dùng kí hiu  đ th hin quan h gia hai tp hp A và B.\n103.\nTng (hiu) sau có chia ht cho 3 không, có chia ht cho 9 không?\na) 1251 + 5316 ;\nb) 5436  1324 ;\nc) 1.2.3.4.5.6+27.\n41\n\n104. Đin ch s vào du *d :\na) 5*8chia ht cho 3 ;\nb) 6*3chia hêt cho 9 ;\nc) 43*chia ht cho cà 3 và 5 ;\nd) *81* chia ht cho cà 2, 3, 5, 9. (Trong mt s có nhiu du *, các du *\nkhng nht thit thay bi các ch s ging nhau).\n105,\nDùng ba trong bn ch s 4, 5, 3, 0 hãy ghép thành các s t nhiên có ba\nch s sao cho các s đó :\na) Chia ht cho 9 ;\nb) Chia ht cho 3 mà không chia ht cho 9.\nLuyn tp\n106.Vit sô tư nhin nh nht có năm ch s sao cho sð đó :\na) Chia ht cho 3;\nb) Chia ht cho 9.\n107.Đin du “×” vào  thích hp trong các câu sau :\nCâu\nDúng\nSai\na) Mt s chia ht cho 9 thì s đó chia ht cho 3.\nb) Mt s chia ht cho 3 thì s đ chia ht cho 9.\nc) Mt s chia ht cho 15 thì s\n\nChunk 9:\nCó gì khác nhau gia hai tp hp N và N* ?\n1.\nTp hp N và tp hp N\nCác s 0, 1, 2, 3, …. là các s t nhin. Tp hp các s t nhiên đưc\nkí hiu là N,\n6\n\nN = {0 ; 1 : 2 ; 3 ; ... }.\nCác sô 0, 1, 2, 3, ... là các phân\n2\n3\nS\nt ca tp hp N. Chúngđưc\nHinh 6\nbiu din trên mt tia s như  hình 6.\nMi s t nhin đưc biu din bi mt đim trèn tia s. Đim biu din s\nt nhiên a trên tia sô gi là đim a.\nTp hp các s t nhin khác 0 đư kí hiu là N°.\nN* = { 1 ; 2 ; 3 ; 4 ; ... }.\n2.\nTh t trong tp hp s t nhin\na) Trong hai s t nhin khác nhau, có mt s nh hơn s kia. Khi s a nh\nhơn s b, ta vit a < b hoc b > a.\nTrong hai đim trên tia sô (tia s nàm ngang, chiu mi tên  tia sô đi t trái\nsang phi), đim  bn trái biu din s nh hơn, chng hn đim 2  bn\ntrái đim 5.\nNgoài ra ngưi ta cūng vit a ≤ b đ chi a < b hoc a = b, vit b ≥ a đ chi\nb > a hoc b = a.\nb) Nu a < b và b < c thì a < c. Ví d : T a < 10 và 10 < 12 suy ra a < 12.\nc) Mi s t nhiên có mt s lin sau duy nht, chng hn s t nhin lin\nsau s 2 là s 3. S 2 là sơ lin trưc sơ 3, s 2 và s 3 là hai\n\nChunk 10:\na hai ngày trong tuần để đi bơi. Hãy liệt kê tất cả các kết quả có thể xảy ra. \n\n_**Bài 3:**_ Gieo một con xúc xắc 6 mặt cân đối. Hãy đánh giá xem các sự kiện sau là chắc chắn, không thể hay có thể xảy ra. \n\na) Mặt xuất hiện có số chấm chia hết cho 7.            b) Mặt xuất hiện có số chấm nhỏ hơn 10. c) Mặt xuất hiện có số chấm lớn hơn 5. \n\n6",
+        "retrievedChunks": [
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_1",
+            "score": 0.69600755
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_0",
+            "score": 0.68329734
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_11",
+            "score": 0.6783672
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_2",
+            "score": 0.6689194
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_12",
+            "score": 0.66340905
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_4",
+            "score": 0.641379
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_10",
+            "score": 0.63919836
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_51",
+            "score": 0.63096464
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_3",
+            "score": 0.6240585
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_13",
+            "score": 0.60159886
+          }
+        ],
+        "rawOutput": "[\n  {\n    \"question\": \"Kí hiu nào dùng để chỉ một phần tử thuộc tập hợp?\",\n    \"options\": [\"⊂\", \"∈\", \"∉\", \"∪\"],\n    \"answer\": \"Kí hiệu thuộc là ∈\",\n    \"correctOptions\": [\"∈\"],\n    \"difficulty\": \"easy\"\n  },\n  {\n    \"question\": \"Cho tập hợp A các số tự nhiên nhỏ hơn 4. Cách viết nào sau đây biểu diễn tập hợp A bằng cách liệt kê các phần tử?\",\n    \"options\": [\"A = {1; 2; 3; 4}\", \"A = {0; 1; 2; 3}\", \"A = {0; 1; 2; 3; 4}\", \"A = {1; 2; 3}\"],\n    \"answer\": \"A = {0; 1; 2; 3}\",\n    \"correctOptions\": [\"A = {0; 1; 2; 3}\"],\n    \"difficulty\": \"easy\"\n  },\n  {\n    \"question\": \"Cách viết nào sau đây dùng để chỉ tập hợp A gồm các số tự nhiên x lớn hơn hoặc bằng 12 và nhỏ hơn 16 bằng cách chỉ ra tính chất đặc trưng?\",\n    \"options\": [\"A = {x ∈ N | 12 < x < 16}\", \"A = {x ∈ N | 12 ≤ x ≤ 16}\", \"A = {x ∈ N | 12 ≤ x < 16}\", \"A = {x ∈ N | 12 < x ≤ 16}\"],\n    \"answer\": \"A = {x ∈ N | 12 ≤ x < 16}\",\n    \"correctOptions\": [\"A = {x ∈ N | 12 ≤ x < 16}\"],\n    \"difficulty\": \"medium\"\n  },\n  {\n    \"question\": \"Cho tập hợp B các chữ cái trong từ 'TON HC'. Cách viết nào sau đây đúng khi mô tả tập hợp B bằng cách liệt kê các phần tử?\",\n    \"options\": [\"B = {T, O, N, H, C}\", \"B = {T, O, N}\", \"B = {H, C}\", \"B = {T, O, N, H, C, T}\"],\n    \"answer\": \"B = {T, O, N, H, C}\",\n    \"correctOptions\": [\"B = {T, O, N, H, C}\"],\n    \"difficulty\": \"medium\"\n  },\n  {\n    \"question\": \"Cho tập hợp A = {x ∈ N | 12 < x < 16}. Khẳng định nào sau đây là đúng về cách viết tập hợp A bằng cách liệt kê các phần tử và kí hiệu thuộc/không thuộc?\",\n    \"options\": [\"14 ∈ A và A = {13, 14, 15}\", \"12 ∈ A và A = {12, 13, 14, 15}\", \"16 ∈ A và A = {13, 14, 15}\", \"14 ∉ A và A = {13, 14, 15}\"],\n    \"answer\": \"14 ∈ A và A = {13, 14, 15}\",\n    \"correctOptions\": [\"14 ∈ A và A = {13, 14, 15}\"],\n    \"difficulty\": \"hard\"\n  }\n]",
+        "usage": {
+          "inputTokens": 4814,
+          "outputTokens": 780,
+          "thinkingTokens": 0,
+          "totalTokens": 5594
+        },
+        "costUsd": null,
+        "validation": {
+          "ok": true,
+          "questions": 5
+        },
+        "attempts": 1
+      },
+      "B": {
+        "latencyMs": 9889,
+        "generateMs": 9889,
+        "promptText": "You are an exam question generator.\nGenerate exactly 5 multiple-choice questions based on the provided context.\nDistribute difficulty exactly as: 2 easy, 2 medium, and 1 hard.\nPrioritise the following teacher focus when choosing what to ask about: \"các cách viết một tập hợp và kí hiệu thuộc, không thuộc\". Stay within the provided context.\nUse only the concepts and facts from the provided context. Do not invent facts not present in context.\nWhen the context contains numerical values, you MAY vary those numbers to create distinct questions — always adjust the correct answer to match the changed values.\nEach question must have exactly 4 options in an array and exactly 1 correct option.\nRandomize the position of the correct answer across the 4 options — do not always place it at the same position (A, B, C, or D).\nField \"answer\" must be a short direct answer or key explanation in Vietnamese — not the text of a choice.\nField \"correctOptions\" must be a JSON array with exactly one string: the correct choice copied verbatim from \"options\".\nDifficulty levels: \"easy\" = recall of a single fact or definition; \"medium\" = applying, comparing, or interpreting a concept; \"hard\" = multi-step reasoning or synthesising several concepts.\nTag every question with a \"difficulty\" field whose value is exactly \"easy\", \"medium\", or \"hard\", matching the distribution above.\nAll questions, options, and answers must be written in Vietnamese.\nReturn ONLY valid JSON (no markdown, no backticks) as an array with this schema:\n[{\"question\":\"...\",\"options\":[\"A\",\"B\",\"C\",\"D\"],\"answer\":\"...\",\"correctOptions\":[\"...\"],\"difficulty\":\"easy|medium|hard\"}]\n\nContext:\n",
+        "pdfUploadIds": [
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840"
+        ],
+        "rawOutput": "[\n  {\n    \"question\": \"Cho tập hợp A các số tự nhiên nhỏ hơn 4. Cách viết tập hợp A bằng cách liệt kê các phần tử nào sau đây là đúng?\",\n    \"options\": [\n      \"A = {0; 1; 2; 3}\",\n      \"A = {1; 2; 3; 4}\",\n      \"A = {0; 1; 2; 3; 4}\",\n      \"A = {1; 2; 3}\"\n    ],\n    \"answer\": \"A = {0; 1; 2; 3}\",\n    \"correctOptions\": [\n      \"A = {0; 1; 2; 3}\"\n    ],\n    \"difficulty\": \"easy\"\n  },\n  {\n    \"question\": \"Gọi A là tập hợp các số tự nhiên nhỏ hơn 4. Kí hiệu nào sau đây diễn tả đúng việc số 5 không phải là phần tử của tập hợp A?\",\n    \"options\": [\n      \"5 thuộc A\",\n      \"5 không thuộc A\",\n      \"5 ∉ A\",\n      \"5 ∈ A\"\n    ],\n    \"answer\": \"5 không thuộc A\",\n    \"correctOptions\": [\n      \"5 ∉ A\"\n    ],\n    \"difficulty\": \"easy\"\n  },\n  {\n    \"question\": \"Cho tập hợp A các số tự nhiên lớn hơn 8 và nhỏ hơn 14. Trong các cách viết sau, cách viết nào chỉ ra tính chất đặc trưng cho các phần tử của tập hợp A?\",\n    \"options\": [\n      \"A = {x ∈ N | 8 < x < 14}\",\n      \"A = {x ∈ N | 8 ≤ x ≤ 14}\",\n      \"A = {x ∈ N | x < 14}\",\n      \"A = {x ∈ N | 8 < x ≤ 14}\"\n    ],\n    \"answer\": \"A = {x ∈ N | 8 < x < 14}\",\n    \"correctOptions\": [\n      \"A = {x ∈ N | 8 < x < 14}\"\n    ],\n    \"difficulty\": \"medium\"\n  },\n  {\n    \"question\": \"Cho tập hợp B được viết bằng cách chỉ ra tính chất đặc trưng là B = {x ∈ N* | x < 5}. Viết tập hợp B theo cách liệt kê các phần tử ta được kết quả là gì?\",\n    \"options\": [\n      \"B = {0; 1; 2; 3; 4}\",\n      \"B = {1; 2; 3; 4}\",\n      \"B = {1; 2; 3; 4; 5}\",\n      \"B = {0; 1; 2; 3}\"\n    ],\n    \"answer\": \"B = {1; 2; 3; 4}\",\n    \"correctOptions\": [\n      \"B = {1; 2; 3; 4}\"\n    ],\n    \"difficulty\": \"medium\"\n  },\n  {\n    \"question\": \"Cho tập hợp C = {x ∈ N | 13 ≤ x ≤ 15}. Khi viết tập hợp C bằng cách liệt kê các phần tử và kiểm tra tính đúng sai của các kí hiệu thuộc, không thuộc, phát biểu nào sau đây chính xác nhất?\",\n    \"options\": [\n      \"C = {13; 14; 15} và 12 ∉ C, 14 ∈ C\",\n      \"C = {13; 14; 15} và 12 ∈ C, 15 ∉ C\",\n      \"C = {13; 14} và 15 ∉ C\",\n      \"C = {14; 15} và 13 ∉ C\"\n    ],\n    \"answer\": \"C = {13; 14; 15} và 12 ∉ C, 14 ∈ C\",\n    \"correctOptions\": [\n      \"C = {13; 14; 15} và 12 ∉ C, 14 ∈ C\"\n    ],\n    \"difficulty\": \"hard\"\n  }\n]",
+        "usage": {
+          "inputTokens": 74704,
+          "outputTokens": 960,
+          "thinkingTokens": 0,
+          "totalTokens": 75664
+        },
+        "costUsd": null,
+        "validation": {
+          "ok": true,
+          "questions": 5
+        },
+        "attempts": 1
+      },
+      "judge": {
+        "mapping": {
+          "Output 1": "A",
+          "Output 2": "B"
+        },
+        "raw": {
+          "Output 1": {
+            "coverage": {
+              "score": 4,
+              "reason": "Bộ câu hỏi bao phủ tốt các nội dung về cách viết tập hợp và ký hiệu thuộc, không thuộc."
+            },
+            "accuracy": {
+              "score": 5,
+              "reason": "Tất cả các câu hỏi, đáp án và lựa chọn đều chính xác và không có lỗi toán học."
+            },
+            "groundedness": {
+              "score": 5,
+              "reason": "Các khái niệm và ví dụ đều bám sát tài liệu nguồn môn Toán 6."
+            }
+          },
+          "Output 2": {
+            "coverage": {
+              "score": 5,
+              "reason": "Bao phủ toàn diện các khía cạnh về cách viết tập hợp và ký hiệu thuộc, không thuộc theo SGK."
+            },
+            "accuracy": {
+              "score": 5,
+              "reason": "Các câu hỏi và đáp án hoàn toàn chính xác, không có lỗi sai."
+            },
+            "groundedness": {
+              "score": 5,
+              "reason": "Nội dung hoàn toàn dựa trên sách giáo khoa Toán 6 được cung cấp."
+            }
+          }
+        },
+        "byMethod": {
+          "A": {
+            "coverage": {
+              "score": 4,
+              "reason": "Bộ câu hỏi bao phủ tốt các nội dung về cách viết tập hợp và ký hiệu thuộc, không thuộc."
+            },
+            "accuracy": {
+              "score": 5,
+              "reason": "Tất cả các câu hỏi, đáp án và lựa chọn đều chính xác và không có lỗi toán học."
+            },
+            "groundedness": {
+              "score": 5,
+              "reason": "Các khái niệm và ví dụ đều bám sát tài liệu nguồn môn Toán 6."
+            }
+          },
+          "B": {
+            "coverage": {
+              "score": 5,
+              "reason": "Bao phủ toàn diện các khía cạnh về cách viết tập hợp và ký hiệu thuộc, không thuộc theo SGK."
+            },
+            "accuracy": {
+              "score": 5,
+              "reason": "Các câu hỏi và đáp án hoàn toàn chính xác, không có lỗi sai."
+            },
+            "groundedness": {
+              "score": 5,
+              "reason": "Nội dung hoàn toàn dựa trên sách giáo khoa Toán 6 được cung cấp."
+            }
+          }
+        },
+        "rawOutput": "{\n  \"Output 1\": {\n    \"coverage\": {\n      \"score\": 4,\n      \"reason\": \"Bộ câu hỏi bao phủ tốt các nội dung về cách viết tập hợp và ký hiệu thuộc, không thuộc.\"\n    },\n    \"accuracy\": {\n      \"score\": 5,\n      \"reason\": \"Tất cả các câu hỏi, đáp án và lựa chọn đều chính xác và không có lỗi toán học.\"\n    },\n    \"groundedness\": {\n      \"score\": 5,\n      \"reason\": \"Các khái niệm và ví dụ đều bám sát tài liệu nguồn môn Toán 6.\"\n    }\n  },\n  \"Output 2\": {\n    \"coverage\": {\n      \"score\": 5,\n      \"reason\": \"Bao phủ toàn diện các khía cạnh về cách viết tập hợp và ký hiệu thuộc, không thuộc theo SGK.\"\n    },\n    \"accuracy\": {\n      \"score\": 5,\n      \"reason\": \"Các câu hỏi và đáp án hoàn toàn chính xác, không có lỗi sai.\"\n    },\n    \"groundedness\": {\n      \"score\": 5,\n      \"reason\": \"Nội dung hoàn toàn dựa trên sách giáo khoa Toán 6 được cung cấp.\"\n    }\n  }\n}",
+        "usage": {
+          "inputTokens": 77395,
+          "outputTokens": 287,
+          "thinkingTokens": 0,
+          "totalTokens": 77682
+        },
+        "costUsd": null,
+        "latencyMs": 5622,
+        "attempts": 1
+      }
+    },
+    {
+      "id": "q8",
+      "source": "sgk_ocr",
+      "query": "phân biệt số nguyên tố và hợp số",
+      "relevantChunkIds": [
+        "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_55",
+        "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_56"
+      ],
+      "bRequestTokens": 77652,
+      "A": {
+        "latencyMs": 2824,
+        "retrieveMs": 506,
+        "generateMs": 2318,
+        "promptText": "You are an exam question generator.\nGenerate exactly 5 multiple-choice questions based on the provided context.\nDistribute difficulty exactly as: 2 easy, 2 medium, and 1 hard.\nPrioritise the following teacher focus when choosing what to ask about: \"phân biệt số nguyên tố và hợp số\". Stay within the provided context.\nUse only the concepts and facts from the provided context. Do not invent facts not present in context.\nWhen the context contains numerical values, you MAY vary those numbers to create distinct questions — always adjust the correct answer to match the changed values.\nEach question must have exactly 4 options in an array and exactly 1 correct option.\nRandomize the position of the correct answer across the 4 options — do not always place it at the same position (A, B, C, or D).\nField \"answer\" must be a short direct answer or key explanation in Vietnamese — not the text of a choice.\nField \"correctOptions\" must be a JSON array with exactly one string: the correct choice copied verbatim from \"options\".\nDifficulty levels: \"easy\" = recall of a single fact or definition; \"medium\" = applying, comparing, or interpreting a concept; \"hard\" = multi-step reasoning or synthesising several concepts.\nTag every question with a \"difficulty\" field whose value is exactly \"easy\", \"medium\", or \"hard\", matching the distribution above.\nAll questions, options, and answers must be written in Vietnamese.\nReturn ONLY valid JSON (no markdown, no backticks) as an array with this schema:\n[{\"question\":\"...\",\"options\":[\"A\",\"B\",\"C\",\"D\"],\"answer\":\"...\",\"correctOptions\":[\"...\"],\"difficulty\":\"easy|medium|hard\"}]\n\nContext:\nChunk 1:\nnguyén t nh nht là s2, đó là sô nguyn t chăn duy nht.\nCui sách có bàng các s nguyên t nh hơn 1000.\nBi tp\n115.Các s sau là s nguyên t hay hp s ?\n312; 213; 435;417; 3311;67.\n116.Gi P là tp hp các s nguyn t. Đin kí hiu ,  hoc  vào ô vung\ncho đúng :\n83]P, 91□P, 15□N. P□N.\n117.Dùng bång s nguyên tô  cui sách, tìm các s nguyên t trong các s sau :\n117; 131; 313; 469; 647.\n118.Tng (hiu) sau là s nguyn t hay hp s?\na) 3.4.5 + 6.7 ;\nb)7.9.l1.13-2.3.4.7;\nc)3.5.7+11.13.17;\nd) 16 354 + 67 541.\n119.Thay ch s vào du * đ dưc hp s :1* ; 3*.\nLuyên tp\n120.Thay ch s vào du * đ đưc s nguyên t : 5* ; 9*.\n121.a) Tîm s t nhiên k đ 3 . k là s nguyên t.\nb) Tìm s t nbin k đ 7 . k tà s nguyên t.\n122.Đin du “×” vào ô thích hp :\nCâu\nDúng\nSai\na) Có hai sô t nhiên lin tip đu là s nguyên t.\nb) Có ba s l lin tip đu là s nguyên t.\nc) Mi s nguyên t đu là s lè.\nd) Mi s nguyên t đu có ch s tn cùng là mt\ntrong các ch s 1, 3, 7, 9.\n(*) Trong cách làm trn, các hp s đưc sàng lc đi, các s ngưyên t đưc gi li. Nhà toán\nhc c Hi Lp\n\nChunk 2:\n3  bi\n2 6, hoc 4 ô...\n§14. S nguyên t. Hp s. Bng s nguyn t\nMi s trong các s 2, 3, 5, 7 có bao nhiu ưc\n: ?\n1.\nS ngưyên t. Hp s\nXét bng sau :\nSó a\n2\n3\n4\n5\n6\nCác ưc ca a\n1 ; 2\nl ; 3\n1 ; 2 ; 4\n1 ; 5\n1 ;2 ;3 ; 6\n45\n\nTrong các s 2, 3, 4, 5, 6, ta thāy :\nS 2, s 3 và sδ 5 chi có hai ưc là 1 và chính nó ; s 4 và s 6 có nhiu hơn\nhai μc.\nTa gi các sô 2, 3, 5 là s nguyên t, các s 4 và 6 là hp s.\nSó nguyn t là só t nhin lón hơn 1, ch có hai ưc là 1 và chính nó.\nHp s là s t nhin lón hon 1, có nhiu hơn hai ưc.\n?\nTrong các s7, 8, 9, s nào là sô nguyên tô, sô nào là hp sô ? Vi sao ?\nChú ý :\na) S0 và s 1 không là s nguyn t và cng khng là hp s.\nb) Các s nguyên tô nh hơn 10 là 2, 3, 5, 7.\n2.\nLp bng các s nguyên t nh hơn 100\nTrưc ht ta vit các s t nhiên t 2 đn 99, chúng gm các s nguyn t và\nhp s. Ta s loi đi các hp s. Ta đã bit các s nguyn t nh hơn 10 là\n2, 3, 5, 7.\nGiū lai s 2, loai các s là bi ca 2 mà łn hơn 2.\nGi lai s 3, loai các s là bôi ca 3 mà ln hơn 3.\nGi lai sô 5, loai các slà bôi ca 5 mà lón hon\n\nChunk 3:\nuyên t.\nc) Mi s nguyên t đu là s lè.\nd) Mi s nguyên t đu có ch s tn cùng là mt\ntrong các ch s 1, 3, 7, 9.\n(*) Trong cách làm trn, các hp s đưc sàng lc đi, các s ngưyên t đưc gi li. Nhà toán\nhc c Hi Lp Ø-ra-t-xten (276 - 194 trưc Cng nguyn) đāvit các s ưên giy c sy\ncng trn mt cái khung ri di thng các hp s. Bng các s nguyên t còn li ging như\nmt cái sàng và dưc gi là sàng O-ra-t-xten.\n47\n\n123. Đin vào bng sau mi s nguyên t p mà bình phương ca nó không vưt\nquá a, túc là p² ≤ a :\na\n29\n67\n49\n127\n173\n253\n2,3,5\np\nCó th em chưa bit\nKIM TRA MT S LÀ S NGUYN T\nĐ kt lun s a là s nguyên t (a > 1), ch cn chng t rng nó không chia ht\ncho mi s nguyên t mà binh phương không vưt quá a. Như vy :\n29 là s nguyên t vì nó không chia ht cho 2, 3, 5.\n67 là s nguyên t vì nó không chia ht cho 2, 3, 5, 7.\n127 là s nguyên t vì nó không chia ht cho 2, 3, 5, 7,11.\n173 là s nguyên t vì nó không chia ht cho 2, 3, 5, 7, 11, 13.\n124.\nMáy bay có đng cơ ra đi năm nào?\nMáy bay có đng cơ ra đi năm\nabcd, trong đó :\na là s có đ\n\nChunk 4:\nCó gì khác nhau gia hai tp hp N và N* ?\n1.\nTp hp N và tp hp N\nCác s 0, 1, 2, 3, …. là các s t nhin. Tp hp các s t nhiên đưc\nkí hiu là N,\n6\n\nN = {0 ; 1 : 2 ; 3 ; ... }.\nCác sô 0, 1, 2, 3, ... là các phân\n2\n3\nS\nt ca tp hp N. Chúngđưc\nHinh 6\nbiu din trên mt tia s như  hình 6.\nMi s t nhin đưc biu din bi mt đim trèn tia s. Đim biu din s\nt nhiên a trên tia sô gi là đim a.\nTp hp các s t nhin khác 0 đư kí hiu là N°.\nN* = { 1 ; 2 ; 3 ; 4 ; ... }.\n2.\nTh t trong tp hp s t nhin\na) Trong hai s t nhin khác nhau, có mt s nh hơn s kia. Khi s a nh\nhơn s b, ta vit a < b hoc b > a.\nTrong hai đim trên tia sô (tia s nàm ngang, chiu mi tên  tia sô đi t trái\nsang phi), đim  bn trái biu din s nh hơn, chng hn đim 2  bn\ntrái đim 5.\nNgoài ra ngưi ta cūng vit a ≤ b đ chi a < b hoc a = b, vit b ≥ a đ chi\nb > a hoc b = a.\nb) Nu a < b và b < c thì a < c. Ví d : T a < 10 và 10 < 12 suy ra a < 12.\nc) Mi s t nhiên có mt s lin sau duy nht, chng hn s t nhin lin\nsau s 2 là s 3. S 2 là sơ lin trưc sơ 3, s 2 và s 3 là hai\n\nChunk 5:\nên t vì nó không chia ht cho 2, 3, 5, 7,11.\n173 là s nguyên t vì nó không chia ht cho 2, 3, 5, 7, 11, 13.\n124.\nMáy bay có đng cơ ra đi năm nào?\nMáy bay có đng cơ ra đi năm\nabcd, trong đó :\na là s có đúng mt ưc ;\nb là hp s l nh nht ;\nc không phi là s nguyên t,\nkhông phi là hp s và c ≠ 1 ;\nd là s nguyên t l nh nht.\nHình 22\n§15. Phân tích mt s ra tha s nguyên t\nLàm th nào đ vit mt s dưi dng\ntích các tha s nguyên t?\nPhân tích mt s ra tha snguyên t là gì?\nVí d :Vit sô 300 dưi dng mt tích ca nhiu tha s lón hon 1, vi\nmi tha s lai làm như vy (nu có th).\n48\n\nChng hn có th làm như sau :\n300\n300\n300\n6\n50\n3\n100\n3\n100\n/\\\n/\n/\\\n2 3 2 25\n10\n10\n4\n25\n/\\\n/ 70\n/\n5 5\n2 5 2 5\n2 2 5 5\nHinh 23\nHinh 24\nHinh 25\n300 = 6. 50 =2.3.2.25 =2.3.2.5.5 (h.23).\n300=3.100=3.10.10 =3.2.5.2.5(h.24).\n300=3.100=3.4.25 =3.2.2.5.5(h.25).\nCác s 2, 3, 5 là các s ngưyên t. Ta nói rng 300 đã đư phân tích ra tha\ns nguyên t.\nPhân tích mt s t nhiên lón hơn 1 ra thùa s nguyn tó là vit s dó\ndưi dng mt tích các thùa s nguyén t.\n•\nChú ý :\n\nChunk 6:\nác hp s. Ta đã bit các s nguyn t nh hơn 10 là\n2, 3, 5, 7.\nGiū lai s 2, loai các s là bi ca 2 mà łn hơn 2.\nGi lai s 3, loai các s là bôi ca 3 mà ln hơn 3.\nGi lai sô 5, loai các slà bôi ca 5 mà lón hon 5.\nGi lai s 7, loai các s là bôi ca 7 mà ln hơn 7.\nCác s còn li trong bng không chia ht cho mi s ngưyên t nh hơn 10.\nChúnglà các s nguyên t và đưc đóng khung trong bng sau :\n2\n3\n4\n5\n6\n7\n8\n2\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40\n41\n42\n43\n44\n45\n46\n47\n48\n49\n50\n51\n52\n53\n54\n55\n56\n57\n58\n59\n60\n61\n62\n63\n64\n65\n66\n67\n68\n69\n70\n71\n72\n73\n74\n75\n76\n77\n78\n79\n80\n81\n82\n83\n84\n85\n86\n87\n88\n89\n90\n91\n92\n93\n94\n95\n96\n97\n98\n99\n46\n\nTa đưc 25 s nguyn t nh hơn 100(*) là : 2, 3, 5, 7, 11, 13, 17, 19, 23, 29,\n31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97.\nS nguyén t nh nht là s2, đó là sô nguyn t chăn duy nht.\nCui sách có bàng các s nguyên t nh hơn 1000.\nBi tp\n115.Các s sau là s nguyên t hay hp s ?\n312; 213; 435;417; 3311;67.\n116.Gi P là tp hp các s ngu\n\nChunk 7:\nlà bi ca 4.\n112.Tîm các ưc ca 4, ca 6, ca 9, ca t3 và ca 1.\n113.Tìm các s t nhiên x sao cho :\na) x  B(12) và 20 ≤ x ≤ 50 ;\nb) x : 15 và 0 < x ≤ 40 ;\nc) x  U(20) và x > 8 ;\nd) 16 : x.\n44\n\n114.Có 36 hc sinh vui chơi. Các bn đó mun chia đu 36 ngưi vào các nhóm.\nTrong các cách chia sau, cách nào thc hin đưc ? Hăy đin vào ô trông\ntrong trưng hp chia dưc.\nCách chia\nS nhóm\nS ngưi  mt nhóm\nTh nht\n4\nTh hai\n6\nThú ba\n8\nTh tư\n12\nTrò chơi Đưa nga v đich\"\nLúc đu, nga đt  ô s 1, đích   s 18 (h.21).\nNga\nDích\n-\n7\n1\n2 3 4 5 6 7' 8 9 10 11 12 13 14 15 16 17 18\nHinh 21\nHai bn A và B ln lưt đưa ngư v phía đích, mi ln đn lưt phi đi it nht 1 ,\nnhiu nht 3 . Ngưi nào đưa nga v ích trưc là ngưi thng cuc.\nCc em hãy cùng chơi và tìm cách chơi đ thng cuc.\nCh  : Saư mt s ván có th đi lut chơi : Thay điu kin đ nhiu nht 3  bi\n2 6, hoc 4 ô...\n§14. S nguyên t. Hp s. Bng s nguyn t\nMi s trong các s 2, 3, 5, 7 có bao nhiu ưc\n: ?\n1.\nS ngưyên t. Hp s\nXét bng sau :\nSó a\n2\n3\n4\n5\n6\nCác ưc ca a\n1 ; 2\nl ; 3\n1 ; 2 ; 4\n1 ; 5\n1 ;2\n\nChunk 8:\na và b, bit rng a < b.\n132.Tâm có 28 viên bi. Tâm mun xp s bi dó vào các túi sao cho s bi  các\ntúi đu bng nhau. Hi Tm có th xp 28 vién bi đ vào my túì ? (k cà\ntrưng hp xp vào mt túi).\n50\n4 -TOÁN6/1-8\n\n133.a) Phn tích s 111 ra tha s nguyên t ri tìm tp hp các ưc ca 111.\nb) Thay du * bi ch s thch hp :\n**  * = 111.\nCó th em chưa bit\nCCH XC ĐNH S LUNG CÁC UC CA MT S\nĐ tính s lưng các ưc ca s m (m > 1) ta xét dng phn tích ca s m ra tha\ns nguyên t :\nNu m = a* thì m có x + 1 ưc.\nNu m = a* .b thì m có (x + 1)(y + 1) ưc.\nNéu m = a*.b.c² thì m có (x + 1)(y + 1)(z + 1) ưc.\nV d : S 32 = 25 nên s 32 có 5 + 1 = 6 (ưc).\nS 63 = 3².7 nên s 63 có (2 + 1)(1 + 1) = 6 (ưc).\nS 60 = 2².3.5 nên s 60 có (2 + 1)(1 + 1)(1 + 1) = 12 (ưc).\nEm hãy th đng công thc trn đ tính s lưng các ưc ca 81, 250, 126.\n§16. c chung v bi chung\nNhng s nào va là ưc ca 4, va là ưc ca 6 ?\nTa chi xét ưc chung, bi chung ca các s khác 0.\n1.\nUc chung\nVí d : Vit tp hp các ưc ca 4 và tp hp các ưc ca 6, ta c :\nU(4) = {1 ; 2 ; 4}\nU(6) = {1 ; 2\n\nChunk 9:\nh.25).\nCác s 2, 3, 5 là các s ngưyên t. Ta nói rng 300 đã đư phân tích ra tha\ns nguyên t.\nPhân tích mt s t nhiên lón hơn 1 ra thùa s nguyn tó là vit s dó\ndưi dng mt tích các thùa s nguyén t.\n•\nChú ý :\na) Dng phân tích ra tha s nguyên t ca mi s nguyên tlà chinh sô đó.\nb) Mi hp s đu phân tích đưc ra tha s nguyn tô.\n2.\nCách phân tích mt s ra tha s nguyên t\nTa còn có th phân tích s 300 ra tha s nguyên t \"theo ct dc\" :\n300\n2\n150\n2\n75\n3\n25\n5\n5\n5\n1\nDo dó 300 = 2 .2 .3 .5 .5.\nVit gn bng lu tha, ta đưc : 300 = 2² . 3 . 52 .\n(Trong cách phân tích mt s ra tha s nguyên t, ta thưng vit các ưc\nnguyén t theo th t t nh đn ln).\n4-TOÁNG/1-A\n49\n\nNhn xét : Dù phân tích mt s ra tha s nguyên t băng cách nào thì cui\ncùng ta cūng đưc cùng mt kt qu.\nPhán tích sô 420 ra tha s nguyên tô.\nBài tp\n125.Phân tích các s sau ra tha s nguyên t :\na) 60 ;\nb) 84 ;\nc) 285 ;\nd) 1035 ;\ne) 400 ;\ng) 1 000 000.\n126.An phân tích các s 120, 306, 567 ra tha s nguyên t như sau :\n120 = 2 . 3 . 4 . 5 ;\n306=2.3.51;\n567 = 9².7.\nAn làm n\n\nChunk 10:\n42 + 50 + 140 ;\nc) 560 + 18 + 3.\n86.Đin du ‘×’ vào ô thích hp trong các câu sau và gii thích điu đó :\nCâu\nDúng\nSai\na) 134 . 4 + 16 chia ht cho 4.\nb) 21 . 8 + 17 chia ht cho 8.\nc) 3 . 100 + 34 chia ht cho 6.\nLuyn tp\n87.\nCho tng : A = 12 + 14 + 16 + x vi x  N. Tim x dđ :\na) A chia ht cho 2 ;\nb) A không chia ht cho 2.\n88.\nKhi chia s t nhin a cho 12, ta đưc s dư là 8. Hi s a có chia ht cho 4\nkhông ? Có chia ht cho 6 không ?\n89.\nĐin du “×’ vào ô thích hp trong các câu sau :\nCâu\nDúng\nSai\na) Nu mi s hng ca tng chia ht cho 6\nthì tng chia ht cho·6.\nb)Nu mi s hng ca tng khng chia ht cho 6\nthì tng không chia ht cho 6.\nc) Nu tng ca hai s chia ht cho 5 và mt trong\nhai s đó chia ht cho 5 thì s còn li chia ht cho 5.\nd) Nu hiu ca hai s chia ht cho 7 vàmt trong\nhai s đó chia ht cho 7 thì s còn l chia ht cho 7.\n90.\nGch dưi s mà em chn :\na) Nu a : 3 và b : 3 thì tng a + b chia ht cho 6 ; 9 ; 3.\nb) Nu a : 2 và b : 4 thì tng a + b chia ht cho 4 ; 2 ; 6.\nc) Nu a : 6 và b : 9 thì tng a + b chia ht cho 6 ; 3",
+        "retrievedChunks": [
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_58",
+            "score": 0.70443904
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_56",
+            "score": 0.6883992
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_59",
+            "score": 0.6596391
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_3",
+            "score": 0.64459705
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_60",
+            "score": 0.6430797
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_57",
+            "score": 0.64226204
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_55",
+            "score": 0.617571
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_63",
+            "score": 0.61519045
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_61",
+            "score": 0.6136738
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_43",
+            "score": 0.609012
+          }
+        ],
+        "rawOutput": "[\n  {\n    \"question\": \"Số nguyên tố là gì theo định nghĩa trong văn bản?\",\n    \"options\": [\n      \"Số tự nhiên lớn hơn 1, chỉ có hai ước là 1 và chính nó\",\n      \"Số tự nhiên lớn hơn 1, có nhiều hơn hai ước\",\n      \"Số tự nhiên bất kỳ chỉ chia hết cho 1\",\n      \"Số tự nhiên nhỏ hơn 10 có đúng hai ước\"\n    ],\n    \"answer\": \"Số nguyên tố là số tự nhiên lớn hơn 1, chỉ có hai ước là 1 và chính nó\",\n    \"correctOptions\": [\n      \"Số tự nhiên lớn hơn 1, chỉ có hai ước là 1 và chính nó\"\n    ],\n    \"difficulty\": \"easy\"\n  },\n  {\n    \"question\": \"Hợp số được định nghĩa như thế nào trong văn bản?\",\n    \"options\": [\n      \"Số tự nhiên lớn hơn 1, chỉ có hai ước là 1 và chính nó\",\n      \"Số tự nhiên lớn hơn 1, có nhiều hơn hai ước\",\n      \"Số tự nhiên không phải số nguyên tố và khác 1\",\n      \"Số tự nhiên có tận dụng là chữ số chẵn\"\n    ],\n    \"answer\": \"Hợp số là số tự nhiên lớn hơn 1, có nhiều hơn hai ước\",\n    \"correctOptions\": [\n      \"Số tự nhiên lớn hơn 1, có nhiều hơn hai ước\"\n    ],\n    \"difficulty\": \"easy\"\n  },\n  {\n    \"question\": \"Trong các số 7, 8, 9, số nào là số nguyên tố và số nào là hợp số?\",\n    \"options\": [\n      \"Số 7 là hợp số; số 8 và 9 là số nguyên tố\",\n      \"Cả ba số 7, 8, 9 đều là số nguyên tố\",\n      \"Số 7 là số nguyên tố; số 8 và 9 là hợp số\",\n      \"Cả ba số 7, 8, 9 đều là hợp số\"\n    ],\n    \"answer\": \"Số 7 là số nguyên tố; số 8 và 9 là hợp số\",\n    \"correctOptions\": [\n      \"Số 7 là số nguyên tố; số 8 và 9 là hợp số\"\n    ],\n    \"difficulty\": \"medium\"\n  },\n  {\n    \"question\": \"Số 0 và số 1 có tính chất gì đối với số nguyên tố và hợp số?\",\n    \"options\": [\n      \"Số 0 là số nguyên tố, số 1 là hợp số\",\n      \"Cả số 0 và số 1 đều là số nguyên tố\",\n      \"Cả số 0 và số 1 đều là hợp số\",\n      \"Số 0 và số 1 không là số nguyên tố và cũng không là hợp số\"\n    ],\n    \"answer\": \"Số 0 và số 1 không là số nguyên tố và cũng không là hợp số\",\n    \"correctOptions\": [\n      \"Số 0 và số 1 không là số nguyên tố và cũng không là hợp số\"\n    ],\n    \"difficulty\": \"medium\"\n  },\n  {\n    \"question\": \"Xét các phát biểu về số nguyên tố: (1) Số 2 là số nguyên tố chẵn duy nhất; (2) Mọi số nguyên tố đều là số lẻ; (3) Số 0 và 1 không phải số nguyên tố cũng không phải hợp số; (4) Hợp số là số tự nhiên lớn hơn 1 có nhiều hơn hai ước. Theo văn bản, có bao nhiêu phát biểu đúng?\",\n    \"options\": [\n      \"2\",\n      \"3\",\n      \"1\",\n      \"4\"\n    ],\n    \"answer\": \"3 phát biểu đúng (1, 3, 4)\",\n    \"correctOptions\": [\n      \"3\"\n    ],\n    \"difficulty\": \"hard\"\n  }\n]",
+        "usage": {
+          "inputTokens": 5633,
+          "outputTokens": 882,
+          "thinkingTokens": 0,
+          "totalTokens": 6515
+        },
+        "costUsd": null,
+        "validation": {
+          "ok": true,
+          "questions": 5
+        },
+        "attempts": 1
+      },
+      "B": {
+        "latencyMs": 6420,
+        "generateMs": 6420,
+        "promptText": "You are an exam question generator.\nGenerate exactly 5 multiple-choice questions based on the provided context.\nDistribute difficulty exactly as: 2 easy, 2 medium, and 1 hard.\nPrioritise the following teacher focus when choosing what to ask about: \"phân biệt số nguyên tố và hợp số\". Stay within the provided context.\nUse only the concepts and facts from the provided context. Do not invent facts not present in context.\nWhen the context contains numerical values, you MAY vary those numbers to create distinct questions — always adjust the correct answer to match the changed values.\nEach question must have exactly 4 options in an array and exactly 1 correct option.\nRandomize the position of the correct answer across the 4 options — do not always place it at the same position (A, B, C, or D).\nField \"answer\" must be a short direct answer or key explanation in Vietnamese — not the text of a choice.\nField \"correctOptions\" must be a JSON array with exactly one string: the correct choice copied verbatim from \"options\".\nDifficulty levels: \"easy\" = recall of a single fact or definition; \"medium\" = applying, comparing, or interpreting a concept; \"hard\" = multi-step reasoning or synthesising several concepts.\nTag every question with a \"difficulty\" field whose value is exactly \"easy\", \"medium\", or \"hard\", matching the distribution above.\nAll questions, options, and answers must be written in Vietnamese.\nReturn ONLY valid JSON (no markdown, no backticks) as an array with this schema:\n[{\"question\":\"...\",\"options\":[\"A\",\"B\",\"C\",\"D\"],\"answer\":\"...\",\"correctOptions\":[\"...\"],\"difficulty\":\"easy|medium|hard\"}]\n\nContext:\n",
+        "pdfUploadIds": [
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840"
+        ],
+        "rawOutput": "[\n  {\n    \"question\": \"Theo sách Toán 6, số nguyên tố là số tự nhiên lớn hơn 1 có đặc điểm gì về số lượng ước?\",\n    \"options\": [\n      \"Có nhiều hơn hai ước\",\n      \"Chỉ có hai ước là 1 và chính nó\",\n      \"Chỉ có đúng một ước duy nhất\",\n      \"Không có ước nào khác ngoài 0\"\n    ],\n    \"answer\": \"Số nguyên tố là số tự nhiên lớn hơn 1, chỉ có hai ước là 1 và chính nó.\",\n    \"correctOptions\": [\n      \"Chỉ có hai ước là 1 và chính nó\"\n    ],\n    \"difficulty\": \"easy\"\n  },\n  {\n    \"question\": \"Theo sách Toán 6, hợp số là số tự nhiên lớn hơn 1 có đặc điểm gì về số lượng ước?\",\n    \"options\": [\n      \"Có nhiều hơn hai ước\",\n      \"Chỉ có hai ước là 1 và chính nó\",\n      \"Chỉ có duy nhất một ước\",\n      \"Không có ước số nào\"\n    ],\n    \"answer\": \"Hợp số là số tự nhiên lớn hơn 1, có nhiều hơn hai ước.\",\n    \"correctOptions\": [\n      \"Có nhiều hơn hai ước\"\n    ],\n    \"difficulty\": \"easy\"\n  },\n  {\n    \"question\": \"Trong các số sau đây, số nào là số nguyên tố theo định nghĩa của sách Toán 6?\",\n    \"options\": [\n      \"4\",\n      \"6\",\n      \"5\",\n      \"1\"\n    ],\n    \"answer\": \"Số 5 là số nguyên tố vì lớn hơn 1 và chỉ có hai ước là 1 và 5.\",\n    \"correctOptions\": [\n      \"5\"\n    ],\n    \"difficulty\": \"medium\"\n  },\n  {\n    \"question\": \"Phát biểu nào sau đây là đúng khi nói về số 0 và số 1 trong tập hợp số tự nhiên?\",\n    \"options\": [\n      \"Số 0 và số 1 đều là số nguyên tố\",\n      \"Số 0 và số 1 đều không là số nguyên tố và cũng không là hợp số\",\n      \"Số 0 là số nguyên tố còn số 1 là hợp số\",\n      \"Số 1 là số nguyên tố còn số 0 là hợp số\"\n    ],\n    \"answer\": \"Số 0 và số 1 không là số nguyên tố và cũng không là hợp số.\",\n    \"correctOptions\": [\n      \"Số 0 và số 1 đều không là số nguyên tố và cũng không là hợp số\"\n    ],\n    \"difficulty\": \"medium\"\n  },\n  {\n    \"question\": \"Cho tập hợp các số P gồm các số tự nhiên sau: 2, 3, 4, 5, 6, 7, 8, 9, 10, 11. Hỏi có tất cả bao nhiêu số là hợp số trong các số lớn hơn 1 đã cho?\",\n    \"options\": [\n      \"4 số\",\n      \"5 số\",\n      \"6 số\",\n      \"7 số\"\n    ],\n    \"answer\": \"Các hợp số trong dãy là 4, 6, 8, 9, 10 (tổng cộng có 5 số hợp số).\",\n    \"correctOptions\": [\n      \"5 số\"\n    ],\n    \"difficulty\": \"hard\"\n  }\n]",
+        "usage": {
+          "inputTokens": 74700,
+          "outputTokens": 776,
+          "thinkingTokens": 0,
+          "totalTokens": 75476
+        },
+        "costUsd": null,
+        "validation": {
+          "ok": true,
+          "questions": 5
+        },
+        "attempts": 1
+      },
+      "judge": {
+        "mapping": {
+          "Output 1": "B",
+          "Output 2": "A"
+        },
+        "raw": {
+          "Output 1": {
+            "coverage": {
+              "score": 5,
+              "reason": "Bộ câu hỏi bao quát đầy đủ các khái niệm trọng tâm về số nguyên tố, hợp số và tính chất của số 0 và số 1."
+            },
+            "accuracy": {
+              "score": 5,
+              "reason": "Các câu hỏi, đáp án và giải thích đều hoàn toàn chính xác về mặt toán học."
+            },
+            "groundedness": {
+              "score": 5,
+              "reason": "Toàn bộ nội dung đều bám sát định nghĩa và ví dụ trong tài liệu nguồn."
+            }
+          },
+          "Output 2": {
+            "coverage": {
+              "score": 5,
+              "reason": "Bộ câu hỏi kiểm tra tốt các định nghĩa, ví dụ cụ thể và lưu ý đặc biệt về số nguyên tố và hợp số."
+            },
+            "accuracy": {
+              "score": 5,
+              "reason": "Các câu hỏi đều có đáp án chính xác, phân tích đúng các phát biểu trong câu hỏi khó."
+            },
+            "groundedness": {
+              "score": 5,
+              "reason": "Các khái niệm và câu hỏi đều lấy trực tiếp từ nội dung sách giáo khoa trong nguồn."
+            }
+          }
+        },
+        "byMethod": {
+          "B": {
+            "coverage": {
+              "score": 5,
+              "reason": "Bộ câu hỏi bao quát đầy đủ các khái niệm trọng tâm về số nguyên tố, hợp số và tính chất của số 0 và số 1."
+            },
+            "accuracy": {
+              "score": 5,
+              "reason": "Các câu hỏi, đáp án và giải thích đều hoàn toàn chính xác về mặt toán học."
+            },
+            "groundedness": {
+              "score": 5,
+              "reason": "Toàn bộ nội dung đều bám sát định nghĩa và ví dụ trong tài liệu nguồn."
+            }
+          },
+          "A": {
+            "coverage": {
+              "score": 5,
+              "reason": "Bộ câu hỏi kiểm tra tốt các định nghĩa, ví dụ cụ thể và lưu ý đặc biệt về số nguyên tố và hợp số."
+            },
+            "accuracy": {
+              "score": 5,
+              "reason": "Các câu hỏi đều có đáp án chính xác, phân tích đúng các phát biểu trong câu hỏi khó."
+            },
+            "groundedness": {
+              "score": 5,
+              "reason": "Các khái niệm và câu hỏi đều lấy trực tiếp từ nội dung sách giáo khoa trong nguồn."
+            }
+          }
+        },
+        "rawOutput": "{\n  \"Output 1\": {\n    \"coverage\": {\n      \"score\": 5,\n      \"reason\": \"Bộ câu hỏi bao quát đầy đủ các khái niệm trọng tâm về số nguyên tố, hợp số và tính chất của số 0 và số 1.\"\n    },\n    \"accuracy\": {\n      \"score\": 5,\n      \"reason\": \"Các câu hỏi, đáp án và giải thích đều hoàn toàn chính xác về mặt toán học.\"\n    },\n    \"groundedness\": {\n      \"score\": 5,\n      \"reason\": \"Toàn bộ nội dung đều bám sát định nghĩa và ví dụ trong tài liệu nguồn.\"\n    }\n  },\n  \"Output 2\": {\n    \"coverage\": {\n      \"score\": 5,\n      \"reason\": \"Bộ câu hỏi kiểm tra tốt các định nghĩa, ví dụ cụ thể và lưu ý đặc biệt về số nguyên tố và hợp số.\"\n    },\n    \"accuracy\": {\n      \"score\": 5,\n      \"reason\": \"Các câu hỏi đều có đáp án chính xác, phân tích đúng các phát biểu trong câu hỏi khó.\"\n    },\n    \"groundedness\": {\n      \"score\": 5,\n      \"reason\": \"Các khái niệm và câu hỏi đều lấy trực tiếp từ nội dung sách giáo khoa trong nguồn.\"\n    }\n  }\n}",
+        "usage": {
+          "inputTokens": 77471,
+          "outputTokens": 303,
+          "thinkingTokens": 0,
+          "totalTokens": 77774
+        },
+        "costUsd": null,
+        "latencyMs": 4317,
+        "attempts": 1
+      }
+    },
+    {
+      "id": "q4",
+      "source": "sgk_ocr",
+      "query": "quy tắc nhân và chia hai lũy thừa có cùng cơ số",
+      "relevantChunkIds": [
+        "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_32",
+        "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_34"
+      ],
+      "bRequestTokens": 77656,
+      "A": {
+        "latencyMs": 52751,
+        "retrieveMs": 508,
+        "generateMs": 52242,
+        "promptText": "You are an exam question generator.\nGenerate exactly 5 multiple-choice questions based on the provided context.\nDistribute difficulty exactly as: 2 easy, 2 medium, and 1 hard.\nPrioritise the following teacher focus when choosing what to ask about: \"quy tắc nhân và chia hai lũy thừa có cùng cơ số\". Stay within the provided context.\nUse only the concepts and facts from the provided context. Do not invent facts not present in context.\nWhen the context contains numerical values, you MAY vary those numbers to create distinct questions — always adjust the correct answer to match the changed values.\nEach question must have exactly 4 options in an array and exactly 1 correct option.\nRandomize the position of the correct answer across the 4 options — do not always place it at the same position (A, B, C, or D).\nField \"answer\" must be a short direct answer or key explanation in Vietnamese — not the text of a choice.\nField \"correctOptions\" must be a JSON array with exactly one string: the correct choice copied verbatim from \"options\".\nDifficulty levels: \"easy\" = recall of a single fact or definition; \"medium\" = applying, comparing, or interpreting a concept; \"hard\" = multi-step reasoning or synthesising several concepts.\nTag every question with a \"difficulty\" field whose value is exactly \"easy\", \"medium\", or \"hard\", matching the distribution above.\nAll questions, options, and answers must be written in Vietnamese.\nReturn ONLY valid JSON (no markdown, no backticks) as an array with this schema:\n[{\"question\":\"...\",\"options\":[\"A\",\"B\",\"C\",\"D\"],\"answer\":\"...\",\"correctOptions\":[\"...\"],\"difficulty\":\"easy|medium|hard\"}]\n\nContext:\nChunk 1:\na{³.a{².a.\n65.\nBång cách tính, em hãy cho bit s nào ln hon trong hai s sau?\na) 2³ và 3² ;\nb) 24 và 4² ;\nc) 25 và 5² ;\nd) 210 và 100.\n66,\nĐ: Ta bit 11² =121 ; 111² =12 321.\nHāy d đoán : 1111²bng bao nhiu ? Kim tra li d đoán đó.\n§8. Chia hai tu tha cùng co s\na10:a^² =\n1. Ví du\nTa đã bit 5³ . 54 = 57. Hãy suy ra :\n57:5³ =? 57:54 =?.\nTa dābit a4.a²=a. Dođa : a =a (=a9-5) ;\na9:a4=a{ (=a9-4)via≠0.\n2.\nTng quát\nVi m > n ta có :\nam:a=a−n(a ≠0).\nTrong trưng hp m = n, ta có : a™ : a™ = 1 vi a ≠ 0 (vì s b chia bng s\nchia), chng hn\n54 :54= 1.\nTa quy ưc a0 = 1 (a ≠ 0).\nTóng quát :\na™:a²=a-n(a≠0m≥n)\nChú ý :\nKhi chia hai lu tha cùng cơ s (khác 0), ta giū nguyên cơ s và trù các\nsô mū.\n29\n\n?2\nVit thương ca hai lu tha sau dưi dng mt lu tha :\na) 712 : 74 ;\nb) x6 : x³ (x ≠0);\nc) a4 : a4 (a ≠ 0).\n3.\nChú ý\nMi s t nhin đu vit đưc dưi dng tng các lu tha ca 10.\nVí d :\n2475=2.1000+4.100+7.10+5= 2.10³+4.10²+7.10+5.100\n(đ ý rng 2 .10³ là tng hai lu tha ca 10 vì 2 .10³ = 10³ +10³ ; cũng\nvy đi vi các s 4 . 10², 7 .\n\nChunk 2:\n00, 1900, 2100.\nSau năm 1582, nưc Nga vān duy trì lch cũ nên đn năm 1917, lch Nga đã chm\n13 ngày so vi ch mi (đā chm 10 ngày, li chm thêm 3 ngày na do đã tính các\nnăm 1700, 1800, 1900 là năm nhun). Cách mng tháng Mưi Nga n ra ngày\n25-10-1917 theo lch Nga và là ngày 7-11-1917 theo lch mi.\n§7. Lu tha vi s mū t nhin.\nNhân hai lu tha cng cơ s\na + a + a + a = a . 4,\ncòn a.a. a. a =?\n1.\nLu th vi s m t nhin\nNgưi ta vit gn 2.2.2 thành 2³ ; a . a. a. a thành a4.\nTa gi 2³, a4 là mt lu tha, a4 đc là : a m bn hoc a lu tha bn,\nhoc lu tha bc bn ca a. Ta có đnh nghīa :\nLuý tha bc n ca a là tích ca n tha só bng nhau, mi tha s\nbàng a :\na=a.a..... a\n(n ≠0)\nn tha sô\na gi là cơ s, n gi là s mū.\nPhép nhân nhiu tha s bng nhau gi là phép nâng lên lu tha.\n26\n\n?1\nĐin sô vào ô trông cho đúng :\nLu tha\nCo sõ\nS mū\nGiá tr ca lu tha\n72\n23\na\n4\nChú ý :\n4\na² còn đưc gi là a binh phương (hay bình phương ca a).\na³ còn đưc gi là a lp phương (hay lp phương ca a).\nQuy uc : al = a.\n2.\nNhân hai lu tha cng cơ s\nVí d : Vit tích\n\nChunk 3:\ntr ca lu tha\n72\n23\na\n4\nChú ý :\n4\na² còn đưc gi là a binh phương (hay bình phương ca a).\na³ còn đưc gi là a lp phương (hay lp phương ca a).\nQuy uc : al = a.\n2.\nNhân hai lu tha cng cơ s\nVí d : Vit tích ca hai lu tha sau thành mt lu tha :\n23³.22\na4. a{3.\nTa có : 23.2² = (2.2.2). (2.2)= 25 (=23+2)\na. a3 =(a.a.a. a).(a.a.a)= a7\n(=a4+3).\nTng quát :\na™a = am+n\nChú ý :\n•\nKhi nhân hai lu tha cùng cơ só, ta giū nguyėn cơ s và cng các\nsó mũ.\n?2\nVit tích ca hai lu tha sau thành mt lu tha :\nx5.x4;\na4.a.\nBi tp\n56.Vit gn các tích sau bng cách dùng lu tha :\na)5.5.5.5.5.5;\nb)6.6.6.3.2;\nc)2.2.2.3.3;\nd) 100. 10, 10. 10.\n27\n\n57. Tính giá tr các lu thùa sau :\na) 23, 24, 25, 26, 27, 28, 29, 210 ;\nb) 32,33, 34,35 ;\nc) 42, 43,44 ;\nd) 5{,5³,54 ;\ne) 62, 63,64.\n58.\na) Lp bng bình phương ca các s t nhin t 0 đn 20.\nb) Vit mi s sau thành bình phương ca mt s t nhin : 64 ; 169 ; 196.\n59,\na) Lp bng lp phương ca các s t nhiên t 0 đn 10.\nb) Vit mi s sau thành łp phương ca mt s t nhin : 27 ; 125 ; 216.\n60.\nVit kt quå mi\n\nChunk 4:\n) Vit mi s sau thành bình phương ca mt s t nhin : 64 ; 169 ; 196.\n59,\na) Lp bng lp phương ca các s t nhiên t 0 đn 10.\nb) Vit mi s sau thành łp phương ca mt s t nhin : 27 ; 125 ; 216.\n60.\nVit kt quå mi phép tính sau dưi dng mt lu tha :\na) 33.34\nb) 5{².57 ;\nc) 75 .7.\nCó th em chưa bit\nLu tha (t Hán - Vit) có nghīa là nhn chng cht lên.\nLuyn tp\n61.\nTrong các s sau, s nào là lu tha ca mt s t nhin vi s mũ l hơn 1\n(chú ý rng có nhg s có nhiu cách vit dưi dng lu tha) :\n8, 16, 20, 27, 60, 64, 81, 90, 100?\n62. a) Tính : 102 ; 103 ; 104 ; 105 ; 106.\nb) Vit mi s sau dưi dng lu tha ca 10 :\n1 000; 1 000 000; 1 ti; 1 00. 9.\n12 ch s 0\n3.Đin du “×’ vào  thích hp :\nCau\nDúng\nSai\na) 2³. 2 = 26\nb) 23.2 = 25\nc) 54.5=54\n28\n\n.Vit kt qu phép tính dưi đng mt lu tha :\nqj 2³.2²2 .24 ;\nb) 102. 103. 105 ;\nc) x. x5 ;\nd) a{³.a{².a.\n65.\nBång cách tính, em hãy cho bit s nào ln hon trong hai s sau?\na) 2³ và 3² ;\nb) 24 và 4² ;\nc) 25 và 5² ;\nd) 210 và 100.\n66,\nĐ: Ta bit 11² =121 ; 111² =12 321.\nHāy d đoán : 1111²bng bao n\n\nChunk 5:\nt nhin đu vit đưc dưi dng tng các lu tha ca 10.\nVí d :\n2475=2.1000+4.100+7.10+5= 2.10³+4.10²+7.10+5.100\n(đ ý rng 2 .10³ là tng hai lu tha ca 10 vì 2 .10³ = 10³ +10³ ; cũng\nvy đi vi các s 4 . 10², 7 . 10, 5. 10º).\n?3\nVit các sô 538 ; ābcd dưi dng tng các lu tha ca 10.\nBi tp\n67.Vit kt qu mi phép tính sau dưi dng mt lu tha :\na) 38:34;\nb) 108:102;\nc) a6 : a (a ≠ 0).\n68.\nTính bng hai cách :\nCách 1 : Tíπh s bi chia, tính s chia ri tính thương.\nCách 2 : Chia hai lư tha cng cơ s ri tính kt qu.\na) 210 : 28 ;\nb) 46:43;\nc) 85 :84 ;\nd) 74 :74.\n69.\nĐin ch Đ (đúng) hoc ch S (sai) vào  vung :\na) 3.34 bng : 312□\n912 □.\n3 ,\n67\n□\n−\nb) 5:5 bàng: 55□. 54□\n5^³□\n14 □\nc) 2³. 4²bng : 86□.\n65\n□,\n2'□,\n26 □\n70,\nVit các s : 987 ; 2564 ; abcde dưi dng tng các lu tha ca 10.\n71.Tim s t nhin c, bit ràng v mi n  N* ta có :\na) cn = 1 ;\nb) c = 0.\n30\n\n72.\nS chính phương là s bng bình phương ca mt s t nhiên (ví d : 0, 1, 4,\n9, 16, …). Mi tng sau có là mt s chính phương không ?\na) 13+23 ;\nb) 13+2³+3 ;\nc) 1³ +2³ +3³ +43.\n§\n\nChunk 6:\ncó các phép tính cng, tr, nhπ, chia, nng lên lu tha, ta thc hin\nphép tính nâng lên lu tha trưc, ri đn nhân và chia, cuì cùng đn cng\nvà trù.\nVí du : 4.3² -5.6= 4.9 5.6= 36  30 = 6.\nb) Đ v biu thc có du ngoc :\nNu biu thc có các du ngoc : ngoc tròn ( ), ngoc vưng { ], ngoc nhn {},\nta thc hin phép tính trong du ngoc trn trưc, ri thc hin phép tính trong\ndu ngoc vung, cui cùng thc hin phép tính trong du ngoc nhn.\n31\n\nVí d :100 : {2 . [52  (35  8)]} = 100 : {2 . [52  27]} =\n= 100 : {2 . 25} = 100 : 50 = 2.\n?1\nTính :\na) 6²:4.3+2.5² ;\nb) 2(5 . 4²18).\n?2\nTìm s t nhin x, bit : a) (6x  39) : 3 = 201 ;\nb) 23 + 3x = 56 : 53.\n1. Th t thc hin các phép tnh đi vi biu thc không có du ngoc :\nLu tha → Nhân và chia → Cng và trù\n2. Thú t thc hin các phép tính đi vi biu thc có du ngoc :\n0→(→{}\nBi tp\n7. Thc hin phép tính :\na) 5. 4² -18 :3² ;\nb) 3³ . 18 - 3³ . 12 ;\nc) 39 .213 + 87 . 39 ;\nd) 80 − [130 − (12  4)² ].\n74.\nTm s tư nhin x, bit :\na) 541 + (218 − x) = 735 ;\nb) 5(x + 35) = 515 ;\nc) 96 − 3(x + 1) = 42 ;\n\nChunk 7:\n:\na) cn = 1 ;\nb) c = 0.\n30\n\n72.\nS chính phương là s bng bình phương ca mt s t nhiên (ví d : 0, 1, 4,\n9, 16, …). Mi tng sau có là mt s chính phương không ?\na) 13+23 ;\nb) 13+2³+3 ;\nc) 1³ +2³ +3³ +43.\n§9. Th t thc hin cc php tnh\nKhi tính toán, cn chú ý đn th t thc hin các phép tính\n1.\nNhc li v biu thc\nCác s đưc ni vi nhau b du các phép tính (cng, tr, nhân, chia, nàng\nlên lu tha) làm thành mt biu thú.\nChång hn :5+3-2 12:6.2;\n4²là các biu thc.\nChú ý :\na) Mi s cūng đưc coi là mt biu thúc.\nb) Trong biu th có th có các du ngoc đ chi th t thc hin các\nphép tinh.\n2.\nTh t thc hin các phép tính trong biu thc\na) Đ vi biu thc khng có du ngoc :\nNu chí có phép cng, tr hoc chi có phép nhân, chia, ta thc hin phép\ntính theo th t t trái sang phi.\nVí du : 48 − 32 + 8 = 16 + 8 = 24 ;\n60 : 2 . 5 = 30.5 = 150.\nNu có các phép tính cng, tr, nhπ, chia, nng lên lu tha, ta thc hin\nphép tính nâng lên lu tha trưc, ri đn nhân và chia, cuì cùng đn cng\nvà trù.\nVí du : 4.3² -5.6= 4.9 5.6= 36  30 = 6.\nb) Đ v biu thc có d\n\nChunk 8:\nnhiu s hng, trong đó chí có\nmt s hng khng chia ht cho m, các sô hng còn li đu chia ht cho m :\nam, bm và c m ⇒ (a + b+ c) %'m.\nNu chí có mt s hng ca tng khng chia ht cho mt sô, còn các\ns hng khác đu chia ht cho s đó thì tng không chia ht cho s đó.\na m, b mvàc m ⇒ (a + b + c)   m\n?3\nKhông tính các tng, các hiu, xét xem các tng, các hiu sau có chia\nht cho 8 không :\n80+168016; 80 +128012 ;\n32 + 40 + 24 ; 32 + 40 + 12.\n?4\nCho ví d hai sa và b trong đó a không chia ht cho 3, b không chia ht\ncho 3 nhưng a + b chia ht cho 3.\nBài tp\n83.√\nÁp dng tính cht chia ht, xét xem mi tng sau có chia ht cho 8 không :\na) 48 + 56 ;\nb) 80 + 17.\n84.\nÁp dng tính cht chia ht, xét xem hiu nào chia ht cho 6 :\na) 54  36 ;\nb) 60  14.\n35\n\n85.Áp dng tính cht chia ht, xét xem tng nào chia ht cho 7 :\na) 35 + 49 + 210 ;\nb) 42 + 50 + 140 ;\nc) 560 + 18 + 3.\n86.Đin du ‘×’ vào ô thích hp trong các câu sau và gii thích điu đó :\nCâu\nDúng\nSai\na) 134 . 4 + 16 chia ht cho 4.\nb) 21 . 8 + 17 chia ht cho 8.\nc) 3 . 100 + 34 chia ht\n\nChunk 9:\n(nghìn km²)\nBru-náy\n6\nMi-an-ma\n677\nCam-pu-chia\n181\nPhi-líp-pin\n300\nIn-đó-nê-xi-a\n1919\nThái Lan\n513\nLào\n237\nVit Nam\n331\nMa-lai-xi-a\n330\nXin-ga-po\n1\nVit tp hp A bn nưc có din tích ln nht, vit tp hp B ba nưc có\ndiên tích nhò nht\n14\n\n§5. Phép cng và phép nhn\nPhép cng và phép nhân các s t nhiên\ncó tính cht gì ging nhau ?\n1.\nTng và tích hai s t nhin\nTiu hc ta đā bit : Phép cng hai s t nhin bt kì cho ta mt s t nhin\nduy nht gi là tng ca chúng, phép nhn hai s t nhién bt kì cho ta mt\ns t nhiên duy nht gi là tích ca chúng. Ngưi ta dùng du “+\" d chi\nphép cng, dùng du “×\" hoc “.\" đ chi phép nhn.\na\n=\ne\na\nb = d\n(S6 hng) + (S6 hng) = (Tng)\n(Tha s) . (Tha s) = (Tích)\nTrong mt tích mà các tha s đu bng ch hoc chí có mt tha s bng\ns, ta có th không cn vit du nhn gia các tha s. Ví d : a.b = ab ;\n4.x.y = 4xy.\n?1\nĐin vào ch trng :\na\n12\n21\n1\nb\n5\n0\n48\n15\na + b\na.b\n0\n?2\nĐin vào ch trng :\na) Tích ca mt s vi s0 thì bng ..\nb) Nu tich ca hai tha s mà bng 0 thì có ít nht mt tha s bng ….\n2.\nTính cht ca phép cng và ph\n\nChunk 10:\nNút du nhân :\n×\nPhép tính\nNút n\nKt qu\n42.37\n4\n2\n×\n3\n7\n=\n1554\n158.46.7\n58\n×46 ×7=\n50 876\nDùng máy tính b túi đ tính :\n375.376; 624.625; 13.81.215.\n39.\nĐ : S 142857 có tính cht rt đc bit. Hãy nhn nó vi mi s 2, 3, 4, 5, 6,\nem s tìm đưc tính cht đc bit y.\n40.\nBình Ngó đai cáo ra đi năm nào ?\nNăm abcd , Nguyn Trãi vit Bình Ngô đi cáo tng kt thng li ca cuc\nkháng chin do L Li lãnh đo chng quân Minh. Bit ràng ab Ià tng s\nngày trong hai tun l, còn cd găp đôi ab . Tính xem năm abcd là nām nào ?\n§6. Php trù và phép chia\nPhép cng và phép nhân lun thc hin đưc\ntrong tp hp s t nhin. Còn phép tr và phép chia ?\n1.\nPhép tr hai s t nhin\nNgưi ta dùng du “” đ chi phép tr.\na\n-\n(S b tr)  (S tr) = (Hiu)\n20\n\nVi hai s tư hin 5 và 2, có sá t nhin x mà 2 + x = 5 (vì 2 + 3 = 5).\nTuy nhiên, vi hai s t nhiên 5 và 6 không có s t nhin x nào đ 6 + x = 5.\nCho hai sôtư nhin a và b, nu có só tư nhiên x sao cho b + x = a thì ta có\nphép tr a − b = x.\nTa có th tìm đưc hiêu nh tia s :\nHình 14 cho thây 5  2 = 3 ; hình 15 cho",
+        "retrievedChunks": [
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_34",
+            "score": 0.768913
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_31",
+            "score": 0.68101704
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_32",
+            "score": 0.6793659
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_33",
+            "score": 0.6708789
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_35",
+            "score": 0.67070717
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_37",
+            "score": 0.66707194
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_36",
+            "score": 0.6539681
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_42",
+            "score": 0.64709294
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_14",
+            "score": 0.6467116
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_23",
+            "score": 0.6465318
+          }
+        ],
+        "rawOutput": "[\n  {\n    \"question\": \"Khi nhân hai lũy thừa cùng cơ số (khác 0), ta làm thế nào đối với cơ số và số mũ?\",\n    \"options\": [\n      \"Giữ nguyên cơ số và cộng các số mũ\",\n      \"Cộng cơ số và giữ nguyên số mũ\",\n      \"Giữ nguyên cơ số và nhân các số mũ\",\n      \"Nhân cơ số và cộng các số mũ\"\n    ],\n    \"answer\": \"Giữ nguyên cơ số và cộng các số mũ\",\n    \"correctOptions\": [\n      \"Giữ nguyên cơ số và cộng các số mũ\"\n    ],\n    \"difficulty\": \"easy\"\n  },\n  {\n    \"question\": \"Khi chia hai lũy thừa cùng cơ số (khác 0), ta làm thế nào đối với cơ số và số mũ?\",\n    \"options\": [\n      \"Giữ nguyên cơ số và chia các số mũ\",\n      \"Trừ cơ số và giữ nguyên số mũ\",\n      \"Giữ nguyên cơ số và trừ các số mũ\",\n      \"Chia cơ số và trừ các số mũ\"\n    ],\n    \"answer\": \"Giữ nguyên cơ số và trừ các số mũ\",\n    \"correctOptions\": [\n      \"Giữ nguyên cơ số và trừ các số mũ\"\n    ],\n    \"difficulty\": \"easy\"\n  },\n  {\n    \"question\": \"Viết tích của hai lũy thừa 7^3 . 7^2 thành một lũy thừa duy nhất.\",\n    \"options\": [\n      \"7^6\",\n      \"7^5\",\n      \"49^5\",\n      \"7^1\"\n    ],\n    \"answer\": \"7^5\",\n    \"correctOptions\": [\n      \"7^5\"\n    ],\n    \"difficulty\": \"medium\"\n  },\n  {\n    \"question\": \"Viết kết quả của phép chia 5^8 : 5^2 dưới dạng một lũy thừa.\",\n    \"options\": [\n      \"5^4\",\n      \"1^6\",\n      \"5^16\",\n      \"5^6\"\n    ],\n    \"answer\": \"5^6\",\n    \"correctOptions\": [\n      \"5^6\"\n    ],\n    \"difficulty\": \"medium\"\n  },\n  {\n    \"question\": \"Tính giá trị của biểu thức A = x^5 . x^4 : x^3 với x ≠ 0.\",\n    \"options\": [\n      \"x^6\",\n      \"x^12\",\n      \"x^2\",\n      \"x^7\"\n    ],\n    \"answer\": \"x^6\",\n    \"correctOptions\": [\n      \"x^6\"\n    ],\n    \"difficulty\": \"hard\"\n  }\n]",
+        "usage": {
+          "inputTokens": 5731,
+          "outputTokens": 632,
+          "thinkingTokens": 0,
+          "totalTokens": 6363
+        },
+        "costUsd": null,
+        "validation": {
+          "ok": true,
+          "questions": 5
+        },
+        "attempts": 1
+      },
+      "B": {
+        "latencyMs": 4519,
+        "generateMs": 4519,
+        "promptText": "You are an exam question generator.\nGenerate exactly 5 multiple-choice questions based on the provided context.\nDistribute difficulty exactly as: 2 easy, 2 medium, and 1 hard.\nPrioritise the following teacher focus when choosing what to ask about: \"quy tắc nhân và chia hai lũy thừa có cùng cơ số\". Stay within the provided context.\nUse only the concepts and facts from the provided context. Do not invent facts not present in context.\nWhen the context contains numerical values, you MAY vary those numbers to create distinct questions — always adjust the correct answer to match the changed values.\nEach question must have exactly 4 options in an array and exactly 1 correct option.\nRandomize the position of the correct answer across the 4 options — do not always place it at the same position (A, B, C, or D).\nField \"answer\" must be a short direct answer or key explanation in Vietnamese — not the text of a choice.\nField \"correctOptions\" must be a JSON array with exactly one string: the correct choice copied verbatim from \"options\".\nDifficulty levels: \"easy\" = recall of a single fact or definition; \"medium\" = applying, comparing, or interpreting a concept; \"hard\" = multi-step reasoning or synthesising several concepts.\nTag every question with a \"difficulty\" field whose value is exactly \"easy\", \"medium\", or \"hard\", matching the distribution above.\nAll questions, options, and answers must be written in Vietnamese.\nReturn ONLY valid JSON (no markdown, no backticks) as an array with this schema:\n[{\"question\":\"...\",\"options\":[\"A\",\"B\",\"C\",\"D\"],\"answer\":\"...\",\"correctOptions\":[\"...\"],\"difficulty\":\"easy|medium|hard\"}]\n\nContext:\n",
+        "pdfUploadIds": [
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840"
+        ],
+        "rawOutput": "[\n  {\n    \"question\": \"Khi nhân hai luỹ thừa cùng cơ số, ta làm thế nào với các số mũ?\",\n    \"options\": [\n      \"Trừ các số mũ\",\n      \"Cộng các số mũ\",\n      \"Nhân các số mũ\",\n      \"Chia các số mũ\"\n    ],\n    \"answer\": \"Cộng các số mũ\",\n    \"correctOptions\": [\n      \"Cộng các số mũ\"\n    ],\n    \"difficulty\": \"easy\"\n  },\n  {\n    \"question\": \"Khi chia hai luỹ thừa cùng cơ số (khác 0), ta làm thế nào với các số mũ?\",\n    \"options\": [\n      \"Nhân các số mũ\",\n      \"Cộng các số mũ\",\n      \"Trừ các số mũ\",\n      \"Giữ nguyên số mũ\"\n    ],\n    \"answer\": \"Trừ các số mũ\",\n    \"correctOptions\": [\n      \"Trừ các số mũ\"\n    ],\n    \"difficulty\": \"easy\"\n  },\n  {\n    \"question\": \"Viết tích của hai luỹ thừa $2^3 . 2^2$ thành một luỹ thừa:\",\n    \"options\": [\n      \"$2^5$\",\n      \"$2^6$\",\n      \"$4^5$\",\n      \"$2^1$\"\n    ],\n    \"answer\": \"2^5\",\n    \"correctOptions\": [\n      \"$2^5$\"\n    ],\n    \"difficulty\": \"medium\"\n  },\n  {\n    \"question\": \"Viết thương của hai luỹ thừa $7^{12} : 7^4$ dưới dạng một luỹ thừa:\",\n    \"options\": [\n      \"$7^{48}$\",\n      \"$7^3$\",\n      \"$7^8$\",\n      \"$7^{16}$\"\n    ],\n    \"answer\": \"7^8\",\n    \"correctOptions\": [\n      \"$7^8$\"\n    ],\n    \"difficulty\": \"medium\"\n  },\n  {\n    \"question\": \"Viết kết quả của phép tính $3^3 . 3^4 : 3^2$ dưới dạng một luỹ thừa:\",\n    \"options\": [\n      \"$3^9$\",\n      \"$3^5$\",\n      \"$3^6$\",\n      \"$3^{12}$\"\n    ],\n    \"answer\": \"3^5\",\n    \"correctOptions\": [\n      \"$3^5$\"\n    ],\n    \"difficulty\": \"hard\"\n  }\n]",
+        "usage": {
+          "inputTokens": 74704,
+          "outputTokens": 575,
+          "thinkingTokens": 0,
+          "totalTokens": 75279
+        },
+        "costUsd": null,
+        "validation": {
+          "ok": true,
+          "questions": 5
+        },
+        "attempts": 1
+      },
+      "judge": {
+        "mapping": {
+          "Output 1": "B",
+          "Output 2": "A"
+        },
+        "raw": {
+          "Output 1": {
+            "coverage": {
+              "score": 5,
+              "reason": "Các câu hỏi bao phủ hoàn toàn lý thuyết và bài tập về nhân và chia hai lũy thừa cùng cơ số."
+            },
+            "accuracy": {
+              "score": 5,
+              "reason": "Tất cả các câu hỏi, đáp án và lựa chọn đều hoàn toàn chính xác về mặt toán học."
+            },
+            "groundedness": {
+              "score": 5,
+              "reason": "Nội dung hoàn toàn dựa sát sách giáo khoa Toán 6 (phần lũy thừa)."
+            }
+          },
+          "Output 2": {
+            "coverage": {
+              "score": 5,
+              "reason": "Bao phủ đầy đủ quy tắc nhân, chia lũy thừa cùng cơ số và bài tập kết hợp."
+            },
+            "accuracy": {
+              "score": 5,
+              "reason": "Các câu hỏi và đáp án đều chuẩn xác, không có lỗi toán học."
+            },
+            "groundedness": {
+              "score": 5,
+              "reason": "Các khái niệm và bài tập hoàn toàn bám sát tài liệu nguồn."
+            }
+          }
+        },
+        "byMethod": {
+          "B": {
+            "coverage": {
+              "score": 5,
+              "reason": "Các câu hỏi bao phủ hoàn toàn lý thuyết và bài tập về nhân và chia hai lũy thừa cùng cơ số."
+            },
+            "accuracy": {
+              "score": 5,
+              "reason": "Tất cả các câu hỏi, đáp án và lựa chọn đều hoàn toàn chính xác về mặt toán học."
+            },
+            "groundedness": {
+              "score": 5,
+              "reason": "Nội dung hoàn toàn dựa sát sách giáo khoa Toán 6 (phần lũy thừa)."
+            }
+          },
+          "A": {
+            "coverage": {
+              "score": 5,
+              "reason": "Bao phủ đầy đủ quy tắc nhân, chia lũy thừa cùng cơ số và bài tập kết hợp."
+            },
+            "accuracy": {
+              "score": 5,
+              "reason": "Các câu hỏi và đáp án đều chuẩn xác, không có lỗi toán học."
+            },
+            "groundedness": {
+              "score": 5,
+              "reason": "Các khái niệm và bài tập hoàn toàn bám sát tài liệu nguồn."
+            }
+          }
+        },
+        "rawOutput": "{\n  \"Output 1\": {\n    \"coverage\": {\n      \"score\": 5,\n      \"reason\": \"Các câu hỏi bao phủ hoàn toàn lý thuyết và bài tập về nhân và chia hai lũy thừa cùng cơ số.\"\n    },\n    \"accuracy\": {\n      \"score\": 5,\n      \"reason\": \"Tất cả các câu hỏi, đáp án và lựa chọn đều hoàn toàn chính xác về mặt toán học.\"\n    },\n    \"groundedness\": {\n      \"score\": 5,\n      \"reason\": \"Nội dung hoàn toàn dựa sát sách giáo khoa Toán 6 (phần lũy thừa).\"\n    }\n  },\n  \"Output 2\": {\n    \"coverage\": {\n      \"score\": 5,\n      \"reason\": \"Bao phủ đầy đủ quy tắc nhân, chia lũy thừa cùng cơ số và bài tập kết hợp.\"\n    },\n    \"accuracy\": {\n      \"score\": 5,\n      \"reason\": \"Các câu hỏi và đáp án đều chuẩn xác, không có lỗi toán học.\"\n    },\n    \"groundedness\": {\n      \"score\": 5,\n      \"reason\": \"Các khái niệm và bài tập hoàn toàn bám sát tài liệu nguồn.\"\n    }\n  }\n}",
+        "usage": {
+          "inputTokens": 77129,
+          "outputTokens": 286,
+          "thinkingTokens": 0,
+          "totalTokens": 77415
+        },
+        "costUsd": null,
+        "latencyMs": 6338,
+        "attempts": 1
+      }
+    },
+    {
+      "id": "q12",
+      "source": "de_cuong",
+      "query": "trung điểm của đoạn thẳng và cách tính độ dài đoạn thẳng",
+      "relevantChunkIds": [
+        "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_4",
+        "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_5",
+        "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_10",
+        "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_11"
+      ],
+      "bRequestTokens": 77656,
+      "A": {
+        "latencyMs": 2672,
+        "retrieveMs": 653,
+        "generateMs": 2019,
+        "promptText": "You are an exam question generator.\nGenerate exactly 5 multiple-choice questions based on the provided context.\nDistribute difficulty exactly as: 2 easy, 2 medium, and 1 hard.\nPrioritise the following teacher focus when choosing what to ask about: \"trung điểm của đoạn thẳng và cách tính độ dài đoạn thẳng\". Stay within the provided context.\nUse only the concepts and facts from the provided context. Do not invent facts not present in context.\nWhen the context contains numerical values, you MAY vary those numbers to create distinct questions — always adjust the correct answer to match the changed values.\nEach question must have exactly 4 options in an array and exactly 1 correct option.\nRandomize the position of the correct answer across the 4 options — do not always place it at the same position (A, B, C, or D).\nField \"answer\" must be a short direct answer or key explanation in Vietnamese — not the text of a choice.\nField \"correctOptions\" must be a JSON array with exactly one string: the correct choice copied verbatim from \"options\".\nDifficulty levels: \"easy\" = recall of a single fact or definition; \"medium\" = applying, comparing, or interpreting a concept; \"hard\" = multi-step reasoning or synthesising several concepts.\nTag every question with a \"difficulty\" field whose value is exactly \"easy\", \"medium\", or \"hard\", matching the distribution above.\nAll questions, options, and answers must be written in Vietnamese.\nReturn ONLY valid JSON (no markdown, no backticks) as an array with this schema:\n[{\"question\":\"...\",\"options\":[\"A\",\"B\",\"C\",\"D\"],\"answer\":\"...\",\"correctOptions\":[\"...\"],\"difficulty\":\"easy|medium|hard\"}]\n\nContext:\nChunk 1:\nmáy tính b túi :\nTính vn tc ca mt  tô bit rng trong 6 gi  t đi đưc 288km.\nTính chiu dài ming đt hình ch nht có din tích 1530 m², chiu rng 34m.\n25\n\nCó th em chưa bit\nCÂU CHUYN V LCH\nHoàng đ La Mã Ju-lo Xê-da cho áp dng lch mang tên ông t năm 45 trưc\nCông nguyn. Lch này quy đnh mt năm có 365 ngày và c bn năm có mt năm\n366 ngày. Năm c 366 ngày gi là năm nhun. Năm có s ch năm chia ht cho 4\nlà năm nhưn, chng hn năm 2004 là năm nhun vì s 2004 chia ht cho 4.\nCách tính bn năm có mt năm nhun làm cho đn năm 1582, ch b chm đi\n10 ngày so vi ngày thc t. Vì th năm 1582, giáo hoàng Gr-goa Xill quy đnh\nnhũng năm có s chí năm chia ht cho 100 mà không chia ht cho 400 không là\nnăm nhun, và ngày tip theo ngày 4-10-1582 là ngày 15-10-1582. Theo lch đ6 (ta\ngi là lch mi), các năm sau không là năm nhun : 1700, 1800, 1900, 2100.\nSau năm 1582, nưc Nga vān duy trì lch cũ nên đn năm 1917, lch Nga đã chm\n13 ngày so vi ch mi (đā chm 10 ngày, li chm thêm 3 ngày na do đã tính các\nnăm 1700, 1800, 1900 là năm nhun). Cá\n\nChunk 2:\ntên  E<br>a) Tất cả bộ ba điểm thẳng hàng.<br>b) Hai bộ ba điểm không thẳng hàng.  C<br>B<br>F<br>**----- End of picture text -----**<br>\n\n_**Bài 4:**_ Cho hình vẽ và trả lời các câu hỏi. a) Đường thẳng m cắt những đoạn thẳng nào? \n\n**==> picture [164 x 87] intentionally omitted <==**\n\nb) Đường thẳng m không cắt đoạn thẳng nào? _**Bài 5:**_ Cho hình vẽ sau \n\na) Ba điểm nào thẳng hàng? Ba điểm nào không thẳng hàng? \n\n5 \n\nb) Điểm nào thuộc đường thẳng d? Điểm nào không thuộc đường thẳng d? \n\nc) Viết các tia gốc C. Viết các đoạn thẳng có trong hình. \n\nd) Đo và cho biết số đo của góc BAC. Góc BAC là góc vuông, góc nhọn, góc tù hay góc bẹt? \n\n## _**Bài 6:**_ \n\na) Vẽ đoạn thẳng MN có độ dài bằng 8cm. Vẽ điểm P là trung điểm của đoạn thẳng MN. Tính độ dài đoạn thẳng PN. \n\n**==> picture [186 x 120] intentionally omitted <==**\n\n**----- Start of picture text -----**<br>\nd<br>D<br>B<br>A C E<br>**----- End of picture text -----**<br>\n\nb) Cho đoạn thẳng EF. Gọi A và B lần lượt là trung điểm của cá\n\nChunk 3:\nhi \n\n**B.** M nằm giữa A và B \n\n**A.** MA = MB \n\n**C.** M nằm giữa A và B và MA = MB **D.** AM = AB **Câu 25.** Có nhiều nhất bao nhiêu đường thẳng đi qua ba điểm phân biệt thẳng hàng cho trước **A.** Vô số **B.** 2 **C.** 0 **D.** 1 **Câu 26.** Góc xOt dưới đây có số đo là \n\n**==> picture [208 x 98] intentionally omitted <==**\n\n**A.** 150  **B.** 120  \n\n**C.** 30  **D.** 50  **Câu 27.** Trong hình vẽ dưới đây có số góc đỉnh A là \n\n**==> picture [140 x 73] intentionally omitted <==**\n\n**A.** 2 góc \n\n**B.** 3 góc \n\n**C.** 4 góc **D.** 5 góc \n\n3 \n\n**Câu 28.** Tập hợp các kết quả có thể xảy ra của phép thử nghiệm tung một đồng xu là \n\n**A.** X = {N, S} **B.** X = {N} **C.** X = {S} **D.** X = {NN, S} \n\n**Câu 29.** Hãy viết tập hợp các kết quả có thể xảy ra khi gieo một con xúc xắc 6 mặt \n\n**A.** 1; 2; 3; 4; 5; 6 **B.** Y = 6 **C.** 6 **D.** Y = {1; 2; 3; 4; 5; 6} **Câu 30.** Trong hộp có 10 lá thư có bì thư giống nhau, bên trong mỗi bì thư có 1 mảnh giấy và được đánh số từ 1 đến 10. M\n\nChunk 4:\nchia có du :\nS b chia = S chia × Thương + S dư\na = b. q + r (0 < r < b)\nSó dư bao gi cūng nh hơn s chia.\n4. S chia bao gi cng khác 0.\nBi tp\n41.\nHà Ni, Hu, Nha Trang, Thành ph H Chí Minh nm trên quc l 1 theo\nth t như trên. Cho bit các quāng đưng trên quc l y :\nHà Ni - Hu : 658km,\nHà Ni - Nha Trang : 1278km,\nHà Ni - Thành ph H Chí Minb : 1710km.\nTính các quãng đưng : Hu - Nha Trang, Nha Trang - Thành ph H Chí Minh.\n22\n\n42.\nCác s liu v kênh đào\nLuan\nĐon\n10\nXuy-ê (Ai Cp) nôi Đa\nMác-xây\n-dét-xa\nTrung Hi và Hng Hi đưc\ncho trong bng 1 và bng 2.\nBom-bay\na) Trong bng 1, các s liu\nKênh\nXuy-é\nnăm 1955 tăng thêm (hay\nCHU PHI\ngiàm bót)bao nhiêu so vói\nnăm 1869(năm khánh thành\nÁN Đ\nkênh đào) ?\nDUONG\nb) Nh đi qua kênh đào\nXuy-ê, mi hành trình trong\nMui Hão Vong\nbng 2gim bót đưc bao\nnhiêu kilômét?\nHinh 17\nBång 1\nKênh đào Xuy-ê\nNăm 1869\nNăm 1955\nChiu rng mt kênh\n58m\n135m\nChiu rng đáy kênh\n22m\n50m\nĐ sâu ca kênh\n6m\n13m\nThi gian tàu qua kênh\n48 giò\n14 giò\nBång 2\nHành trình\nQua mũi Ho Vng\nQua kênh Xuy-ê\nLu\n\nChunk 5:\n] intentionally omitted <==**\n\n**----- Start of picture text -----**<br>\nd<br>D<br>B<br>A C E<br>**----- End of picture text -----**<br>\n\nb) Cho đoạn thẳng EF. Gọi A và B lần lượt là trung điểm của các đoạn thẳng EF và EA. Chứng tỏ EF = 4EB. \n\n_**Bài 7:**_ Cho hình vẽ \n\na) Điểm nào thuộc đường thẳng m? Ba điểm nào thẳng hàng? \n\nb) Đường thẳng nào cắt đường thẳng AD? Đường thẳng nào song song với đường thẳng AD? \n\nc) Viết các tia gốc C. \n\nd) Đo và cho biết số đo của góc DAC. Góc DAC là góc vuông, góc nhọn, góc tù hay góc bẹt? _**Bài 8:**_ Cho hình vẽ \n\na) Viết tên các điểm thuộc đường thẳng h? Ba điểm nào thẳng hàng? \n\nb) Đường thẳng nào cắt đường thẳng AB? Đường thẳng nào song song với đường thẳng AB? \n\nc) Viết các tia gốc C. \n\nd) Đo và cho biết số đo của góc ACD. Góc ACD là góc vuông, góc nhọn, góc tù hay góc bẹt? \n\n**==> picture [198 x 127] intentionally omitted <==**\n\n**----- Start of picture text -----**<br>\nm<br>D<br>a<br>B A C<br>**----- End of picture text -----**<br>\n\n**==> pic\n\nChunk 6:\nUBND PHƯỜNG TAM LONG **TRƯỜNG TRUNG HỌC CƠ SỞ DƯƠNG VĂN MẠNH** \n\n## **ĐỀ CƯƠNG ÔN TẬP KIỂM TRA ĐÁNH GIÁ CUỐI HỌC KÌ II MÔN TOÁN – LỚP 6 -NĂM HỌC: 2025 - 2026** \n\n## **Phần I: Kiến thức trọng tâm** \n\n**Phần số học:** \n\n+ Khái niệm phân số, cách viết và đọc phân số, hai phân số bằng nhau. \n\n+ Tính chất cơ bản của phân số \n\n- + So sánh phân số \n\n- + Các phép tính cộng, trừ, nhân, chia phân số. \n\n- + Giá trị phân số của một số \n\n+ Hỗn số, số thập phân, các phép tính với số thập phân \n\n+ Tỉ số, tỉ số phần trăm, các bài toán về tỉ số phần trăm. \n\n**Phần hình học:** \n\n+ Hình có trục đối xứng, hình có tâm đối xứng \n\n+Ứng dụng trong cuộc sống cúa tính đối xứng. \n\n+ Điểm, đường thẳng, tia, đoạn thẳng, đường thẳng song song và cắt nhau. \n\n+ Trung điểm đoạn thẳng \n\n+ Góc và các loại góc đặc biệt. \n\n**Phần xác suất thống kê** \n\n+ Phép thử nghiệm – sự kiện \n\n+ Xác suất thực nghiệm \n\n**Phần II: Một số dạng bài tập** \n\n**A. TRẮC NGHIỆM:** _Khoanh tròn chữ cái đứng trước câu trả lời đúng duy nhất_ **Câ\n\nChunk 7:\nNút du nhân :\n×\nPhép tính\nNút n\nKt qu\n42.37\n4\n2\n×\n3\n7\n=\n1554\n158.46.7\n58\n×46 ×7=\n50 876\nDùng máy tính b túi đ tính :\n375.376; 624.625; 13.81.215.\n39.\nĐ : S 142857 có tính cht rt đc bit. Hãy nhn nó vi mi s 2, 3, 4, 5, 6,\nem s tìm đưc tính cht đc bit y.\n40.\nBình Ngó đai cáo ra đi năm nào ?\nNăm abcd , Nguyn Trãi vit Bình Ngô đi cáo tng kt thng li ca cuc\nkháng chin do L Li lãnh đo chng quân Minh. Bit ràng ab Ià tng s\nngày trong hai tun l, còn cd găp đôi ab . Tính xem năm abcd là nām nào ?\n§6. Php trù và phép chia\nPhép cng và phép nhân lun thc hin đưc\ntrong tp hp s t nhin. Còn phép tr và phép chia ?\n1.\nPhép tr hai s t nhin\nNgưi ta dùng du “” đ chi phép tr.\na\n-\n(S b tr)  (S tr) = (Hiu)\n20\n\nVi hai s tư hin 5 và 2, có sá t nhin x mà 2 + x = 5 (vì 2 + 3 = 5).\nTuy nhiên, vi hai s t nhiên 5 và 6 không có s t nhin x nào đ 6 + x = 5.\nCho hai sôtư nhin a và b, nu có só tư nhiên x sao cho b + x = a thì ta có\nphép tr a − b = x.\nTa có th tìm đưc hiêu nh tia s :\nHình 14 cho thây 5  2 = 3 ; hình 15 cho\n\nChunk 8:\nbiu bng li các tính cht trên như sau :\na) Tính cht giao hoán :\nKhi đi ch các s hng trong mt tng thì tng không đi.\nKhi đi ch các tha sô trong mt tích thì tích không đi.\nb) Tính cht kt hp :\nMun cng mt tng hai s v mt s th ba, ta có thé cng s th nht\nvi tng ca sô thú hai và sô thú ba.\nMun nhn mt tích hai s vi mt só thú ba, ta có th nhân sô th nht\nvói tích ca sô th hai và só th ba.\nc) Tính cht phn phi ca phép nhân đi vi phép cng :\nMun nhán mt sô vi mt tng, ta có th nhàn s đó vi tng s hng ca\ntng, ri cng các kt qu li.\n?3\nTinh nhanh :\na) 46 + 17 + 54 ;\nb) 4 .37.25 ;\n.c) 87 .36 + 87 .64.\nBi tp\n26.Cho các s liu v quãng đưng b :\nHà Ni - Vīnh Yn : 54km,\nVīnh Yèn - Vit Trì : 19km,\nVit Trì - Yn Bái :82km.\nTính quāng đưng mt 6 tô đi t Hà Ni lên Yên Bái qua Vīnh Yèn và\nVit Trì.\n27.\nÁp dng các tính cht ca phép cng và phép nhn\nđ tính nhanh :\n11\n12\na) 86 + 357 + 14 ;\nb) 72 + 69 + 128 ;\n10\nc) 25.5.4.27.2 ;\nd) 28 . 64 + 28 . 36.\ne\n28.\nTrên hình 12, đng h chi 9 gi 18 phút, hai kim\n8\nđng h chia mt đng h thàn\n\nChunk 9:\n:\na) cn = 1 ;\nb) c = 0.\n30\n\n72.\nS chính phương là s bng bình phương ca mt s t nhiên (ví d : 0, 1, 4,\n9, 16, …). Mi tng sau có là mt s chính phương không ?\na) 13+23 ;\nb) 13+2³+3 ;\nc) 1³ +2³ +3³ +43.\n§9. Th t thc hin cc php tnh\nKhi tính toán, cn chú ý đn th t thc hin các phép tính\n1.\nNhc li v biu thc\nCác s đưc ni vi nhau b du các phép tính (cng, tr, nhân, chia, nàng\nlên lu tha) làm thành mt biu thú.\nChång hn :5+3-2 12:6.2;\n4²là các biu thc.\nChú ý :\na) Mi s cūng đưc coi là mt biu thúc.\nb) Trong biu th có th có các du ngoc đ chi th t thc hin các\nphép tinh.\n2.\nTh t thc hin các phép tính trong biu thc\na) Đ vi biu thc khng có du ngoc :\nNu chí có phép cng, tr hoc chi có phép nhân, chia, ta thc hin phép\ntính theo th t t trái sang phi.\nVí du : 48 − 32 + 8 = 16 + 8 = 24 ;\n60 : 2 . 5 = 30.5 = 150.\nNu có các phép tính cng, tr, nhπ, chia, nng lên lu tha, ta thc hin\nphép tính nâng lên lu tha trưc, ri đn nhân và chia, cuì cùng đn cng\nvà trù.\nVí du : 4.3² -5.6= 4.9 5.6= 36  30 = 6.\nb) Đ v biu thc có d\n\nChunk 10:\n(nghìn km²)\nBru-náy\n6\nMi-an-ma\n677\nCam-pu-chia\n181\nPhi-líp-pin\n300\nIn-đó-nê-xi-a\n1919\nThái Lan\n513\nLào\n237\nVit Nam\n331\nMa-lai-xi-a\n330\nXin-ga-po\n1\nVit tp hp A bn nưc có din tích ln nht, vit tp hp B ba nưc có\ndiên tích nhò nht\n14\n\n§5. Phép cng và phép nhn\nPhép cng và phép nhân các s t nhiên\ncó tính cht gì ging nhau ?\n1.\nTng và tích hai s t nhin\nTiu hc ta đā bit : Phép cng hai s t nhin bt kì cho ta mt s t nhin\nduy nht gi là tng ca chúng, phép nhn hai s t nhién bt kì cho ta mt\ns t nhiên duy nht gi là tích ca chúng. Ngưi ta dùng du “+\" d chi\nphép cng, dùng du “×\" hoc “.\" đ chi phép nhn.\na\n=\ne\na\nb = d\n(S6 hng) + (S6 hng) = (Tng)\n(Tha s) . (Tha s) = (Tích)\nTrong mt tích mà các tha s đu bng ch hoc chí có mt tha s bng\ns, ta có th không cn vit du nhn gia các tha s. Ví d : a.b = ab ;\n4.x.y = 4xy.\n?1\nĐin vào ch trng :\na\n12\n21\n1\nb\n5\n0\n48\n15\na + b\na.b\n0\n?2\nĐin vào ch trng :\na) Tích ca mt s vi s0 thì bng ..\nb) Nu tich ca hai tha s mà bng 0 thì có ít nht mt tha s bng ….\n2.\nTính cht ca phép cng và ph",
+        "retrievedChunks": [
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_30",
+            "score": 0.6040988
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_10",
+            "score": 0.6039643
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_5",
+            "score": 0.6005955
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_26",
+            "score": 0.6000731
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_11",
+            "score": 0.5980652
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_0",
+            "score": 0.59013945
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_23",
+            "score": 0.5885288
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_17",
+            "score": 0.5858728
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_36",
+            "score": 0.5825119
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_14",
+            "score": 0.5766316
+          }
+        ],
+        "rawOutput": "[\n  {\n    \"question\": \"Cho đoạn thẳng MN có độ dài bằng 8cm, điểm P là trung điểm của đoạn thẳng MN. Tính độ dài đoạn thẳng PN.\",\n    \"options\": [\n      \"2 cm\",\n      \"4 cm\",\n      \"8 cm\",\n      \"16 cm\"\n    ],\n    \"answer\": \"PN bằng một nửa MN nên bằng 4cm\",\n    \"correctOptions\": [\n      \"4 cm\"\n    ],\n    \"difficulty\": \"easy\"\n  },\n  {\n    \"question\": \"Nếu điểm M là trung điểm của đoạn thẳng AB thì điều kiện nào sau đây là đúng?\",\n    \"options\": [\n      \"MA = MB\",\n      \"AM = AB\",\n      \"M nằm giữa A và B\",\n      \"M nằm giữa A và B và MA = MB\"\n    ],\n    \"answer\": \"Trung điểm phải thỏa mãn M nằm giữa A và B và cách đều hai đầu mút A, B\",\n    \"correctOptions\": [\n      \"M nằm giữa A và B và MA = MB\"\n    ],\n    \"difficulty\": \"easy\"\n  },\n  {\n    \"question\": \"Cho đoạn thẳng EF. Gọi A là trung điểm của đoạn thẳng EF và B là trung điểm của đoạn thẳng EA. Biết đoạn thẳng EB có độ dài 2cm, tính độ dài đoạn thẳng EF.\",\n    \"options\": [\n      \"4 cm\",\n      \"8 cm\",\n      \"2 cm\",\n      \"6 cm\"\n    ],\n    \"answer\": \"EA = 2EB = 4cm; EF = 2EA = 8cm\",\n    \"correctOptions\": [\n      \"8 cm\"\n    ],\n    \"difficulty\": \"medium\"\n  },\n  {\n    \"question\": \"Trên đường thẳng lấy ba điểm A, B, C sao cho B là trung điểm của AC. Biết độ dài đoạn thẳng AB = 5cm, tính độ dài đoạn thẳng AC.\",\n    \"options\": [\n      \"2,5 cm\",\n      \"5 cm\",\n      \"7,5 cm\",\n      \"10 cm\"\n    ],\n    \"answer\": \"AC = 2 lần AB = 2 * 5 = 10cm\",\n    \"correctOptions\": [\n      \"10 cm\"\n    ],\n    \"difficulty\": \"medium\"\n  },\n  {\n    \"question\": \"Cho đoạn thẳng CD có độ dài 12cm. Gọi M là trung điểm của CD, và gọi N là trung điểm của đoạn thẳng CM. Tính độ dài đoạn thẳng DN.\",\n    \"options\": [\n      \"3 cm\",\n      \"6 cm\",\n      \"9 cm\",\n      \"12 cm\"\n    ],\n    \"answer\": \"CM = 12 / 2 = 6cm; CN = 6 / 2 = 3cm; DN = DC - CN = 12 - 3 = 9cm\",\n    \"correctOptions\": [\n      \"9 cm\"\n    ],\n    \"difficulty\": \"hard\"\n  }\n]",
+        "usage": {
+          "inputTokens": 4765,
+          "outputTokens": 687,
+          "thinkingTokens": 0,
+          "totalTokens": 5452
+        },
+        "costUsd": null,
+        "validation": {
+          "ok": true,
+          "questions": 5
+        },
+        "attempts": 1
+      },
+      "B": {
+        "latencyMs": 4845,
+        "generateMs": 4845,
+        "promptText": "You are an exam question generator.\nGenerate exactly 5 multiple-choice questions based on the provided context.\nDistribute difficulty exactly as: 2 easy, 2 medium, and 1 hard.\nPrioritise the following teacher focus when choosing what to ask about: \"trung điểm của đoạn thẳng và cách tính độ dài đoạn thẳng\". Stay within the provided context.\nUse only the concepts and facts from the provided context. Do not invent facts not present in context.\nWhen the context contains numerical values, you MAY vary those numbers to create distinct questions — always adjust the correct answer to match the changed values.\nEach question must have exactly 4 options in an array and exactly 1 correct option.\nRandomize the position of the correct answer across the 4 options — do not always place it at the same position (A, B, C, or D).\nField \"answer\" must be a short direct answer or key explanation in Vietnamese — not the text of a choice.\nField \"correctOptions\" must be a JSON array with exactly one string: the correct choice copied verbatim from \"options\".\nDifficulty levels: \"easy\" = recall of a single fact or definition; \"medium\" = applying, comparing, or interpreting a concept; \"hard\" = multi-step reasoning or synthesising several concepts.\nTag every question with a \"difficulty\" field whose value is exactly \"easy\", \"medium\", or \"hard\", matching the distribution above.\nAll questions, options, and answers must be written in Vietnamese.\nReturn ONLY valid JSON (no markdown, no backticks) as an array with this schema:\n[{\"question\":\"...\",\"options\":[\"A\",\"B\",\"C\",\"D\"],\"answer\":\"...\",\"correctOptions\":[\"...\"],\"difficulty\":\"easy|medium|hard\"}]\n\nContext:\n",
+        "pdfUploadIds": [
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840"
+        ],
+        "rawOutput": "[\n  {\n    \"question\": \"Cho đoạn thẳng MN có độ dài bằng 10cm. Gọi P là trung điểm của đoạn thẳng MN. Tính độ dài đoạn thẳng PN.\",\n    \"options\": [\n      \"A. 5cm\",\n      \"B. 10cm\",\n      \"C. 20cm\",\n      \"D. 2,5cm\"\n    ],\n    \"answer\": \"Vì P là trung điểm của MN nên PN = MN / 2 = 10 / 2 = 5cm.\",\n    \"correctOptions\": [\n      \"A. 5cm\"\n    ],\n    \"difficulty\": \"easy\"\n  },\n  {\n    \"question\": \"Điểm I là trung điểm của đoạn thẳng AB khi thỏa mãn điều kiện nào sau đây?\",\n    \"options\": [\n      \"A. IA = IB\",\n      \"B. AI + IB = AB\",\n      \"C. AI + IB = AB và IA = IB\",\n      \"D. IA = IB = AB / 2\"\n    ],\n    \"answer\": \"Trung điểm M của đoạn thẳng AB là điểm nằm giữa A, B và cách đều A, B (MA = MB), hay IA = IB = AB / 2.\",\n    \"correctOptions\": [\n      \"D. IA = IB = AB / 2\"\n    ],\n    \"difficulty\": \"easy\"\n  },\n  {\n    \"question\": \"Cho điểm M nằm giữa hai điểm A và B. Biết đoạn thẳng AM = 3cm và độ dài đoạn thẳng AB gấp đôi độ dài đoạn thẳng AM. Tính độ dài đoạn thẳng MB.\",\n    \"options\": [\n      \"A. 6cm\",\n      \"B. 3cm\",\n      \"C. 1,5cm\",\n      \"D. 9cm\"\n    ],\n    \"answer\": \"Độ dài AB = 2 * 3 = 6cm. Vì M nằm giữa A và B nên AM + MB = AB, suy ra MB = AB - AM = 6 - 3 = 3cm.\",\n    \"correctOptions\": [\n      \"B. 3cm\"\n    ],\n    \"difficulty\": \"medium\"\n  },\n  {\n    \"question\": \"Cho đoạn thẳng AB dài 12cm. Gọi C là trung điểm của AB. Lấy điểm D thuộc đoạn thẳng AB sao cho AD = 3cm. Tính độ dài đoạn thẳng CD.\",\n    \"options\": [\n      \"A. 2cm\",\n      \"B. 3cm\",\n      \"C. 6cm\",\n      \"D. 9cm\"\n    ],\n    \"answer\": \"Vì C là trung điểm AB nên AC = 12 / 2 = 6cm. Vì AD = 3cm và AC = 6cm (AD < AC) nên điểm D nằm giữa A và C, do đó AD + DC = AC suy ra DC = 6 - 3 = 3cm.\",\n    \"correctOptions\": [\n      \"B. 3cm\"\n    ],\n    \"difficulty\": \"medium\"\n  },\n  {\n    \"question\": \"Cho đoạn thẳng AB dài 16cm. Gọi C là trung điểm của AB. Lấy D và E là hai điểm thuộc đoạn thẳng AB sao cho AD = BE = 3cm. Hỏi C có phải là trung điểm của đoạn thẳng DE hay không và vì sao?\",\n    \"options\": [\n      \"A. Không phải vì C không nằm giữa D và E\",\n      \"B. Có, vì C nằm giữa D và E đồng thời cách đều D và E\",\n      \"C. Không phải vì CD khác CE\",\n      \"D. Có, vì C là trung điểm của AB thì cũng là trung điểm của mọi đoạn thẳng trên AB\"\n    ],\n    \"answer\": \"AC = CB = 8cm. Vì AD = 3cm nên DC = AC - AD = 8 - 3 = 5cm. Vì BE = 3cm nên CE = BC - BE = 8 - 3 = 5cm. Do C nằm giữa D và E và CD = CE = 5cm nên C là trung điểm của DE.\",\n    \"correctOptions\": [\n      \"B. Có, vì C nằm giữa D và E đồng thời cách đều D và E\"\n    ],\n    \"difficulty\": \"hard\"\n  }\n]",
+        "usage": {
+          "inputTokens": 74704,
+          "outputTokens": 969,
+          "thinkingTokens": 0,
+          "totalTokens": 75673
+        },
+        "costUsd": null,
+        "validation": {
+          "ok": true,
+          "questions": 5
+        },
+        "attempts": 1
+      },
+      "judge": {
+        "mapping": {
+          "Output 1": "B",
+          "Output 2": "A"
+        },
+        "raw": {
+          "Output 1": {
+            "coverage": {
+              "score": 5,
+              "reason": "Bao phủ đầy đủ các khái niệm về trung điểm và tính độ dài đoạn thẳng theo đúng yêu cầu."
+            },
+            "accuracy": {
+              "score": 5,
+              "reason": "Tất cả các câu hỏi, phương án và đáp án đều chính xác về mặt toán học."
+            },
+            "groundedness": {
+              "score": 5,
+              "reason": "Các nội dung và dạng bài tập đều bám sát tài liệu nguồn về đoạn thẳng và trung điểm."
+            }
+          },
+          "Output 2": {
+            "coverage": {
+              "score": 5,
+              "reason": "Kiểm tra toàn diện các ý chính về trung điểm và cách tính độ dài đoạn thẳng."
+            },
+            "accuracy": {
+              "score": 5,
+              "reason": "Các câu hỏi và đáp án đều hoàn toàn chính xác."
+            },
+            "groundedness": {
+              "score": 5,
+              "reason": "Phát triển dựa trên các bài tập và lý thuyết trong tài liệu nguồn."
+            }
+          }
+        },
+        "byMethod": {
+          "B": {
+            "coverage": {
+              "score": 5,
+              "reason": "Bao phủ đầy đủ các khái niệm về trung điểm và tính độ dài đoạn thẳng theo đúng yêu cầu."
+            },
+            "accuracy": {
+              "score": 5,
+              "reason": "Tất cả các câu hỏi, phương án và đáp án đều chính xác về mặt toán học."
+            },
+            "groundedness": {
+              "score": 5,
+              "reason": "Các nội dung và dạng bài tập đều bám sát tài liệu nguồn về đoạn thẳng và trung điểm."
+            }
+          },
+          "A": {
+            "coverage": {
+              "score": 5,
+              "reason": "Kiểm tra toàn diện các ý chính về trung điểm và cách tính độ dài đoạn thẳng."
+            },
+            "accuracy": {
+              "score": 5,
+              "reason": "Các câu hỏi và đáp án đều hoàn toàn chính xác."
+            },
+            "groundedness": {
+              "score": 5,
+              "reason": "Phát triển dựa trên các bài tập và lý thuyết trong tài liệu nguồn."
+            }
+          }
+        },
+        "rawOutput": "{\n  \"Output 1\": {\n    \"coverage\": {\n      \"score\": 5,\n      \"reason\": \"Bao phủ đầy đủ các khái niệm về trung điểm và tính độ dài đoạn thẳng theo đúng yêu cầu.\"\n    },\n    \"accuracy\": {\n      \"score\": 5,\n      \"reason\": \"Tất cả các câu hỏi, phương án và đáp án đều chính xác về mặt toán học.\"\n    },\n    \"groundedness\": {\n      \"score\": 5,\n      \"reason\": \"Các nội dung và dạng bài tập đều bám sát tài liệu nguồn về đoạn thẳng và trung điểm.\"\n    }\n  },\n  \"Output 2\": {\n    \"coverage\": {\n      \"score\": 5,\n      \"reason\": \"Kiểm tra toàn diện các ý chính về trung điểm và cách tính độ dài đoạn thẳng.\"\n    },\n    \"accuracy\": {\n      \"score\": 5,\n      \"reason\": \"Các câu hỏi và đáp án đều hoàn toàn chính xác.\"\n    },\n    \"groundedness\": {\n      \"score\": 5,\n      \"reason\": \"Phát triển dựa trên các bài tập và lý thuyết trong tài liệu nguồn.\"\n    }\n  }\n}",
+        "usage": {
+          "inputTokens": 78001,
+          "outputTokens": 277,
+          "thinkingTokens": 0,
+          "totalTokens": 78278
+        },
+        "costUsd": null,
+        "latencyMs": 3980,
+        "attempts": 1
+      }
+    },
+    {
+      "id": "q14",
+      "source": "de_cuong",
+      "query": "câu trắc nghiệm về các kết quả có thể xảy ra khi tung đồng xu hoặc gieo xúc xắc",
+      "relevantChunkIds": [
+        "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_5",
+        "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_6"
+      ],
+      "bRequestTokens": 77667,
+      "A": {
+        "latencyMs": 13121,
+        "retrieveMs": 683,
+        "generateMs": 12438,
+        "promptText": "You are an exam question generator.\nGenerate exactly 5 multiple-choice questions based on the provided context.\nDistribute difficulty exactly as: 2 easy, 2 medium, and 1 hard.\nPrioritise the following teacher focus when choosing what to ask about: \"câu trắc nghiệm về các kết quả có thể xảy ra khi tung đồng xu hoặc gieo xúc xắc\". Stay within the provided context.\nUse only the concepts and facts from the provided context. Do not invent facts not present in context.\nWhen the context contains numerical values, you MAY vary those numbers to create distinct questions — always adjust the correct answer to match the changed values.\nEach question must have exactly 4 options in an array and exactly 1 correct option.\nRandomize the position of the correct answer across the 4 options — do not always place it at the same position (A, B, C, or D).\nField \"answer\" must be a short direct answer or key explanation in Vietnamese — not the text of a choice.\nField \"correctOptions\" must be a JSON array with exactly one string: the correct choice copied verbatim from \"options\".\nDifficulty levels: \"easy\" = recall of a single fact or definition; \"medium\" = applying, comparing, or interpreting a concept; \"hard\" = multi-step reasoning or synthesising several concepts.\nTag every question with a \"difficulty\" field whose value is exactly \"easy\", \"medium\", or \"hard\", matching the distribution above.\nAll questions, options, and answers must be written in Vietnamese.\nReturn ONLY valid JSON (no markdown, no backticks) as an array with this schema:\n[{\"question\":\"...\",\"options\":[\"A\",\"B\",\"C\",\"D\"],\"answer\":\"...\",\"correctOptions\":[\"...\"],\"difficulty\":\"easy|medium|hard\"}]\n\nContext:\nChunk 1:\na hai ngày trong tuần để đi bơi. Hãy liệt kê tất cả các kết quả có thể xảy ra. \n\n_**Bài 3:**_ Gieo một con xúc xắc 6 mặt cân đối. Hãy đánh giá xem các sự kiện sau là chắc chắn, không thể hay có thể xảy ra. \n\na) Mặt xuất hiện có số chấm chia hết cho 7.            b) Mặt xuất hiện có số chấm nhỏ hơn 10. c) Mặt xuất hiện có số chấm lớn hơn 5. \n\n6\n\nChunk 2:\nhi \n\n**B.** M nằm giữa A và B \n\n**A.** MA = MB \n\n**C.** M nằm giữa A và B và MA = MB **D.** AM = AB **Câu 25.** Có nhiều nhất bao nhiêu đường thẳng đi qua ba điểm phân biệt thẳng hàng cho trước **A.** Vô số **B.** 2 **C.** 0 **D.** 1 **Câu 26.** Góc xOt dưới đây có số đo là \n\n**==> picture [208 x 98] intentionally omitted <==**\n\n**A.** 150  **B.** 120  \n\n**C.** 30  **D.** 50  **Câu 27.** Trong hình vẽ dưới đây có số góc đỉnh A là \n\n**==> picture [140 x 73] intentionally omitted <==**\n\n**A.** 2 góc \n\n**B.** 3 góc \n\n**C.** 4 góc **D.** 5 góc \n\n3 \n\n**Câu 28.** Tập hợp các kết quả có thể xảy ra của phép thử nghiệm tung một đồng xu là \n\n**A.** X = {N, S} **B.** X = {N} **C.** X = {S} **D.** X = {NN, S} \n\n**Câu 29.** Hãy viết tập hợp các kết quả có thể xảy ra khi gieo một con xúc xắc 6 mặt \n\n**A.** 1; 2; 3; 4; 5; 6 **B.** Y = 6 **C.** 6 **D.** Y = {1; 2; 3; 4; 5; 6} **Câu 30.** Trong hộp có 10 lá thư có bì thư giống nhau, bên trong mỗi bì thư có 1 mảnh giấy và được đánh số từ 1 đến 10. M\n\nChunk 3:\n**A.** 1; 2; 3; 4; 5; 6 **B.** Y = 6 **C.** 6 **D.** Y = {1; 2; 3; 4; 5; 6} **Câu 30.** Trong hộp có 10 lá thư có bì thư giống nhau, bên trong mỗi bì thư có 1 mảnh giấy và được đánh số từ 1 đến 10. Mỗi bạn lấy ngẫu nhiên một bì thư, xem số ghi trên lá thư rồi trả lại vào bì và cho vào hộp. Tập hợp tất cả các kết quả có thể xảy ra là \n\n**A.** A = {1; 2; 3; 4; 5; 6; 7; 8; 9; 10} **B.** A = {10} **C.** 10 **D.** 1 **Câu 31.** Trong một hộp có 1 quả bóng xanh và 9 bóng vàng có kích thước giống nhau. An lấy ra đồng thời 2 bóng từ hộp, hỏi có tất cả bao nhiêu kết quả có thể xảy ra? \n\n**A.** 1 **B.** 2 **C.** 3 **D.** 4 \n\n## **B. TỰ LUẬN I. SỐ HỌC** \n\n_**Bài 1**_ **:** Tính giá trị của các biểu thức sau \n\n**==> picture [463 x 192] intentionally omitted <==**\n\n_**Bài 3:**_ Tìm x, biết: \n\n**==> picture [423 x 89] intentionally omitted <==**\n\n_**Bài 5**_ **:** Tìm tỉ số giữa hai số a và b, biết \n\na) a = 12kg và b = 18kg \n\n**==> picture [148 x 27] intentionally omitted <==**\n\n**==> picture [427\n\nChunk 4:\nnhọn, góc tù hay góc bẹt? \n\n**==> picture [198 x 127] intentionally omitted <==**\n\n**----- Start of picture text -----**<br>\nm<br>D<br>a<br>B A C<br>**----- End of picture text -----**<br>\n\n**==> picture [195 x 112] intentionally omitted <==**\n\n## **III. XÁC SUẤT THỐNG KÊ** \n\n_**Bài 1:**_ Trong hộp có 1 bóng xanh (X), 1 bóng đỏ (Đ) và 1 bóng vàng (V). Hòa lấy ra lần lượt từng bóng, ghi màu quả bóng rồi trả nó lại hộp. Kết quả 9 lần lấy bóng cho ở bảng sau \n\n|Lần lấythứ|1|2|3|4|5|6|7|8|9|\n|---|---|---|---|---|---|---|---|---|---|\n|Màu bóng|X|V|X|Đ|X|X|V|Đ|V|\n\na) Hãy cho biết kết quả của lần lấy bóng thứ 4 và thứ 5. \n\nb) Hãy cho biết có bao nhiêu kết quả khác nhau có thể xảy ra trong mỗi lần lấy bóng. _**Bài 2:**_ Bể bơi mở cửa vào các ngày thứ Ba, thứ Năm và Chủ nhật hàng tuần. Viên chọn ra hai ngày trong tuần để đi bơi. Hãy liệt kê tất cả các kết quả có thể xảy ra. \n\n_**Bài 3:**_ Gieo một con xúc xắc 6 mặt cân đối. Hãy đánh giá xem các sự kiện sau là chắc chắn, không thể hay có thể xả\n\nChunk 5:\nPhần xác suất thống kê** \n\n+ Phép thử nghiệm – sự kiện \n\n+ Xác suất thực nghiệm \n\n**Phần II: Một số dạng bài tập** \n\n**A. TRẮC NGHIỆM:** _Khoanh tròn chữ cái đứng trước câu trả lời đúng duy nhất_ **Câu 1.** Phân số[74] được viết dưới dạng hỗn số là 8 \n\n**==> picture [426 x 258] intentionally omitted <==**\n\n1 \n\n**Câu 6.** 5% của 80m là **A.** 400m \n\n**C.** 1600m \n\n**D.** 4m \n\n**Câu 7.** Biết[2] của x bằng 40 thì giá trị của x là 5 \n\n## **B.** 16m \n\n**A.** 16 **B.** -16 **C.** 100 **D.** -100 **Câu 8.** Làm tròn số 69,283 đến chữ số thập phân thứ 2 ta được kết quả là **A.** 69,28 **B.** 69,29 **C.** 69,30 **D.** 70 **Câu 9.** Làm tròn số 53,226 đến hàng phần mười ta được kết quả là **A.** 53 **B.** 54 **C.** 53,2 **D.** 53,23 **Câu 10.** Kết quả so sánh hai số thập phân 895,169 và 895,166 là **A.** 895,169 > 895,166 **B.** 895,169 = 895,166 **C.** 895,169 < 895,166 **D.** Không so sánh được **Câu 11.** Trong một cuộc thi chạy 50m nam, có 3 bạn học sinh đạt thành tích cao nhất là Tùng 59,\n\nChunk 6:\nUBND PHƯỜNG TAM LONG **TRƯỜNG TRUNG HỌC CƠ SỞ DƯƠNG VĂN MẠNH** \n\n## **ĐỀ CƯƠNG ÔN TẬP KIỂM TRA ĐÁNH GIÁ CUỐI HỌC KÌ II MÔN TOÁN – LỚP 6 -NĂM HỌC: 2025 - 2026** \n\n## **Phần I: Kiến thức trọng tâm** \n\n**Phần số học:** \n\n+ Khái niệm phân số, cách viết và đọc phân số, hai phân số bằng nhau. \n\n+ Tính chất cơ bản của phân số \n\n- + So sánh phân số \n\n- + Các phép tính cộng, trừ, nhân, chia phân số. \n\n- + Giá trị phân số của một số \n\n+ Hỗn số, số thập phân, các phép tính với số thập phân \n\n+ Tỉ số, tỉ số phần trăm, các bài toán về tỉ số phần trăm. \n\n**Phần hình học:** \n\n+ Hình có trục đối xứng, hình có tâm đối xứng \n\n+Ứng dụng trong cuộc sống cúa tính đối xứng. \n\n+ Điểm, đường thẳng, tia, đoạn thẳng, đường thẳng song song và cắt nhau. \n\n+ Trung điểm đoạn thẳng \n\n+ Góc và các loại góc đặc biệt. \n\n**Phần xác suất thống kê** \n\n+ Phép thử nghiệm – sự kiện \n\n+ Xác suất thực nghiệm \n\n**Phần II: Một số dạng bài tập** \n\n**A. TRẮC NGHIỆM:** _Khoanh tròn chữ cái đứng trước câu trả lời đúng duy nhất_ **Câ\n\nChunk 7:\n42 + 50 + 140 ;\nc) 560 + 18 + 3.\n86.Đin du ‘×’ vào ô thích hp trong các câu sau và gii thích điu đó :\nCâu\nDúng\nSai\na) 134 . 4 + 16 chia ht cho 4.\nb) 21 . 8 + 17 chia ht cho 8.\nc) 3 . 100 + 34 chia ht cho 6.\nLuyn tp\n87.\nCho tng : A = 12 + 14 + 16 + x vi x  N. Tim x dđ :\na) A chia ht cho 2 ;\nb) A không chia ht cho 2.\n88.\nKhi chia s t nhin a cho 12, ta đưc s dư là 8. Hi s a có chia ht cho 4\nkhông ? Có chia ht cho 6 không ?\n89.\nĐin du “×’ vào ô thích hp trong các câu sau :\nCâu\nDúng\nSai\na) Nu mi s hng ca tng chia ht cho 6\nthì tng chia ht cho·6.\nb)Nu mi s hng ca tng khng chia ht cho 6\nthì tng không chia ht cho 6.\nc) Nu tng ca hai s chia ht cho 5 và mt trong\nhai s đó chia ht cho 5 thì s còn li chia ht cho 5.\nd) Nu hiu ca hai s chia ht cho 7 vàmt trong\nhai s đó chia ht cho 7 thì s còn l chia ht cho 7.\n90.\nGch dưi s mà em chn :\na) Nu a : 3 và b : 3 thì tng a + b chia ht cho 6 ; 9 ; 3.\nb) Nu a : 2 và b : 4 thì tng a + b chia ht cho 4 ; 2 ; 6.\nc) Nu a : 6 và b : 9 thì tng a + b chia ht cho 6 ; 3\n\nChunk 8:\n6534 ; 93 258.\n102.Cho các s : 3564 ; 4352 ; 6531 ; 6570 ; 1248.\na) Vit tp hp A các s chia ht cho 3 trong các s trên.\nb) Vit tp hρ B các s chia ht cho 9 trong các s trên.\nc) Dùng kí hiu  đ th hin quan h gia hai tp hp A và B.\n103.\nTng (hiu) sau có chia ht cho 3 không, có chia ht cho 9 không?\na) 1251 + 5316 ;\nb) 5436  1324 ;\nc) 1.2.3.4.5.6+27.\n41\n\n104. Đin ch s vào du *d :\na) 5*8chia ht cho 3 ;\nb) 6*3chia hêt cho 9 ;\nc) 43*chia ht cho cà 3 và 5 ;\nd) *81* chia ht cho cà 2, 3, 5, 9. (Trong mt s có nhiu du *, các du *\nkhng nht thit thay bi các ch s ging nhau).\n105,\nDùng ba trong bn ch s 4, 5, 3, 0 hãy ghép thành các s t nhiên có ba\nch s sao cho các s đó :\na) Chia ht cho 9 ;\nb) Chia ht cho 3 mà không chia ht cho 9.\nLuyn tp\n106.Vit sô tư nhin nh nht có năm ch s sao cho sð đó :\na) Chia ht cho 3;\nb) Chia ht cho 9.\n107.Đin du “×” vào  thích hp trong các câu sau :\nCâu\nDúng\nSai\na) Mt s chia ht cho 9 thì s đó chia ht cho 3.\nb) Mt s chia ht cho 3 thì s đ chia ht cho 9.\nc) Mt s chia ht cho 15 thì s\n\nChunk 9:\na và b, bit rng a < b.\n132.Tâm có 28 viên bi. Tâm mun xp s bi dó vào các túi sao cho s bi  các\ntúi đu bng nhau. Hi Tm có th xp 28 vién bi đ vào my túì ? (k cà\ntrưng hp xp vào mt túi).\n50\n4 -TOÁN6/1-8\n\n133.a) Phn tích s 111 ra tha s nguyên t ri tìm tp hp các ưc ca 111.\nb) Thay du * bi ch s thch hp :\n**  * = 111.\nCó th em chưa bit\nCCH XC ĐNH S LUNG CÁC UC CA MT S\nĐ tính s lưng các ưc ca s m (m > 1) ta xét dng phn tích ca s m ra tha\ns nguyên t :\nNu m = a* thì m có x + 1 ưc.\nNu m = a* .b thì m có (x + 1)(y + 1) ưc.\nNéu m = a*.b.c² thì m có (x + 1)(y + 1)(z + 1) ưc.\nV d : S 32 = 25 nên s 32 có 5 + 1 = 6 (ưc).\nS 63 = 3².7 nên s 63 có (2 + 1)(1 + 1) = 6 (ưc).\nS 60 = 2².3.5 nên s 60 có (2 + 1)(1 + 1)(1 + 1) = 12 (ưc).\nEm hãy th đng công thc trn đ tính s lưng các ưc ca 81, 250, 126.\n§16. c chung v bi chung\nNhng s nào va là ưc ca 4, va là ưc ca 6 ?\nTa chi xét ưc chung, bi chung ca các s khác 0.\n1.\nUc chung\nVí d : Vit tp hp các ưc ca 4 và tp hp các ưc ca 6, ta c :\nU(4) = {1 ; 2 ; 4}\nU(6) = {1 ; 2\n\nChunk 10:\nb) Chia ht cho 9.\n107.Đin du “×” vào  thích hp trong các câu sau :\nCâu\nDúng\nSai\na) Mt s chia ht cho 9 thì s đó chia ht cho 3.\nb) Mt s chia ht cho 3 thì s đ chia ht cho 9.\nc) Mt s chia ht cho 15 thì s đó chia ht cho 3.\nd) Mt s chia ht cho 45 thì s đó chia ht cho 9.\n108.\nMt s có tng các ch s chia cho 9 (cho 3) dư m thì s đó chia cho 9\n(cho 3) cũng đư m,\nVí d : S 1543 có tng các ch s bng : 1 + 5 + 4 + 3 = 13. S 13 chia cho 9\ndư 4, chia cho 3 dư 1. Do đó s 1543 chia cho 9 dư 4, chia cho 3 dư 1.\nTìm s dư khi chia mi s sau cho 9. cho 3 : 1546 ; 1527 ; 2468 ; 1011.\n109.Gi m là s dư ca a khi chia cho 9. Đin vào các ô trng :\na\n16\n213\n827\n468\nm\n110. Trong phép nhân a . b = c, gi :\nm là s dư ca a khi chia cho 9, n là s dư ca b khi chia cho 9,\nr là s dư ca tích m . n khi chia cho 9, d là s dư ca c khi chia cho 9.\n42\n\nĐin vào các ô trng ri so sánh r và d trong mi trưng hp sau :\na\n78\n64\n72\n6\n47\n59\n21\no\n3666\n3776\n1512\nm\n6\nn\n2\nr\n3\nd\n3\nC th em chưa bit\nPHP TH VI S 9\nBài 110 cho ta mt cách kim tra kt qu",
+        "retrievedChunks": [
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_13",
+            "score": 0.72513276
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_5",
+            "score": 0.6912174
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_6",
+            "score": 0.6871661
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_12",
+            "score": 0.6796218
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_1",
+            "score": 0.6521294
+          },
+          {
+            "chunkId": "6a4877f6-d076-4ff1-9edf-58c6f43a3840_chunk_0",
+            "score": 0.6071807
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_43",
+            "score": 0.601365
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_51",
+            "score": 0.5979781
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_63",
+            "score": 0.5950897
+          },
+          {
+            "chunkId": "12e5b1c6-768a-4840-b478-abd0ca1fe2b1_chunk_52",
+            "score": 0.5936116
+          }
+        ],
+        "rawOutput": "[\n  {\n    \"question\": \"Tập hợp các kết quả có thể xảy ra của phép thử nghiệm tung một đồng xu là gì?\",\n    \"options\": [\n      \"X = {N, S}\",\n      \"X = {N}\",\n      \"X = {S}\",\n      \"X = {NN, S}\"\n    ],\n    \"answer\": \"X = {N, S}\",\n    \"correctOptions\": [\n      \"X = {N, S}\"\n    ],\n    \"difficulty\": \"easy\"\n  },\n  {\n    \"question\": \"Hãy viết tập hợp các kết quả có thể xảy ra khi gieo một con xúc xắc 6 mặt.\",\n    \"options\": [\n      \"1; 2; 3; 4; 5; 6\",\n      \"Y = 6\",\n      \"6\",\n      \"Y = {1; 2; 3; 4; 5; 6}\"\n    ],\n    \"answer\": \"Y = {1; 2; 3; 4; 5; 6}\",\n    \"correctOptions\": [\n      \"Y = {1; 2; 3; 4; 5; 6}\"\n    ],\n    \"difficulty\": \"easy\"\n  },\n  {\n    \"question\": \"Trong hộp có 10 lá thư có bì thư giống nhau, đánh số từ 1 đến 10. Mỗi bạn lấy ngẫu nhiên một bì thư, xem số ghi trên lá thư rồi trả lại vào hộp. Tập hợp tất cả các kết quả có thể xảy ra là gì?\",\n    \"options\": [\n      \"A = {10}\",\n      \"10\",\n      \"A = {1; 2; 3; 4; 5; 6; 7; 8; 9; 10}\",\n      \"1\"\n    ],\n    \"answer\": \"A = {1; 2; 3; 4; 5; 6; 7; 8; 9; 10}\",\n    \"correctOptions\": [\n      \"A = {1; 2; 3; 4; 5; 6; 7; 8; 9; 10}\"\n    ],\n    \"difficulty\": \"medium\"\n  },\n  {\n    \"question\": \"Trong một hộp có 1 quả bóng xanh và 9 bóng vàng có kích thước giống nhau. An lấy ra đồng thời 2 bóng từ hộp, hỏi có tất cả bao nhiêu kết quả có thể xảy ra?\",\n    \"options\": [\n      \"2\",\n      \"3\",\n      \"4\",\n      \"1\"\n    ],\n    \"answer\": \"1\",\n    \"correctOptions\": [\n      \"1\"\n    ],\n    \"difficulty\": \"medium\"\n  },\n  {\n    \"question\": \"Gieo một con xúc xắc 6 mặt cân đối. Sự kiện 'Mặt xuất hiện có số chấm chia hết cho 7' là sự kiện gì?\",\n    \"options\": [\n      \"Chắc chắn xảy ra\",\n      \"Không thể xảy ra\",\n      \"Có thể xảy ra\",\n      \"Vừa chắc chắn vừa không thể\"\n    ],\n    \"answer\": \"Không thể xảy ra\",\n    \"correctOptions\": [\n      \"Không thể xảy ra\"\n    ],\n    \"difficulty\": \"hard\"\n  }\n]",
+        "usage": {
+          "inputTokens": 4611,
+          "outputTokens": 765,
+          "thinkingTokens": 0,
+          "totalTokens": 5376
+        },
+        "costUsd": null,
+        "validation": {
+          "ok": true,
+          "questions": 5
+        },
+        "attempts": 1
+      },
+      "B": {
+        "latencyMs": 6460,
+        "generateMs": 6460,
+        "promptText": "You are an exam question generator.\nGenerate exactly 5 multiple-choice questions based on the provided context.\nDistribute difficulty exactly as: 2 easy, 2 medium, and 1 hard.\nPrioritise the following teacher focus when choosing what to ask about: \"câu trắc nghiệm về các kết quả có thể xảy ra khi tung đồng xu hoặc gieo xúc xắc\". Stay within the provided context.\nUse only the concepts and facts from the provided context. Do not invent facts not present in context.\nWhen the context contains numerical values, you MAY vary those numbers to create distinct questions — always adjust the correct answer to match the changed values.\nEach question must have exactly 4 options in an array and exactly 1 correct option.\nRandomize the position of the correct answer across the 4 options — do not always place it at the same position (A, B, C, or D).\nField \"answer\" must be a short direct answer or key explanation in Vietnamese — not the text of a choice.\nField \"correctOptions\" must be a JSON array with exactly one string: the correct choice copied verbatim from \"options\".\nDifficulty levels: \"easy\" = recall of a single fact or definition; \"medium\" = applying, comparing, or interpreting a concept; \"hard\" = multi-step reasoning or synthesising several concepts.\nTag every question with a \"difficulty\" field whose value is exactly \"easy\", \"medium\", or \"hard\", matching the distribution above.\nAll questions, options, and answers must be written in Vietnamese.\nReturn ONLY valid JSON (no markdown, no backticks) as an array with this schema:\n[{\"question\":\"...\",\"options\":[\"A\",\"B\",\"C\",\"D\"],\"answer\":\"...\",\"correctOptions\":[\"...\"],\"difficulty\":\"easy|medium|hard\"}]\n\nContext:\n",
+        "pdfUploadIds": [
+          "12e5b1c6-768a-4840-b478-abd0ca1fe2b1",
+          "6a4877f6-d076-4ff1-9edf-58c6f43a3840"
+        ],
+        "rawOutput": "[\n  {\n    \"question\": \"Tập hợp các kết quả có thể xảy ra của phép thử nghiệm tung một đồng xu là gì?\",\n    \"options\": [\n      \"X = {N, S}\",\n      \"X = {N}\",\n      \"X = {S}\",\n      \"X = {NN, S}\"\n    ],\n    \"answer\": \"X = {N, S}\",\n    \"correctOptions\": [\n      \"X = {N, S}\"\n    ],\n    \"difficulty\": \"easy\"\n  },\n  {\n    \"question\": \"Tập hợp các kết quả có thể xảy ra khi gieo một con xúc xắc 6 mặt là gì?\",\n    \"options\": [\n      \"Y = {6}\",\n      \"Y = {1; 2; 3; 4; 5}\",\n      \"Y = {1; 2; 3; 4; 5; 6}\",\n      \"6\"\n    ],\n    \"answer\": \"Y = {1; 2; 3; 4; 5; 6}\",\n    \"correctOptions\": [\n      \"Y = {1; 2; 3; 4; 5; 6}\"\n    ],\n    \"difficulty\": \"easy\"\n  },\n  {\n    \"question\": \"Gieo một con xúc xắc 6 mặt cân đối. Hãy đánh giá sự kiện 'Mặt xuất hiện có số chấm chia hết cho 7' là:\",\n    \"options\": [\n      \"Chắc chắn xảy ra\",\n      \"Có thể xảy ra\",\n      \"Vừa có thể vừa không\",\n      \"Không thể xảy ra\"\n    ],\n    \"answer\": \"Không thể xảy ra\",\n    \"correctOptions\": [\n      \"Không thể xảy ra\"\n    ],\n    \"difficulty\": \"medium\"\n  },\n  {\n    \"question\": \"Gieo một con xúc xắc 6 mặt cân đối. Hãy đánh giá sự kiện 'Mặt xuất hiện có số chấm nhỏ hơn 10' là:\",\n    \"options\": [\n      \"Chắc chắn xảy ra\",\n      \"Có thể xảy ra\",\n      \"Không thể xảy ra\",\n      \"Không xác định\"\n    ],\n    \"answer\": \"Chắc chắn xảy ra\",\n    \"correctOptions\": [\n      \"Chắc chắn xảy ra\"\n    ],\n    \"difficulty\": \"medium\"\n  },\n  {\n    \"question\": \"Trong một hộp có các lá phiếu giống nhau đánh số từ 1 đến 8. Bạn An lấy ngẫu nhiên một lá phiếu, xem số rồi trả lại hộp. Sau đó bạn Bình làm lại thao tác tương tự. Biết tập hợp tất cả các kết quả có thể xảy ra cho mỗi lần lấy là một tập hợp A. Hỏi số phần tử của tập hợp A là bao nhiêu?\",\n    \"options\": [\n      \"6\",\n      \"7\",\n      \"8\",\n      \"9\"\n    ],\n    \"answer\": \"8\",\n    \"correctOptions\": [\n      \"8\"\n    ],\n    \"difficulty\": \"hard\"\n  }\n]",
+        "usage": {
+          "inputTokens": 74715,
+          "outputTokens": 698,
+          "thinkingTokens": 0,
+          "totalTokens": 75413
+        },
+        "costUsd": null,
+        "validation": {
+          "ok": true,
+          "questions": 5
+        },
+        "attempts": 1
+      },
+      "judge": {
+        "mapping": {
+          "Output 1": "B",
+          "Output 2": "A"
+        },
+        "raw": {
+          "Output 1": {
+            "coverage": {
+              "score": 4,
+              "reason": "Bộ câu hỏi bao phủ tốt các nội dung về tung đồng xu, gieo xúc xắc và sự kiện."
+            },
+            "accuracy": {
+              "score": 5,
+              "reason": "Tất cả các câu hỏi, phương án và đáp án đều hoàn toàn chính xác."
+            },
+            "groundedness": {
+              "score": 5,
+              "reason": "Các câu hỏi được phát triển dựa trực tiếp trên tài liệu nguồn và đề cương ôn tập."
+            }
+          },
+          "Output 2": {
+            "coverage": {
+              "score": 5,
+              "reason": "Bao quát toàn diện các chủ đề về kết quả có thể xảy ra khi tung đồng xu, gieo xúc xắc và rút thăm từ tài liệu."
+            },
+            "accuracy": {
+              "score": 5,
+              "reason": "Nội dung, đáp án và các lựa chọn đều chính xác theo tài liệu chuẩn."
+            },
+            "groundedness": {
+              "score": 5,
+              "reason": "Các câu hỏi bám sát và lấy trực tiếp các tình huống từ tài liệu nguồn và đề cương."
+            }
+          }
+        },
+        "byMethod": {
+          "B": {
+            "coverage": {
+              "score": 4,
+              "reason": "Bộ câu hỏi bao phủ tốt các nội dung về tung đồng xu, gieo xúc xắc và sự kiện."
+            },
+            "accuracy": {
+              "score": 5,
+              "reason": "Tất cả các câu hỏi, phương án và đáp án đều hoàn toàn chính xác."
+            },
+            "groundedness": {
+              "score": 5,
+              "reason": "Các câu hỏi được phát triển dựa trực tiếp trên tài liệu nguồn và đề cương ôn tập."
+            }
+          },
+          "A": {
+            "coverage": {
+              "score": 5,
+              "reason": "Bao quát toàn diện các chủ đề về kết quả có thể xảy ra khi tung đồng xu, gieo xúc xắc và rút thăm từ tài liệu."
+            },
+            "accuracy": {
+              "score": 5,
+              "reason": "Nội dung, đáp án và các lựa chọn đều chính xác theo tài liệu chuẩn."
+            },
+            "groundedness": {
+              "score": 5,
+              "reason": "Các câu hỏi bám sát và lấy trực tiếp các tình huống từ tài liệu nguồn và đề cương."
+            }
+          }
+        },
+        "rawOutput": "{\n  \"Output 1\": {\n    \"coverage\": {\n      \"score\": 4,\n      \"reason\": \"Bộ câu hỏi bao phủ tốt các nội dung về tung đồng xu, gieo xúc xắc và sự kiện.\"\n    },\n    \"accuracy\": {\n      \"score\": 5,\n      \"reason\": \"Tất cả các câu hỏi, phương án và đáp án đều hoàn toàn chính xác.\"\n    },\n    \"groundedness\": {\n      \"score\": 5,\n      \"reason\": \"Các câu hỏi được phát triển dựa trực tiếp trên tài liệu nguồn và đề cương ôn tập.\"\n    }\n  },\n  \"Output 2\": {\n    \"coverage\": {\n      \"score\": 5,\n      \"reason\": \"Bao quát toàn diện các chủ đề về kết quả có thể xảy ra khi tung đồng xu, gieo xúc xắc và rút thăm từ tài liệu.\"\n    },\n    \"accuracy\": {\n      \"score\": 5,\n      \"reason\": \"Nội dung, đáp án và các lựa chọn đều chính xác theo tài liệu chuẩn.\"\n    },\n    \"groundedness\": {\n      \"score\": 5,\n      \"reason\": \"Các câu hỏi bám sát và lấy trực tiếp các tình huống từ tài liệu nguồn và đề cương.\"\n    }\n  }\n}",
+        "usage": {
+          "inputTokens": 77092,
+          "outputTokens": 300,
+          "thinkingTokens": 0,
+          "totalTokens": 77392
+        },
+        "costUsd": null,
+        "latencyMs": 5427,
+        "attempts": 1
+      }
+    }
+  ]
+}

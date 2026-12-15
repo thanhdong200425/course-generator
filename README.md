@@ -22,7 +22,7 @@ Source: [thanhdong200425/Gradutaion-Project-Backend-Python](https://github.com/t
 
 ## Run locally
 
-Needs: Docker, Node + Yarn 1, [uv](https://docs.astral.sh/uv/) (uv installs Python 3.13 by itself).
+Needs: Docker, Node + Yarn 1, [uv](https://docs.astral.sh/uv/) (uv installs Python 3.13 by itself), Tesseract (`brew install tesseract`).
 
 First time:
 
@@ -53,4 +53,4 @@ yarn dev       # start DBs + migrate dev, then Python (8000) + backend (3344) + 
 | `yarn db:migrate` | `prisma generate` + `prisma migrate dev` |
 
 - AI: Gemini only (chat + embeddings), through `GEMINI_API_KEY`. No local LLM.
-- The Python service only keeps PaddleOCR. Its small model (about 21 MB) downloads the first time it reads a scanned PDF.
+- The Python service uses Tesseract for scanned PDFs. The Vietnamese model is in `backend-python/tessdata/`.

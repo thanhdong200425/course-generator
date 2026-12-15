@@ -3,72 +3,56 @@ import json
 import os
 import tempfile
 import time
+from pathlib import Path
 
 import fitz
-import numpy as np
 import pymupdf4llm
+import pytesseract
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from PIL import Image
 
 app = FastAPI()
 
-# Scanned/image pages rarely have selectable text; below this avg → Paddle OCR.
+# Scanned/image pages rarely have selectable text; below this avg → Tesseract OCR.
 MIN_NATIVE_CHARS_PER_PAGE = 10
 
-_paddle_ocr = None
+# Tesseract with the Vietnamese model "vie" from tessdata_fast (531 KB, Apache-2.0).
+# The model file is in the repo, so Mac and VPS use the same model version.
+# PaddleOCR (latin_PP-OCRv5_mobile_rec) was removed on 2026-12-15: its character
+# list has no ộ, ố, ự, ủ, ... (45 of 67 Vietnamese lowercase letters are missing),
+# so "phép cộng" came out as "phép cng". On 2 pages of the grade 6 math book it
+# got 35% of words right; Tesseract "vie" got 96%.
+TESSDATA_DIR = Path(__file__).resolve().parent / "tessdata"
+OCR_LANG = "vie"
+OCR_DPI = 300
+# --psm 3: automatic page layout (columns, blocks), the Tesseract default.
+OCR_CONFIG = f'--tessdata-dir "{TESSDATA_DIR}" --psm 3 --dpi {OCR_DPI}'
 
 
-def _get_paddle_ocr():
-    global _paddle_ocr
-    if _paddle_ocr is None:
-        from paddleocr import PaddleOCR
-
-        # PP-OCRv5 mobile (~21 MB) — much lighter than PaddleOCR-VL (~1.9 GB).
-        # latin rec model covers Vietnamese (vi is a Latin-script language).
-        _paddle_ocr = PaddleOCR(
-            device="cpu",
-            text_detection_model_name="PP-OCRv5_mobile_det",
-            text_recognition_model_name="latin_PP-OCRv5_mobile_rec",
-            use_doc_orientation_classify=False,
-            use_doc_unwarping=False,
-            use_textline_orientation=False,
-        )
-    return _paddle_ocr
+def _render_page_gray(page: fitz.Page) -> Image.Image:
+    pix = page.get_pixmap(dpi=OCR_DPI, colorspace=fitz.csGRAY, alpha=False)
+    return Image.frombytes("L", (pix.width, pix.height), pix.samples)
 
 
-def _ocr_result_page_text(res) -> str:
-    texts = res.get("rec_texts") or []
-    return "\n".join(t.strip() for t in texts if t and str(t).strip())
-
-
-# Same scale PaddleX uses when it reads a PDF itself (zoom=2.0, about 144 dpi).
-OCR_RENDER_ZOOM = 2.0
-
-
-def _render_page_bgr(page: fitz.Page) -> np.ndarray:
-    pix = page.get_pixmap(matrix=fitz.Matrix(OCR_RENDER_ZOOM, OCR_RENDER_ZOOM), alpha=False)
-    rgb = np.frombuffer(pix.samples, dtype=np.uint8).reshape(pix.height, pix.width, pix.n)
-    # PaddleOCR expects BGR arrays (OpenCV order), like its own PDF reader gives.
-    return np.ascontiguousarray(rgb[:, :, ::-1])
-
-
-def ocr_pdf_with_paddle(pdf_path: str, page_list: list[int] | None) -> str:
-    """OCR only the selected pages (0-based), one page at a time.
-
-    Before, `ocr.predict(pdf_path)` ran OCR on every page of the file and then
-    dropped the pages that were not selected.
-    """
-    ocr = _get_paddle_ocr()
+def ocr_pdf(pdf_path: str, page_list: list[int] | None) -> str:
+    """OCR only the selected pages (0-based), one page at a time."""
     doc = fitz.open(pdf_path)
     try:
         indices = _page_indices(doc, page_list)
         parts: list[str] = []
         for done, index in enumerate(indices, start=1):
             started = time.monotonic()
-            image = _render_page_bgr(doc[index])
-            for res in ocr.predict(image):
-                text = _ocr_result_page_text(res)
-                if text:
-                    parts.append(text)
+            image = _render_page_gray(doc[index])
+            try:
+                text = pytesseract.image_to_string(image, lang=OCR_LANG, config=OCR_CONFIG)
+            except pytesseract.TesseractNotFoundError as e:
+                raise RuntimeError(
+                    "Tesseract is not installed. Mac: brew install tesseract. "
+                    "Ubuntu/Debian: apt install tesseract-ocr"
+                ) from e
+            text = text.strip()
+            if text:
+                parts.append(text)
             print(
                 f"[ocr] page {index + 1} ({done}/{len(indices)}) "
                 f"in {time.monotonic() - started:.1f}s",
@@ -160,13 +144,13 @@ async def extract_pdf(file: UploadFile = File(...), pages: str = Form(None)):
         doc.close()
 
         if use_ocr:
-            md_text = ocr_pdf_with_paddle(temp_path, page_list)
+            md_text = ocr_pdf(temp_path, page_list)
         else:
             md_text = pymupdf4llm.to_markdown(
                 temp_path, pages=page_list, ignore_graphics=True
             )
             if not md_text.strip():
-                md_text = ocr_pdf_with_paddle(temp_path, page_list)
+                md_text = ocr_pdf(temp_path, page_list)
 
         os.unlink(temp_path)
 
