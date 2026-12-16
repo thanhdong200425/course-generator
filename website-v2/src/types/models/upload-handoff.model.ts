@@ -8,4 +8,5 @@ export interface UploadHandoffState {
   mode: "exam" | "slide"
 }
 
-export const ACCEPTED_UPLOAD_EXTENSIONS = [".pdf", ".docx", ".md"] as const
+/** The backend upload endpoint accepts only PDF (`application/pdf`, backend/src/upload/upload.controller.ts). */
+export const ACCEPTED_UPLOAD_EXTENSIONS = [".pdf"] as const

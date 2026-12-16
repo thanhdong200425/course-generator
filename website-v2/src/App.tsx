@@ -16,17 +16,18 @@ const ForgotPassword = lazy(() => import("@/pages/ForgotPassword"))
 const ResetPassword = lazy(() => import("@/pages/ResetPassword"))
 const AuthCallback = lazy(() => import("@/pages/AuthCallback"))
 const Dashboard = lazy(() => import("@/pages/Dashboard"))
+const UploadHub = lazy(() => import("@/pages/UploadHub"))
+const Generating = lazy(() => import("@/pages/Generating"))
+const Review = lazy(() => import("@/pages/Review"))
 const ComingSoon = lazy(() => import("@/pages/ComingSoon"))
 const DesignSheet = lazy(() => import("@/pages/DesignSheet"))
 
-// Teacher pages that Phases 2–4 rebuild. Until then they show a placeholder.
+// Old pages that v2 drops (the user decided on 2026-12-16): /create-exam used an old API, /loading was a demo,
+// /results was only reached from /create-exam. Old links land on Upload Hub.
+const DROPPED_PAGES = ["/create-exam", "/loading", "/results"]
+
+// Teacher pages that Phases 3–4 rebuild. Until then they show a placeholder.
 const NOT_REBUILT_YET = [
-  "/upload-hub",
-  "/create-exam",
-  "/generating",
-  "/loading",
-  "/review",
-  "/results",
   "/slide-review",
   "/generated-exams",
   "/generated-slides",
@@ -61,6 +62,12 @@ export default function App() {
                   }
                 >
                   <Route path="/dashboard" element={<Dashboard />} />
+                  <Route path="/upload-hub" element={<UploadHub />} />
+                  <Route path="/generating" element={<Generating />} />
+                  <Route path="/review" element={<Review />} />
+                  {DROPPED_PAGES.map((path) => (
+                    <Route key={path} path={path} element={<Navigate to="/upload-hub" replace />} />
+                  ))}
                   {NOT_REBUILT_YET.map((path) => (
                     <Route key={path} path={path} element={<ComingSoon />} />
                   ))}

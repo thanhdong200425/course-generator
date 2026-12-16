@@ -227,7 +227,7 @@
     "create": {
       "title": "Hi {{name}}, what do you want to create today?",
       "dropTitle": "Drop your textbook here",
-      "dropHint": "PDF, DOCX or MD.",
+      "dropHint": "PDF files only.",
       "choose": "Choose files",
       "dropNow": "Drop to start",
       "modeLabel": "What to create",
@@ -235,7 +235,7 @@
       "modeSlide": "Slides",
       "start": "Start",
       "remove": "Remove {{name}}",
-      "unsupported": "Only PDF, DOCX and MD files are supported. Skipped: {{names}}",
+      "unsupported": "Only PDF files are supported. Skipped: {{names}}",
       "filesCount_one": "{{count}} file ready",
       "filesCount_other": "{{count}} files ready"
     },
@@ -253,14 +253,24 @@
     "descSlides": "Our AI is analyzing your materials to build presentation slides.",
     "descQuestions": "Our AI is analyzing your materials to create high-quality assessment questions.",
     "descFailed": "Something went wrong while generating. Please go back and try again.",
-    "goBack": "Go back and try again"
+    "goBack": "Go back and try again",
+    "v2": {
+      "steps": {
+        "read": "Reading your documents",
+        "find": "Finding the key ideas",
+        "write": "Writing the questions",
+        "writeSlides": "Building the slides",
+        "check": "Checking the answers"
+      },
+      "stayHint": "It usually takes under a minute. Review opens by itself when it is done."
+    }
   },
   "uploadHub": {
     "generatorSettings": "Generator Settings",
     "hideSettings": "Hide generator settings",
     "showSettings": "Show generator settings",
-    "tabExam": "Creating exam",
-    "tabSlide": "Creating slide",
+    "tabExam": "Exam",
+    "tabSlide": "Slides",
     "creationMode": "Creation mode",
     "estimatedProcessing": "Estimated processing: {{seconds}} seconds",
     "uploadedFiles": "Uploaded files",
@@ -323,6 +333,59 @@
       "slideStartFailed": "Failed to start slide generation. Please try again.",
       "quotaReached": "Upload limit reached. You can have at most {{limit}} files. Delete one to upload more.",
       "quotaPartial": "Only some files were added — you can have at most {{limit}} files."
+    },
+    "v2": {
+      "documents": {
+        "title": "Which documents should we use?",
+        "subtitle": "Upload PDF lecture notes or textbooks. You can choose the pages to use.",
+        "empty": "No documents yet. Drop a PDF above to start."
+      },
+      "drop": {
+        "title": "Drop PDF files here",
+        "release": "Release to upload",
+        "hint": "or click to choose files · PDF only"
+      },
+      "quota": "{{used}}/{{limit}} files",
+      "status": {
+        "ready": "Ready",
+        "waitingPages": "Waiting for you to choose pages"
+      },
+      "fileCard": {
+        "pages": "Choose pages",
+        "retry": "Retry",
+        "delete": "Delete {{name}}"
+      },
+      "continue": "Continue",
+      "continueWait": "Wait until all files are processed, or choose pages for the waiting files.",
+      "continueNeedFile": "You need at least one ready file to continue.",
+      "pageDialog": {
+        "hint": "Click a page to select or deselect it. Only selected pages are used.",
+        "backToPages": "Back to all pages",
+        "usePage": "Use this page",
+        "waiting": "Files waiting after this one: {{count}}"
+      },
+      "settings": {
+        "title": "What do you want to create?",
+        "subtitle": "Choose exam or slides, then adjust the settings.",
+        "filesLabel": "Selected documents",
+        "changeDocs": "Change documents"
+      },
+      "split": {
+        "even": "Split evenly",
+        "remaining": "Questions not assigned yet: {{count}}",
+        "done": "All {{count}} questions are assigned"
+      },
+      "stepper": {
+        "decrease": "Decrease {{label}}",
+        "increase": "Increase {{label}}"
+      },
+      "densityHint": {
+        "concise": "Short points, little text",
+        "balanced": "Main ideas with short explanations",
+        "detailed": "Full explanations and examples"
+      },
+      "generateExam": "Create exam",
+      "generateSlide": "Create slides"
     }
   },
   "validation": {
@@ -405,7 +468,39 @@
     "exportSheetCount": "{{count}} questions",
     "exportFailed": "Failed to export file",
     "exportTryAgain": "Please try again later.",
-    "saveExam": "Save exam"
+    "saveExam": "Save exam",
+    "v2": {
+      "title": "Review questions",
+      "subtitle_one": "{{count}} question. Edit, reorder and pick the correct answers.",
+      "subtitle_other": "{{count}} questions. Edit, reorder and pick the correct answers.",
+      "difficultyMix": "Difficulty mix",
+      "barCount_one": "{{count}} question ready",
+      "barCount_other": "{{count}} questions ready",
+      "exportFile": "Export file",
+      "saved": "Saved",
+      "saveDescription_one": "The exam will have {{count}} question. You can edit it later.",
+      "saveDescription_other": "The exam will have {{count}} questions. You can edit it later.",
+      "questionLabel": "Question {{number}}",
+      "questionText": "Question text",
+      "options": "Answer options",
+      "pickHint": "Click a letter to mark the correct answer. Drag the handle to reorder.",
+      "dragQuestion": "Drag to move question {{number}}",
+      "dragOption": "Drag to move option {{label}}",
+      "markOptionCorrect": "Mark option {{label}} as the correct answer",
+      "optionIsCorrect": "Option {{label}} is the correct answer",
+      "emptyTitle": "No questions to review",
+      "emptyBody": "This exam draft was not found, or it is not ready yet. Upload a document to create a new exam.",
+      "emptyAction": "Go to Upload",
+      "dnd": {
+        "question": "question",
+        "option": "option",
+        "instructions": "To pick up an item, press Space or Enter. Use the arrow keys to move it. Press Space or Enter again to drop it, or Escape to cancel.",
+        "pickedUp": "Picked up the {{item}} at position {{from}}.",
+        "movedOver": "The {{item}} from position {{from}} is now over position {{to}}.",
+        "dropped": "Dropped the {{item}} from position {{from}} at position {{to}}.",
+        "cancelled": "Move cancelled. The {{item}} went back to position {{from}}."
+      }
+    }
   },
   "generatedExams": {
     "title": "Generated Exams",
@@ -1560,5 +1655,12 @@
     "reduceMotion": "Reduce motion",
     "collapseSidebar": "Collapse sidebar",
     "expandSidebar": "Expand sidebar"
+  },
+  "flowSteps": {
+    "label": "Steps to create",
+    "documents": "Documents",
+    "settings": "Settings",
+    "generating": "Generating",
+    "review": "Review"
   }
 }

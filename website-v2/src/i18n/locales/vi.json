@@ -224,7 +224,7 @@
     "create": {
       "title": "Chào {{name}}, hôm nay bạn muốn tạo gì?",
       "dropTitle": "Kéo thả giáo trình vào đây",
-      "dropHint": "Hỗ trợ PDF, DOCX hoặc MD.",
+      "dropHint": "Chỉ hỗ trợ tệp PDF.",
       "choose": "Chọn tệp",
       "dropNow": "Thả tệp để bắt đầu",
       "modeLabel": "Bạn muốn tạo",
@@ -232,7 +232,7 @@
       "modeSlide": "Slide",
       "start": "Bắt đầu",
       "remove": "Bỏ tệp {{name}}",
-      "unsupported": "Chỉ hỗ trợ tệp PDF, DOCX và MD. Đã bỏ qua: {{names}}",
+      "unsupported": "Chỉ hỗ trợ tệp PDF. Đã bỏ qua: {{names}}",
       "filesCount_other": "{{count}} tệp sẵn sàng"
     },
     "continue": {
@@ -249,14 +249,24 @@
     "descSlides": "AI đang phân tích tài liệu để tạo slide trình chiếu.",
     "descQuestions": "AI đang phân tích tài liệu để tạo câu hỏi đánh giá chất lượng cao.",
     "descFailed": "Đã xảy ra lỗi trong quá trình tạo. Vui lòng quay lại và thử lại.",
-    "goBack": "Quay lại và thử lại"
+    "goBack": "Quay lại và thử lại",
+    "v2": {
+      "steps": {
+        "read": "Đọc tài liệu của bạn",
+        "find": "Tìm các ý chính",
+        "write": "Viết câu hỏi",
+        "writeSlides": "Dựng slide",
+        "check": "Kiểm tra đáp án"
+      },
+      "stayHint": "Thường mất chưa đến một phút. Khi xong, trang Duyệt sẽ tự mở."
+    }
   },
   "uploadHub": {
     "generatorSettings": "Cấu hình tham số",
     "hideSettings": "Ẩn cấu hình tham số",
     "showSettings": "Hiện cấu hình tham số",
-    "tabExam": "Tạo đề thi",
-    "tabSlide": "Tạo slide",
+    "tabExam": "Đề thi",
+    "tabSlide": "Slide",
     "creationMode": "Chế độ tạo",
     "estimatedProcessing": "Thời gian xử lý ước tính: {{seconds}} giây",
     "uploadedFiles": "Tệp đã tải lên",
@@ -319,6 +329,59 @@
       "slideStartFailed": "Không thể bắt đầu tạo slide. Vui lòng thử lại.",
       "quotaReached": "Đã đạt giới hạn tải lên. Bạn chỉ có thể có tối đa {{limit}} tệp. Hãy xóa bớt để tải thêm.",
       "quotaPartial": "Chỉ một số tệp được thêm — bạn chỉ có thể có tối đa {{limit}} tệp."
+    },
+    "v2": {
+      "documents": {
+        "title": "Bạn muốn dùng tài liệu nào?",
+        "subtitle": "Tải lên bài giảng hoặc giáo trình dạng PDF. Bạn có thể chọn những trang cần dùng.",
+        "empty": "Chưa có tài liệu nào. Hãy thả tệp PDF vào ô phía trên để bắt đầu."
+      },
+      "drop": {
+        "title": "Thả tệp PDF vào đây",
+        "release": "Thả ra để tải lên",
+        "hint": "hoặc bấm để chọn tệp · Chỉ nhận PDF"
+      },
+      "quota": "{{used}}/{{limit}} tệp",
+      "status": {
+        "ready": "Sẵn sàng",
+        "waitingPages": "Đang chờ bạn chọn trang"
+      },
+      "fileCard": {
+        "pages": "Chọn trang",
+        "retry": "Thử lại",
+        "delete": "Xóa {{name}}"
+      },
+      "continue": "Tiếp tục",
+      "continueWait": "Hãy chờ các tệp xử lý xong, hoặc chọn trang cho tệp đang chờ.",
+      "continueNeedFile": "Cần ít nhất một tệp đã sẵn sàng để tiếp tục.",
+      "pageDialog": {
+        "hint": "Bấm vào một trang để chọn hoặc bỏ chọn. Chỉ những trang đã chọn mới được dùng.",
+        "backToPages": "Quay lại tất cả các trang",
+        "usePage": "Dùng trang này",
+        "waiting": "Còn {{count}} tệp đang chờ chọn trang"
+      },
+      "settings": {
+        "title": "Bạn muốn tạo gì?",
+        "subtitle": "Chọn đề thi hoặc slide, rồi điều chỉnh cài đặt.",
+        "filesLabel": "Tài liệu đã chọn",
+        "changeDocs": "Đổi tài liệu"
+      },
+      "split": {
+        "even": "Chia đều",
+        "remaining": "Còn {{count}} câu chưa chia",
+        "done": "Đã chia đủ {{count}} câu"
+      },
+      "stepper": {
+        "decrease": "Giảm số câu {{label}}",
+        "increase": "Tăng số câu {{label}}"
+      },
+      "densityHint": {
+        "concise": "Ý ngắn gọn, ít chữ",
+        "balanced": "Ý chính kèm giải thích ngắn",
+        "detailed": "Giải thích đầy đủ, có ví dụ"
+      },
+      "generateExam": "Tạo đề thi",
+      "generateSlide": "Tạo slide"
     }
   },
   "validation": {
@@ -400,7 +463,36 @@
     "exportSheetCount": "{{count}} câu hỏi",
     "exportFailed": "Xuất tệp thất bại",
     "exportTryAgain": "Vui lòng thử lại sau.",
-    "saveExam": "Lưu đề thi"
+    "saveExam": "Lưu đề thi",
+    "v2": {
+      "title": "Duyệt câu hỏi",
+      "subtitle_other": "{{count}} câu hỏi. Chỉnh sửa, sắp xếp và chọn đáp án đúng.",
+      "difficultyMix": "Tỉ lệ độ khó",
+      "barCount_other": "Đã có {{count}} câu hỏi",
+      "exportFile": "Xuất file",
+      "saved": "Đã lưu",
+      "saveDescription_other": "Đề thi sẽ có {{count}} câu hỏi. Bạn vẫn có thể sửa sau.",
+      "questionLabel": "Câu {{number}}",
+      "questionText": "Nội dung câu hỏi",
+      "options": "Các phương án trả lời",
+      "pickHint": "Bấm vào chữ cái để chọn đáp án đúng. Kéo biểu tượng bên trái để đổi thứ tự.",
+      "dragQuestion": "Kéo để di chuyển câu {{number}}",
+      "dragOption": "Kéo để di chuyển phương án {{label}}",
+      "markOptionCorrect": "Chọn phương án {{label}} là đáp án đúng",
+      "optionIsCorrect": "Phương án {{label}} là đáp án đúng",
+      "emptyTitle": "Chưa có câu hỏi để duyệt",
+      "emptyBody": "Không tìm thấy bản nháp đề thi này, hoặc đề chưa tạo xong. Hãy tải tài liệu lên để tạo đề mới.",
+      "emptyAction": "Đến trang tải tài liệu",
+      "dnd": {
+        "question": "câu hỏi",
+        "option": "phương án",
+        "instructions": "Để nhấc một mục, nhấn Space hoặc Enter. Dùng phím mũi tên để di chuyển. Nhấn Space hoặc Enter lần nữa để thả, hoặc Escape để hủy.",
+        "pickedUp": "Đã nhấc {{item}} ở vị trí {{from}}.",
+        "movedOver": "Đang đưa {{item}} từ vị trí {{from}} tới vị trí {{to}}.",
+        "dropped": "Đã thả {{item}} từ vị trí {{from}} vào vị trí {{to}}.",
+        "cancelled": "Đã hủy di chuyển, {{item}} trở về vị trí {{from}}."
+      }
+    }
   },
   "generatedExams": {
     "title": "Đề thi đã tạo",
@@ -1529,5 +1621,12 @@
     "reduceMotion": "Giảm chuyển động",
     "collapseSidebar": "Thu gọn thanh bên",
     "expandSidebar": "Mở rộng thanh bên"
+  },
+  "flowSteps": {
+    "label": "Các bước tạo",
+    "documents": "Tài liệu",
+    "settings": "Cài đặt",
+    "generating": "Đang tạo",
+    "review": "Duyệt"
   }
 }
