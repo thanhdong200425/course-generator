@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layout options · TestMaker teacher app</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* ---------- The app frame (one fake browser window) ---------- */
+  .frame {
+    position: relative; width: min(1320px, calc(100% - 56px)); height: 840px; margin: 28px auto 0;
+    border-radius: 28px; overflow: hidden; border: 1px solid var(--border);
+    background: var(--page-tint), var(--background); box-shadow: var(--shadow-float);
+  }
+  .app { position: absolute; inset: 0; display: none; }
+  .app.on { display: flex; }
+  .scroll { flex: 1; min-width: 0; overflow-y: auto; }
+  .page { max-width: 1080px; margin: 0 auto; padding: 32px 40px 64px; display: flex; flex-direction: column; gap: 28px; }
+  .anim { opacity: 0; }
+  .reduce .anim, .no-js .anim { opacity: 1; }
+
+  /* Shared dashboard parts */
+  .page-head h1 { font-size: 36px; font-weight: 900; margin-top: 2px; }
+  .page-head p.muted { margin: 6px 0 0; font-size: 16px; }
+  .hero {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: center;
+    padding: 40px; border-radius: 42px; background: var(--hero); color: var(--hero-foreground);
+    box-shadow: 0 6px 0 var(--hero-edge);
+  }
+  .hero h2 { font-size: 30px; font-weight: 900; line-height: 1.2; }
+  .hero p { color: var(--hero-muted); margin: 12px 0 28px; font-size: 16px; }
+  .job { width: 290px; padding: 20px; border-radius: 28px; background: rgb(255 255 255 / .1); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .2); cursor: pointer; }
+  .job:hover { background: rgb(255 255 255 / .15); }
+  .job small { display: flex; justify-content: space-between; font-weight: 800; color: var(--hero-muted); font-size: 13px; }
+  .job b { display: block; margin: 8px 0 16px; font-size: 18px; line-height: 1.3; }
+  .job .go { display: flex; align-items: center; gap: 4px; margin-top: 16px; font-weight: 800; font-size: 14px; }
+  .bar.indet > i { width: 40%; animation: indet 1.4s ease-in-out infinite; }
+  @keyframes indet { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+  .spin { animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .reduce .bar.indet > i, .reduce .spin { animation: none; }
+  @media (prefers-reduced-motion: reduce) { .bar.indet > i, .spin { animation: none; } }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .stat { display: flex; align-items: center; gap: 16px; padding: 20px; }
+  .stat .tile { width: 48px; height: 48px; }
+  .stat p { margin: 0; font-size: 14px; font-weight: 700; color: var(--muted-foreground); }
+  .stat strong { font-size: 26px; font-weight: 900; }
+  .recent { padding: 28px 16px 16px; }
+  .recent header { display: flex; justify-content: space-between; align-items: start; padding: 0 12px 12px; }
+  .recent h3 { font-size: 18px; font-weight: 900; }
+  .recent header p { margin: 2px 0 0; font-size: 14px; }
+  .row { display: flex; align-items: center; gap: 16px; padding: 12px 16px; border-radius: 26px; cursor: pointer; transition: background-color .2s; }
+  .row:hover { background: var(--muted); }
+  .row .t { flex: 1; min-width: 0; }
+  .row .t b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .t span { font-size: 14px; }
+
+  /* Nav pill shared by all layouts: one element slides to the active item. */
+  .navhost { position: relative; }
+  .navhost .pill { position: absolute; top: 0; left: 0; z-index: 0; border-radius: 999px; background: var(--primary); box-shadow: 0 3px 0 var(--primary-edge); pointer-events: none; }
+  .nav-item {
+    position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; border: 0; background: transparent; cursor: pointer;
+    border-radius: 999px; font-weight: 700; font-size: 14px; color: var(--muted-foreground); transition: color .2s;
+  }
+  .nav-item:hover { color: var(--foreground); }
+  .nav-item[aria-current="page"] { color: var(--primary-foreground); font-weight: 800; }
+
+  .avatar { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--accent-foreground); font-weight: 900; flex-shrink: 0; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 16px; background: var(--primary); color: var(--primary-foreground); box-shadow: 0 3px 0 var(--primary-edge); }
+  .brand b { font-size: 16px; font-weight: 900; display: block; line-height: 1.1; }
+  .brand small { font-size: 12px; color: var(--muted-foreground); font-weight: 700; }
+
+  /* ---------- A · Sidebar ---------- */
+  .a-side { width: 256px; flex-shrink: 0; display: flex; flex-direction: column; gap: 24px; padding: 24px 12px 12px; background: var(--card); border-right: 1px solid var(--border); }
+  .a-side .label { padding: 0 14px; font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--muted-foreground); margin: 0 0 6px; }
+  .a-side .navhost { display: flex; flex-direction: column; gap: 4px; }
+  .a-side .nav-item { height: 44px; padding: 0 14px; width: 100%; }
+  .a-side .me { margin-top: auto; display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 26px; }
+  .a-top { height: 64px; display: flex; align-items: center; gap: 8px; padding: 0 24px; position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--background) 80%, transparent); backdrop-filter: blur(12px); }
+
+  /* ---------- B · Top nav ---------- */
+  .app-b { flex-direction: column; }
+  .b-bar { display: flex; align-items: center; gap: 16px; height: 76px; padding: 0 28px; flex-shrink: 0; position: relative; z-index: 5; }
+  .b-bar .navhost { display: flex; gap: 2px; padding: 5px; border-radius: 999px; background: var(--card); box-shadow: var(--shadow-card); margin: 0 auto; }
+  .dark .b-bar .navhost { box-shadow: 0 0 0 1px var(--border); }
+  .b-bar .nav-item { height: 40px; padding: 0 16px; gap: 8px; }
+  .search-pill { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 999px; background: var(--muted); color: var(--muted-foreground); font-weight: 700; font-size: 13px; border: 0; cursor: pointer; }
+  .kbd { font-size: 11px; padding: 1px 6px; border-radius: 6px; background: var(--card); box-shadow: 0 1px 0 var(--border); }
+  .app-b .page-head { text-align: left; }
+
+  /* ---------- C · Floating rail + create box ---------- */
+  .c-rail { position: absolute; top: 16px; bottom: 16px; left: 16px; z-index: 6; width: 72px; border-radius: 30px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 0; }
+  .c-rail .navhost { display: flex; flex-direction: column; gap: 6px; margin-top: 18px; }
+  .c-rail .nav-item { width: 48px; height: 48px; justify-content: center; padding: 0; }
+  .c-rail .bottom { margin-top: auto; display: flex; flex-direction: column; gap: 6px; align-items: center; }
+  [data-tip] { position: relative; }
+  [data-tip]:hover::after {
+    content: attr(data-tip); position: absolute; left: calc(100% + 12px); top: 50%; transform: translateY(-50%);
+    white-space: nowrap; padding: 6px 12px; border-radius: 999px; background: var(--foreground); color: var(--background); font-size: 13px; font-weight: 700; z-index: 20;
+  }
+  .app-c .scroll { padding-left: 104px; }
+  .narrow { max-width: 860px; }
+  .c-head { text-align: center; padding-top: 28px; }
+  .c-head h1 { font-size: 38px; font-weight: 900; }
+  .composer { position: relative; padding: 20px 20px 14px; border-radius: 34px; background: var(--card); box-shadow: var(--shadow-float), 0 0 0 2px var(--border); transition: box-shadow .25s; }
+  .composer:focus-within { box-shadow: var(--shadow-float), 0 0 0 2px var(--primary); }
+  .composer.dragging { box-shadow: var(--shadow-float), 0 0 0 3px var(--primary); }
+  .composer textarea { width: 100%; min-height: 76px; border: 0; outline: 0; resize: none; background: transparent; font: inherit; font-size: 17px; color: var(--foreground); }
+  .composer textarea::placeholder { color: var(--muted-foreground); }
+  .composer-bar { display: flex; align-items: center; gap: 8px; }
+  .composer-files { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fchip { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 8px 0 10px; border-radius: 16px; background: var(--accent); color: var(--accent-foreground); font-weight: 800; font-size: 13px; margin-bottom: 10px; }
+  .fchip small { color: var(--muted-foreground); font-weight: 700; }
+  .drop-veil { position: absolute; inset: 0; border-radius: 34px; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 88%, transparent); color: var(--accent-foreground); font-weight: 900; font-size: 18px; opacity: 0; pointer-events: none; }
+  .mini-seg { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--muted); }
+  .mini-seg button { height: 32px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; font-weight: 800; font-size: 13px; color: var(--muted-foreground); cursor: pointer; }
+  .mini-seg button[aria-pressed="true"] { background: var(--card); color: var(--foreground); box-shadow: var(--shadow-card); }
+  .send { width: 44px; height: 44px; border-radius: 50%; padding: 0; }
+  .suggest { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .suggest button { height: 38px; padding: 0 16px; border-radius: 999px; border: 2px solid var(--input); background: var(--card); font-weight: 700; font-size: 14px; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; }
+  .suggest button:hover { border-color: var(--primary); color: var(--primary); }
+  .sec-title { display: flex; justify-content: space-between; align-items: center; }
+  .sec-title h3 { font-size: 18px; font-weight: 900; }
+  .continue { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .cc { padding: 20px; display: flex; flex-direction: column; gap: 12px; cursor: pointer; }
+  .cc b { line-height: 1.3; min-height: 2.6em; }
+  .inline-stats { display: grid; grid-template-columns: repeat(3, 1fr); padding: 18px 8px; }
+  .inline-stats div { text-align: center; }
+  .inline-stats div + div { border-left: 1px solid var(--border); }
+  .inline-stats strong { font-size: 24px; font-weight: 900; display: block; }
+  .inline-stats span { font-size: 13px; font-weight: 700; color: var(--muted-foreground); }
+
+  /* ---------- D · Floating dock ---------- */
+  .app-d { flex-direction: column; }
+  .d-bar { display: flex; align-items: center; gap: 12px; height: 72px; padding: 0 28px; flex-shrink: 0; }
+  .app-d .page { padding-bottom: 140px; }
+  .d-dock { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 6; display: flex; align-items: center; gap: 12px; }
+  .d-dock .navhost { display: flex; gap: 4px; padding: 8px; border-radius: 999px; }
+  .d-dock .nav-item { height: 48px; padding: 0 14px; gap: 0; }
+  .d-dock .nav-item .lbl { max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; transition: max-width .45s var(--ease-spring), opacity .2s, margin .3s; }
+  .d-dock .nav-item[aria-current="page"] .lbl { max-width: 160px; opacity: 1; margin-left: 10px; }
+  .reduce .d-dock .nav-item .lbl { transition: none; }
+  .fab { width: 60px; height: 60px; border-radius: 50%; padding: 0; }
+  .fab svg { width: 26px; height: 26px; }
+
+  .motion-list li { margin-bottom: 6px; }
+  .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 28px; }
+</style>
+</head>
+<body class="no-js">
+<header class="chooser">
+  <h1>Layout options</h1>
+  <div class="seg" role="group" aria-label="Layout">
+    <button data-layout="a" aria-pressed="true">A · Sidebar (now)</button>
+    <button data-layout="b" aria-pressed="false">B · Top nav</button>
+    <button data-layout="c" aria-pressed="false">C · Rail + create box</button>
+    <button data-layout="d" aria-pressed="false">D · Floating dock</button>
+  </div>
+  <span class="spacer"></span>
+  <label class="toggle-label"><input type="checkbox" id="reduce"> Reduced motion</label>
+  <button class="btn btn-ghost btn-icon" id="theme"></button>
+  <a class="btn btn-outline btn-sm" href="motion-demos.html">Motion demos <i data-icon="arrow" data-size="sm"></i></a>
+</header>
+
+<div class="frame" id="frame">
+  <!-- A · Sidebar -->
+  <div class="app app-a" data-app="a">
+    <aside class="a-side">
+      <div class="brand" style="padding:0 6px"><span class="brand-mark"><i data-icon="book"></i></span><span><b>TestMaker</b><small>Cổng học thuật</small></span></div>
+      <div><p class="label">Chính</p><nav class="navhost" data-nav="main"></nav></div>
+      <div><p class="label">Cài đặt</p><nav class="navhost" data-nav="settings"></nav></div>
+      <div class="me"><span class="avatar">L</span><span><b style="display:block;font-size:14px">Nguyễn Thị Lan</b><small class="muted" style="font-weight:700">Giảng viên</small></span></div>
+    </aside>
+    <div class="scroll">
+      <div class="a-top"><button class="btn btn-ghost btn-icon"><i data-icon="menu"></i></button><span class="spacer"></span><button class="btn btn-ghost btn-icon"><i data-icon="bell"></i></button></div>
+      <div class="page" data-content="dashboard"></div>
+    </div>
+  </div>
+
+  <!-- B · Top nav -->
+  <div class="app app-b" data-app="b">
+    <div class="b-bar">
+      <div class="brand"><span class="brand-mark"><i data-icon="book"></i></span><b>TestMaker</b></div>
+      <nav class="navhost" data-nav="main"></nav>
+      <button class="search-pill"><i data-icon="search" data-size="sm"></i>Tìm kiếm <span class="kbd">⌘K</span></button>
+      <button class="btn btn-ghost btn-icon"><i data-icon="bell"></i></button>
+      <span class="avatar">L</span>
+    </div>
+    <div class="scroll"><div class="page" data-content="dashboard"></div></div>
+  </div>
+
+  <!-- C · Rail + create box -->
+  <div class="app app-c" data-app="c">
+    <aside class="c-rail glass">
+      <span class="brand-mark"><i data-icon="book"></i></span>
+      <nav class="navhost" data-nav="main" data-icons-only></nav>
+      <div class="bottom">
+        <button class="nav-item" data-tip="Thông báo"><i data-icon="bell"></i></button>
+        <button class="nav-item" data-tip="Cài đặt"><i data-icon="gear"></i></button>
+        <span class="avatar" style="margin-top:6px">L</span>
+      </div>
+    </aside>
+    <div class="scroll"><div class="page narrow" data-content="create-home"></div></div>
+  </div>
+
+  <!-- D · Floating dock -->
+  <div class="app app-d" data-app="d">
+    <div class="d-bar">
+      <div class="brand"><span class="brand-mark"><i data-icon="book"></i></span><b>TestMaker</b></div>
+      <span class="spacer"></span>
+      <button class="search-pill"><i data-icon="search" data-size="sm"></i>Tìm kiếm <span class="kbd">⌘K</span></button>
+      <button class="btn btn-ghost btn-icon"><i data-icon="bell"></i></button>
+      <span class="avatar">L</span>
+    </div>
+    <div class="scroll"><div class="page" data-content="dashboard"></div></div>
+    <div class="d-dock">
+      <nav class="navhost glass" data-nav="main" data-dock></nav>
+      <button class="btn btn-primary fab" aria-label="Tạo đề thi mới"><i data-icon="plus"></i></button>
+    </div>
+  </div>
+</div>
+
+<section class="notes">
+  <h2>Compare the 4 layouts</h2>
+  <p class="lead">Same Dashboard content, same tokens (style B Blue). Only the frame around the page changes. Click the nav items in each layout to see the active pill move. Use "Reduced motion" to see the calm version.</p>
+  <table>
+    <thead><tr><th>Option</th><th>Similar to</th><th>Good</th><th>Risk</th></tr></thead>
+    <tbody>
+      <tr><td>A · Sidebar</td><td>Phase 1 today. Most work tools: Google Classroom, MagicSchool, Notion.</td>
+        <td><ul><li>Room for 7 nav items and a later "Classes" section.</li><li>Teachers know it. Already built.</li></ul></td>
+        <td><ul><li>The most "default app" look.</li><li>The sidebar takes 256px of width all the time.</li></ul></td></tr>
+      <tr><td>B · Top nav</td><td>Brilliant, Khan Academy, Coursera.</td>
+        <td><ul><li>Full width for content, very calm.</li><li>The page feels like a website, less like admin software.</li></ul></td>
+        <td><ul><li>Fits 5 items only. Notifications and Settings move into the avatar menu.</li><li>Long Vietnamese labels make the bar wide. Under ~1100px it needs a "More" menu.</li></ul></td></tr>
+      <tr><td>C · Rail + create box</td><td>AI tools: ChatGPT and Claude home, Canva "What will you design today?", MagicSchool tools.</td>
+        <td><ul><li>The main action (create from a document) <b>is</b> the hero. You can drop a PDF straight onto the home page.</li><li>Feels the most "AI product of 2026". Lots of white space.</li></ul></td>
+        <td><ul><li>The box looks like a chat. Today the flow is a form (Upload Hub → settings → generate), so the box must map to that.</li><li>Icon-only rail: labels show only on hover.</li></ul></td></tr>
+      <tr><td>D · Floating dock</td><td>Arc browser, visionOS, Duolingo / mobile apps.</td>
+        <td><ul><li>The most playful. Matches your taste file: glass only on the floating layer, active pill with a spring.</li><li>Full width for content. The "+" button is always one click away.</li></ul></td>
+        <td><ul><li>Rare on desktop work tools. New users may look for a sidebar.</li><li>The dock covers the bottom of long tables; pages need extra bottom space.</li></ul></td></tr>
+    </tbody>
+  </table>
+
+  <div class="cols2">
+    <div>
+      <h2>Mixes that also work</h2>
+      <ul class="motion-list">
+        <li><b>C home + A pages</b>: the create box on the Dashboard only, the normal sidebar everywhere else.</li>
+        <li><b>B on desktop + D on mobile</b>: top nav on wide screens, the floating dock under 768px.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Motion used on this page</h2>
+      <ul class="motion-list">
+        <li>Active nav pill slides with a spring (React: <code>layoutId</code>).</li>
+        <li>Sections fade up one after another (<code>stagger(0.06)</code>).</li>
+        <li>Stat numbers count up. Buttons press to 95% and spring back.</li>
+        <li>C: drag a file from Finder onto the create box. D: the active dock item grows to show its label.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script src="vendor/motion-15.0.3.js"></script>
+<script src="shared.js"></script>
+<script>
+  document.body.classList.remove("no-js")
+
+  const NAV_MAIN = [
+    { k: "home", l: "Bảng điều khiển" }, { k: "spark", l: "Trình tạo đề thi" }, { k: "file", l: "Đề thi đã tạo" },
+    { k: "slides", l: "Slide đã tạo" }, { k: "chart", l: "Kết quả" },
+  ]
+  const NAV_SETTINGS = [{ k: "bell", l: "Thông báo" }, { k: "gear", l: "Cài đặt" }]
+  const EXAMS = [
+    { t: "Toán 10 – Chương 3: Hàm số", q: 20, up: "2 giờ trước", s: "gen", sl: "Đang tạo", subj: "Toán" },
+    { t: "Vật lý 11 – Chương 1: Điện tích và điện trường", q: 15, up: "hôm qua", s: "ready", sl: "Sẵn sàng", subj: "Vật lý" },
+    { t: "Lịch sử 12 – Chương 5: Việt Nam 1954–1975", q: 30, up: "3 ngày trước", s: "draft", sl: "Bản nháp", subj: "Lịch sử" },
+  ]
+
+  // ---------- Content ----------
+  const dashboardHTML = () => `
+    <header class="page-head anim"><p class="eyebrow">Thứ Tư, 16 tháng 12</p><h1>Chào mừng trở lại, Lan</h1>
+      <p class="muted">Đây là tình hình các lớp của bạn hôm nay. Hãy tiếp tục đồng hành cùng học viên.</p></header>
+    <section class="hero anim">
+      <div><h2>Tạo đề thi mới từ tài liệu của bạn</h2>
+        <p>Tải giáo trình lên, chọn chương và độ khó. AI tạo câu hỏi trong khoảng 1 phút.</p>
+        <button class="btn btn-inverse btn-lg">${icon("plus")}Tạo đề thi mới</button></div>
+      <div class="job focusable" tabindex="0"><small>Đang tạo ${icon("loader", "sm spin")}</small><b>Toán 10 – Chương 3: Hàm số</b>
+        <div class="bar indet"><i></i></div><span class="go">Xem tiến độ ${icon("arrow", "sm")}</span></div>
+    </section>
+    <section class="stats">
+      ${[["file", "Đề thi đã tạo", 24, ""], ["clock", "Chờ duyệt", 4, " phiên"], ["users", "Học viên đang hoạt động", 128, ""]]
+        .map(([i, l, v, s]) => `<div class="card stat lift anim"><span class="tile">${icon(i, "lg")}</span><div><p>${l}</p><strong data-count="${v}" data-suffix="${s}">0</strong></div></div>`).join("")}
+    </section>
+    <section class="card recent anim">
+      <header><div><h3>Đề thi gần đây</h3><p class="muted">3 đề bạn làm việc gần nhất</p></div>
+        <button class="btn btn-ghost btn-sm">Xem tất cả ${icon("arrow", "sm")}</button></header>
+      ${EXAMS.map((e) => `<div class="row"><span class="tile">${icon("file")}</span><div class="t"><b>${e.t}</b><span class="muted">${e.q} câu hỏi · Cập nhật ${e.up}</span></div>
+        <span class="chip">${e.subj}</span><span class="badge ${e.s}">${e.sl}</span></div>`).join("")}
+    </section>`
+
+  const createHomeHTML = () => `
+    <header class="c-head anim"><p class="eyebrow">Thứ Tư, 16 tháng 12</p><h1>Chào Lan, hôm nay bạn muốn tạo gì?</h1></header>
+    <div class="composer anim" data-drop>
+      <div class="composer-files"></div>
+      <textarea placeholder="Ví dụ: 20 câu trắc nghiệm chương 3, mức trung bình, có 5 câu vận dụng…"></textarea>
+      <div class="composer-bar">
+        <button class="btn btn-ghost btn-sm" data-pick>${icon("clip", "sm")}Tải tài liệu</button>
+        <div class="mini-seg" role="group"><button aria-pressed="true">Đề thi</button><button aria-pressed="false">Slide</button></div>
+        <span class="spacer"></span>
+        <button class="btn btn-primary send" aria-label="Tạo">${icon("arrowUp")}</button>
+      </div>
+      <div class="drop-veil">${icon("upload", "lg")}&nbsp; Thả PDF để bắt đầu</div>
+      <input type="file" hidden multiple accept=".pdf,.docx">
+    </div>
+    <div class="suggest anim">
+      <button>${icon("clock", "sm")}Kiểm tra 15 phút</button><button>${icon("book", "sm")}Ôn tập cuối kỳ</button>
+      <button>${icon("slides", "sm")}Slide bài giảng</button><button>${icon("file", "sm")}Tạo từ đề cũ</button>
+    </div>
+    <div class="sec-title anim"><h3>Tiếp tục làm</h3><button class="btn btn-ghost btn-sm">Xem tất cả ${icon("arrow", "sm")}</button></div>
+    <div class="continue">
+      ${EXAMS.map((e) => `<div class="card cc lift anim"><div style="display:flex;justify-content:space-between;align-items:center"><span class="tile">${icon("file")}</span><span class="badge ${e.s}">${e.sl}</span></div>
+        <b>${e.t}</b><span class="muted" style="font-size:13px">${e.q} câu hỏi · ${e.up}</span>
+        ${e.s === "gen" ? '<div class="bar indet"><i></i></div>' : ""}</div>`).join("")}
+    </div>
+    <div class="card inline-stats anim">
+      <div><strong data-count="24">0</strong><span>Đề thi đã tạo</span></div>
+      <div><strong data-count="4" data-suffix=" phiên">0</strong><span>Chờ duyệt</span></div>
+      <div><strong data-count="128">0</strong><span>Học viên đang hoạt động</span></div>
+    </div>`
+
+  document.querySelectorAll("[data-content]").forEach((el) => {
+    el.innerHTML = el.dataset.content === "create-home" ? createHomeHTML() : dashboardHTML()
+  })
+
+  // ---------- Nav with a sliding pill ----------
+  document.querySelectorAll("[data-nav]").forEach((nav) => {
+    const items = nav.dataset.nav === "settings" ? NAV_SETTINGS : NAV_MAIN
+    const iconsOnly = nav.hasAttribute("data-icons-only")
+    const dock = nav.hasAttribute("data-dock")
+    nav.innerHTML = '<span class="pill"></span>' + items.map((n, i) => {
+      const label = dock ? `<span class="lbl">${n.l}</span>` : iconsOnly ? "" : `<span>${n.l}</span>`
+      return `<button class="nav-item focusable" ${iconsOnly ? `data-tip="${n.l}" aria-label="${n.l}"` : ""} ${nav.dataset.nav === "main" && i === 0 ? 'aria-current="page"' : ""}>${icon(n.k)}${label}</button>`
+    }).join("")
+  })
+
+  function placePills(instant) {
+    document.querySelectorAll(".app.on [data-nav]").forEach((nav) => {
+      const pill = nav.querySelector(".pill")
+      const active = nav.querySelector('[aria-current="page"]')
+      if (!active) { pill.style.opacity = 0; return }
+      pill.style.opacity = 1
+      movePill(pill, active, { instant })
+    })
+  }
+
+  document.addEventListener("click", (e) => {
+    const item = e.target.closest("[data-nav] .nav-item")
+    if (!item) return
+    const app = item.closest(".app")
+    // One active item per app: clear every nav of this app (A has two navs).
+    app.querySelectorAll("[data-nav] .nav-item").forEach((b) => b.removeAttribute("aria-current"))
+    item.setAttribute("aria-current", "page")
+    // In D the label grows, so measure after the width transition starts.
+    requestAnimationFrame(() => placePills(false))
+    if (app.dataset.app === "d") setTimeout(() => placePills(false), 120)
+    replayPage(app)
+  })
+
+  // ---------- Page enter ----------
+  function replayPage(app) {
+    const anims = app.querySelectorAll(".anim")
+    enter(anims)
+    app.querySelectorAll("[data-count]").forEach((el) => countUp(el, +el.dataset.count, el.dataset.suffix || ""))
+  }
+
+  function showLayout(key) {
+    document.querySelectorAll(".seg [data-layout]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.layout === key)))
+    document.querySelectorAll(".app").forEach((a) => a.classList.toggle("on", a.dataset.app === key))
+    const app = document.querySelector(`.app[data-app="${key}"]`)
+    if (!reduced()) animate(app, { opacity: [0, 1], scale: [0.985, 1] }, { duration: 0.35, ease: [0.16, 1, 0.3, 1] })
+    placePills(true)
+    replayPage(app)
+    history.replaceState(null, "", "#" + key + (document.documentElement.classList.contains("dark") ? "-dark" : ""))
+  }
+
+  document.querySelectorAll(".seg [data-layout]").forEach((b) => b.addEventListener("click", () => showLayout(b.dataset.layout)))
+  window.addEventListener("resize", () => placePills(true))
+
+  // ---------- C: drop files on the create box ----------
+  const composer = document.querySelector(".composer")
+  const veil = composer.querySelector(".drop-veil")
+  const files = composer.querySelector(".composer-files")
+  const picker = composer.querySelector("input[type=file]")
+  let depth = 0
+  const hasFiles = (e) => Array.from(e.dataTransfer?.types || []).includes("Files")
+  composer.addEventListener("dragenter", (e) => {
+    if (!hasFiles(e)) return
+    e.preventDefault()
+    if (depth++ === 0) {
+      composer.classList.add("dragging")
+      if (!reduced()) animate(composer, { scale: 1.02 }, SPRING)
+      animate(veil, { opacity: 1 }, { duration: 0.15 })
+    }
+  })
+  composer.addEventListener("dragover", (e) => hasFiles(e) && e.preventDefault())
+  const leave = () => {
+    depth = 0
+    composer.classList.remove("dragging")
+    animate(composer, { scale: 1 }, SPRING)
+    animate(veil, { opacity: 0 }, { duration: 0.15 })
+  }
+  composer.addEventListener("dragleave", () => { if (--depth <= 0) leave() })
+  composer.addEventListener("drop", (e) => { e.preventDefault(); leave(); addFiles(e.dataTransfer.files) })
+  composer.querySelector("[data-pick]").addEventListener("click", () => picker.click())
+  picker.addEventListener("change", () => addFiles(picker.files))
+
+  function addFiles(list) {
+    const chips = Array.from(list).map((f) => {
+      const chip = document.createElement("span")
+      chip.className = "fchip"
+      chip.innerHTML = `${icon("file", "sm")}${f.name.length > 28 ? f.name.slice(0, 26) + "…" : f.name} <small>${(f.size / 1048576).toFixed(1)} MB</small>
+        <button class="btn btn-ghost btn-icon" style="width:28px;height:28px" aria-label="Bỏ tệp">${icon("x", "sm")}</button>`
+      chip.querySelector("button").onclick = () =>
+        reduced() ? chip.remove() : animate(chip, { opacity: 0, scale: 0.8 }, { duration: 0.15 }).then(() => chip.remove())
+      files.appendChild(chip)
+      return chip
+    })
+    if (!reduced()) animate(chips, { opacity: [0, 1], scale: [0.6, 1], y: [10, 0] }, { type: "spring", stiffness: 500, damping: 22, delay: stagger(0.05) })
+  }
+
+  // ---------- Start ----------
+  hydrateIcons()
+  setupTheme(document.getElementById("theme"))
+  setupReducedToggle(document.getElementById("reduce"))
+  document.getElementById("theme").addEventListener("click", () =>
+    history.replaceState(null, "", "#" + document.querySelector('.seg [aria-pressed="true"]').dataset.layout + (document.documentElement.classList.contains("dark") ? "-dark" : "")))
+  pressFeedback(".btn, .nav-item, .row, .job, .cc, .suggest button, .seg button, .mini-seg button")
+  document.querySelectorAll(".mini-seg").forEach((g) => g.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return
+    g.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)))
+  }))
+  const start = (location.hash.match(/^#([abcd])/) || [])[1] || "a"
+  document.fonts.ready.then(() => showLayout(start))
+</script>
+</body>
+</html>

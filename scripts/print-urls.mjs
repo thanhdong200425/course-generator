@@ -23,7 +23,8 @@ const env = readBackendEnv();
 const qdrantUrl = (env.QDRANT_URL || 'http://localhost:6333').replace(/\/$/, '');
 
 const services = [
-  { name: 'Web', url: 'http://localhost:5173', check: '/' },
+  { name: 'Web', url: 'http://localhost:5173', check: '/', note: 'old app: students, admin' },
+  { name: 'Web v2', url: 'http://localhost:5174', check: '/', note: 'new app: teachers' },
   { name: 'Backend', url: `http://localhost:${env.PORT || 3344}`, check: '/' },
   { name: 'Python', url: 'http://127.0.0.1:8000', check: '/', note: 'API docs: /docs' },
   { name: 'Qdrant', url: `${qdrantUrl}/dashboard`, checkUrl: `${qdrantUrl}/healthz` },

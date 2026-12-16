@@ -1,0 +1,232 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/nunito";
+
+@custom-variant dark (&:is(.dark *));
+/*
+ * Reduced motion follows the app setting, not only the OS.
+ * MotionPreferenceProvider puts "reduce-motion" on <html> when the teacher's checkbox is on,
+ * or when the OS asks for less motion and the teacher has not chosen.
+ */
+@custom-variant motion-reduce (&:where(.reduce-motion, .reduce-motion *));
+@custom-variant motion-safe (&:where(html:not(.reduce-motion), html:not(.reduce-motion) *));
+
+/*
+ * Design tokens: style B "Playful rounded", Blue palette.
+ * Source: website/docs/redesign/style-options.html#b-light-blue (light) and #b-dark-blue (dark).
+ * Every text color pair below passes WCAG 4.5:1. Change a value here, never a hex in a component.
+ */
+:root {
+  --radius: 1rem; /* lg = 16px (inputs), xl ≈ 22px (cards), full = pill (buttons) */
+
+  --background: #fafafa;
+  --foreground: #1a1d24;
+  --card: #ffffff;
+  --card-foreground: #1a1d24;
+  --popover: #ffffff;
+  --popover-foreground: #1a1d24;
+
+  --primary: #1d5fe0;
+  --primary-foreground: #ffffff;
+  --primary-edge: #1449b5; /* the darker bottom edge of chunky buttons */
+
+  --secondary: #f2f3f5;
+  --secondary-foreground: #1a1d24;
+  --muted: #f3f4f6;
+  --muted-foreground: #5e6470;
+  --accent: #eaf1ff;
+  --accent-foreground: #1d5fe0;
+
+  --progress: #ffb020; /* progress bars and small highlights only */
+  --success: #15803d;
+  --success-soft: #e9f7ee;
+  --warning: #b45309;
+  --warning-soft: #fff4de;
+  --destructive: #c8232f; /* white text on it: 5.6:1 */
+  --destructive-foreground: #ffffff;
+  --destructive-soft: #fdecec;
+
+  --border: #ecedf0;
+  --input: #e2e4e8;
+  --ring: #1d5fe0;
+
+  --hero: #1d5fe0;
+  --hero-edge: #1449b5;
+  --hero-foreground: #ffffff;
+  --hero-muted: rgb(255 255 255 / 0.82);
+  --hero-glow: rgb(29 95 224 / 0.18);
+
+  --shadow-card: 0 2px 0 rgb(26 29 36 / 0.04), 0 10px 30px rgb(26 29 36 / 0.06);
+  --shadow-float: 0 12px 40px rgb(26 29 36 / 0.12), 0 2px 6px rgb(26 29 36 / 0.05);
+
+  --chart-1: #1d5fe0;
+  --chart-2: #ffb020;
+  --chart-3: #15803d;
+  --chart-4: #c8232f;
+  --chart-5: #5e6470;
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1a1d24;
+  --sidebar-primary: #1d5fe0;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f3f4f6;
+  --sidebar-accent-foreground: #1a1d24;
+  --sidebar-border: #f0f1f3;
+  --sidebar-ring: #1d5fe0;
+}
+
+.dark {
+  --background: #0f1014;
+  --foreground: #f2f3f5;
+  --card: #18191f;
+  --card-foreground: #f2f3f5;
+  --popover: #18191f;
+  --popover-foreground: #f2f3f5;
+
+  --primary: #6aa3ff;
+  --primary-foreground: #0f1014;
+  --primary-edge: #3f78d6;
+
+  --secondary: #23252c;
+  --secondary-foreground: #f2f3f5;
+  --muted: #23252c;
+  --muted-foreground: #a3a7b3;
+  --accent: #16264a;
+  --accent-foreground: #a9c8ff;
+
+  --progress: #ffc24d;
+  --success: #4ade80;
+  --success-soft: #11281a;
+  --warning: #fbbf24;
+  --warning-soft: #2c2410;
+  --destructive: #ff6b70;
+  --destructive-foreground: #0f1014;
+  --destructive-soft: #2e1416;
+
+  --border: #272930;
+  --input: #30333b;
+  --ring: #6aa3ff;
+
+  --hero: #14306e;
+  --hero-edge: #0c1f4a;
+  --hero-foreground: #ffffff;
+  --hero-muted: #c3d4f5;
+  --hero-glow: transparent;
+
+  --shadow-card: 0 2px 0 rgb(0 0 0 / 0.25);
+  --shadow-float: 0 16px 48px rgb(0 0 0 / 0.5);
+
+  --chart-1: #6aa3ff;
+  --chart-2: #ffc24d;
+  --chart-3: #4ade80;
+  --chart-4: #ff6b70;
+  --chart-5: #a3a7b3;
+
+  --sidebar: #131419;
+  --sidebar-foreground: #f2f3f5;
+  --sidebar-primary: #6aa3ff;
+  --sidebar-primary-foreground: #0f1014;
+  --sidebar-accent: #23252c;
+  --sidebar-accent-foreground: #f2f3f5;
+  --sidebar-border: #202229;
+  --sidebar-ring: #6aa3ff;
+}
+
+@theme inline {
+  --font-sans: "Nunito Variable", system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-edge: var(--primary-edge);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-progress: var(--progress);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-hero: var(--hero);
+  --color-hero-edge: var(--hero-edge);
+  --color-hero-foreground: var(--hero-foreground);
+  --color-hero-muted: var(--hero-muted);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-float: var(--shadow-float);
+
+  /* Spring with a small overshoot, for press feedback */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    /* Vietnamese has stacked diacritics (ấ, ể, ỗ), so keep line height at 1.4 or more */
+    line-height: 1.5;
+  }
+}
+
+/* Indeterminate progress (a job with no percent). Turned off for reduced motion where it is used. */
+@theme {
+  --animate-indeterminate: indeterminate 1.4s ease-in-out infinite;
+  @keyframes indeterminate {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(260%); }
+  }
+}
+
+/* Teacher turned on "Reduce motion" (or the OS asks): stop CSS animations and transitions everywhere. */
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}

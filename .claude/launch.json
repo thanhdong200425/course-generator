@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "web2-dev",
+      "runtimeExecutable": "yarn",
+      "runtimeArgs": ["--cwd", "website-v2", "dev", "--port", "5174", "--strictPort"],
+      "port": 5174
+    }
+  ]
+}

@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion demos · TestMaker teacher app</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  body { background: var(--page-tint), var(--background); min-height: 100vh; }
+  .grid { max-width: 1240px; margin: 0 auto; padding: 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .demo { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+  .demo.wide { grid-column: 1 / -1; }
+  .demo-head { display: flex; align-items: start; gap: 12px; }
+  .demo-head h2 { font-size: 18px; font-weight: 900; }
+  .demo-head p { margin: 2px 0 0; font-size: 13px; color: var(--muted-foreground); font-weight: 700; }
+  .demo-head .btn { margin-left: auto; }
+  .stage { border-radius: 26px; background: var(--background); padding: 20px; min-height: 220px; position: relative; }
+  .how { font-size: 13px; color: var(--muted-foreground); margin: 0; }
+  .how code { font-size: 12px; background: var(--muted); padding: 1px 6px; border-radius: 6px; color: var(--foreground); }
+  .num { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--primary); color: var(--primary-foreground); font-weight: 900; font-size: 13px; flex-shrink: 0; margin-top: 1px; }
+
+  /* 1. Drop zone */
+  .dz { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 36px 20px; border-radius: 30px; text-align: center; cursor: pointer;
+        background: var(--card); outline: 2.5px dashed var(--input); outline-offset: -2.5px; transition: outline-color .2s, background-color .2s; }
+  .dz.over { outline-color: var(--primary); background: var(--accent); }
+  .dz .big { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 22px; background: var(--accent); color: var(--accent-foreground); }
+  .dz.over .big { background: var(--primary); color: var(--primary-foreground); }
+  .dz h3 { font-size: 18px; font-weight: 900; }
+  .dz p { margin: 0; color: var(--muted-foreground); font-size: 14px; }
+  .flist { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+  .fitem { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 22px; background: var(--card); box-shadow: var(--shadow-card); overflow: hidden; }
+  .dark .fitem { box-shadow: 0 0 0 1px var(--border); }
+  .fitem .meta { flex: 1; min-width: 0; }
+  .fitem .meta b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; }
+  .fitem .meta .bar { height: 8px; margin-top: 8px; }
+  .fitem .meta .bar > i { background: var(--primary); box-shadow: none; }
+  .fitem .state { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; color: var(--muted-foreground); }
+  .fitem .state.done { background: var(--success); color: var(--card); }
+  .window-drop { position: fixed; inset: 12px; z-index: 100; border-radius: 34px; display: grid; place-items: center; pointer-events: none; opacity: 0;
+                 background: color-mix(in srgb, var(--accent) 70%, transparent); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 3px var(--primary); }
+  .window-drop div { display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 26px; font-weight: 900; color: var(--accent-foreground); }
+  .window-drop svg { width: 56px; height: 56px; }
+
+  /* 2. Generating */
+  .gen { display: grid; grid-template-columns: 180px 1fr; gap: 24px; align-items: center; }
+  .ring { position: relative; width: 160px; height: 160px; }
+  .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .ring circle { fill: none; stroke-width: 14; stroke-linecap: round; }
+  .ring .track { stroke: var(--muted); }
+  .ring .val { stroke: var(--progress); }
+  .ring b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 34px; font-weight: 900; }
+  .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .steps li { display: flex; align-items: center; gap: 12px; font-weight: 700; color: var(--muted-foreground); }
+  .steps li .dot { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--muted); flex-shrink: 0; }
+  .steps li.now { color: var(--foreground); }
+  .steps li.now .dot { background: var(--accent); color: var(--accent-foreground); }
+  .steps li.done { color: var(--foreground); }
+  .steps li.done .dot { background: var(--success); color: var(--card); }
+  .qprev { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+  .qprev div { padding: 12px 14px; border-radius: 18px; background: var(--card); font-weight: 700; font-size: 14px; box-shadow: var(--shadow-card); }
+  .spin { animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .reduce .spin { animation: none; }
+  @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+
+  /* 3. Reorder */
+  .qlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .q { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 22px; background: var(--card); box-shadow: var(--shadow-card); position: relative; touch-action: none; }
+  .dark .q { box-shadow: 0 0 0 1px var(--border); }
+  .q.dragging { z-index: 5; box-shadow: var(--shadow-float); }
+  .q .handle { cursor: grab; color: var(--muted-foreground); border: 0; background: transparent; padding: 4px; border-radius: 10px; display: grid; }
+  .q .handle:active { cursor: grabbing; }
+  .q .qn { font-weight: 900; color: var(--primary); width: 54px; flex-shrink: 0; font-size: 14px; }
+  .q span.t { flex: 1; font-weight: 700; font-size: 14px; }
+
+  /* 4. Answer pick */
+  .opts { position: relative; display: flex; flex-direction: column; gap: 8px; }
+  .opts .pill { position: absolute; top: 0; left: 0; border-radius: 20px; background: var(--success-soft); box-shadow: inset 0 0 0 2px var(--success); pointer-events: none; }
+  .opt { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 20px; border: 0; background: transparent; text-align: left; cursor: pointer; font-weight: 700; font-size: 14px; }
+  .opt:hover { background: color-mix(in srgb, var(--muted) 60%, transparent); }
+  .opt .letter { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--muted); font-weight: 900; flex-shrink: 0; }
+  .opt[aria-pressed="true"] .letter { background: var(--success); color: var(--card); }
+  .opt .tick { margin-left: auto; color: var(--success); opacity: 0; }
+
+  /* 5. Save + celebrate */
+  .save-stage { display: grid; place-items: center; min-height: 220px; }
+  .save { min-width: 190px; overflow: hidden; }
+  .burst { position: fixed; z-index: 200; pointer-events: none; width: 10px; height: 10px; border-radius: 50%; }
+
+  /* 6. Delete + undo */
+  .drow { display: flex; align-items: center; gap: 14px; padding: 10px 12px; border-radius: 22px; background: var(--card); box-shadow: var(--shadow-card); overflow: hidden; }
+  .dark .drow { box-shadow: 0 0 0 1px var(--border); }
+  .drow .t { flex: 1; min-width: 0; font-weight: 700; font-size: 14px; }
+  .drows { display: flex; flex-direction: column; }
+  .drows > * + * { margin-top: 10px; }
+
+  /* 7. Tabs */
+  .tabs { position: relative; display: inline-flex; gap: 2px; padding: 4px; border-radius: 999px; background: var(--muted); }
+  .tabs .pill { position: absolute; top: 0; left: 0; border-radius: 999px; background: var(--primary); box-shadow: 0 3px 0 var(--primary-edge); }
+  .tabs button { position: relative; z-index: 1; height: 38px; padding: 0 18px; border: 0; background: transparent; border-radius: 999px; font-weight: 800; font-size: 14px; cursor: pointer; color: var(--muted-foreground); transition: color .2s; }
+  .tabs button[aria-selected="true"] { color: var(--primary-foreground); }
+  .panel { margin-top: 16px; padding: 18px; border-radius: 22px; background: var(--card); min-height: 130px; box-shadow: var(--shadow-card); }
+  .dark .panel { box-shadow: 0 0 0 1px var(--border); }
+  .panel h3 { font-size: 16px; font-weight: 900; margin-bottom: 6px; }
+  .panel p { margin: 0; color: var(--muted-foreground); font-size: 14px; }
+
+  /* 8. Chart on scroll */
+  .chart { display: flex; align-items: end; gap: 14px; height: 170px; padding: 0 6px; }
+  .chart .col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; justify-content: end; }
+  .chart .b { width: 100%; max-width: 46px; border-radius: 14px 14px 8px 8px; background: var(--primary); box-shadow: inset 0 -4px 0 var(--primary-edge); height: 0; transform-origin: bottom; }
+  .chart .col.best .b { background: var(--progress); box-shadow: inset 0 -4px 0 rgb(0 0 0 / .12); }
+  .chart small { font-weight: 800; color: var(--muted-foreground); font-size: 12px; }
+  .chart .v { font-weight: 900; font-size: 13px; }
+
+  /* Toasts */
+  .toasts { position: fixed; right: 20px; top: 84px; z-index: 150; display: flex; flex-direction: column; gap: 10px; align-items: end; }
+  .toast { display: flex; align-items: center; gap: 12px; min-width: 300px; padding: 12px 12px 12px 16px; border-radius: 22px; font-weight: 700; font-size: 14px; }
+  .toast .ok { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--success); color: var(--card); flex-shrink: 0; }
+  .toast .btn { margin-left: auto; }
+</style>
+</head>
+<body>
+<header class="chooser">
+  <h1>Motion demos</h1>
+  <span class="muted" style="font-size:13px;font-weight:700">Motion 15 (same library as the app) · springs · every demo respects reduced motion</span>
+  <span class="spacer"></span>
+  <label class="toggle-label"><input type="checkbox" id="reduce"> Reduced motion</label>
+  <button class="btn btn-ghost btn-icon" id="theme"></button>
+  <a class="btn btn-outline btn-sm" href="layout-options.html">Layout options <i data-icon="arrow" data-size="sm"></i></a>
+</header>
+
+<main class="grid">
+  <!-- 1 -->
+  <section class="card demo wide">
+    <div class="demo-head"><span class="num">1</span><div><h2>Drag files to upload</h2><p>Upload Hub · drag a PDF from Finder onto the box, or anywhere on this page</p></div>
+      <button class="btn btn-outline btn-sm" id="fakeDrop">${replay} Try with sample files</button></div>
+    <div class="stage">
+      <div class="dz focusable" id="dz" tabindex="0" role="button" aria-label="Tải tài liệu lên">
+        <span class="big"><i data-icon="upload" data-size="lg"></i></span>
+        <h3>Kéo thả giáo trình vào đây</h3>
+        <p>PDF hoặc DOCX, tối đa 50 MB · hoặc <b style="color:var(--primary)">chọn tệp</b></p>
+        <input type="file" id="dzInput" hidden multiple accept=".pdf,.docx">
+      </div>
+      <div class="flist" id="flist"></div>
+    </div>
+    <p class="how">Drag over: the box springs up and turns blue, the icon bounces. Drop: each file card pops in (stagger 60ms), the bar fills, then a check pops. A file dragged over any part of the page shows a glass overlay. React: <code>AnimatePresence</code> + <code>motion.li layout</code> for the list, <code>animate()</code> for the bar.</p>
+  </section>
+
+  <!-- 2 -->
+  <section class="card demo">
+    <div class="demo-head"><span class="num">2</span><div><h2>Generating an exam</h2><p>Generating page · steps, ring, questions appear</p></div>
+      <button class="btn btn-outline btn-sm" data-replay="gen"><i data-icon="replay" data-size="sm"></i>Replay</button></div>
+    <div class="stage">
+      <div class="gen">
+        <div class="ring"><svg viewBox="0 0 160 160"><circle class="track" cx="80" cy="80" r="66"/><circle class="val" id="ringVal" cx="80" cy="80" r="66" stroke-dasharray="414.69" stroke-dashoffset="414.69"/></svg><b id="ringNum">0%</b></div>
+        <ul class="steps" id="steps">
+          <li><span class="dot"><i data-icon="check" data-size="sm"></i></span>Đọc tài liệu</li>
+          <li><span class="dot"><i data-icon="check" data-size="sm"></i></span>Tìm đoạn liên quan</li>
+          <li><span class="dot"><i data-icon="check" data-size="sm"></i></span>Viết câu hỏi</li>
+          <li><span class="dot"><i data-icon="check" data-size="sm"></i></span>Kiểm tra đáp án</li>
+        </ul>
+      </div>
+      <div class="qprev" id="qprev"></div>
+    </div>
+    <p class="how">The ring and the % follow one value. The current step shows a spinner; a done step pops a check. React: <code>useMotionValue</code> + <code>useTransform</code> for the ring.</p>
+  </section>
+
+  <!-- 3 -->
+  <section class="card demo">
+    <div class="demo-head"><span class="num">3</span><div><h2>Reorder questions</h2><p>Review page · drag the handle</p></div></div>
+    <div class="stage">
+      <ul class="qlist" id="qlist">
+        <li class="q"><button class="handle" aria-label="Kéo để sắp xếp"><i data-icon="grip"></i></button><span class="qn"></span><span class="t">Tập xác định của hàm số y = 1/(x − 2) là gì?</span></li>
+        <li class="q"><button class="handle" aria-label="Kéo để sắp xếp"><i data-icon="grip"></i></button><span class="qn"></span><span class="t">Hàm số y = 2x + 1 đồng biến trên khoảng nào?</span></li>
+        <li class="q"><button class="handle" aria-label="Kéo để sắp xếp"><i data-icon="grip"></i></button><span class="qn"></span><span class="t">Đồ thị y = x² có trục đối xứng là đường nào?</span></li>
+        <li class="q"><button class="handle" aria-label="Kéo để sắp xếp"><i data-icon="grip"></i></button><span class="qn"></span><span class="t">Giá trị nhỏ nhất của y = x² − 4x + 5 là bao nhiêu?</span></li>
+      </ul>
+    </div>
+    <p class="how">The card lifts (scale 1.03 + shadow), the others slide out of the way with a spring. React: keep <code>@dnd-kit/sortable</code> (it has keyboard support) and add <code>motion.li layout</code> for the slide.</p>
+  </section>
+
+  <!-- 4 -->
+  <section class="card demo">
+    <div class="demo-head"><span class="num">4</span><div><h2>Pick the correct answer</h2><p>Question editor · click an option</p></div></div>
+    <div class="stage">
+      <p style="margin:0 0 12px;font-weight:800">Hàm số y = 2x + 1 đồng biến trên khoảng nào?</p>
+      <div class="opts" id="opts">
+        <span class="pill"></span>
+        <button class="opt" aria-pressed="false"><span class="letter">A</span>(−∞; 0)<span class="tick"><i data-icon="check"></i></span></button>
+        <button class="opt" aria-pressed="true"><span class="letter">B</span>(−∞; +∞)<span class="tick"><i data-icon="check"></i></span></button>
+        <button class="opt" aria-pressed="false"><span class="letter">C</span>(0; +∞)<span class="tick"><i data-icon="check"></i></span></button>
+        <button class="opt" aria-pressed="false"><span class="letter">D</span>(−1; 1)<span class="tick"><i data-icon="check"></i></span></button>
+      </div>
+    </div>
+    <p class="how">One green frame slides to the new answer, the check pops. React: <code>&lt;motion.span layoutId="correct" /&gt;</code> inside the chosen option.</p>
+  </section>
+
+  <!-- 5 -->
+  <section class="card demo">
+    <div class="demo-head"><span class="num">5</span><div><h2>Save + celebrate</h2><p>Review → "Lưu đề thi" · the one big success moment</p></div></div>
+    <div class="stage save-stage">
+      <button class="btn btn-primary btn-lg save" id="save"><i data-icon="check"></i><span>Lưu đề thi</span></button>
+    </div>
+    <p class="how">Button → spinner → "Đã lưu" with a check, a small burst of dots, and a toast. Only for a main success (exam saved, deck created), never on navigation. React: the existing <code>Celebrate</code> component + <code>sonner</code>.</p>
+  </section>
+
+  <!-- 6 -->
+  <section class="card demo">
+    <div class="demo-head"><span class="num">6</span><div><h2>Delete with undo</h2><p>Generated exams list · click the trash icon</p></div>
+      <button class="btn btn-outline btn-sm" data-replay="rows"><i data-icon="replay" data-size="sm"></i>Reset</button></div>
+    <div class="stage"><div class="drows" id="drows"></div></div>
+    <p class="how">The row folds away (height and opacity), the rows below slide up, and a toast offers "Hoàn tác" for 5 s. Undo unfolds it. React: <code>AnimatePresence</code> with <code>exit={{ height: 0, opacity: 0 }}</code>.</p>
+  </section>
+
+  <!-- 7 -->
+  <section class="card demo">
+    <div class="demo-head"><span class="num">7</span><div><h2>Tabs</h2><p>Exam detail · switch sections</p></div></div>
+    <div class="stage">
+      <div class="tabs" role="tablist" id="tabs"><span class="pill"></span>
+        <button role="tab" aria-selected="true">Câu hỏi</button><button role="tab" aria-selected="false">Chia sẻ</button><button role="tab" aria-selected="false">Kết quả</button>
+      </div>
+      <div class="panel" id="panel"></div>
+    </div>
+    <p class="how">The pill slides; the panel slides in from the side you moved to (left or right). React: <code>layoutId</code> for the pill, <code>AnimatePresence mode="wait"</code> with a direction for the panel.</p>
+  </section>
+
+  <!-- 8 -->
+  <section class="card demo wide">
+    <div class="demo-head"><span class="num">8</span><div><h2>Numbers and charts on scroll</h2><p>Results / Analytics · bars grow when they scroll into view</p></div>
+      <button class="btn btn-outline btn-sm" data-replay="chart"><i data-icon="replay" data-size="sm"></i>Replay</button></div>
+    <div class="stage">
+      <div class="chart" id="chart"></div>
+    </div>
+    <p class="how">Bars grow from the bottom one after another, the values count up, the best week is amber. Runs once, when 40% of the chart is visible. React: <code>whileInView</code> with <code>viewport={{ once: true, amount: 0.4 }}</code>.</p>
+  </section>
+</main>
+
+<div class="window-drop" id="windowDrop"><div><i data-icon="upload"></i>Thả tệp để tải lên</div></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="vendor/motion-15.0.3.js"></script>
+<script src="shared.js"></script>
+<script>
+  // The "Try with sample files" button text has a placeholder for its icon.
+  document.getElementById("fakeDrop").innerHTML = icon("replay", "sm") + "Try with sample files"
+  hydrateIcons()
+  setupTheme(document.getElementById("theme"))
+  setupReducedToggle(document.getElementById("reduce"))
+  pressFeedback(".btn, .opt, .tabs button, .dz")
+  const wait = (ms) => new Promise((r) => setTimeout(r, reduced() ? 0 : ms))
+
+  // ---------- Toasts ----------
+  function toast(html, { action, onAction, ms = 4000 } = {}) {
+    const el = document.createElement("div")
+    el.className = "toast glass"
+    el.innerHTML = `<span class="ok">${icon("check", "sm")}</span><span>${html}</span>` + (action ? `<button class="btn btn-ghost btn-sm">${icon("undo", "sm")}${action}</button>` : "")
+    document.getElementById("toasts").prepend(el)
+    if (!reduced()) animate(el, { opacity: [0, 1], x: [40, 0], scale: [0.9, 1] }, SPRING)
+    const close = () => (reduced() ? Promise.resolve() : animate(el, { opacity: 0, x: 40 }, { duration: 0.2 })).then(() => el.remove())
+    if (action) el.querySelector("button").onclick = () => { onAction?.(); close() }
+    setTimeout(close, ms)
+  }
+
+  // ---------- Celebrate burst (same idea as components/common/Celebrate.tsx) ----------
+  const BURST_COLORS = ["var(--primary)", "var(--progress)", "var(--success)", "var(--accent-foreground)"]
+  function burst(fromEl) {
+    if (reduced()) return
+    const r = fromEl.getBoundingClientRect()
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2
+    for (let i = 0; i < 18; i++) {
+      const d = document.createElement("span")
+      d.className = "burst"
+      d.style.left = cx - 5 + "px"; d.style.top = cy - 5 + "px"
+      d.style.background = BURST_COLORS[i % BURST_COLORS.length]
+      document.body.appendChild(d)
+      const angle = (i / 18) * Math.PI * 2 + Math.random() * 0.3
+      const dist = 70 + Math.random() * 60
+      animate(d, { x: Math.cos(angle) * dist, y: Math.sin(angle) * dist - 20, scale: [0.4, 1.1, 0], opacity: [1, 1, 0] },
+        { duration: 0.9, ease: [0.16, 1, 0.3, 1] }).then(() => d.remove())
+    }
+  }
+
+  // ---------- 1. Drop zone ----------
+  const dz = document.getElementById("dz"), flist = document.getElementById("flist"), dzInput = document.getElementById("dzInput")
+  const dzIcon = dz.querySelector(".big")
+  const windowDrop = document.getElementById("windowDrop")
+  const hasFiles = (e) => Array.from(e.dataTransfer?.types || []).includes("Files")
+  let pageDepth = 0, zoneDepth = 0, bounce
+
+  function zoneOver(on) {
+    dz.classList.toggle("over", on)
+    if (reduced()) return
+    animate(dz, { scale: on ? 1.02 : 1 }, SPRING)
+    bounce?.stop()
+    if (on) bounce = animate(dzIcon, { y: [0, -8, 0] }, { duration: 0.8, repeat: Infinity, ease: "easeInOut" })
+    else animate(dzIcon, { y: 0 }, SPRING)
+  }
+  function pageOver(on) {
+    animate(windowDrop, { opacity: on ? 1 : 0, scale: on ? [0.98, 1] : 1 }, { duration: reduced() ? 0 : 0.18 })
+  }
+  // Page-wide overlay: shows when files are over the page but not over the box.
+  window.addEventListener("dragenter", (e) => { if (!hasFiles(e)) return; e.preventDefault(); if (pageDepth++ === 0) pageOver(true) })
+  window.addEventListener("dragover", (e) => { if (hasFiles(e)) e.preventDefault() })
+  window.addEventListener("dragleave", () => { if (--pageDepth <= 0) { pageDepth = 0; pageOver(false) } })
+  window.addEventListener("drop", (e) => {
+    if (!hasFiles(e)) return
+    e.preventDefault(); pageDepth = 0; zoneDepth = 0; pageOver(false); zoneOver(false)
+    addUploads(e.dataTransfer.files)
+  })
+  dz.addEventListener("dragenter", (e) => { if (hasFiles(e) && zoneDepth++ === 0) { zoneOver(true); pageOver(false) } })
+  dz.addEventListener("dragleave", () => { if (--zoneDepth <= 0) { zoneDepth = 0; zoneOver(false); if (pageDepth > 0) pageOver(true) } })
+  dz.addEventListener("click", () => dzInput.click())
+  dz.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); dzInput.click() } })
+  dzInput.addEventListener("change", () => addUploads(dzInput.files))
+  document.getElementById("fakeDrop").addEventListener("click", async () => {
+    zoneOver(true); await wait(700); zoneOver(false)
+    addUploads([{ name: "Giao-trinh-Toan-10-Chuong-3.pdf", size: 4.2e6 }, { name: "Bai-tap-ham-so.docx", size: 0.8e6 }])
+  })
+
+  function addUploads(list) {
+    Array.from(list).forEach((f, i) => {
+      const row = document.createElement("div")
+      row.className = "fitem"
+      row.innerHTML = `<span class="tile">${icon("file")}</span><div class="meta"><b>${f.name}</b><span class="muted" style="font-size:12px;font-weight:700">${(f.size / 1048576).toFixed(1)} MB · <span class="st">Đang tải lên…</span></span><div class="bar"><i></i></div></div>
+        <span class="state">${icon("loader", "sm spin")}</span>`
+      flist.prepend(row)
+      if (!reduced()) animate(row, { opacity: [0, 1], y: [-14, 0], scale: [0.94, 1] }, { ...SPRING, delay: i * 0.06 })
+      const fill = row.querySelector(".bar > i"), state = row.querySelector(".state")
+      const finish = () => {
+        row.querySelector(".st").textContent = "Sẵn sàng tạo đề"
+        state.classList.add("done"); state.innerHTML = icon("check", "sm")
+        if (!reduced()) animate(state, { scale: [0, 1.25, 1] }, { type: "spring", stiffness: 500, damping: 12 })
+      }
+      if (reduced()) { fill.style.width = "100%"; finish(); return }
+      animate(fill, { width: ["0%", "100%"] }, { duration: 1.2 + Math.random() * 0.8, ease: [0.4, 0, 0.2, 1], delay: 0.2 + i * 0.1 }).then(finish)
+    })
+  }
+
+  // ---------- 2. Generating ----------
+  const QUESTIONS = ["Câu 1 · Tập xác định của hàm số y = 1/(x − 2)…", "Câu 2 · Hàm số y = 2x + 1 đồng biến trên…", "Câu 3 · Đồ thị y = x² có trục đối xứng…"]
+  let genRun = 0
+  async function playGen() {
+    const run = ++genRun
+    const steps = [...document.querySelectorAll("#steps li")], ring = document.getElementById("ringVal"), num = document.getElementById("ringNum"), qprev = document.getElementById("qprev")
+    qprev.innerHTML = ""; steps.forEach((s) => (s.className = ""))
+    const C = 414.69
+    const setPct = (p) => { ring.style.strokeDashoffset = C * (1 - p / 100); num.textContent = Math.round(p) + "%" }
+    setPct(0)
+    let pct = 0
+    for (let i = 0; i < steps.length; i++) {
+      if (run !== genRun) return
+      steps[i].className = "now"
+      steps[i].querySelector(".dot").innerHTML = icon("loader", "sm spin")
+      const target = (i + 1) * 25
+      await (reduced() ? Promise.resolve(setPct(target)) : animate(pct, target, { duration: 0.9, ease: "easeInOut", onUpdate: setPct }))
+      pct = target
+      if (run !== genRun) return
+      steps[i].className = "done"
+      steps[i].querySelector(".dot").innerHTML = icon("check", "sm")
+      if (!reduced()) animate(steps[i].querySelector(".dot"), { scale: [0.4, 1.2, 1] }, { type: "spring", stiffness: 500, damping: 14 })
+      if (i === 2) for (const q of QUESTIONS) {
+        const d = document.createElement("div"); d.textContent = q; qprev.appendChild(d)
+        if (!reduced()) animate(d, { opacity: [0, 1], x: [-16, 0] }, SPRING)
+        await wait(220)
+      }
+    }
+  }
+
+  // ---------- 3. Reorder (pointer drag + springs) ----------
+  const qlist = document.getElementById("qlist")
+  const renumber = () => qlist.querySelectorAll(".qn").forEach((n, i) => (n.textContent = "Câu " + (i + 1)))
+  renumber()
+  qlist.addEventListener("pointerdown", (e) => {
+    const handle = e.target.closest(".handle"); if (!handle) return
+    e.preventDefault()
+    const item = handle.closest(".q"), items = [...qlist.children], from = items.indexOf(item)
+    const rects = items.map((el) => el.getBoundingClientRect())
+    const gap = items.length > 1 ? rects[1].top - rects[0].bottom : 10
+    const step = rects[from].height + gap
+    let to = from
+    const offsets = items.map(() => 0)
+    item.classList.add("dragging")
+    if (!reduced()) animate(item, { scale: 1.03 }, SPRING)
+    handle.setPointerCapture(e.pointerId)
+    const startY = e.clientY
+    const move = (ev) => {
+      const dy = ev.clientY - startY
+      animate(item, { y: dy }, { duration: 0 })
+      const center = rects[from].top + rects[from].height / 2 + dy
+      to = items.filter((_, i) => i !== from && rects[i].top + rects[i].height / 2 < center).length
+      items.forEach((el, i) => {
+        if (i === from) return
+        const shift = from < i && i <= to ? -step : to <= i && i < from ? step : 0
+        if (shift !== offsets[i]) { offsets[i] = shift; animate(el, { y: shift }, reduced() ? { duration: 0 } : SPRING) }
+      })
+    }
+    const up = async () => {
+      handle.removeEventListener("pointermove", move)
+      const finalY = to > from ? rects[to].bottom - rects[from].bottom : rects[to].top - rects[from].top
+      await animate(item, { y: finalY, scale: 1 }, reduced() ? { duration: 0 } : SPRING)
+      item.classList.remove("dragging")
+      if (to !== from) qlist.insertBefore(item, to > from ? items[to].nextSibling : items[to])
+      items.forEach((el) => animate(el, { y: 0 }, { duration: 0 }))
+      renumber()
+    }
+    handle.addEventListener("pointermove", move)
+    handle.addEventListener("pointerup", up, { once: true })
+    handle.addEventListener("pointercancel", up, { once: true })
+  })
+
+  // ---------- 4. Answer pick ----------
+  const opts = document.getElementById("opts"), optPill = opts.querySelector(".pill")
+  function pick(btn, first) {
+    opts.querySelectorAll(".opt").forEach((o) => {
+      const on = o === btn
+      o.setAttribute("aria-pressed", String(on))
+      const tick = o.querySelector(".tick")
+      if (on && !first && !reduced()) animate(tick, { opacity: [0, 1], scale: [0.3, 1.3, 1], rotate: [-20, 0] }, { type: "spring", stiffness: 500, damping: 14 })
+      else tick.style.opacity = on ? 1 : 0
+    })
+    movePill(optPill, btn, { instant: first })
+  }
+  opts.addEventListener("click", (e) => { const b = e.target.closest(".opt"); if (b) pick(b) })
+
+  // ---------- 5. Save ----------
+  const save = document.getElementById("save")
+  save.addEventListener("click", async () => {
+    if (save.dataset.busy) return
+    save.dataset.busy = "1"
+    const label = save.querySelector("span")
+    save.innerHTML = icon("loader", "spin") + "<span>Đang lưu…</span>"
+    await wait(900)
+    save.innerHTML = icon("check") + "<span>Đã lưu</span>"
+    save.style.background = "var(--success)"; save.style.boxShadow = "0 4px 0 color-mix(in srgb, var(--success), black 30%)"
+    if (!reduced()) animate(save, { scale: [0.9, 1.08, 1] }, { type: "spring", stiffness: 400, damping: 12 })
+    burst(save)
+    toast("Đã lưu “Toán 10 – Chương 3”. Bạn có thể chia sẻ ngay.")
+    await wait(2200)
+    save.removeAttribute("style"); save.innerHTML = icon("check") + "<span>Lưu đề thi</span>"; delete save.dataset.busy
+  })
+
+  // ---------- 6. Delete + undo ----------
+  const ROWS = ["Toán 10 – Chương 3: Hàm số", "Vật lý 11 – Chương 1: Điện tích", "Lịch sử 12 – Chương 5", "Hóa học 10 – Chương 2: Bảng tuần hoàn"]
+  const drows = document.getElementById("drows")
+  function makeRow(t) {
+    const r = document.createElement("div")
+    r.className = "drow"
+    r.innerHTML = `<span class="tile">${icon("file")}</span><span class="t">${t}</span><button class="btn btn-ghost btn-icon btn-sm" style="width:36px" aria-label="Xóa">${icon("trash", "sm")}</button>`
+    r.querySelector("button").onclick = () => removeRow(r)
+    return r
+  }
+  function resetRows() { drows.innerHTML = ""; ROWS.forEach((t) => drows.appendChild(makeRow(t))); enter(drows.children, { y: 8 }) }
+  // Fold a row away: height, padding and margin go to 0, so the rows below slide up.
+  async function removeRow(r) {
+    const next = r.nextSibling, h = r.offsetHeight
+    if (!reduced()) {
+      r.style.height = h + "px"
+      await animate(r, { opacity: 0, scale: 0.96 }, { duration: 0.15 })
+      await animate(r, { height: 0, paddingTop: 0, paddingBottom: 0, marginTop: 0 }, { duration: 0.25, ease: [0.4, 0, 0.2, 1] })
+    }
+    r.remove()
+    toast("Đã xóa 1 đề thi", {
+      action: "Hoàn tác", ms: 5000,
+      onAction: () => {
+        const back = makeRow(r.querySelector(".t").textContent)
+        drows.insertBefore(back, next && next.parentNode === drows ? next : null)
+        if (!reduced()) {
+          back.style.height = "0px"; back.style.opacity = 0
+          animate(back, { height: h + "px", opacity: 1 }, { duration: 0.3, ease: [0.16, 1, 0.3, 1] }).then(() => (back.style.height = ""))
+        }
+      },
+    })
+  }
+
+  // ---------- 7. Tabs ----------
+  const PANELS = [
+    ["30 câu hỏi", "Trắc nghiệm 4 lựa chọn · 10 dễ, 15 trung bình, 5 khó."],
+    ["Chia sẻ với lớp", "Mã tham gia ABX-219 · Hết hạn sau 7 ngày · 32 học viên đã vào."],
+    ["Kết quả", "Điểm trung bình 7.4 · Câu khó nhất: câu 12 (38% đúng)."],
+  ]
+  const tabs = document.getElementById("tabs"), tabPill = tabs.querySelector(".pill"), panel = document.getElementById("panel")
+  let tabIndex = 0
+  function showTab(i, first) {
+    const btns = [...tabs.querySelectorAll("button")]
+    btns.forEach((b, j) => b.setAttribute("aria-selected", String(j === i)))
+    movePill(tabPill, btns[i], { instant: first })
+    const dir = i > tabIndex ? 1 : -1
+    panel.innerHTML = `<h3>${PANELS[i][0]}</h3><p>${PANELS[i][1]}</p>`
+    if (!first && !reduced()) animate(panel, { opacity: [0, 1], x: [24 * dir, 0] }, SPRING)
+    tabIndex = i
+  }
+  tabs.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) showTab([...tabs.querySelectorAll("button")].indexOf(b)) })
+
+  // ---------- 8. Chart ----------
+  const WEEKS = [["T1", 6.2], ["T2", 6.8], ["T3", 7.1], ["T4", 6.5], ["T5", 7.9], ["T6", 7.4], ["T7", 8.3], ["T8", 7.6]]
+  const chart = document.getElementById("chart")
+  chart.innerHTML = WEEKS.map(([w, v]) => `<div class="col ${v === 8.3 ? "best" : ""}"><span class="v" data-v="${v}">0</span><div class="b"></div><small>${w}</small></div>`).join("")
+  function playChart() {
+    const bars = chart.querySelectorAll(".b")
+    bars.forEach((b, i) => {
+      const h = (WEEKS[i][1] / 10) * 130 + "px"
+      if (reduced()) { b.style.height = h; return }
+      animate(b, { height: ["0px", h] }, { type: "spring", stiffness: 160, damping: 18, delay: i * 0.06 })
+    })
+    chart.querySelectorAll(".v").forEach((el) => {
+      const to = +el.dataset.v
+      if (reduced()) { el.textContent = to.toFixed(1); return }
+      animate(0, to, { duration: 0.9, onUpdate: (v) => (el.textContent = v.toFixed(1)) })
+    })
+  }
+  inView(chart, () => { playChart() }, { amount: 0.4 })
+
+  // ---------- Replay buttons + start ----------
+  document.querySelectorAll("[data-replay]").forEach((b) => b.addEventListener("click", () => {
+    ({ gen: playGen, rows: resetRows, chart: playChart })[b.dataset.replay]()
+  }))
+  document.fonts.ready.then(() => {
+    pick(opts.querySelector('[aria-pressed="true"]'), true)
+    showTab(0, true)
+    resetRows()
+    enter(document.querySelectorAll(".demo"))
+    inView(document.querySelector("#steps"), () => { playGen() }, { amount: 0.5 })
+  })
+  window.addEventListener("resize", () => { pick(opts.querySelector('[aria-pressed="true"]'), true); showTab(tabIndex, true) })
+</script>
+</body>
+</html>
