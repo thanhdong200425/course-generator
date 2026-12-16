@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App icon options · TestMaker</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  .wrap { max-width: 1340px; margin: 0 auto; padding: 24px 28px 0; }
+  .wrap h2 { font-size: 22px; font-weight: 900; margin-bottom: 6px; }
+  .lead { color: var(--muted-foreground); margin: 0 0 20px; max-width: 820px; }
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .opt { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 20px 12px 14px; border: 0; border-radius: 24px; background: var(--card); box-shadow: var(--shadow-card); cursor: pointer; font: inherit; color: inherit; transition: transform .25s var(--ease-spring), box-shadow .2s; }
+  .dark .opt { box-shadow: 0 0 0 1px var(--border); }
+  .opt:hover { transform: translateY(-3px); }
+  .opt:active { transform: scale(.96); }
+  .opt[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--primary); }
+  .opt .big { width: 104px; height: 104px; }
+  .opt b { font-size: 14px; font-weight: 800; }
+  .opt .tiny { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; color: var(--muted-foreground); }
+  .opt .pick { position: absolute; top: 10px; right: 10px; }
+  .chip.pick { background: var(--primary); color: var(--primary-foreground); }
+
+  .detail { margin-top: 32px; scroll-margin-top: 84px; }
+  .dhead { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .dhead h2 { margin: 0; }
+  .dhead .seg { margin-left: auto; }
+  .panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 1240px) { .panels { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .panel { padding: 28px 20px 20px; border-radius: 30px; border: 1px solid var(--border); background: var(--background); color: var(--foreground); display: flex; flex-direction: column; align-items: center; gap: 24px; }
+  /* Each panel keeps its own theme, whatever the page theme is. */
+  .panel.light { --background: #fafafa; --foreground: #1a1d24; --card: #ffffff; --primary: #1d5fe0; --primary-foreground: #ffffff; --primary-edge: #1449b5; --muted: #f3f4f6; --muted-foreground: #5e6470; --border: #ecedf0; --shadow-card: 0 2px 0 rgb(26 29 36 / 0.04), 0 10px 30px rgb(26 29 36 / 0.06); }
+  .panel.dark { --shadow-card: 0 0 0 1px var(--border); }
+  .panel .cap { font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--muted-foreground); }
+  .s512 { width: 512px; max-width: 100%; height: auto; aspect-ratio: 1; }
+  .sizes { display: flex; flex-wrap: wrap; align-items: end; justify-content: center; gap: 28px; }
+  .sizes figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; color: var(--muted-foreground); }
+  .ctx { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; }
+  @media (max-width: 620px) { .ctx { grid-template-columns: minmax(0, 1fr); } }
+  .side { padding: 14px; border-radius: 24px; background: var(--card); box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: 10px; }
+  .side small.t { font-size: 11px; font-weight: 700; color: var(--muted-foreground); }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .brand .box { display: grid; place-items: center; width: 40px; height: 40px; flex-shrink: 0; }
+  .brand .box.white { border-radius: 16px; background: var(--card); box-shadow: var(--shadow-card); }
+  .brand b { display: block; font-size: 16px; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; }
+  .brand span.sub { display: block; font-size: 12px; font-weight: 600; color: var(--muted-foreground); }
+  .tab { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: 14px 14px 6px 6px; background: var(--card); box-shadow: var(--shadow-card); font-size: 12.5px; font-weight: 700; width: 260px; }
+  .tab .x { margin-left: auto; color: var(--muted-foreground); }
+  .vnote { margin-top: 16px; padding: 18px 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; font-size: 14px; }
+  @media (max-width: 900px) { .vnote { grid-template-columns: minmax(0, 1fr); } }
+  .vnote b { display: block; font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--muted-foreground); margin-bottom: 4px; }
+  .files { margin: 10px 4px 0; font-size: 12.5px; color: var(--muted-foreground); }
+  .files a { color: var(--primary); }
+  .notes { max-width: 1340px; }
+  .notes tr.pick td { background: var(--accent); }
+  .notes td img { display: block; width: 40px; height: 40px; }
+  .reco { margin-top: 28px; padding: 22px 26px; }
+  .reco h3 { font-size: 18px; font-weight: 900; margin-bottom: 8px; }
+  .reco li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<header class="chooser">
+  <h1>App icon options</h1>
+  <span class="spacer"></span>
+  <button class="btn btn-ghost btn-icon" id="theme"></button>
+</header>
+
+<div class="wrap">
+  <h2>Pick a logo for TestMaker</h2>
+  <p class="lead">8 original marks in your blue, with amber only for one small part. Click a card to see it at 512, 180, 48, 32 and 16px, in light and dark, and in the real sidebar.</p>
+  <div class="grid" id="grid"></div>
+
+  <section class="detail" id="detail">
+    <div class="dhead">
+      <h2 id="title"></h2>
+      <div class="seg" id="kind" role="group" aria-label="Version">
+        <button data-kind="tile" aria-pressed="true">On a tile</button><button data-kind="mark" aria-pressed="false">Bare mark</button>
+      </div>
+    </div>
+    <div class="panels" id="panels"></div>
+    <div class="card vnote" id="vnote"></div>
+    <p class="files" id="files"></p>
+  </section>
+</div>
+
+<section class="notes">
+  <h2>All 8, short notes</h2>
+  <p class="lead">“Reads at 16px” matters most for the browser tab.</p>
+  <table>
+    <thead><tr><th></th><th>Variant</th><th>Idea</th><th>How it reads small</th><th>Risk</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="card reco">
+    <h3>My recommendation: A, test paper + check</h3>
+    <ul>
+      <li><b>It says what the app does.</b> A test, done. You do not need the name next to it.</li>
+      <li><b>It reads at 16px</b>, because it is only three shapes: clipboard, clip, check.</li>
+      <li><b>It matches the menu.</b> You picked a clipboard with a plus for “Trình tạo đề thi”, so the logo and the main action look like one family.</li>
+    </ul>
+    <p style="margin:14px 0 0"><b>Runner-up: E, T + check</b>, if you want a logo that belongs more to the name. A clipboard with a check is a common idea, and the T is easier to own.</p>
+  </div>
+</section>
+
+<script src="vendor/motion-15.0.3.js"></script>
+<script src="shared.js"></script>
+<script>
+const V = [["a-clipboard-check", "A", "Test paper + check", "A clipboard with a big check: a finished test. Same shape family as the “Trình tạo đề thi” menu icon.", "Very good. At 16px it is still a clipboard with a check.", "To-do apps use a similar idea."], ["b-open-book", "B", "Open book + bookmark", "The teacher starts from a textbook. The amber bookmark is the part that was picked.", "OK. At 16px the text lines disappear, the book stays.", "Says “reading” more than “making tests”."], ["c-pencil-check", "C", "Pencil that makes a check", "The long side of the check is a pencil: write the test and grade it.", "Good at 32px. At 16px it becomes a check with an amber end.", "Can read as “edit”."], ["d-grad-cap", "D", "Graduation cap", "School, in three simple shapes. The tassel is the amber part.", "Very good. The outline is strong at every size.", "The most common logo for education apps. Hard to own."], ["e-t-check", "E", "T + check", "T for TestMaker, with an amber check badge for “test done”.", "Very good. Two big shapes, both visible at 16px.", "It only works while the name starts with T."], ["f-question-bubble", "F", "Question bubble", "Questions are what the app makes. The dot is amber.", "Good. The question mark stays clear at 16px.", "Can read as “help” or “support chat”."], ["g-answer-sheet", "G", "Answer sheet", "A multiple-choice sheet with one answer picked in amber.", "OK. At 16px it can look like a list.", "More detail than the others."], ["h-a-plus", "H", "A+", "The best grade. Friendly, and teachers read it at once.", "Very good at 32px. At 16px the plus gets small.", "Says “grades” more than “make tests”. A is not the first letter of the name."]]
+const NOW = "data:image/png;base64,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"
+const PICK = "A"
+const file = (id, kind, dark) => `app-icons/${id}-${kind === "tile" ? "tile" : dark ? "mark-dark" : "mark"}.svg`
+let current = V.find((v) => location.hash === "#" + v[1]) || V[0]
+let kind = "tile"
+
+document.getElementById("grid").innerHTML = V.map((v) => `
+  <button class="opt focusable" data-k="${v[1]}">
+    ${v[1] === PICK ? '<span class="chip pick">My pick</span>' : ""}
+    <img class="big" alt="" src="${file(v[0], "tile")}">
+    <b>${v[1]} · ${v[2]}</b>
+    <span class="tiny"><img alt="" width="16" height="16" src="${file(v[0], "tile")}"> at 16px</span>
+  </button>`).join("")
+
+document.getElementById("rows").innerHTML = V.map((v) => `<tr class="${v[1] === PICK ? "pick" : ""}">
+  <td><img alt="" src="${file(v[0], "tile")}"></td><td>${v[1]} · ${v[2]}</td><td>${v[3]}</td><td>${v[4]}</td><td>${v[5]}</td></tr>`).join("")
+
+function panel(v, dark) {
+  const src = file(v[0], kind, dark), tile = file(v[0], "tile"), mark = file(v[0], "mark", dark)
+  const img = (s) => `<img alt="" width="${s}" height="${s}" src="${src}">`
+  const brand = (label, box) => `<div class="side"><small class="t">${label}</small>
+    <div class="brand">${box}<span><b>TestMaker</b><span class="sub">Cổng học thuật</span></span></div></div>`
+  return `<div class="panel ${dark ? "dark" : "light"}">
+    <span class="cap">${dark ? "Dark" : "Light"} · 512px</span>
+    <img class="s512" alt="${v[2]}" src="${src}">
+    <div class="sizes">${[180, 48, 32, 16].map((s) => `<figure>${img(s)}${s}px</figure>`).join("")}</div>
+    <span class="cap">In the app</span>
+    <div class="ctx">
+      ${brand("Sidebar, tile as the logo", `<span class="box"><img alt="" width="40" height="40" src="${tile}"></span>`)}
+      ${brand("Sidebar, bare mark on a card", `<span class="box white"><img alt="" width="26" height="26" src="${mark}"></span>`)}
+      ${brand("Sidebar today, for comparison", `<span class="box white"><img alt="" width="24" height="24" src="${NOW}"></span>`)}
+      <div class="tab"><img alt="" width="16" height="16" src="${src}">TestMaker<span class="x">✕</span></div>
+    </div>
+  </div>`
+}
+
+function render() {
+  document.querySelectorAll(".opt").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === current[1])))
+  document.querySelectorAll("#kind button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.kind === kind)))
+  document.getElementById("title").textContent = `${current[1]} · ${current[2]}`
+  document.getElementById("panels").innerHTML = panel(current, false) + panel(current, true)
+  document.getElementById("vnote").innerHTML =
+    `<div><b>Idea</b>${current[3]}</div><div><b>How it reads small</b>${current[4]}</div><div><b>Risk</b>${current[5]}</div>`
+  const names = [file(current[0], "tile"), file(current[0], "mark"), file(current[0], "mark", true)]
+  document.getElementById("files").innerHTML = "Files: " + names.map((n) => `<a href="${n}">${n}</a>`).join(" · ")
+}
+
+document.getElementById("grid").addEventListener("click", (e) => {
+  const b = e.target.closest(".opt")
+  if (!b) return
+  current = V.find((v) => v[1] === b.dataset.k)
+  history.replaceState(null, "", "#" + current[1])
+  render()
+  document.getElementById("detail").scrollIntoView({ behavior: reduced() ? "auto" : "smooth" })
+})
+document.getElementById("kind").addEventListener("click", (e) => {
+  const b = e.target.closest("button")
+  if (!b) return
+  kind = b.dataset.kind
+  render()
+})
+setupTheme(document.getElementById("theme"))
+render()
+</script>
+</body>
+</html>
