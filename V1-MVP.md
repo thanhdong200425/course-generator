@@ -96,3 +96,80 @@ interface ExamSpec {
 - **Số câu theo độ khó không khớp** khi agent chia %: làm tròn trong code, không để LLM tự cộng.
 - **Model embedding Gemini**: `text-embedding-004` có thể đã bị Google ngừng. Cần kiểm tra trước khi đưa dữ liệu thật vào Qdrant.
 - **Tests backend hiện tại**: 5/7 suite đang fail do thiếu provider trong spec (lỗi có sẵn). Nên sửa trước để có test làm nền.
+
+## Tính năng sau V1: Nguồn (chunk) của câu hỏi được tạo
+
+Trạng thái: **chỉ là đặc tả, chưa làm**. Ghi ngày 2026-12-15.
+
+### Mục tiêu
+
+- Mỗi câu hỏi được tạo hiện đoạn tài liệu (chunk) mà nó dựa vào.
+- Giáo viên kiểm tra nhanh câu hỏi có đúng với tài liệu không, và bắt được câu hỏi bịa (hallucination).
+
+### Ai thấy
+
+- Giáo viên, ở trang Review và trang ExamDetail.
+- Học sinh **không bao giờ** thấy nguồn.
+
+### Giao diện
+
+- Mỗi thẻ câu hỏi có nút **"Nguồn"**. Bấm vào thì mở popover (hoặc sheet trên màn hình nhỏ).
+- Popover hiện:
+  - tên file PDF và chương;
+  - nội dung chunk, có tô sáng câu trích (`sourceQuote`);
+  - "Không có nguồn" khi câu hỏi không có nguồn hợp lệ.
+- Thẻ câu hỏi trong `website-v2` (Review, ExamDetail) chừa chỗ cho nút này từ bây giờ.
+
+### Code hiện có (đã kiểm tra)
+
+- Payload trong Qdrant có `chunkId` = `${pdfUploadId}_chunk_${index}`, `content`, `chapter`, `pdfUploadId` (`backend/src/qdrant/qdrant.service.ts`). Không có số trang.
+- `RetrievedChunk.chunkId` là optional: các point cũ không có (`backend/src/exam-generation/types/question.types.ts`).
+- `GeneratedQuestion` **chưa có** trường nguồn. Gemini nhận một lô chunk nhưng không nói câu nào dùng chunk nào.
+- `Question.chunkId` trong Prisma là khóa ngoại tới `TextbookChunk.id` (uuid của Postgres). Đây là loại id khác với `chunkId` của Qdrant, nên không lưu thẳng id Qdrant vào đó được.
+
+### Hướng kỹ thuật
+
+- Khi tạo câu hỏi:
+  - Đánh số chunk trong prompt: `[C1]`, `[C2]`, …
+  - Thêm vào JSON schema của Gemini: `sourceChunkIds: string[]` (1–2 phần tử) và `sourceQuote?: string` (tối đa 200 ký tự).
+  - Code đổi `C1…` về `chunkId` thật.
+- Kiểm tra trong code (không tin LLM):
+  - id không nằm trong danh sách chunk đã gửi → bỏ;
+  - `sourceQuote` không phải chuỗi con của nội dung chunk → bỏ.
+  - Không bao giờ đoán nguồn.
+
+```ts
+interface QuestionSourceRef {
+  chunkId: string;        // `${pdfUploadId}_chunk_${index}`
+  pdfUploadId: string;
+  chunkIndex: number;
+  quote?: string;         // chuỗi con chính xác của nội dung chunk
+}
+// GeneratedQuestion thêm: sourceRefs: QuestionSourceRef[]   // có thể rỗng
+```
+
+- Lưu trữ (**chưa chốt**): thêm `Question.sourceRefs Json?`, thay vì dùng khóa ngoại `chunkId` hiện tại.
+- API: `GET /chunks/:chunkId` trả về nội dung chunk. Chỉ chủ của bản upload được đọc.
+
+### Xong khi
+
+1. Ít nhất 90% câu hỏi mới có ít nhất 1 nguồn hợp lệ.
+2. Popover nguồn mở trong dưới 1 giây.
+3. Mọi `quote` đều là chuỗi con chính xác của chunk (có unit test).
+4. Học sinh gọi `GET /chunks/:chunkId` → bị từ chối.
+
+### Đo lường
+
+- % câu hỏi có nguồn.
+- Số lần giáo viên mở "Nguồn" trên mỗi đề.
+
+### Câu hỏi còn mở
+
+- Số trang: cần giữ lại số trang ở bước OCR/chia chunk.
+- Giáo viên sửa câu hỏi rồi thì có giữ nguồn không?
+- File xuất PDF/DOCX có kèm nguồn không?
+
+### Rủi ro
+
+- Thêm token output cho mỗi câu hỏi.
+- Point Qdrant cũ không có `chunkId` → cần ingest lại (đã có `yarn eval:reingest`).
