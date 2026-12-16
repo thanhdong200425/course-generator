@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { Moon, Plus, Sparkles, Sun } from "lucide-react"
+import { Moon, Plus, Sparkles, Sun } from "@/components/icons"
 import { toast } from "sonner"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

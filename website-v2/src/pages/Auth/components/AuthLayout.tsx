@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 import { useTranslation } from "react-i18next"
-import { Check } from "lucide-react"
+import { Check } from "@/components/icons"
 import { BrandMark } from "@/components/common/BrandMark"
 import { LanguageMenu } from "@/components/layout/LanguageMenu"
 import { ThemeMenu } from "@/components/layout/ThemeMenu"

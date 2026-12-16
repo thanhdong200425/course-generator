@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next"
-import { PanelLeftClose, PanelLeftOpen } from "lucide-react"
+import { PanelLeftClose, PanelLeftOpen } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { useSidebar } from "@/components/ui/sidebar"
@@ -30,9 +30,11 @@ export function SidebarToggle({ collapsed }: { collapsed: boolean }) {
       {collapsed ? (
         <>
           {/* The logo, hidden on hover/focus. */}
-          <span className="grid size-10 place-items-center rounded-2xl bg-card shadow-card transition-opacity duration-150 group-hover/toggle:opacity-0 group-focus-visible/toggle:opacity-0">
-            <img src="/favicon-48.png" alt="" className="size-6 object-contain" />
-          </span>
+          <img
+            src="/logo.svg"
+            alt=""
+            className="size-10 rounded-[10px] shadow-card transition-opacity duration-150 group-hover/toggle:opacity-0 group-focus-visible/toggle:opacity-0"
+          />
           <PanelLeftOpen
             aria-hidden
             className="absolute size-5 opacity-0 transition-opacity duration-150 group-hover/toggle:opacity-100 group-focus-visible/toggle:opacity-100"

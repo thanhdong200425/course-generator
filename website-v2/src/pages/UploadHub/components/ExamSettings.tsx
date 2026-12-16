@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next"
 import { AnimatePresence, motion } from "motion/react"
-import { CheckCircle2, Scale } from "lucide-react"
+import { CheckCircle2, Scale } from "@/components/icons"
 import { Controller, useWatch, type UseFormReturn } from "react-hook-form"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

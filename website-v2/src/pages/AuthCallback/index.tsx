@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import { useNavigate, useSearchParams } from "react-router-dom"
 import { useTranslation } from "react-i18next"
-import { CircleAlert, Loader2 } from "lucide-react"
+import { CircleAlert, Loader2 } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { authService } from "@/services/auth.service"
 import { TEACHER_HOME_PATH, studentAppLoginUrl } from "@/utils/auth.utils"

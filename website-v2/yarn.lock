@@ -438,6 +438,16 @@
   dependencies:
     "@standard-schema/utils" "^0.3.0"
 
+"@hugeicons/core-free-icons@^4.5.0":
+  version "4.5.0"
+  resolved "https://registry.yarnpkg.com/@hugeicons/core-free-icons/-/core-free-icons-4.5.0.tgz#3255ee8558b725007f6b159ef80b6fa4533dc31e"
+  integrity sha512-rtYzoqplxsB+pY9FRMkSb3CC8wCQkI8yNcBv4b1323SyYbQHpghK4hn4Mg7RxvA8hPtDka0aPXnyz/iZRzCn9w==
+
+"@hugeicons/react@^1.1.11":
+  version "1.1.11"
+  resolved "https://registry.yarnpkg.com/@hugeicons/react/-/react-1.1.11.tgz#8587a5118240e55b5cda5b591e876107969b41c4"
+  integrity sha512-Y5Ric97LUUqLG90nGruzqRtmZqid1V2QvvCaTZ7bHRs8ahmHLBCVBPc01mhwNaGSiyuAwv33DMd9kkuKmHut3Q==
+
 "@humanfs/core@^0.19.2":
   version "0.19.2"
   resolved "https://registry.yarnpkg.com/@humanfs/core/-/core-0.19.2.tgz#a8272ca03b2acf492670222b2320b6c421bfde60"
@@ -3140,11 +3150,6 @@ lru-cache@^5.1.1:
   integrity sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w==
   dependencies:
     yallist "^3.0.2"
-
-lucide-react@^1.93.0:
-  version "1.93.0"
-  resolved "https://registry.yarnpkg.com/lucide-react/-/lucide-react-1.93.0.tgz#cb2650c25a8c8885b1efc6f20cae6ed77ead401f"
-  integrity sha512-/G3G0jHhAYLAvx693YoDupWHSZlheTIF66t25dnhxi8vfd2DrT6DcsuF1toZyst6iQLLGDp15Q6PKDb7tdwoyQ==
 
 magic-string@^1.1.0:
   version "1.5.0"

@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next"
-import { Ban } from "lucide-react"
+import { Ban } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 

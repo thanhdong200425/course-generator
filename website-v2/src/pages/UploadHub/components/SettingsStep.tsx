@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next"
 import { motion } from "motion/react"
-import { ArrowLeft, FileText, Loader2, Sparkles } from "lucide-react"
+import { ArrowLeft, FileText, Loader2, Sparkles } from "@/components/icons"
 import { useWatch, type UseFormReturn } from "react-hook-form"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"

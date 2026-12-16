@@ -1,7 +1,7 @@
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
 import { motion } from "motion/react"
-import { RotateCw } from "lucide-react"
+import { RotateCw } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { useTeacherDashboardQuery } from "@/services/teacher-dashboard.service"
 import { greetingName, useCurrentUser } from "@/hooks/use-current-user"

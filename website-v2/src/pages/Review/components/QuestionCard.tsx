@@ -5,7 +5,7 @@ import { Controller, useFieldArray, useWatch, type Control, type UseFormRegister
 import { DndContext, KeyboardSensor, PointerSensor, closestCenter, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core"
 import { SortableContext, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from "@dnd-kit/sortable"
 import { CSS } from "@dnd-kit/utilities"
-import { GripVertical, Lightbulb } from "lucide-react"
+import { GripVertical, Lightbulb } from "@/components/icons"
 import { Textarea } from "@/components/ui/textarea"
 import { fadeUpItem } from "@/lib/motion"
 import { cn } from "@/lib/utils"

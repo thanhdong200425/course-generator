@@ -1,11 +1,11 @@
-import type { LucideIcon } from "lucide-react"
-import { BarChart3, Bell, FileText, LayoutDashboard, Presentation, Settings, Sparkles } from "lucide-react"
+import type { IconComponent } from "@/components/icons"
+import { BarChart3, Bell, FileText, LayoutDashboard, Presentation, Settings, TaskAdd } from "@/components/icons"
 
 export interface NavItem {
   /** i18n key of the label. */
   labelKey: string
   path: string
-  icon: LucideIcon
+  icon: IconComponent
   /** Other paths that also mark this item as active (detail pages). */
   alsoActiveOn?: string[]
 }
@@ -26,7 +26,7 @@ export const NAV_SECTIONS: NavSection[] = [
       {
         labelKey: "nav.uploadHub",
         path: "/upload-hub",
-        icon: Sparkles,
+        icon: TaskAdd,
         alsoActiveOn: ["/create-exam", "/generating", "/loading", "/review", "/results", "/slide-review"],
       },
       { labelKey: "nav.generatedExams", path: "/generated-exams", icon: FileText, alsoActiveOn: ["/exams/"] },

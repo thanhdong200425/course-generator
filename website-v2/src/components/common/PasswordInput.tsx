@@ -1,6 +1,6 @@
 import { useState, type ComponentProps } from "react"
 import { useTranslation } from "react-i18next"
-import { Eye, EyeOff } from "lucide-react"
+import { Eye, EyeOff } from "@/components/icons"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"

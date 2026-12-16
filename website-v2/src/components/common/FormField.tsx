@@ -1,5 +1,5 @@
 import type { ReactNode } from "react"
-import { CircleAlert } from "lucide-react"
+import { CircleAlert } from "@/components/icons"
 import { Label } from "@/components/ui/label"
 
 interface FormFieldProps {

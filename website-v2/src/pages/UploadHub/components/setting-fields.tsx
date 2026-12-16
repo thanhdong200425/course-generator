@@ -1,7 +1,7 @@
 import { useId, type ReactNode } from "react"
 import { useTranslation } from "react-i18next"
 import { motion } from "motion/react"
-import { Minus, Plus } from "lucide-react"
+import { Minus, Plus } from "@/components/icons"
 import { RadioGroup as RadioGroupPrimitive } from "radix-ui"
 import { Button } from "@/components/ui/button"
 import { Slider } from "@/components/ui/slider"

@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router-dom"
 import { useTranslation } from "react-i18next"
-import { ArrowLeft, Construction, ExternalLink } from "lucide-react"
+import { ArrowLeft, Construction, ExternalLink } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { configs } from "@/configs"

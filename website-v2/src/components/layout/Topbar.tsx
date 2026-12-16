@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom"
 import { useTranslation } from "react-i18next"
-import { Bell, PanelLeft } from "lucide-react"
+import { Bell, PanelLeft } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { useSidebar } from "@/components/ui/sidebar"
 import { ThemeMenu } from "./ThemeMenu"

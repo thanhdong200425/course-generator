@@ -1,5 +1,5 @@
 import { useEffect } from "react"
-import { Loader2 } from "lucide-react"
+import { Loader2 } from "@/components/icons"
 import { authService } from "@/services/auth.service"
 import { studentAppLoginUrl } from "@/utils/auth.utils"
 

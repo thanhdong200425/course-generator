@@ -1,7 +1,7 @@
 import { useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { motion } from "motion/react"
-import { CloudUpload } from "lucide-react"
+import { CloudUpload } from "@/components/icons"
 import { SPRING } from "@/lib/motion"
 import { cn } from "@/lib/utils"
 

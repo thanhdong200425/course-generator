@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom"
 import { useTranslation } from "react-i18next"
 import { motion } from "motion/react"
-import { ArrowRight, FileText } from "lucide-react"
+import { ArrowRight, FileText } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { StatusBadge } from "@/components/common/StatusBadge"
 import { fadeUpItem, staggerList } from "@/lib/motion"

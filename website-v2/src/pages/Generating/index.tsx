@@ -3,7 +3,7 @@ import { Link, Navigate, useLocation, useNavigate, useSearchParams } from "react
 import { useTranslation } from "react-i18next"
 import { useQuery } from "@tanstack/react-query"
 import { motion } from "motion/react"
-import { ArrowLeft, TriangleAlert } from "lucide-react"
+import { ArrowLeft, TriangleAlert } from "@/components/icons"
 import axiosInstance from "@/api/axios.instance"
 import { API_ENDPOINTS } from "@/api/endpoints"
 import { Button } from "@/components/ui/button"

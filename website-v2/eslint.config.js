@@ -25,4 +25,18 @@ export default defineConfig([
     files: ['src/components/ui/**/*.{ts,tsx}'],
     rules: { 'react-refresh/only-export-components': 'off' },
   },
+  {
+    // One icon set (Hugeicons), imported only through src/components/icons.
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: ['src/components/icons/**'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [{ name: 'lucide-react', message: 'Use "@/components/icons" (Hugeicons).' }],
+          patterns: [{ group: ['@hugeicons/*'], message: 'Use "@/components/icons", or add the icon there.' }],
+        },
+      ],
+    },
+  },
 ])

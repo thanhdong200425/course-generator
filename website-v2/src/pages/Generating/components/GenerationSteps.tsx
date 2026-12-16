@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next"
 import { AnimatePresence, motion } from "motion/react"
-import { Check, Loader2 } from "lucide-react"
+import { Check, Loader2 } from "@/components/icons"
 import { POP } from "@/lib/motion"
 import { cn } from "@/lib/utils"
 

@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next"
 import { AnimatePresence } from "motion/react"
-import { ArrowRight, Loader2 } from "lucide-react"
+import { ArrowRight, Loader2 } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import type { useFileUploads } from "../hooks/useFileUploads"
 import { FileCard } from "./FileCard"

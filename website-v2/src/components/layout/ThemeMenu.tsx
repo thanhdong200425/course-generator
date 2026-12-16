@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next"
-import { Monitor, Moon, Sun } from "lucide-react"
+import { Monitor, Moon, Sun } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,

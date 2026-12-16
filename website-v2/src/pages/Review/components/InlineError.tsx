@@ -1,4 +1,4 @@
-import { CircleAlert } from "lucide-react"
+import { CircleAlert } from "@/components/icons"
 
 /** An error for a whole dialog form (for example "Could not save the exam"). */
 export function InlineError({ message }: { message?: string | null }) {

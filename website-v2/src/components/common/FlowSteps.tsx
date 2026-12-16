@@ -1,7 +1,7 @@
 import { Fragment } from "react"
 import { useTranslation } from "react-i18next"
 import { motion } from "motion/react"
-import { Check } from "lucide-react"
+import { Check } from "@/components/icons"
 import { POP } from "@/lib/motion"
 import { cn } from "@/lib/utils"
 

@@ -1,4 +1,4 @@
-import { CircleAlert } from "lucide-react"
+import { CircleAlert } from "@/components/icons"
 
 /** An error for the whole form (for example "Invalid email or password"). */
 export function FormError({ message }: { message?: string | null }) {

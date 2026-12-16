@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next"
 import { AnimatePresence, motion } from "motion/react"
-import { AlertCircle, Check, FileText, Files, Loader2, RotateCw, Trash2 } from "lucide-react"
+import { AlertCircle, Check, FileText, Files, Loader2, RotateCw, Trash2 } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
 import { POP } from "@/lib/motion"

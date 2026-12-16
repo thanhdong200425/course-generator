@@ -25,6 +25,7 @@ No test runner. Check with build, lint, i18n:check, and the app in the browser (
 
 1. **shadcn first**: `src/components/ui/*`. Add a missing one with `npx shadcn@latest add <name>`.
    - After each add, check the imports: the CLI may write `import { cn } from "cn"`. Change it to `@/lib/utils`.
+   - The CLI also writes `lucide-react` icon imports. Change them to `@/components/icons` (lint fails otherwise).
    - The ui files are edited for style B (pill buttons, edges, spring press). Keep those edits when you update a file.
 2. **Shared app components**: `src/components/common/*` (`StatusBadge`, `FormField`, `PasswordInput`, `BrandMark`, `Celebrate`).
 3. **New component**: put it in `components/common/` (shared) or `pages/<Page>/components/` (one page only).
@@ -37,6 +38,7 @@ No test runner. Check with build, lint, i18n:check, and the app in the browser (
 - Layout: `components/layout/` (`AppShell`, `AppSidebar`, `Topbar`, `UserMenu`, `ThemeMenu`, `LanguageMenu`). Nav items: `components/layout/nav-items.ts`.
 - Theme: `components/theme/` (own provider, localStorage key `tm-theme`, class on `<html>`).
 - Reduce motion: `MotionPreferenceProvider` (localStorage `tm-reduce-motion`, class `reduce-motion` on `<html>`). Read it with `useMotionPreference()`, never motion's `useReducedMotion()`.
+- Icons: Hugeicons Stroke Rounded (free), stroke 1.5, imported only from `@/components/icons` (it keeps the old lucide names). New icon: add one line there. Options page: `docs/redesign/icon-options.html`.
 - Motion presets: `src/lib/motion.ts`. Chosen motion patterns per page: `DESIGN.md` → Motion.
 
 ## Code copied from the old app

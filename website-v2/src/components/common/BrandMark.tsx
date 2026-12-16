@@ -13,9 +13,13 @@ export function BrandMark({ compact = false, tone = "default", className }: Bran
   const { t } = useTranslation()
   return (
     <div className={cn("flex min-w-0 items-center gap-3", className)}>
-      <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-card shadow-card">
-        <img src="/favicon-48.png" alt="" className="size-6 object-contain" />
-      </span>
+      {/* The app logo is its own blue tile (public/logo.svg), so it needs no card around it.
+          On the blue hero panel a soft white outline keeps the tile shape visible. */}
+      <img
+        src="/logo.svg"
+        alt=""
+        className={cn("size-10 shrink-0 rounded-[10px]", tone === "hero" ? "ring-2 ring-white/45" : "shadow-card")}
+      />
       {!compact && (
         <span className="min-w-0">
           <span
