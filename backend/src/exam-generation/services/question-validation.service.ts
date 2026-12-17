@@ -1,6 +1,11 @@
 import { Injectable } from '@nestjs/common';
 import { GeneratedQuestion } from '../types/question.types';
 
+type QuestionToValidate = Pick<
+  GeneratedQuestion,
+  'question' | 'options' | 'correctOptions'
+>;
+
 export type QuestionValidationIssues =
   | 'OPTIONS_COUNT_NOT_4'
   | 'OPTIONS_EMPTY'
@@ -21,7 +26,7 @@ export class QuestionValidationService {
   Run validators in order and return the first failing result.
   If all checks pass, returns isValid true with an empty issues array.
   */
-  validateQuestions(questions: GeneratedQuestion[]): QuestionValidationResult {
+  validateQuestions(questions: QuestionToValidate[]): QuestionValidationResult {
     const optionsQuantityResult = this.validateOptionsQuantity(questions);
     if (!optionsQuantityResult.isValid) {
       return optionsQuantityResult;
@@ -56,7 +61,7 @@ export class QuestionValidationService {
   Each question must have exactly 4 options.
   */
   private validateOptionsQuantity(
-    questions: GeneratedQuestion[],
+    questions: QuestionToValidate[],
   ): QuestionValidationResult {
     const currentIssues: QuestionValidationIssues[] = [];
     for (const question of questions) {
@@ -80,7 +85,7 @@ export class QuestionValidationService {
   Each option must contain non-whitespace characters after trim.
   */
   private validateOptionsEmpty(
-    questions: GeneratedQuestion[],
+    questions: QuestionToValidate[],
   ): QuestionValidationResult {
     const currentIssues: QuestionValidationIssues[] = [];
     for (const question of questions) {
@@ -102,7 +107,7 @@ export class QuestionValidationService {
   Duplicates are tracked across the entire question list.
   */
   private validateOptionsDuplicate(
-    questions: GeneratedQuestion[],
+    questions: QuestionToValidate[],
   ): QuestionValidationResult {
     const currentIssues: QuestionValidationIssues[] = [];
     for (const [index, question] of questions.entries()) {
@@ -131,7 +136,7 @@ export class QuestionValidationService {
   Matching uses strict equality.
   */
   private validateCorrectOptionsInOptions(
-    questions: GeneratedQuestion[],
+    questions: QuestionToValidate[],
   ): QuestionValidationResult {
     const currentIssues: QuestionValidationIssues[] = [];
     questions.forEach((question) => {
@@ -162,7 +167,7 @@ export class QuestionValidationService {
   Each stem must be at least 3 characters long.
   */
   private validateStemLength(
-    questions: GeneratedQuestion[],
+    questions: QuestionToValidate[],
   ): QuestionValidationResult {
     const currentIssues: QuestionValidationIssues[] = [];
     for (const question of questions) {

@@ -1,3 +1,5 @@
+import type { QuestionSourceInfo } from "../models/question-source.model";
+
 /**
  * Matches backend `GenerateQuestionsDto` (snake_case in JSON).
  * @see backend/src/exam-generation/dto/generate-questions.dto.ts
@@ -27,4 +29,6 @@ export interface GeneratedQuestionResponse {
   /** Verbatim correct choice text(s) from `options`. */
   correctOptions: string[];
   difficulty: GeneratedQuestionDifficulty;
+  /** Chunk snapshot. Absent on jobs from before source citations. */
+  sourceInfo?: QuestionSourceInfo | null;
 }

@@ -1,3 +1,5 @@
+import type { ChunkWithPages } from '../upload/pdf/chunk-pages';
+
 export interface QdrantPoint {
   id: string;
   vector: number[];
@@ -5,7 +7,7 @@ export interface QdrantPoint {
 }
 
 export interface QdrantUpsertPayload {
-  chunks: string[];
+  chunks: ChunkWithPages[];
   subjectName: string;
   chapterIndex: number;
   pdfUploadId: string;

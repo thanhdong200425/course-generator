@@ -1,5 +1,7 @@
+import type { ChunkWithPages } from '../upload/pdf/chunk-pages';
+
 export interface MongoDBChunkPayload {
-  chunks: string[];
+  chunks: ChunkWithPages[];
   chapterId: string;
   pdfUploadId: string;
 }

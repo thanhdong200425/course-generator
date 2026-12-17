@@ -5,9 +5,47 @@ import {
 } from '@nestjs/common';
 import { GoogleGenerativeAIEmbeddings } from '@langchain/google-genai';
 import { QdrantClient } from '@qdrant/js-client-rest';
+import { chunkIndexFromChunkId } from './question-source.service';
 import { RetrievedChunk } from '../types/question.types';
 import { ConfigService } from '@nestjs/config';
 import { Embeddings } from '@langchain/core/embeddings';
+
+function finiteNumber(value: unknown): number | undefined {
+  return typeof value === 'number' && Number.isFinite(value)
+    ? value
+    : undefined;
+}
+
+/**
+ * Copy retrieval payload fields onto a chunk.
+ * `chunkIndex` comes from the payload, or from the `chunkId` suffix when the
+ * payload does not have it. Missing page numbers stay null.
+ */
+export function mapUploadChunkPayload(
+  payload: Record<string, unknown>,
+  score?: number,
+): RetrievedChunk | null {
+  const content = payload.content;
+  if (typeof content !== 'string' || !content.trim()) return null;
+
+  const chunkId =
+    typeof payload.chunkId === 'string' ? payload.chunkId : undefined;
+
+  return {
+    content,
+    subject: typeof payload.subject === 'string' ? payload.subject : undefined,
+    chapter: typeof payload.chapter === 'number' ? payload.chapter : undefined,
+    chunkId,
+    pdfUploadId:
+      typeof payload.pdfUploadId === 'string' ? payload.pdfUploadId : undefined,
+    chunkIndex:
+      finiteNumber(payload.chunkIndex) ??
+      (chunkId ? chunkIndexFromChunkId(chunkId) : undefined),
+    pageStart: finiteNumber(payload.pageStart) ?? null,
+    pageEnd: finiteNumber(payload.pageEnd) ?? null,
+    score,
+  };
+}
 
 @Injectable()
 export class ChapterRetrievalService {
@@ -139,18 +177,9 @@ export class ChapterRetrievalService {
       for (const point of points) {
         const payload = point.payload as Record<string, unknown> | null;
         if (!payload) continue;
-        const content = payload.content;
-        if (typeof content !== 'string' || !content.trim()) continue;
-        chunks.push({
-          content,
-          subject:
-            typeof payload.subject === 'string' ? payload.subject : undefined,
-          chapter:
-            typeof payload.chapter === 'number' ? payload.chapter : undefined,
-          chunkId:
-            typeof payload.chunkId === 'string' ? payload.chunkId : undefined,
-          score: point.score,
-        });
+        const chunk = mapUploadChunkPayload(payload, point.score);
+        if (!chunk) continue;
+        chunks.push(chunk);
       }
 
       this.logRetrievedChunks(query ?? 'bài tập', chunks);

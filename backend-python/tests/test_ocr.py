@@ -27,7 +27,9 @@ def test_scanned_book_has_no_text_layer_so_ocr_is_used():
 
 
 def test_ocr_keeps_vietnamese_diacritics():
-    text = main.ocr_pdf(str(BOOK), [PAGE_16])
+    pages = main.ocr_pdf(str(BOOK), [PAGE_16])
+    assert [page["page"] for page in pages] == [PAGE_16 + 1]
+    text = "\n\n".join(page["text"] for page in pages)
 
     for phrase in [
         "Phép cộng và phép nhân các số tự nhiên",

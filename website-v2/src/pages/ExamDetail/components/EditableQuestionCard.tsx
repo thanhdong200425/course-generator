@@ -5,6 +5,7 @@ import { Controller, useFieldArray, useWatch, type Control, type UseFormRegister
 import { DndContext, KeyboardSensor, PointerSensor, closestCenter, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core"
 import { SortableContext, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from "@dnd-kit/sortable"
 import { CSS } from "@dnd-kit/utilities"
+import { QuestionSourceField } from "@/components/common/question-source"
 import { GripVertical, Lightbulb, Trash2 } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
@@ -102,13 +103,13 @@ export function EditableQuestionCard({ id, index, control, register, setValue, o
           <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-accent text-sm font-extrabold text-accent-foreground tabular-nums" aria-hidden>
             {String(number).padStart(2, "0")}
           </span>
-          <div className="ml-auto flex items-center gap-1">
+          <div className="ml-auto flex flex-wrap items-center justify-end gap-1">
+            <QuestionSourceField control={control} index={index} />
             <Controller
               control={control}
               name={`questions.${index}.difficulty`}
               render={({ field }) => <DifficultySelect value={field.value} onChange={field.onChange} />}
             />
-            {/* Space for a future "Nguồn" (source) button. Not built yet. */}
             <Tooltip>
               <TooltipTrigger asChild>
                 <Button

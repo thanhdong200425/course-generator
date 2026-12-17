@@ -51,7 +51,10 @@ def page_texts(pdf: Path) -> list[str]:
 
     with fitz.open(pdf) as doc:
         count = len(doc)
-    texts = [main.ocr_pdf(str(pdf), [i]) for i in range(count)]
+    texts = [
+        "\n\n".join(page["text"] for page in main.ocr_pdf(str(pdf), [i]))
+        for i in range(count)
+    ]
     cache.parent.mkdir(parents=True, exist_ok=True)
     cache.write_text(json.dumps(texts, ensure_ascii=False))
     return texts

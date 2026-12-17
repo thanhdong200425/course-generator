@@ -58,10 +58,15 @@ export const buildFormQuestions = (exam: Exam): EditFormQuestion[] =>
       explanation: q.explanation ?? "",
       correctIndex: correctIndexOf(q),
       options: [q.optionA, q.optionB, q.optionC, q.optionD].map((text) => ({ text })),
+      ...(q.sourceInfo ? { sourceInfo: q.sourceInfo } : {}),
     }
   })
 
-/** Convert a form question into the API question body. */
+/**
+ * Body for POST /questions and PATCH /questions/:id.
+ * sourceInfo is left out: the update route rejects fields it does not declare,
+ * and a question the teacher adds by hand has no source.
+ */
 export function toQuestionBody(q: QuestionFormField): QuestionBody {
   const opts = [0, 1, 2, 3].map((k) => q.options[k]?.text ?? "")
   return {
@@ -90,6 +95,7 @@ export const isQuestionChanged = (q: Question, body: QuestionBody): boolean =>
 /** True when a question has no text or a missing option (the save is blocked then). */
 export const isQuestionIncomplete = (q: QuestionFormField): boolean => !q.text.trim() || [0, 1, 2, 3].some((k) => !q.options[k]?.text.trim())
 
+/** A question the teacher adds by hand. No ids and no sourceInfo, so the card shows no Source button. */
 export const blankFormQuestion = (): EditFormQuestion => ({
   itemId: null,
   questionId: null,

@@ -6,6 +6,10 @@ import {
   ForbiddenException,
 } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
+import {
+  STUDENT_QUESTION_OMIT,
+  toStudentStartQuestion,
+} from '../questions/present-question';
 import { CreateExamSessionDto } from './dto/create-exam-session.dto';
 import { SubmitExamDto } from './dto/submit-exam.dto';
 import type {
@@ -406,7 +410,7 @@ export class ExamSessionsService {
           include: {
             examItems: {
               include: {
-                question: true,
+                question: { omit: STUDENT_QUESTION_OMIT },
               },
               orderBy: {
                 orderIndex: 'asc',
@@ -455,17 +459,9 @@ export class ExamSessionsService {
     });
 
     // 5. Return questions WITHOUT correct answers
-    const questions = session.exam.examItems.map((item) => ({
-      questionId: item.question.id,
-      text: item.question.name, // The field is called 'name' in schema for the question text!
-      options: [
-        item.question.optionA,
-        item.question.optionB,
-        item.question.optionC,
-        item.question.optionD,
-      ],
-      order: item.orderIndex,
-    }));
+    const questions = session.exam.examItems.map((item) =>
+      toStudentStartQuestion(item),
+    );
 
     return {
       submissionId: submission.id,
@@ -491,7 +487,7 @@ export class ExamSessionsService {
               include: {
                 examItems: {
                   include: {
-                    question: true,
+                    question: { omit: STUDENT_QUESTION_OMIT },
                   },
                 },
               },

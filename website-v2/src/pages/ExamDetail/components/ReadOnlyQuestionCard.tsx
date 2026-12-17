@@ -1,6 +1,7 @@
 import { useId, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { motion } from "motion/react"
+import { NoSourceBadge, QuestionSourceButton } from "@/components/common/question-source"
 import { Check, ChevronDown, Lightbulb } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { fadeUpItem } from "@/lib/motion"
@@ -48,8 +49,9 @@ export function ReadOnlyQuestionCard({ question, number }: Props) {
             </span>
             <p className="leading-relaxed font-bold">{question.name}</p>
           </div>
-          <div className="flex shrink-0 items-center gap-1">
-            {/* Space for a future "Nguồn" (source) button. Not built yet. */}
+          <div className="flex shrink-0 flex-wrap items-center justify-end gap-1">
+            <NoSourceBadge sourceInfo={question.sourceInfo} />
+            <QuestionSourceButton sourceInfo={question.sourceInfo} current={{ question: question.name, options }} />
             <Button
               variant="ghost"
               size="icon"

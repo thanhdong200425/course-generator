@@ -19,6 +19,7 @@ import type {
   GenerateQuestionsRequestBody,
 } from "../types/dtos/generate-questions.dto";
 import type { ExamListItem } from "../types/models/exam.model";
+import type { QuestionSourceInfo } from "../types/models/question-source.model";
 
 /**
  * POST `/generate-questions` — shared axios instance (auth + response unwrap).
@@ -73,6 +74,8 @@ export interface SaveCompleteExamPayload {
     correctAnswer: string;
     difficulty: string;
     explanation?: string;
+    /** Generation snapshot. Omitted for questions the teacher added by hand. */
+    sourceInfo?: QuestionSourceInfo;
   }[];
 }
 

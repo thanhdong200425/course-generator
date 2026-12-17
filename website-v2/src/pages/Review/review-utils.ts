@@ -57,6 +57,8 @@ export function buildSavePayload(title: string, questions: QuestionFormField[]):
       correctAnswer: OPTION_LETTERS[q.correctIndex] ?? "A",
       difficulty: q.difficulty.toUpperCase(),
       explanation: q.explanation,
+      // Hand-added questions have no snapshot, so the field is left off the body.
+      ...(q.sourceInfo ? { sourceInfo: q.sourceInfo } : {}),
     })),
   }
 }

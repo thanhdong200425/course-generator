@@ -1,5 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
+import { STUDENT_QUESTION_OMIT } from '../questions/present-question';
 import type {
   StudentAnalyticsMetricsDto,
   StudentAnalyticsRange,
@@ -411,7 +412,7 @@ export class StudentAnalyticsService {
                 subject: true,
                 examItems: {
                   orderBy: { orderIndex: 'asc' },
-                  include: { question: true },
+                  include: { question: { omit: STUDENT_QUESTION_OMIT } },
                 },
               },
             },

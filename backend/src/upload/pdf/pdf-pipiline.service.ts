@@ -14,6 +14,7 @@ import { ConfigService } from '@nestjs/config';
 import { PrismaService } from '../../prisma/prisma.service';
 import { MongodbService } from '../../mongodb/mongodb.service';
 import { QdrantService } from '../../qdrant/qdrant.service';
+import { chunkPages, pagesFromExtractResult } from './chunk-pages';
 
 /**
  * OCR of a scanned book runs on CPU. Tesseract takes about 0.5 s per page on a
@@ -164,14 +165,13 @@ export class PdfPipelineService {
       }
 
       const result = (await response.json()) as {
-        text: string;
-        numPages: number;
+        text?: string;
+        pages?: unknown;
       };
-      const cleanedText = this.cleanText(result.text);
 
       // Chia chunk
       await this.updateProgress(pdfUploadId, 40, 'CHUNKING');
-      const chunks = this.chunkText(cleanedText);
+      const chunks = chunkPages(pagesFromExtractResult(result));
       this.logger.log(`Chunked into ${chunks.length} chunks`);
 
       // Lưu vào MongoDB
@@ -201,28 +201,6 @@ export class PdfPipelineService {
       });
       throw error;
     }
-  }
-
-  // ─── Utilities ──────────────────────────────────────────────────────────────
-
-  private cleanText(raw: string): string {
-    return raw
-      .replace(/\n{3,}/g, '\n\n') // nhiều dòng trống liên tiếp
-      .trim();
-  }
-
-  private chunkText(text: string): string[] {
-    const CHUNK_SIZE = 1000;
-    const OVERLAP = 200;
-    const step = CHUNK_SIZE - OVERLAP;
-    const chunks: string[] = [];
-
-    for (let start = 0; start < text.length; start += step) {
-      const chunk = text.slice(start, start + CHUNK_SIZE).trim();
-      if (chunk.length > 0) chunks.push(chunk);
-    }
-
-    return chunks;
   }
 
   async updateProgress(

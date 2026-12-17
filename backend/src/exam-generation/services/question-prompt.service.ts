@@ -97,7 +97,7 @@ export class QuestionPromptService {
     focus?: string;
   }): string {
     const context = params.chunks
-      .map((chunk, index) => `Chunk ${index + 1}:\n${chunk.content}`)
+      .map((chunk, index) => `[C${index + 1}]\n${chunk.content}`)
       .join('\n\n');
 
     const focus = params.focus?.trim();
@@ -120,8 +120,12 @@ export class QuestionPromptService {
       'Difficulty levels: "easy" = recall of a single fact or definition; "medium" = applying, comparing, or interpreting a concept; "hard" = multi-step reasoning or synthesising several concepts.',
       'Tag every question with a "difficulty" field whose value is exactly "easy", "medium", or "hard", matching the distribution above.',
       'All questions, options, and answers must be written in Vietnamese.',
-      'Return ONLY valid JSON (no markdown, no backticks) as an array with this schema:',
-      '[{"question":"...","options":["A","B","C","D"],"answer":"...","correctOptions":["..."],"difficulty":"easy|medium|hard"}]',
+      'Each context chunk is labelled [C1], [C2], and so on. For every question, set "sourceChunkLabels" to 1 or 2 labels of chunks you actually used, such as ["C1"] or ["C1","C3"].',
+      'Set "sourceQuote" to one short contiguous sentence copied character-for-character from a single cited chunk. Stay under 160 characters. Include markdown markers such as **, _, and backticks and any other symbols in that span.',
+      'Do not paraphrase, do not drop characters, do not skip text, and do not append the list of answer choices. If the chunk says "kết quả là **A.** 69", the quote is "kết quả là **A.** 69", not "kết quả là A. 69".',
+      'If you cannot copy one contiguous excerpt, set "sourceQuote" to an empty string.',
+      'Return ONLY valid JSON (no markdown, no backticks) as an object with this schema:',
+      '{"questions":[{"question":"...","options":["A","B","C","D"],"answer":"...","correctOptions":["..."],"difficulty":"easy|medium|hard","sourceChunkLabels":["C1"],"sourceQuote":"..."}]}',
       '',
       'Context:',
       context,

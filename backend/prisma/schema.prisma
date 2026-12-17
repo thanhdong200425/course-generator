@@ -172,6 +172,7 @@ model Question {
   correctAnswer String
   difficulty    DifficultyLevel
   source        String?
+  sourceInfo    Json?
   status        QuestionStatus  @default(DRAFT)
   createdAt     DateTime        @default(now())
   updatedAt     DateTime        @updatedAt

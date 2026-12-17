@@ -769,6 +769,15 @@
     "correct": "Correct",
     "markCorrect": "Mark correct"
   },
+  "questionSource": {
+    "button": "Source",
+    "description": "The textbook passage this question was written from.",
+    "noSource": "No source",
+    "edited": "edited",
+    "page": "Page {{page}}",
+    "pageRange": "Pages {{start}}–{{end}}",
+    "passage": "Source passage"
+  },
   "profile": {
     "title": "My Profile",
     "subtitle": "Manage your academic identity and teaching preferences.",

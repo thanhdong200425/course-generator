@@ -78,19 +78,22 @@ export class QdrantService implements OnModuleInit {
         return;
       }
 
-      for (const [index, chunk] of chunks.entries()) {
-        const vector = await this.embeddings.embedQuery(chunk);
+      for (const chunk of chunks) {
+        const vector = await this.embeddings.embedQuery(chunk.content);
         points.push({
           id: crypto.randomUUID(),
           vector,
           payload: {
-            // Stable id: same upload + same chunk order gives the same id.
-            // The index matches `chunkIndex` in MongoDB (same `chunks` array).
-            chunkId: buildChunkId(pdfUploadId, index),
-            content: chunk,
+            // Stable id: same upload + same kept-chunk index gives the same id.
+            // chunkIndex matches the MongoDB document for this chunk.
+            chunkId: buildChunkId(pdfUploadId, chunk.chunkIndex),
+            content: chunk.content,
             subject: subjectName,
             chapter: chapterIndex,
             pdfUploadId,
+            chunkIndex: chunk.chunkIndex,
+            pageStart: chunk.pageStart ?? null,
+            pageEnd: chunk.pageEnd ?? null,
           },
         });
       }

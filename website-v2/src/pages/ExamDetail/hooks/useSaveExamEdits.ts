@@ -66,6 +66,7 @@ export function useSaveExamEdits(exam: Exam) {
       // 2. Walk the edited list in order: create new, patch changed existing.
       const orderedItemIds: string[] = []
       for (let i = 0; i < content.length; i++) {
+        // body has no sourceInfo. PATCH /questions/:id rejects it, and a new question has none.
         const body = toQuestionBody(content[i])
         const m = meta[i]
         if (!m?.itemId) {

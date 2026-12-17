@@ -4,6 +4,7 @@ import { Exam, Prisma } from '@prisma/client';
 import { QuestionsService } from '../questions/questions.service';
 import { ExamItemsService } from '../exam-questions/exam-questions.service';
 import { SaveCompleteExamDto } from './dto/save-complete-exam.dto';
+import { sourceInfoToJson } from '../questions/dto/question-source-info.dto';
 
 @Injectable()
 export class ExamsService {
@@ -53,6 +54,9 @@ export class ExamsService {
             difficulty: q.difficulty || 'MEDIUM',
             ...(chapterId ? { chapter: { connect: { id: chapterId } } } : {}),
             status: 'APPROVED',
+            ...(q.sourceInfo
+              ? { sourceInfo: sourceInfoToJson(q.sourceInfo) }
+              : {}),
           },
           tx,
         );

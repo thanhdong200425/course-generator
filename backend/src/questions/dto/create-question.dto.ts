@@ -1,11 +1,14 @@
+import { Type } from 'class-transformer';
 import {
   IsEnum,
   IsNotEmpty,
   IsOptional,
   IsString,
   IsUUID,
+  ValidateNested,
 } from 'class-validator';
 import { DifficultyLevel, QuestionStatus } from '@prisma/client';
+import { QuestionSourceInfoDto } from './question-source-info.dto';
 
 export class CreateQuestionDto {
   @IsUUID()
@@ -55,4 +58,9 @@ export class CreateQuestionDto {
   @IsEnum(QuestionStatus)
   @IsOptional()
   status?: QuestionStatus;
+
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => QuestionSourceInfoDto)
+  sourceInfo?: QuestionSourceInfoDto;
 }

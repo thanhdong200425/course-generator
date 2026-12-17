@@ -89,6 +89,8 @@ export function transformQuestions(
       explanation: q.answer,
       correctIndex: correctIndex >= 0 ? correctIndex : 0,
       options: q.options.map((text) => ({ text })),
+      // Passthrough. The draft stores these form values, so the snapshot survives a refresh.
+      ...(q.sourceInfo ? { sourceInfo: q.sourceInfo } : {}),
     };
   });
 }

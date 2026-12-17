@@ -1,17 +1,23 @@
 import { Injectable, ServiceUnavailableException } from '@nestjs/common';
-import type { BaseChatModel } from '@langchain/core/language_models/chat_models';
 import { Annotation, StateGraph } from '@langchain/langgraph';
 import { ConfigService } from '@nestjs/config';
-import { createQuestionLlm } from '../factories/create-question-llm.factory';
+import {
+  createQuestionLlm,
+  createStructuredQuestionLlm,
+  type StructuredQuestionLlm,
+} from '../factories/create-question-llm.factory';
 import { ChapterRetrievalService } from './chapter-retrieval.service';
 import { QuestionPromptService } from './question-prompt.service';
 import {
   DifficultyCounts,
   DifficultyDistribution,
+  DifficultyLevel,
   GeneratedQuestion,
+  ParsedQuestionDraft,
   RetrievedChunk,
 } from '../types/question.types';
 import { QuestionValidationService } from './question-validation.service';
+import { QuestionSourceService } from './question-source.service';
 
 export interface QuestionGenerationUsage {
   promptTokens: number;
@@ -34,7 +40,7 @@ const QuestionGenerationState = Annotation.Root({
 
 @Injectable()
 export class QuestionGenerationGraphService {
-  private readonly llm: BaseChatModel;
+  private readonly structuredLlm: StructuredQuestionLlm;
   private readonly modelLabel: string;
 
   constructor(
@@ -42,9 +48,10 @@ export class QuestionGenerationGraphService {
     private readonly questionPromptService: QuestionPromptService,
     private readonly configService: ConfigService,
     private readonly questionValidationService: QuestionValidationService,
+    private readonly questionSourceService: QuestionSourceService,
   ) {
     const { llm, modelName } = createQuestionLlm(configService);
-    this.llm = llm;
+    this.structuredLlm = createStructuredQuestionLlm(llm);
     this.modelLabel = modelName;
   }
 
@@ -111,17 +118,18 @@ export class QuestionGenerationGraphService {
         return { prompt };
       })
       .addNode('generateQuestions', async (state) => {
-        let content = '';
+        let parsedOutput: unknown;
+        let rawModelOutput = '';
         let usage: QuestionGenerationUsage = {
           promptTokens: 0,
           completionTokens: 0,
         };
         try {
-          const response = await this.llm.invoke(state.prompt);
-          content =
-            typeof response.content === 'string' ? response.content : '';
+          const response = await this.structuredLlm.invoke(state.prompt);
+          parsedOutput = response.parsed;
+          rawModelOutput = JSON.stringify(response.parsed ?? null);
           const meta = (
-            response as {
+            response.raw as {
               usage_metadata?: {
                 input_tokens?: number;
                 output_tokens?: number;
@@ -153,27 +161,32 @@ export class QuestionGenerationGraphService {
           );
         }
 
-        const parsed = this.parseAndValidateQuestions(
-          content,
+        const drafts = this.parseAndValidateQuestions(
+          parsedOutput,
           state.numQuestions,
         );
 
         const { isValid, issues } =
-          this.questionValidationService.validateQuestions(parsed);
+          this.questionValidationService.validateQuestions(drafts);
         if (!isValid) {
           const uniqueIssues = [...new Set(issues)];
           const issueSummary = uniqueIssues.join(', ');
           console.error('[VALIDATION FAILED]', {
-            numQuestions: parsed.length,
+            numQuestions: drafts.length,
             issues: uniqueIssues,
           });
           throw new ServiceUnavailableException(
-            `Validation failed: [${issueSummary}] found in ${parsed.length} generated questions.`,
+            `Validation failed: [${issueSummary}] found in ${drafts.length} generated questions.`,
           );
         }
 
+        const questions = await this.questionSourceService.attachSourceInfo(
+          drafts,
+          state.chunks ?? [],
+        );
+
         await report(85);
-        return { rawModelOutput: content, questions: parsed, usage };
+        return { rawModelOutput, questions, usage };
       })
       .addEdge('__start__', 'buildQuery')
       .addEdge('buildQuery', 'retrieveContext')
@@ -203,105 +216,115 @@ export class QuestionGenerationGraphService {
     };
   }
 
+  /**
+   * Accepts the object from structured output. A string is still accepted
+   * because the eval harness calls this private method with raw model text.
+   */
   private parseAndValidateQuestions(
-    modelOutput: string,
+    modelOutput: unknown,
     expectedCount: number,
-  ): GeneratedQuestion[] {
-    const normalized = modelOutput
-      .replace(/^```json\s*/i, '')
-      .replace(/^```\s*/i, '')
-      .replace(/\s*```$/i, '')
-      .trim();
-
-    let parsed: unknown;
-    try {
-      parsed = JSON.parse(normalized);
-    } catch {
+  ): ParsedQuestionDraft[] {
+    const parsed = this.unwrapModelOutput(modelOutput);
+    if (
+      typeof parsed !== 'object' ||
+      parsed === null ||
+      !('questions' in parsed) ||
+      !Array.isArray((parsed as { questions: unknown }).questions)
+    ) {
       throw new ServiceUnavailableException(
-        'The model returned invalid JSON for generated questions.',
+        'The model response must be a JSON object with a questions array.',
       );
     }
 
-    if (!Array.isArray(parsed)) {
-      throw new ServiceUnavailableException(
-        'The model response must be a JSON array of questions.',
-      );
-    }
+    const validated = (parsed as { questions: unknown[] }).questions.map(
+      (item) => {
+        if (typeof item !== 'object' || item === null) {
+          throw new ServiceUnavailableException(
+            'Question item must be an object.',
+          );
+        }
 
-    const validated = parsed.map((item) => {
-      if (typeof item !== 'object' || item === null) {
-        throw new ServiceUnavailableException(
-          'Question item must be an object.',
-        );
-      }
+        const record = item as Record<string, unknown>;
+        const {
+          question,
+          options,
+          answer,
+          correctOptions: correctOptionsRaw,
+          difficulty,
+          sourceChunkLabels,
+          sourceQuote,
+        } = record;
 
-      const record = item as Record<string, unknown>;
-      const {
-        question,
-        options,
-        answer,
-        correctOptions: correctOptionsRaw,
-        difficulty,
-      } = record;
+        if (typeof question !== 'string' || !question.trim()) {
+          throw new ServiceUnavailableException(
+            'Question text is missing or invalid.',
+          );
+        }
+        if (!Array.isArray(options) || options.length !== 4) {
+          throw new ServiceUnavailableException(
+            'Each question must include exactly 4 options.',
+          );
+        }
+        if (
+          !options.every(
+            (opt) => typeof opt === 'string' && opt.trim().length > 0,
+          )
+        ) {
+          throw new ServiceUnavailableException(
+            'All options must be non-empty strings.',
+          );
+        }
+        if (typeof answer !== 'string' || !answer.trim()) {
+          throw new ServiceUnavailableException(
+            'Question answer is missing or invalid.',
+          );
+        }
+        if (
+          !Array.isArray(correctOptionsRaw) ||
+          correctOptionsRaw.length !== 1 ||
+          typeof correctOptionsRaw[0] !== 'string' ||
+          !correctOptionsRaw[0].trim()
+        ) {
+          throw new ServiceUnavailableException(
+            'Each question must include correctOptions as an array of exactly one non-empty string.',
+          );
+        }
+        const correctOption = correctOptionsRaw[0];
+        if (!options.includes(correctOption)) {
+          throw new ServiceUnavailableException(
+            'Each correctOptions entry must match one option verbatim.',
+          );
+        }
+        if (!isDifficultyLevel(difficulty)) {
+          throw new ServiceUnavailableException(
+            'Each question must include a difficulty of "easy", "medium", or "hard".',
+          );
+        }
+        if (
+          !Array.isArray(sourceChunkLabels) ||
+          !sourceChunkLabels.every((label) => typeof label === 'string')
+        ) {
+          throw new ServiceUnavailableException(
+            'Each question must include sourceChunkLabels as an array of strings.',
+          );
+        }
+        if (typeof sourceQuote !== 'string') {
+          throw new ServiceUnavailableException(
+            'Each question must include sourceQuote as a string.',
+          );
+        }
 
-      if (typeof question !== 'string' || !question.trim()) {
-        throw new ServiceUnavailableException(
-          'Question text is missing or invalid.',
-        );
-      }
-      if (!Array.isArray(options) || options.length !== 4) {
-        throw new ServiceUnavailableException(
-          'Each question must include exactly 4 options.',
-        );
-      }
-      if (
-        !options.every(
-          (opt) => typeof opt === 'string' && opt.trim().length > 0,
-        )
-      ) {
-        throw new ServiceUnavailableException(
-          'All options must be non-empty strings.',
-        );
-      }
-      if (typeof answer !== 'string' || !answer.trim()) {
-        throw new ServiceUnavailableException(
-          'Question answer is missing or invalid.',
-        );
-      }
-      if (
-        !Array.isArray(correctOptionsRaw) ||
-        correctOptionsRaw.length !== 1 ||
-        typeof correctOptionsRaw[0] !== 'string' ||
-        !correctOptionsRaw[0].trim()
-      ) {
-        throw new ServiceUnavailableException(
-          'Each question must include correctOptions as an array of exactly one non-empty string.',
-        );
-      }
-      const correctOption = correctOptionsRaw[0];
-      if (!options.includes(correctOption)) {
-        throw new ServiceUnavailableException(
-          'Each correctOptions entry must match one option verbatim.',
-        );
-      }
-      if (
-        difficulty !== 'easy' &&
-        difficulty !== 'medium' &&
-        difficulty !== 'hard'
-      ) {
-        throw new ServiceUnavailableException(
-          'Each question must include a difficulty of "easy", "medium", or "hard".',
-        );
-      }
-
-      return {
-        question,
-        options: options as [string, string, string, string],
-        answer: answer.trim(),
-        correctOptions: [correctOption],
-        difficulty,
-      } as GeneratedQuestion;
-    });
+        return {
+          question,
+          options: options as [string, string, string, string],
+          answer: answer.trim(),
+          correctOptions: [correctOption],
+          difficulty,
+          sourceChunkLabels,
+          sourceQuote,
+        };
+      },
+    );
 
     if (validated.length !== expectedCount) {
       throw new ServiceUnavailableException(
@@ -311,4 +334,24 @@ export class QuestionGenerationGraphService {
 
     return validated;
   }
+
+  private unwrapModelOutput(modelOutput: unknown): unknown {
+    if (typeof modelOutput !== 'string') return modelOutput;
+    const normalized = modelOutput
+      .replace(/^```json\s*/i, '')
+      .replace(/^```\s*/i, '')
+      .replace(/\s*```$/i, '')
+      .trim();
+    try {
+      return JSON.parse(normalized);
+    } catch {
+      throw new ServiceUnavailableException(
+        'The model returned invalid JSON for generated questions.',
+      );
+    }
+  }
+}
+
+function isDifficultyLevel(value: unknown): value is DifficultyLevel {
+  return value === 'easy' || value === 'medium' || value === 'hard';
 }

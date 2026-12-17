@@ -34,12 +34,16 @@ def _render_page_gray(page: fitz.Page) -> Image.Image:
     return Image.frombytes("L", (pix.width, pix.height), pix.samples)
 
 
-def ocr_pdf(pdf_path: str, page_list: list[int] | None) -> str:
-    """OCR only the selected pages (0-based), one page at a time."""
+def ocr_pdf(pdf_path: str, page_list: list[int] | None) -> list[dict]:
+    """OCR the selected pages (0-based indices), in physical page order.
+
+    Each item is {"page": 1-based physical page, "text": stripped OCR text}.
+    A page with no recognized text is included with text "".
+    """
     doc = fitz.open(pdf_path)
     try:
         indices = _page_indices(doc, page_list)
-        parts: list[str] = []
+        pages: list[dict] = []
         for done, index in enumerate(indices, start=1):
             started = time.monotonic()
             image = _render_page_gray(doc[index])
@@ -50,22 +54,20 @@ def ocr_pdf(pdf_path: str, page_list: list[int] | None) -> str:
                     "Tesseract is not installed. Mac: brew install tesseract. "
                     "Ubuntu/Debian: apt install tesseract-ocr"
                 ) from e
-            text = text.strip()
-            if text:
-                parts.append(text)
+            pages.append({"page": index + 1, "text": text.strip()})
             print(
                 f"[ocr] page {index + 1} ({done}/{len(indices)}) "
                 f"in {time.monotonic() - started:.1f}s",
                 flush=True,
             )
-        return "\n\n".join(parts)
+        return pages
     finally:
         doc.close()
 
 
 def _page_indices(doc: fitz.Document, page_list: list[int] | None) -> list[int]:
     if page_list is not None:
-        return [i for i in page_list if 0 <= i < len(doc)]
+        return sorted(i for i in page_list if 0 <= i < len(doc))
     return list(range(len(doc)))
 
 
@@ -75,6 +77,74 @@ def pdf_needs_ocr(doc: fitz.Document, page_list: list[int] | None) -> bool:
         return True
     total_chars = sum(len(doc[i].get_text("text").strip()) for i in indices)
     return (total_chars / len(indices)) < MIN_NATIVE_CHARS_PER_PAGE
+
+
+def _physical_page_number(chunk: dict) -> int:
+    """1-based physical page on a pymupdf4llm page chunk.
+
+    Installed pymupdf4llm 1.27.2.3 runs in layout mode: the number is
+    metadata["page_number"], already page.number + 1. The non-layout helper
+    stores that same 1-based number at metadata["page"].
+    """
+    metadata = chunk.get("metadata") or {}
+    raw = metadata.get("page_number")
+    if raw is None:
+        raw = metadata.get("page")
+    if isinstance(raw, bool) or not isinstance(raw, int):
+        raise RuntimeError("pymupdf4llm page chunk is missing a page number")
+    return raw
+
+
+def _pages_from_markdown(
+    pdf_path: str, page_list: list[int] | None, num_pages: int
+) -> list[dict]:
+    chunks = pymupdf4llm.to_markdown(
+        pdf_path,
+        pages=page_list,
+        ignore_graphics=True,
+        page_chunks=True,
+    )
+    if not isinstance(chunks, list):
+        raise RuntimeError("pymupdf4llm page_chunks did not return per-page chunks")
+
+    by_page: dict[int, str] = {}
+    for chunk in chunks:
+        if not isinstance(chunk, dict):
+            raise RuntimeError("pymupdf4llm page chunk was not an object")
+        text = chunk.get("text") or ""
+        if not isinstance(text, str):
+            text = str(text)
+        by_page[_physical_page_number(chunk)] = text
+
+    if page_list is None:
+        numbers = range(1, num_pages + 1)
+    else:
+        numbers = sorted({i + 1 for i in page_list if 0 <= i < num_pages})
+    # A selected page the library omits is still returned, with empty text.
+    return [{"page": number, "text": by_page.get(number, "")} for number in numbers]
+
+
+def extract_pdf_pages(pdf_path: str, page_list: list[int] | None) -> dict:
+    doc = fitz.open(pdf_path)
+    try:
+        num_pages = len(doc)
+        use_ocr = pdf_needs_ocr(doc, page_list)
+    finally:
+        doc.close()
+
+    if use_ocr:
+        pages = ocr_pdf(pdf_path, page_list)
+    else:
+        pages = _pages_from_markdown(pdf_path, page_list, num_pages)
+        # A text layer that extracts as nothing is treated as a scan, as before.
+        if not any(page["text"].strip() for page in pages):
+            pages = ocr_pdf(pdf_path, page_list)
+
+    return {
+        "text": "\n\n".join(page["text"] for page in pages),
+        "numPages": num_pages,
+        "pages": pages,
+    }
 
 
 @app.get("/")
@@ -138,23 +208,9 @@ async def extract_pdf(file: UploadFile = File(...), pages: str = Form(None)):
             except Exception:
                 pass
 
-        doc = fitz.open(temp_path)
-        num_pages = len(doc)
-        use_ocr = pdf_needs_ocr(doc, page_list)
-        doc.close()
-
-        if use_ocr:
-            md_text = ocr_pdf(temp_path, page_list)
-        else:
-            md_text = pymupdf4llm.to_markdown(
-                temp_path, pages=page_list, ignore_graphics=True
-            )
-            if not md_text.strip():
-                md_text = ocr_pdf(temp_path, page_list)
-
+        result = extract_pdf_pages(temp_path, page_list)
         os.unlink(temp_path)
-
-        return {"text": md_text, "numPages": num_pages}
+        return result
     except Exception as e:
         if "temp_path" in locals() and os.path.exists(temp_path):
             os.unlink(temp_path)

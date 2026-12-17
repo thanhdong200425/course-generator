@@ -7,9 +7,12 @@ import {
   Patch,
   Post,
   Query,
+  Req,
   UseGuards,
 } from '@nestjs/common';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import type { AuthRequest } from '../auth/interfaces/auth-request.interface';
+import { presentForViewer } from '../questions/present-question';
 import { CreateExamQuestionDto } from './dto/create-exam-question.dto';
 import { ReorderExamQuestionsDto } from './dto/reorder-exam-questions.dto';
 import { ExamItemsService } from './exam-questions.service';
@@ -30,14 +33,23 @@ export class ExamQuestionsController {
   }
 
   @Get()
-  async findByExam(@Query('examId') examId: string) {
-    return this.examQuestionsService.findByExam(examId);
+  async findByExam(@Query('examId') examId: string, @Req() req: AuthRequest) {
+    return presentForViewer(
+      await this.examQuestionsService.findByExam(examId),
+      req.user.role,
+    );
   }
 
   @Patch('reorder')
-  async reorder(@Body() reorderDto: ReorderExamQuestionsDto) {
+  async reorder(
+    @Body() reorderDto: ReorderExamQuestionsDto,
+    @Req() req: AuthRequest,
+  ) {
     const { examId, orderedItemIds } = reorderDto;
-    return this.examQuestionsService.reorder(examId, orderedItemIds);
+    return presentForViewer(
+      await this.examQuestionsService.reorder(examId, orderedItemIds),
+      req.user.role,
+    );
   }
 
   @Delete(':id')

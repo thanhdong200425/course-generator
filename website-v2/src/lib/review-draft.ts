@@ -10,7 +10,7 @@ export interface ReviewDraft {
   jobId: string
   /** The questions as Gemini returned them (set by Generating). */
   generated: GeneratedQuestionResponse[]
-  /** The teacher's edits (set by Review). Null until the first edit. */
+  /** The teacher's edits (set by Review), including each question's sourceInfo. Null until the first edit. */
   edited: QuestionFormField[] | null
   updatedAt: number
 }

@@ -5,6 +5,7 @@ import { Controller, useFieldArray, useWatch, type Control, type UseFormRegister
 import { DndContext, KeyboardSensor, PointerSensor, closestCenter, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core"
 import { SortableContext, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from "@dnd-kit/sortable"
 import { CSS } from "@dnd-kit/utilities"
+import { QuestionSourceField } from "@/components/common/question-source"
 import { GripVertical, Lightbulb } from "@/components/icons"
 import { Textarea } from "@/components/ui/textarea"
 import { fadeUpItem } from "@/lib/motion"
@@ -100,7 +101,8 @@ export function QuestionCard({ id, index, control, register, setValue }: Props) 
           <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-accent text-sm font-extrabold text-accent-foreground tabular-nums" aria-hidden>
             {number}
           </span>
-          <div className="ml-auto">
+          <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
+            <QuestionSourceField control={control} index={index} />
             <Controller
               control={control}
               name={`questions.${index}.difficulty`}

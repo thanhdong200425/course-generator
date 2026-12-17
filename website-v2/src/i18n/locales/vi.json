@@ -754,6 +754,15 @@
     "correct": "Đúng",
     "markCorrect": "Đánh dấu đúng"
   },
+  "questionSource": {
+    "button": "Nguồn",
+    "description": "Đoạn tài liệu mà câu hỏi này được tạo từ.",
+    "noSource": "Không có nguồn",
+    "edited": "đã sửa",
+    "page": "Trang {{page}}",
+    "pageRange": "Trang {{start}}–{{end}}",
+    "passage": "Nội dung đoạn nguồn"
+  },
   "profile": {
     "title": "Hồ sơ của tôi",
     "subtitle": "Quản lý thông tin học thuật và tùy chọn giảng dạy của bạn.",

@@ -12,6 +12,7 @@ import {
   ValidateNested,
 } from 'class-validator';
 import { DifficultyLevel } from '@prisma/client';
+import { QuestionSourceInfoDto } from '../../questions/dto/question-source-info.dto';
 
 class QuestionInputDto {
   @IsString()
@@ -53,6 +54,11 @@ class QuestionInputDto {
   @IsInt()
   @IsOptional()
   bloomLevel?: number;
+
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => QuestionSourceInfoDto)
+  sourceInfo?: QuestionSourceInfoDto;
 }
 
 export class SaveCompleteExamDto {

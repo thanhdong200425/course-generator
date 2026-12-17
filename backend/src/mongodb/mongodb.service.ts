@@ -64,11 +64,13 @@ export class MongodbService implements OnModuleInit, OnModuleDestroy {
         return { success: true };
       }
 
-      const docs = chunks.map((content, index) => ({
+      const docs = chunks.map((chunk) => ({
         chapterId,
         pdfUploadId,
-        chunkIndex: index,
-        content,
+        chunkIndex: chunk.chunkIndex,
+        content: chunk.content,
+        pageStart: chunk.pageStart ?? null,
+        pageEnd: chunk.pageEnd ?? null,
         createdAt: new Date(),
       }));
 

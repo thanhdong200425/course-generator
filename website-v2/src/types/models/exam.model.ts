@@ -1,3 +1,5 @@
+import type { QuestionSourceInfo } from "./question-source.model";
+
 export type ExamStatus = "draft" | "generating" | "ready" | "failed";
 
 export type DifficultyLevel = "EASY" | "MEDIUM" | "HARD";
@@ -16,6 +18,8 @@ export interface Question {
   difficulty: DifficultyLevel;
   explanation?: string;
   source?: string | null;
+  /** Chunk snapshot. Null on old questions and ones the teacher added by hand. */
+  sourceInfo?: QuestionSourceInfo | null;
   status: QuestionStatus;
   createdAt: string;
   updatedAt: string;

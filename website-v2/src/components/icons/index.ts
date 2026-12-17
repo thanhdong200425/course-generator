@@ -82,6 +82,7 @@ import {
   ViewIcon,
   ViewOffIcon,
   ZoomInAreaIcon,
+  BookOpen01Icon,
 } from "@hugeicons/core-free-icons"
 import { makeIcon } from "./make-icon"
 
@@ -157,6 +158,7 @@ export const Construction = makeIcon(ConstructionIcon, "Construction")
 export const Files = makeIcon(Files01Icon, "Files")
 export const FileType = makeIcon(FileAttachmentIcon, "FileType")
 export const FileQuestion = makeIcon(FileUnknownIcon, "FileQuestion")
+export const BookOpen = makeIcon(BookOpen01Icon, "BookOpen")
 
 // Chevrons.
 export const ChevronDown = makeIcon(ArrowDown01Icon, "ChevronDown")
