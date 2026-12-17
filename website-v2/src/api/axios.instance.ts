@@ -1,6 +1,7 @@
 import axios, { AxiosError } from "axios";
 import { storage } from "../utils/storage.utils";
 import { configs } from "../configs";
+import { API_ENDPOINTS } from "./endpoints";
 
 const axiosInstance = axios.create({
   baseURL: configs.apiBaseUrl,
@@ -39,6 +40,9 @@ axiosInstance.interceptors.response.use(
         case 401: {
           const requestUrl = error.config?.url ?? "";
           const isAdminLoginAttempt = requestUrl.includes("admin");
+          // "Current password is incorrect" also comes back as 401. That must show an error on the
+          // password form, not sign the teacher out. The old app had this bug.
+          if (requestUrl.includes(API_ENDPOINTS.AUTH.PASSWORD)) break;
 
           if (!isAdminLoginAttempt) {
             storage.remove("auth_token");

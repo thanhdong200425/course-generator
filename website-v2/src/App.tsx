@@ -24,20 +24,17 @@ const ExamDetail = lazy(() => import("@/pages/ExamDetail"))
 const GeneratedSlides = lazy(() => import("@/pages/GeneratedSlides"))
 const SlideDeckDetail = lazy(() => import("@/pages/SlideDeckDetail"))
 const SlideReview = lazy(() => import("@/pages/SlideReview"))
-const ComingSoon = lazy(() => import("@/pages/ComingSoon"))
+const Analytics = lazy(() => import("@/pages/Analytics"))
+const AnalyticsSession = lazy(() => import("@/pages/AnalyticsSession"))
+const Profile = lazy(() => import("@/pages/Profile"))
+const Notifications = lazy(() => import("@/pages/Notifications"))
+const Settings = lazy(() => import("@/pages/Settings"))
 const DesignSheet = lazy(() => import("@/pages/DesignSheet"))
 
 // Old pages that v2 drops (the user decided on 2026-12-16): /create-exam used an old API, /loading was a demo,
 // /results was only reached from /create-exam. Old links land on Upload Hub.
 const DROPPED_PAGES = ["/create-exam", "/loading", "/results"]
 
-// Teacher pages that Phase 4 rebuilds. Until then they show a placeholder.
-const NOT_REBUILT_YET = [
-  "/analytics",
-  "/profile",
-  "/notifications",
-  "/settings",
-]
 
 export default function App() {
   return (
@@ -70,11 +67,13 @@ export default function App() {
                   <Route path="/generated-slides" element={<GeneratedSlides />} />
                   <Route path="/slide-decks/:id" element={<SlideDeckDetail />} />
                   <Route path="/slide-review" element={<SlideReview />} />
+                  <Route path="/analytics" element={<Analytics />} />
+                  <Route path="/analytics/:sessionId" element={<AnalyticsSession />} />
+                  <Route path="/profile" element={<Profile />} />
+                  <Route path="/notifications" element={<Notifications />} />
+                  <Route path="/settings" element={<Settings />} />
                   {DROPPED_PAGES.map((path) => (
                     <Route key={path} path={path} element={<Navigate to="/upload-hub" replace />} />
-                  ))}
-                  {NOT_REBUILT_YET.map((path) => (
-                    <Route key={path} path={path} element={<ComingSoon />} />
                   ))}
                 </Route>
 

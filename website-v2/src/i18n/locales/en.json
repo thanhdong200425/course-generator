@@ -803,6 +803,19 @@
       "updating": "Updating…",
       "updateButton": "Update password",
       "updateSuccess": "Password updated successfully."
+    },
+    "v2": {
+      "loadError": "Could not load your profile.",
+      "retry": "Try again",
+      "memberSince": "Member since {{date}}",
+      "accountDescription": "The name and email you use to sign in and across the app.",
+      "undo": "Undo",
+      "unsaved": "Unsaved changes",
+      "saving": "Saving…",
+      "nameTooLong": "Name must be 100 characters or less.",
+      "password": {
+        "currentIncorrect": "The current password is not correct."
+      }
     }
   },
   "notifications": {
@@ -842,6 +855,10 @@
       "today": "Today",
       "yesterday": "Yesterday",
       "earlier": "Earlier"
+    },
+    "v2": {
+      "retry": "Try again",
+      "attentionCount": "{{count}} items"
     }
   },
   "settings": {
@@ -909,6 +926,17 @@
         "label": "AI credits exhausted",
         "description": "Shown in Needs attention when monthly quota is reached"
       }
+    },
+    "v2": {
+      "subtitle": "Appearance, AI credits, and what shows on your Notifications page",
+      "appearance": {
+        "title": "Appearance",
+        "description": "Color mode, language, and motion. Changes apply at once.",
+        "colorMode": "Color mode",
+        "reduceMotionHint": "Turns off slide, bounce, and zoom effects.",
+        "followsSystem": "Following your system setting."
+      },
+      "creditsRetry": "Try again"
     }
   },
   "teacherAnalytics": {
@@ -987,6 +1015,32 @@
       "correct": "Correct",
       "incorrect": "Incorrect",
       "close": "Close breakdown"
+    },
+    "v2": {
+      "retry": "Try again",
+      "emptyTitle": "No results yet",
+      "emptyDescription": "Results show here after students submit an exam you shared.",
+      "goToExams": "Open generated exams",
+      "rangeLabel": "Time range",
+      "range": {
+        "7d": "7 days",
+        "30d": "30 days",
+        "90d": "90 days"
+      },
+      "chartsError": "Could not load the charts.",
+      "subjectsSubtitle": "Exams you created, per subject",
+      "subjectsEmpty": "No exams yet.",
+      "otherSubjects": "Other subjects",
+      "detail": {
+        "inviteCode": "Invite code {{code}}",
+        "completion": "Completion",
+        "submittedOfStarted": "{{submitted}}/{{started}} students submitted",
+        "scoreBucket": "Score {{range}}",
+        "showAll": "Show all ({{count}})",
+        "showLess": "Show less",
+        "hardestEmpty": "The hardest questions show after the first submission.",
+        "backToResults": "Back to Results"
+      }
     }
   },
   "studentDashboard": {

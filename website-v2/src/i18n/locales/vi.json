@@ -788,6 +788,19 @@
       "updating": "Đang cập nhật…",
       "updateButton": "Cập nhật mật khẩu",
       "updateSuccess": "Cập nhật mật khẩu thành công."
+    },
+    "v2": {
+      "loadError": "Không thể tải hồ sơ của bạn.",
+      "retry": "Thử lại",
+      "memberSince": "Thành viên từ {{date}}",
+      "accountDescription": "Tên và email dùng để đăng nhập và hiển thị trong ứng dụng.",
+      "undo": "Hoàn tác",
+      "unsaved": "Có thay đổi chưa lưu",
+      "saving": "Đang lưu…",
+      "nameTooLong": "Họ và tên tối đa 100 ký tự.",
+      "password": {
+        "currentIncorrect": "Mật khẩu hiện tại không đúng."
+      }
     }
   },
   "notifications": {
@@ -827,6 +840,10 @@
       "today": "Hôm nay",
       "yesterday": "Hôm qua",
       "earlier": "Trước đó"
+    },
+    "v2": {
+      "retry": "Thử lại",
+      "attentionCount": "{{count}} mục"
     }
   },
   "settings": {
@@ -894,6 +911,17 @@
         "label": "Đã dùng hết tín dụng AI",
         "description": "Hiển thị trong mục Cần chú ý khi đã đạt hạn mức hằng tháng"
       }
+    },
+    "v2": {
+      "subtitle": "Giao diện, hạn mức AI và những gì hiển thị trên trang Thông báo",
+      "appearance": {
+        "title": "Giao diện",
+        "description": "Chế độ màu, ngôn ngữ và chuyển động. Thay đổi được áp dụng ngay.",
+        "colorMode": "Chế độ màu",
+        "reduceMotionHint": "Tắt các hiệu ứng trượt, nảy và phóng to.",
+        "followsSystem": "Đang theo cài đặt của hệ thống."
+      },
+      "creditsRetry": "Thử lại"
     }
   },
   "teacherAnalytics": {
@@ -971,6 +999,32 @@
       "correct": "Đúng",
       "incorrect": "Sai",
       "close": "Đóng bảng chi tiết"
+    },
+    "v2": {
+      "retry": "Thử lại",
+      "emptyTitle": "Chưa có kết quả nào",
+      "emptyDescription": "Kết quả sẽ hiện ở đây khi học viên nộp bài cho một đề thi bạn đã chia sẻ.",
+      "goToExams": "Mở đề thi đã tạo",
+      "rangeLabel": "Khoảng thời gian",
+      "range": {
+        "7d": "7 ngày",
+        "30d": "30 ngày",
+        "90d": "90 ngày"
+      },
+      "chartsError": "Không tải được biểu đồ.",
+      "subjectsSubtitle": "Số đề thi bạn đã tạo theo từng môn",
+      "subjectsEmpty": "Chưa có đề thi nào.",
+      "otherSubjects": "Môn khác",
+      "detail": {
+        "inviteCode": "Mã mời {{code}}",
+        "completion": "Tỷ lệ hoàn thành",
+        "submittedOfStarted": "{{submitted}}/{{started}} học viên đã nộp bài",
+        "scoreBucket": "Điểm {{range}}",
+        "showAll": "Xem tất cả ({{count}})",
+        "showLess": "Thu gọn",
+        "hardestEmpty": "Câu hỏi khó nhất sẽ hiện khi có bài nộp đầu tiên.",
+        "backToResults": "Quay lại Kết quả"
+      }
     }
   },
   "studentDashboard": {

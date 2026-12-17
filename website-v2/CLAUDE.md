@@ -27,6 +27,7 @@ No test runner. Check with build, lint, i18n:check, and the app in the browser (
    - After each add, check the imports: the CLI may write `import { cn } from "cn"`. Change it to `@/lib/utils`.
    - The CLI also writes `lucide-react` icon imports. Change them to `@/components/icons` (lint fails otherwise).
    - The ui files are edited for style B (pill buttons, edges, spring press). Keep those edits when you update a file.
+   - Checked state: our radix version sets `data-state="checked"`, not `data-checked`. Use `data-[state=checked]:` (switch, radio-group, checkbox were fixed on 2026-12-17).
 2. **Shared app components**: `src/components/common/*` (`StatusBadge`, `FormField`, `PasswordInput`, `BrandMark`, `Celebrate`).
 3. **New component**: put it in `components/common/` (shared) or `pages/<Page>/components/` (one page only).
 
@@ -34,7 +35,7 @@ No test runner. Check with build, lint, i18n:check, and the app in the browser (
 
 - A page is `src/pages/<Page>/index.tsx`. It holds only page code. Its parts go in `pages/<Page>/components/`.
 - Pages are lazy routes in `src/App.tsx`. Teacher pages sit inside `<RequireTeacher><AppShell/></RequireTeacher>`.
-- Pages not rebuilt yet use the `ComingSoon` placeholder (list `NOT_REBUILT_YET` in `App.tsx`).
+- All teacher pages are rebuilt (Phase 4 done on 2026-12-17). `pages/ComingSoon` stays for future placeholders.
 - Layout: `components/layout/` (`AppShell`, `AppSidebar`, `Topbar`, `UserMenu`, `ThemeMenu`, `LanguageMenu`). Nav items: `components/layout/nav-items.ts`.
 - Theme: `components/theme/` (own provider, localStorage key `tm-theme`, class on `<html>`).
 - Reduce motion: `MotionPreferenceProvider` (localStorage `tm-reduce-motion`, class `reduce-motion` on `<html>`). Read it with `useMotionPreference()`, never motion's `useReducedMotion()`.

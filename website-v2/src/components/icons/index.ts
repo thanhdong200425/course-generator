@@ -8,6 +8,18 @@
  */
 import {
   Add01Icon,
+  UserGroupIcon,
+  Clock01Icon,
+  Target02Icon,
+  ChartIncreaseIcon,
+  LockIcon,
+  Mail01Icon,
+  Coins01Icon,
+  PaintBoardIcon,
+  Award01Icon,
+  Calendar03Icon,
+  ChartHistogramIcon,
+  ArrowUpRight01Icon,
   ArrowUpDownIcon,
   Copy01Icon,
   GridViewIcon,
@@ -160,3 +172,17 @@ export const Share = makeIcon(Share08Icon, "Share")
 export const Pencil = makeIcon(PencilEdit01Icon, "Pencil")
 export const ArrowUpDown = makeIcon(ArrowUpDownIcon, "ArrowUpDown")
 export const Link = makeIcon(Link01Icon, "Link")
+
+// Analytics, Profile, Notifications, Settings (Phase 4).
+export const Users = makeIcon(UserGroupIcon, "Users")
+export const Clock = makeIcon(Clock01Icon, "Clock")
+export const Target = makeIcon(Target02Icon, "Target")
+export const TrendingUp = makeIcon(ChartIncreaseIcon, "TrendingUp")
+export const Lock = makeIcon(LockIcon, "Lock")
+export const Mail = makeIcon(Mail01Icon, "Mail")
+export const Coins = makeIcon(Coins01Icon, "Coins")
+export const Palette = makeIcon(PaintBoardIcon, "Palette")
+export const Award = makeIcon(Award01Icon, "Award")
+export const Calendar = makeIcon(Calendar03Icon, "Calendar")
+export const ChartHistogram = makeIcon(ChartHistogramIcon, "ChartHistogram")
+export const ArrowUpRight = makeIcon(ArrowUpRight01Icon, "ArrowUpRight")
