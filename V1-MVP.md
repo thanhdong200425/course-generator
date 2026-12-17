@@ -99,7 +99,17 @@ interface ExamSpec {
 
 ## Tính năng sau V1: Nguồn (chunk) của câu hỏi được tạo
 
-Trạng thái: **chỉ là đặc tả, chưa làm**. Ghi ngày 2026-12-15.
+Trạng thái: **đã làm** ngày 2026-12-17 (commit `2ebe7ca`). Đặc tả gốc ghi ngày 2026-12-15, bên dưới giữ nguyên để tham khảo.
+
+Khi làm đã chốt khác đặc tả gốc:
+
+- Lưu `Question.sourceInfo Json?` (và trong `GenerationJob.result`): `refs` (0–2, mỗi ref có `fileName`, `pageStart`/`pageEnd`, nội dung chunk chụp lại, `quote`) và `original` (câu hỏi lúc tạo). Không có API `GET /chunks/:chunkId`.
+- Số trang: trang vật lý của file PDF (bắt đầu từ 1), giữ lại ở bước trích xuất và chia chunk.
+- Giáo viên sửa câu hỏi: giữ nguồn, popover hiện "đã sửa".
+- File xuất PDF/DOCX: không kèm nguồn.
+- So câu trích: chuẩn hóa Unicode NFC, bỏ dấu `*`, `_`, `` ` ``, gộp khoảng trắng; lưu đoạn cắt đúng từ chunk.
+- Upload cũ không có số trang: phải xử lý lại file. Không backfill.
+- Chỉ làm trên `website-v2`.
 
 ### Mục tiêu
 
