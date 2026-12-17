@@ -499,7 +499,8 @@
         "movedOver": "The {{item}} from position {{from}} is now over position {{to}}.",
         "dropped": "Dropped the {{item}} from position {{from}} at position {{to}}.",
         "cancelled": "Move cancelled. The {{item}} went back to position {{from}}."
-      }
+      },
+      "alreadySaved": "This exam is already saved. Opening the saved exam."
     }
   },
   "generatedExams": {
@@ -526,7 +527,14 @@
     "questionCount_one": "{{count}} question",
     "questionCount_other": "{{count}} questions",
     "open": "Open",
-    "moreOptions": "More options"
+    "moreOptions": "More options",
+    "v2": {
+      "unknownSubject": "No subject",
+      "retry": "Try again",
+      "emptyTitle": "No exams yet",
+      "emptyDescription": "Upload a document to create your first exam.",
+      "clearFilters": "Clear filters"
+    }
   },
   "generatedSlides": {
     "title": "Generated Slides",
@@ -539,11 +547,27 @@
       "updated": "Last updated",
       "created": "Date created",
       "title": "Title (A–Z)"
+    },
+    "v2": {
+      "emptyTitle": "No slide decks yet",
+      "emptyBody": "Upload a document to create your first slide deck.",
+      "noMatchTitle": "No matching decks",
+      "noMatchBody": "No slide deck matches “{{query}}”.",
+      "clearSearch": "Clear search",
+      "loadFailedTitle": "Could not load your slide decks",
+      "loadFailedBody": "Check your connection and try again."
     }
   },
   "slideDeckDetail": {
     "backToDecks": "Back to decks",
-    "export": "Export"
+    "export": "Export",
+    "v2": {
+      "notFoundTitle": "Slide deck not found",
+      "notFoundBody": "This deck does not exist, or you do not have access to it.",
+      "loadFailedTitle": "Could not load this slide deck",
+      "loadFailedBody": "Check your connection and try again.",
+      "slideNumber": "Slide {{number}}"
+    }
   },
   "examDetail": {
     "breadcrumb": "Generated Exams",
@@ -586,6 +610,18 @@
       "questionRequirements": "Each question needs content and all 4 answer options.",
       "updateSuccess": "Exam updated successfully",
       "updateFailed": "Failed to update exam"
+    },
+    "v2": {
+      "retry": "Try again",
+      "filterLabel": "Filter by difficulty",
+      "sortOriginal": "Exam order",
+      "addQuestion": "Add question",
+      "deleteQuestionNumber": "Delete question {{number}}",
+      "discardTitle": "Discard your changes?",
+      "discardDescription": "The edits you made will not be saved.",
+      "discardConfirm": "Discard changes",
+      "keepEditing": "Keep editing",
+      "publishFailed": "Could not publish the exam. Please try again."
     }
   },
   "results": {
@@ -1662,5 +1698,78 @@
     "settings": "Settings",
     "generating": "Generating",
     "review": "Review"
+  },
+  "library": {
+    "viewLabel": "Layout",
+    "viewGrid": "Grid",
+    "viewList": "List",
+    "search": "Search"
+  },
+  "slides": {
+    "slideCount_one": "{{count}} slide",
+    "slideCount_other": "{{count}} slides",
+    "density": {
+      "concise": "Concise",
+      "balanced": "Balanced",
+      "detailed": "Detailed"
+    },
+    "layout": {
+      "cover": "Cover",
+      "agenda": "Agenda",
+      "bullets": "Bullets",
+      "two-column": "Two columns",
+      "quote": "Quote",
+      "big-stat": "Big number"
+    },
+    "updated": "Updated {{date}}",
+    "untitledSlide": "Untitled slide",
+    "untitledDeck": "Slide deck",
+    "previewBrand": "Testmaker · Deck",
+    "notes": "Presenter notes",
+    "export": "Export",
+    "exporting": "Exporting…",
+    "exportPptx": "PowerPoint (.pptx)",
+    "exportPdf": "PDF document (.pdf)",
+    "exportFailed": "Export failed",
+    "exportTryAgain": "Please try again later.",
+    "retry": "Try again"
+  },
+  "slideReview": {
+    "title": "Review your slides",
+    "subtitle_one": "{{count}} slide · Pick a slide to edit it",
+    "subtitle_other": "{{count}} slides · Pick a slide to edit it",
+    "barCount_one": "{{count}} slide",
+    "barCount_other": "{{count}} slides",
+    "save": "Save deck",
+    "editTitle": "Edit slide {{number}}",
+    "live": "Live",
+    "layout": "Layout",
+    "titleLabel": "Title",
+    "titlePlaceholder": "Slide title",
+    "bullets": "Bullet points",
+    "bulletPlaceholder": "Bullet point",
+    "addBullet": "Add bullet",
+    "removeBullet": "Remove bullet {{number}}",
+    "notesPlaceholder": "What you want to say on this slide",
+    "selectHint": "Pick a slide to edit it here.",
+    "edit": "Edit slide {{number}}",
+    "duplicate": "Duplicate slide {{number}}",
+    "remove": "Remove slide {{number}}",
+    "noSlidesLeft": "No slides left. Go back and create a new deck.",
+    "emptyTitle": "No slides to review",
+    "emptyBody": "This link may be old, or the deck is not ready. Create a new slide deck.",
+    "emptyAction": "Create new slides",
+    "alreadySaved": "This deck is already saved. Opening the saved deck.",
+    "saved": "Saved"
+  },
+  "saveSlideDeckModal": {
+    "heading": "Save slide deck",
+    "description": "Give your {{count}}-slide deck a name.",
+    "titleLabel": "Deck title",
+    "titlePlaceholder": "e.g. Chapter 3 — Lecture slides",
+    "saving": "Saving…",
+    "save": "Save deck",
+    "saveSuccess": "Slide deck saved",
+    "saveFailed": "Could not save the slide deck. Please try again."
   }
 }

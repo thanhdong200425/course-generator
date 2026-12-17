@@ -39,6 +39,8 @@ No test runner. Check with build, lint, i18n:check, and the app in the browser (
 - Theme: `components/theme/` (own provider, localStorage key `tm-theme`, class on `<html>`).
 - Reduce motion: `MotionPreferenceProvider` (localStorage `tm-reduce-motion`, class `reduce-motion` on `<html>`). Read it with `useMotionPreference()`, never motion's `useReducedMotion()`.
 - Icons: Hugeicons Stroke Rounded (free), stroke 1.5, imported only from `@/components/icons` (it keeps the old lucide names). New icon: add one line there. Options page: `docs/redesign/icon-options.html`.
+- Library pages (exams, slide decks): shared parts in `components/library/` (grid/list toggle saved in localStorage `tm-library-view`, search, tile, empty state).
+- Saved-result guards: `lib/saved-exams.ts` (`tm-saved-exam:<jobId>`) and `lib/slide-draft.ts` (`tm-saved-slide-deck:<jobId>`). A job that was saved in this browser opens the saved item instead of Review.
 - Motion presets: `src/lib/motion.ts`. Chosen motion patterns per page: `DESIGN.md` → Motion.
 
 ## Code copied from the old app
@@ -49,7 +51,7 @@ No test runner. Check with build, lint, i18n:check, and the app in the browser (
   - `utils/auth.utils.ts`: `TEACHER_HOME_PATH` and `studentAppLoginUrl()` replace `getHomePathForRole()`.
   - `configs/index.ts`: `studentAppUrl` (`VITE_STUDENT_APP_URL`).
   - `services/admin-*.service.ts` are not copied (admin pages are not in this app).
-  - Phase 3: the exam share link must use `configs.studentAppUrl`, not `window.location.origin`.
+  - The exam share link uses `configs.studentAppUrl` (ShareExamDialog), not `window.location.origin` or the backend `publicLink` (the backend hard-codes `localhost:5173` there).
 
 ## Auth
 

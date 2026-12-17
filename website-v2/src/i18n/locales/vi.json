@@ -491,7 +491,8 @@
         "movedOver": "Đang đưa {{item}} từ vị trí {{from}} tới vị trí {{to}}.",
         "dropped": "Đã thả {{item}} từ vị trí {{from}} vào vị trí {{to}}.",
         "cancelled": "Đã hủy di chuyển, {{item}} trở về vị trí {{from}}."
-      }
+      },
+      "alreadySaved": "Đề này đã được lưu. Đang mở đề đã lưu."
     }
   },
   "generatedExams": {
@@ -516,7 +517,14 @@
     "emptyFiltered": "Không có đề thi nào khớp với bộ lọc này.",
     "questionCount_other": "{{count}} câu hỏi",
     "open": "Mở",
-    "moreOptions": "Tùy chọn khác"
+    "moreOptions": "Tùy chọn khác",
+    "v2": {
+      "unknownSubject": "Chưa rõ môn học",
+      "retry": "Thử lại",
+      "emptyTitle": "Chưa có đề thi nào",
+      "emptyDescription": "Tải tài liệu lên để tạo đề thi đầu tiên của bạn.",
+      "clearFilters": "Xóa bộ lọc"
+    }
   },
   "generatedSlides": {
     "title": "Slide đã tạo",
@@ -528,11 +536,27 @@
       "updated": "Cập nhật gần đây",
       "created": "Ngày tạo",
       "title": "Tên A–Z"
+    },
+    "v2": {
+      "emptyTitle": "Chưa có bộ slide nào",
+      "emptyBody": "Tải tài liệu lên để tạo bộ slide đầu tiên của bạn.",
+      "noMatchTitle": "Không có bộ slide nào khớp",
+      "noMatchBody": "Không tìm thấy bộ slide nào cho “{{query}}”.",
+      "clearSearch": "Xóa tìm kiếm",
+      "loadFailedTitle": "Không tải được danh sách slide",
+      "loadFailedBody": "Kiểm tra kết nối mạng rồi thử lại."
     }
   },
   "slideDeckDetail": {
     "backToDecks": "Quay lại",
-    "export": "Xuất file"
+    "export": "Xuất file",
+    "v2": {
+      "notFoundTitle": "Không tìm thấy bộ slide",
+      "notFoundBody": "Bộ slide này không tồn tại hoặc bạn không có quyền xem.",
+      "loadFailedTitle": "Không tải được bộ slide",
+      "loadFailedBody": "Kiểm tra kết nối mạng rồi thử lại.",
+      "slideNumber": "Slide {{number}}"
+    }
   },
   "examDetail": {
     "breadcrumb": "Đề thi đã tạo",
@@ -573,6 +597,18 @@
       "questionRequirements": "Mỗi câu hỏi cần nội dung và đủ 4 phương án.",
       "updateSuccess": "Cập nhật đề thi thành công",
       "updateFailed": "Cập nhật đề thi thất bại"
+    },
+    "v2": {
+      "retry": "Thử lại",
+      "filterLabel": "Lọc theo độ khó",
+      "sortOriginal": "Thứ tự trong đề",
+      "addQuestion": "Thêm câu hỏi",
+      "deleteQuestionNumber": "Xóa câu {{number}}",
+      "discardTitle": "Bỏ các thay đổi?",
+      "discardDescription": "Những gì bạn vừa sửa sẽ không được lưu.",
+      "discardConfirm": "Bỏ thay đổi",
+      "keepEditing": "Tiếp tục sửa",
+      "publishFailed": "Không thể xuất bản đề thi. Vui lòng thử lại."
     }
   },
   "results": {
@@ -1628,5 +1664,75 @@
     "settings": "Cài đặt",
     "generating": "Đang tạo",
     "review": "Duyệt"
+  },
+  "library": {
+    "viewLabel": "Kiểu hiển thị",
+    "viewGrid": "Dạng lưới",
+    "viewList": "Dạng danh sách",
+    "search": "Tìm kiếm"
+  },
+  "slides": {
+    "slideCount_other": "{{count}} slide",
+    "density": {
+      "concise": "Ngắn gọn",
+      "balanced": "Vừa phải",
+      "detailed": "Chi tiết"
+    },
+    "layout": {
+      "cover": "Bìa",
+      "agenda": "Mục lục",
+      "bullets": "Gạch đầu dòng",
+      "two-column": "Hai cột",
+      "quote": "Trích dẫn",
+      "big-stat": "Số liệu lớn"
+    },
+    "updated": "Cập nhật {{date}}",
+    "untitledSlide": "Slide chưa có tiêu đề",
+    "untitledDeck": "Bộ slide",
+    "previewBrand": "Testmaker · Bộ slide",
+    "notes": "Ghi chú cho người trình bày",
+    "export": "Xuất file",
+    "exporting": "Đang xuất…",
+    "exportPptx": "PowerPoint (.pptx)",
+    "exportPdf": "Tài liệu PDF (.pdf)",
+    "exportFailed": "Xuất file thất bại",
+    "exportTryAgain": "Vui lòng thử lại sau.",
+    "retry": "Thử lại"
+  },
+  "slideReview": {
+    "title": "Duyệt bộ slide",
+    "subtitle_other": "{{count}} slide · Chọn một slide để chỉnh sửa",
+    "barCount_other": "{{count}} slide",
+    "save": "Lưu bộ slide",
+    "editTitle": "Chỉnh sửa slide {{number}}",
+    "live": "Xem trước",
+    "layout": "Bố cục",
+    "titleLabel": "Tiêu đề",
+    "titlePlaceholder": "Tiêu đề slide",
+    "bullets": "Các ý chính",
+    "bulletPlaceholder": "Nội dung ý",
+    "addBullet": "Thêm ý",
+    "removeBullet": "Xóa ý {{number}}",
+    "notesPlaceholder": "Điều bạn muốn nói khi trình bày slide này",
+    "selectHint": "Chọn một slide để chỉnh sửa ở đây.",
+    "edit": "Chỉnh sửa slide {{number}}",
+    "duplicate": "Nhân bản slide {{number}}",
+    "remove": "Xóa slide {{number}}",
+    "noSlidesLeft": "Không còn slide nào. Hãy quay lại và tạo bộ slide mới.",
+    "emptyTitle": "Không có bộ slide để duyệt",
+    "emptyBody": "Liên kết này có thể đã cũ, hoặc bộ slide chưa tạo xong. Hãy tạo bộ slide mới.",
+    "emptyAction": "Tạo slide mới",
+    "alreadySaved": "Bộ slide này đã được lưu. Đang mở bộ slide đã lưu.",
+    "saved": "Đã lưu"
+  },
+  "saveSlideDeckModal": {
+    "heading": "Lưu bộ slide",
+    "description": "Đặt tên cho bộ slide gồm {{count}} slide.",
+    "titleLabel": "Tên bộ slide",
+    "titlePlaceholder": "Ví dụ: Chương 3 — Slide bài giảng",
+    "saving": "Đang lưu…",
+    "save": "Lưu bộ slide",
+    "saveSuccess": "Đã lưu bộ slide",
+    "saveFailed": "Không lưu được bộ slide. Vui lòng thử lại."
   }
 }

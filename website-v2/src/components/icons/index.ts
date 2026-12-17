@@ -8,6 +8,13 @@
  */
 import {
   Add01Icon,
+  ArrowUpDownIcon,
+  Copy01Icon,
+  GridViewIcon,
+  Link01Icon,
+  ListViewIcon,
+  PencilEdit01Icon,
+  Share08Icon,
   Analytics01Icon,
   Alert02Icon,
   AlertCircleIcon,
@@ -144,3 +151,12 @@ export const ChevronDown = makeIcon(ArrowDown01Icon, "ChevronDown")
 export const ChevronDownIcon = ChevronDown
 export const ChevronUpIcon = makeIcon(ArrowUp01Icon, "ChevronUpIcon")
 export const ChevronRightIcon = makeIcon(ArrowRight01Icon, "ChevronRightIcon")
+
+// Library pages (Phase 3).
+export const LayoutGrid = makeIcon(GridViewIcon, "LayoutGrid")
+export const List = makeIcon(ListViewIcon, "List")
+export const Copy = makeIcon(Copy01Icon, "Copy")
+export const Share = makeIcon(Share08Icon, "Share")
+export const Pencil = makeIcon(PencilEdit01Icon, "Pencil")
+export const ArrowUpDown = makeIcon(ArrowUpDownIcon, "ArrowUpDown")
+export const Link = makeIcon(Link01Icon, "Link")

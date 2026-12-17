@@ -19,6 +19,11 @@ const Dashboard = lazy(() => import("@/pages/Dashboard"))
 const UploadHub = lazy(() => import("@/pages/UploadHub"))
 const Generating = lazy(() => import("@/pages/Generating"))
 const Review = lazy(() => import("@/pages/Review"))
+const GeneratedExams = lazy(() => import("@/pages/GeneratedExams"))
+const ExamDetail = lazy(() => import("@/pages/ExamDetail"))
+const GeneratedSlides = lazy(() => import("@/pages/GeneratedSlides"))
+const SlideDeckDetail = lazy(() => import("@/pages/SlideDeckDetail"))
+const SlideReview = lazy(() => import("@/pages/SlideReview"))
 const ComingSoon = lazy(() => import("@/pages/ComingSoon"))
 const DesignSheet = lazy(() => import("@/pages/DesignSheet"))
 
@@ -26,13 +31,8 @@ const DesignSheet = lazy(() => import("@/pages/DesignSheet"))
 // /results was only reached from /create-exam. Old links land on Upload Hub.
 const DROPPED_PAGES = ["/create-exam", "/loading", "/results"]
 
-// Teacher pages that Phases 3–4 rebuild. Until then they show a placeholder.
+// Teacher pages that Phase 4 rebuilds. Until then they show a placeholder.
 const NOT_REBUILT_YET = [
-  "/slide-review",
-  "/generated-exams",
-  "/generated-slides",
-  "/exams/:id",
-  "/slide-decks/:id",
   "/analytics",
   "/profile",
   "/notifications",
@@ -65,6 +65,11 @@ export default function App() {
                   <Route path="/upload-hub" element={<UploadHub />} />
                   <Route path="/generating" element={<Generating />} />
                   <Route path="/review" element={<Review />} />
+                  <Route path="/generated-exams" element={<GeneratedExams />} />
+                  <Route path="/exams/:id" element={<ExamDetail />} />
+                  <Route path="/generated-slides" element={<GeneratedSlides />} />
+                  <Route path="/slide-decks/:id" element={<SlideDeckDetail />} />
+                  <Route path="/slide-review" element={<SlideReview />} />
                   {DROPPED_PAGES.map((path) => (
                     <Route key={path} path={path} element={<Navigate to="/upload-hub" replace />} />
                   ))}

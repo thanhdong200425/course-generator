@@ -2,7 +2,7 @@
  * Contracts between the create-flow pages: Upload Hub → Generating → Review (or Slide review).
  *
  * - The job kind is in the URL (`?kind=`), so a refresh on Generating still polls the right endpoint.
- * - Slide settings travel in router state, as in the old app (Slide review is rebuilt in Phase 3).
+ * - Slide settings travel in router state to Generating. Generating copies them into the Slide review draft (lib/slide-draft.ts).
  */
 export type GenerationJobKind = "exam" | "slide"
 
@@ -30,3 +30,5 @@ export const generatingPath = (jobId: string, kind: GenerationJobKind) =>
   `/generating?jobId=${encodeURIComponent(jobId)}&kind=${kind}`
 
 export const reviewPath = (jobId: string) => `/review?jobId=${encodeURIComponent(jobId)}`
+
+export const slideReviewPath = (jobId: string) => `/slide-review?jobId=${encodeURIComponent(jobId)}`

@@ -10,9 +10,11 @@ import { Button } from "@/components/ui/button"
 import { FlowSteps } from "@/components/common/FlowSteps"
 import { useMotionPreference } from "@/components/theme/motion-preference"
 import { readReviewDraft, writeReviewDraft } from "@/lib/review-draft"
+import { pickSlideSettings, readSlideDraft, writeSlideDraft } from "@/lib/slide-draft"
 import { fadeUpItem, staggerList } from "@/lib/motion"
 import type { GeneratedQuestionResponse } from "@/types/dtos/generate-questions.dto"
-import { reviewPath, type GenerationJobKind, type GenerationJobResponse } from "@/types/models/create-flow.model"
+import type { GeneratedSlideResponse } from "@/types/dtos/generate-slides.dto"
+import { reviewPath, slideReviewPath, type GenerationJobKind, type GenerationJobResponse } from "@/types/models/create-flow.model"
 import { GenerationSteps } from "./components/GenerationSteps"
 import { ProgressRing } from "./components/ProgressRing"
 
@@ -60,7 +62,17 @@ export default function Generating() {
     const timer = window.setTimeout(
       () => {
         if (kind === "slide") {
-          navigate("/slide-review", { replace: true, state: { slides: result, ...((location.state as object | null) ?? {}) } })
+          // Same as the exam branch: keep the slides in a sessionStorage draft, so a refresh on Slide review keeps them.
+          if (!readSlideDraft(jobId)) {
+            writeSlideDraft({
+              jobId,
+              generated: result as GeneratedSlideResponse[],
+              edited: null,
+              settings: pickSlideSettings(location.state),
+              updatedAt: Date.now(),
+            })
+          }
+          navigate(slideReviewPath(jobId), { replace: true })
           return
         }
         // Keep the teacher's edits if Review already has a draft for this job (for example after Back).

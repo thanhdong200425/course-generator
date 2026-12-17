@@ -15,6 +15,7 @@ import { FormField } from "@/components/common/FormField"
 import { fieldA11y } from "@/components/common/field-a11y"
 import { useMotionPreference } from "@/components/theme/motion-preference"
 import { clearReviewDraft } from "@/lib/review-draft"
+import { examIdFromSaveResponse, rememberSavedExam } from "@/lib/saved-exams"
 import { POP } from "@/lib/motion"
 import { cn } from "@/lib/utils"
 import { useSaveExamMutation } from "@/services/exam.service"
@@ -44,7 +45,7 @@ function saveErrorMessage(err: unknown, fallback: string): string {
 
 /**
  * "Lưu đề thi" dialog: one required title, then POST /exams/generate.
- * Success (DESIGN.md Motion #5): spinner → "Đã lưu" + burst → toast → clear the draft → Dashboard.
+ * Success (DESIGN.md Motion #5): spinner → "Đã lưu" + burst → toast → clear the draft → the saved exam.
  */
 export function SaveExamDialog({ open, onOpenChange, ...rest }: Props) {
   const [busy, setBusy] = useState(false)
@@ -92,13 +93,17 @@ function SaveExamForm({ jobId, getQuestions, savedRef, onBusyChange, onCancel }:
 
   const saveExam = useSaveExamMutation({
     onMutate: () => onBusyChange(true),
-    onSuccess: () => {
+    onSuccess: (data) => {
       savedRef.current = true
       clearReviewDraft(jobId)
+      const examId = examIdFromSaveResponse(data)
+      if (examId) rememberSavedExam(jobId, examId)
       setSaved(true)
       setFire((n) => n + 1)
       toast.success(t("saveExamModal.saveSuccess"))
-      leaveTimer.current = window.setTimeout(() => navigate("/dashboard"), reduced ? 0 : LEAVE_DELAY_MS)
+      // Open the new exam. The Dashboard does not list it yet (it counts only exams with a session).
+      const next = examId ? `/exams/${examId}` : "/generated-exams"
+      leaveTimer.current = window.setTimeout(() => navigate(next), reduced ? 0 : LEAVE_DELAY_MS)
     },
     onError: (err) => {
       onBusyChange(false)
